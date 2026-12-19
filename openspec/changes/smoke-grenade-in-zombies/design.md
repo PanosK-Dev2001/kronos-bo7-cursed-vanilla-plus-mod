@@ -1,5 +1,7 @@
 # Design
 
+Every Zombies mode: Cursed, standard, Survival, Directed and Rogue Run (the user's decision, 2026-12-20).
+
 ## Context
 
 Read in the public copy of the game's scripts and data (the newer one, 2026-10-17, read on 2026-12-20); not yet seen in a match.
@@ -17,13 +19,14 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 **What may be missing**
 - The model, smoke and sounds may not be loaded in a Zombies match: the weapon is the multiplayer one. Only a match shows it.
 - The workbench takes its items from a list in the game data (`purchasemenu`), used by both the script and the menu. Every item there has an entry of its own with price, name and icon, and there is none for smoke. The script reads that entry again at each purchase.
+- The data has only one equipment list with Zombies weapons, so every Zombies mode should have the same `equip_smoke`. The test checks it per mode.
 - In the Cursed modes the tactical card of the loadout is locked, and our mod keeps it locked on purpose.
 
 ## Goals / Non-Goals
 
 **Goals:** use the game's own grenade, smoke, icon and Zombies rules.
 
-**Non-Goals:** the loadout menu, standard Zombies, upgrades for the grenade, and balance changes of our own.
+**Non-Goals:** upgrades for the grenade, and balance changes of our own.
 
 ## Decisions
 
@@ -43,5 +46,5 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 
 ## Open Questions
 
-- Cursed modes only, as assumed here and as for the rest of the mod, or all Zombies modes? All modes would also need the loadout menu.
+- Standard modes have a tactical card in the loadout menu. Should the Smoke Grenade be there too, or is finding it in the match enough? Decide after the first test.
 - Price at the workbench. Proposal: the same as the Stun Grenade.

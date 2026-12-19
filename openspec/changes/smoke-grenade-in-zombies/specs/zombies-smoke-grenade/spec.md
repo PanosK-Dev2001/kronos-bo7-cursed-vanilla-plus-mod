@@ -2,12 +2,12 @@
 
 ## Purpose
 
-Defines how players get and use the Smoke Grenade in the Cursed modes, and how zombies react to its smoke.
+Defines how players get and use the Smoke Grenade in every Zombies mode, and how zombies react to its smoke.
 
 ## ADDED Requirements
 
 ### Requirement: The Smoke Grenade is a tactical
-In the Cursed modes a player SHALL be able to carry the Smoke Grenade in the tactical slot and throw it with the tactical button. The HUD SHALL show its icon and count.
+In every Zombies mode a player SHALL be able to carry the Smoke Grenade in the tactical slot and throw it with the tactical button. The HUD SHALL show its icon and count.
 
 #### Scenario: Throw one
 - **WHEN** a player with two Smoke Grenades throws one
@@ -51,8 +51,12 @@ A player who gets five kills from inside one smoke SHALL get the game's "Smoked 
 - **THEN** the "Smoked Out" medal appears
 
 ### Requirement: Nothing else changes
-Other equipment, and all modes other than the Cursed ones, SHALL stay as they are.
+Other equipment, the tactical a player brings in the loadout, and all modes other than the Zombies ones SHALL stay as they are.
 
-#### Scenario: Standard mode
-- **WHEN** a player opens the workbench in a standard match
-- **THEN** there is no Smoke Grenade
+#### Scenario: Loadout tactical in a standard match
+- **WHEN** a player starts a standard match with a tactical in the loadout
+- **THEN** that tactical is in the slot, not the Smoke Grenade
+
+#### Scenario: Multiplayer
+- **WHEN** a player plays a Multiplayer match
+- **THEN** the mod changes nothing about the Smoke Grenade there

@@ -8,11 +8,14 @@
 - [ ] 1.4 Walk over the dropped pickup; verify its model and prompt, and that the count goes up
 - [ ] 1.5 Write the result in the notes and choose the way in `design.md`; stop here if the weapon does not load
 
+- [ ] 1.6 Run the test in a standard match too; verify that the log shows the same entry as in Cursed
+
 ## 2. Into the mod
 
-- [ ] 2.1 Add the script file for the Cursed modes; verify with the compile check, and in a standard match that nothing changed
-- [ ] 2.2 Check maximum count, pickup of another tactical, Max Ammo and going down; verify each in-game
-- [ ] 2.3 Get five kills from inside one smoke; verify the "Smoked Out" medal
+- [ ] 2.1 Add the script file for every Zombies mode; verify with the compile check, and in a standard match that the loadout's own tactical is kept
+- [ ] 2.2 Search the public scripts for quests and Easter eggs that use the tactical slot, dropped equipment or `ignoreme`; list them in `design.md` and test one
+- [ ] 2.3 Check maximum count, pickup of another tactical, Max Ammo and going down; verify each in-game
+- [ ] 2.4 Get five kills from inside one smoke; verify the "Smoked Out" medal
 
 ## 3. Getting it
 
@@ -22,5 +25,5 @@
 
 ## 4. Whole check
 
-- [ ] 4.1 Play Cursed, Cursed Survival and Mister Peeks Mayhem, on at least two maps; verify that the grenade works in each
-- [ ] 4.2 Update README, code guide, notes and devlog; verify that they name the new setting and the test results
+- [ ] 4.1 Play Cursed, Cursed Survival, Mister Peeks Mayhem, standard, Survival, Directed and Rogue Run, on at least two maps; verify that the grenade works in each
+- [ ] 4.2 Update README, feature list, code guide, notes, devlog and the list of every-mode features in `CLAUDE.md`; verify that they name the new setting and the test results

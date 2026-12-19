@@ -6,7 +6,7 @@ In Black Ops 6 Zombies you could use Smoke Grenades: zombies lost you while you 
 
 ## What Changes
 
-- In the Cursed modes a player can carry and throw the Smoke Grenade as a tactical.
+- In every Zombies mode (the user's decision, 2026-12-20; first planned for the Cursed modes only) a player can carry and throw the Smoke Grenade as a tactical.
 - Zombies ignore a player inside the smoke, unless they are already very close. The game has the rules for this.
 - The HUD shows the grenade's own icon and count, from the game.
 - Players can get it at the workbench, like other tacticals.
@@ -15,7 +15,7 @@ In Black Ops 6 Zombies you could use Smoke Grenades: zombies lost you while you 
 ## Capabilities
 
 ### New Capabilities
-- `zombies-smoke-grenade`: how players get the Smoke Grenade in the Cursed modes, and what its smoke does to zombies.
+- `zombies-smoke-grenade`: how players get the Smoke Grenade in Zombies, and what its smoke does to zombies.
 
 ### Modified Capabilities
 
