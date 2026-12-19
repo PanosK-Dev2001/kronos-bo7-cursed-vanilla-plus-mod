@@ -915,9 +915,13 @@ From the same public copies, checked with the log (2026-12-14).
   It is called again when the widget gets other data.
 - **The shuffle tile** (read in the public copies, 2026-12-19): `OPERATOR[0x28572aa1432e0304]( controller, kind, side )` picks the operator.
   Shuffling all asks the list we filter; shuffling favourites takes any saved favourite
-  (`PLAYERPROFILE[0x7766374e6d556a11]`), so a favourite we hide can still come up, and it has no tile left to remove it with.
-  The user got a hidden robot that way (the likely cause, not proven). The same saved list gives the place of a favourite when
+  (`PLAYERPROFILE[0x7766374e6d556a11]`), so one that has no tile on the screen can still come up: one we hide, or a BO6 operator while Kronos's BO6 Operators is off.
+  Seen 2026-12-19: a robot nobody picked, while the log had `local operators west 1044fee70a2600cc`, the BO6 Grey, with BO6 Operators off.
+  The robot was not among the user's favourites. So most likely the game had no such operator and showed another one, as in the
+  next point; whether the shuffle or an old pick chose Grey is not proven. The same saved list gives the place of a favourite when
   one is removed, so never filter it outside the shuffle.
+- **Who is equipped, from the save:** `players\stats_11_55326.bin` has the operator ids as plain 8-byte numbers (low byte first) at 54422
+  (west) and 54462 (east). BO6 ids and names are in Kronos's `LUIFPSCounter.lua`. The favourites are not stored there as ids.
 - **Picking a BO6 operator does not work in Kronos (seen 2026-12-18, Cursed Vanilla Plus off, so not ours).**
   The pick is saved (Kronos's log line `lobby: local operators west <ref> east <ref>` changes with each pick;
   east was NIKOLAI, `6eb958c258f756f0`), but the lobby shows the operator picked before, and a match loads with
