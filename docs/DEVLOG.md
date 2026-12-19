@@ -359,3 +359,244 @@ Found by the user: akimbo 1911, held as one pistol (select fire), gave a second 
 |---|---|
 | It looked like our swapped 1911 | Read in the game's script: "one pistol out" is an alternate version of the weapon, and `items_weapon_removeweapon` ignores every weapon that is not "primary". So it is a bug of the game, for any such weapon, and only where the machine takes your gun. We call that function again with the normal version. Did not work, see the next line |
 | The fix first asked `hasweapon( normal version )` and stopped: "the old gun was already gone" (log of 2026-12-15), while the user still had it | The game says no while the player holds the alternate version. We now look through the weapon list, and take the gun directly if the game's function doesn't. **Works** (user and logs, 2026-12-15, Mister Peeks Mayhem and Survival with it). The game's function did nothing both times, `takeweapon()` with the gun from the list took both versions at once |
+
+## 2026-12-15: 150 Essence for critical melee kills (branch `feature/melee-critical-kill-essence`)
+
+### The goal
+In Cursed every melee kill gives 130 Essence, critical or not; in the standard modes a critical one gives 150.
+The user's condition: zombies that give 10 per kill must keep giving 10.
+
+### How it went
+1. Read the game's Cursed kill callback in the public copy of its scripts: the melee line (130) overwrites the
+   critical one (100). The amount then passes one shared function after Double Points, where one function fits.
+2. Log only first: a new file logs each melee kill (critical, kind, 10-point kind) and the amount in and out of
+   that shared function. One Cursed match showed all we needed: head hits are critical, our callback runs first,
+   130 / 260 with Double Points, and the 10-point zombies are told apart.
+3. Added the 20 (times Double Points) in that shared function. Log: 150 / 130, 160 / 320 with Melee Macchiato,
+   10 / 20 on 10-point zombies. Standard mode unchanged (user).
+4. Ashes of the Damned: the bear quest reward (double melee Essence) was lost. Fixed, see below. Log: 320 / 280
+   with the reward and Melee Macchiato.
+
+### Pitfalls and their fixes
+
+| Pitfall | Fix |
+|---|---|
+| The check "is ours still in the shared place?" said no every second, although the game called ours all match. So it put ours back 5 times and gave up | Not a problem on most maps, but on Ashes of the Damned it was: the second time, it saved **our own** function as the earlier one, and the map's function (the quest reward) was gone. The user saw 150 / 160 with the reward |
+| First fix: the reads in small functions without a wait. Still failed | `gscd -a` showed the local variable `function_in_slot` compiled without a name: the compiler takes `function_` for a hashed name. And in the first version a normal local in the waiting loop read as "not a function" |
+| Second fix | The function from the slot goes into a `level.` field only, an empty read is never acted on, and ours is never stored as the earlier one. **Works** (log, Ashes of the Damned): the map's function took the place at 1 s, ours went back on top once, the reward doubled our 150 |
+| The log nearly filled up (185 of its 200 lines): 2 lines per kill, plus a second call with 0 a moment after each melee kill | The 0 calls are not logged |
+| PowerShell 5.1 split a commit message at its quotes and committed nothing | Write the message to a file and use `git commit -F` |
+
+## 2026-12-15: GobbleGums drop their power-up, GobbleGum HUD fixes (branch `feature/power-up-gums-drop-in-front`)
+
+### The goal
+In Black Ops 7, GobbleGums like Kill Joy start their power-up at once; in Black Ops 6 it dropped in front of you. The user
+also asked for two HUD fixes, in every Zombies mode: hide used GobbleGum slots instead of showing empty circles, and put the
+START :: EQUIPPED frame over the first three GobbleGums (it covered about two and a half).
+
+### How it went
+1. Read the GobbleGum scripts in the public copy: each GobbleGum's activation is a field of its `level.bgb` entry, and the
+   Black Ops 6 drop is still in the game (Reign Drops uses it). Changed Kill Joy only, with a log.
+2. First match: no line from our function. Second match: it ran, and Insta-Kill dropped about a second after use.
+   The first time, Kill Joy was probably not among the GobbleGums used; the logs could not tell.
+3. A log-only Lua file caught the GobbleGum widgets as the game builds them and logged their data and places. One match
+   showed how an empty slot looks in the data and that the frame was 88 too far left.
+4. Built both HUD fixes from that log; the user then asked for the frame a little higher (it was also 5 too low).
+5. Who's Keeping Score still started at once: its entry did not exist yet when we changed the GobbleGums at the start.
+   Now we look every second, and all six were changed (log).
+6. The user asked for a rule: before changing a mechanic, check the quests and Easter eggs it could touch (now in
+   `CLAUDE.md`). Applied to the GobbleGums, it found the Z-Tron arcade game, which gives every GobbleGum its own function.
+7. Standard mode (user): GobbleGums as in Black Ops 7, the HUD fixes work there too.
+
+### Pitfalls and their fixes
+
+| Pitfall | Fix |
+|---|---|
+| Our log line came after the call to the drop, so "no line" could mean "never called" or "stopped inside the call" | Log at the start of our function too, and log every GobbleGum the game starts (`on_gobblegum_activated`) |
+| Some GobbleGum entries only exist a moment after the match starts | Look every second, the whole match |
+| Looking every second would write over the Z-Tron arcade game's GobbleGums | Change a GobbleGum only while it still holds the game's own function |
+| The frame is pinned left, the row in the middle: a wider pack moves only the row | Measure both on the screen and move the frame by the difference, in its own units |
+| Turning a hash into text can stop a GSC script | Log a name only when `isstring()` says it is text |
+| After all slots were empty and a GobbleGum came back, the D-pad up / down hint stayed on the screen | We had hidden it with the Open prompt, thinking it was a keyboard prompt. It is the open menu's hint, see-through while the menu is closed, and our "hide" wrote down 1 instead of its 0, so "show" made it visible. Now we never touch it, and "hide" keeps an alpha of 0 as 0 |
+| Our "ready" lines never reached the log: our file runs before the log file loads | Lines wait until the log is there |
+| The game opens the GobbleGum menu on D-pad left with no GobbleGum (its keyboard key checks) | Wrap `LUI.GobbleGumLayer.TrapsInput` and keep that one press from the game while every slot is empty |
+| With every slot empty, select fire and inspect (D-pad left) stopped working (user, 2026-12-16) | Our wrapper answered `true`, "the HUD keeps this press", so the weapon never got it. In the game, the first press opens the menu and the second goes to the weapon; with no menu, every press was kept. Now it answers `false`: the menu stays shut and the press goes to the weapon |
+
+## 2026-12-15 and 16: Weapons from the ground get your Zombie Build (branch `feature/picked-up-weapons-use-zombie-build`)
+
+### The goal
+A weapon knocked out of the Mystery Box, or left by another player, comes with random or foreign attachments, even when you
+have a Zombie Build for it. Give the player their build instead.
+
+### How it went
+1. Read the weapon pickup in the public copy: it asks an empty shared function slot (`"favorite_builds"`) before it gives the
+   weapon. Checked every script that looks at picked-up weapons (Hornet Easter egg charms, Cursed quest and carousel marks).
+2. Log only first. The first log looked like the box already used the build: every weapon had a full attachment list.
+   The user saw no camo and other attachments. With the camo in the log it was clear: box weapons have `camo_none`.
+3. Gave the build back in the slot. Box weapons got the build and camo; a wall weapon without a build and a
+   Pack-a-Punched weapon stayed as they were (log).
+4. The user's decisions: every Zombies mode, and always the full build, also with Cursed Reimagined's "Zombie Builds = PaP".
+   The quest check for every mode found Ruby's relic challenge; now only dropped weapons change. Standard mode: works (log).
+
+### Pitfalls and their fixes
+
+| Pitfall | Fix |
+|---|---|
+| A full attachment list in the log looked like the build, so we nearly closed the spec as "nothing to do" | Compare with the build, not with "has attachments". The camo told them apart; the user's eyes were right |
+| Rebuilding a Pack-a-Punched weapon would lose its Pack-a-Punch parts (the 1911's explosive rounds live in the weapon) | Pack-a-Punched weapons and those from the machine stay as they are |
+| Ruby's relic challenge puts a pistol on the ground without a quest mark and remembers that exact weapon | Only dropped weapons (with the game's dropped-weapon info) change; the relic weapon is also left alone by name |
+| Testing a weapon without a build seemed to need hours at the box | A wall weapon goes through the same check: buy it, drop it, pick it up |
+
+## 2026-12-16: The map's Wonder Weapon in the Mystery Box before its quest (branch `feature/wonder-weapons-in-box-without-quest`)
+
+### The goal
+In Black Ops 7 the Mystery Box gives a map's own Wonder Weapon only after its quest. Let the box give it from the start,
+without breaking the quests.
+
+### How it went
+1. Read `magicbox.gsc`: one switch hides the map's weapon, and a limit per weapon. Searched every script that sets the
+   switch or raises a limit: the six quests, Directed mode, Locust survival, a Firefly event.
+2. Log only first (Mantis, Cursed): the quest turns the switch on 1 s in; the Mantis limit is 1 before the quest.
+3. Turned the switch off every second with the game's own function. The Mantis Wonder Weapon came out of the box before
+   the quest, without help. The user's decision: every Zombies mode, as with weapons from the ground.
+4. The user asked whether a quest needs the weapon to come from its quest. Read every main quest, upgrade and Easter egg
+   of the six maps: they check the weapon by name, or wait for the quest itself. One catch: Firefly's reward can't be
+   taken while holding a Firefly Wonder Weapon (the game's rule).
+5. A test tool for luck: first it made every spin a Wonder Weapon roll, which gave Ray Guns and legendary weapons. Then it
+   forced the map's own weapon with the box's own field. With the names of all six limits in the log: none blocks a
+   map's own weapon. Scarab (Cursed) and Firefly (standard) came out too.
+6. The user's decision: Survival keeps the map's Wonder Weapon out, Ray Guns only. There the switch is never on without
+   the mod (no quest runs), so we turn it on instead. The test tool makes every spin a Wonder Weapon roll there.
+   Standard Survival and Cursed Survival: Ray Guns only (log). Then, the user's decision: not with Mister Peeks Mayhem.
+   In Survival Mayhem is only a rule, so the box asks `cvp_mister_peeks_mayhem::is_on()` every second.
+7. The Ballistic Knife came out of the Cursed box but never the standard one. The public game data shows why: Cursed
+   has its own box, with the standard weapon list plus the knife. The user's decision: both the same. We put the
+   standard list into the field the box reads at every spin.
+   Forcing the knife would skip the list, so a test tool counts knives in 3000 rolls with the box's own roll (0 with the mod,
+   26 in the Cursed list). Then the user asked to merge both box test tools into one, `tools/test_box`, a switch each.
+8. On the way, the user found select fire and inspect (D-pad left) dead with every GobbleGum slot empty: a bug of our
+   GobbleGum HUD fix (see the table).
+
+### Pitfalls and their fixes
+
+| Pitfall | Fix |
+|---|---|
+| The first test tool made every spin a Wonder Weapon roll, but it gave mostly Ray Guns and legendary weapons | Inside that roll the box picks by weight, and a pick at its limit or already held rolls again from the normal weapons. The tool now forces the map's own weapon (`level.var_a28a6b70b096f4e5`, as the training course does) |
+| The log could name only 4 of the 9 limits (the names are hashed), so two `0/0` looked like Scarab and Ruby blocked | Guessed the names (`zm_sat_item_weapon_ww_<map>`), compiled them and compared the hashes: all matched. Ruby's limit is 2, Scarab has none |
+| Each mode keeps only its last log, so a day of maps left one match to read | Test one map per mode, or read the log after each match |
+| `perl s/(...)\d+/$1$m{$1}/`: inside the replacement `$1` is already the new match's, so the line numbers came out empty | Save the name in a variable before the substitution |
+| A Perl replacement wrote `$N7` meaning "line break, then 7.": Perl read it as a variable `$N7` and the step ran into the one before | Write `${N}7`, and read the result back |
+
+## 2026-12-17: The user's own operator order, and a crew background (branch `chore/standard-modes-gums-and-hud`)
+
+### The goal
+
+The user read out a whole new order for the operator select screen, as places of the old screen (shuffle tile = 1), and
+asked that THE WARDEN and T.E.D.D. (places 10 and 11) get the crew's purple background, without its animated effect or
+outline. The order is written down in `docs/OPERATOR_ORDER.md`, so it is never lost.
+
+### How it went
+
+1. The old log of 2026-12-14 had every loot id, but only hashed names, and many tiles share a skin count (five with 21,
+   five with 1, four COMPETITORs). So one test build logged the screen's order with readable names and loot ids, which
+   turned the user's places into loot ids. Checked by script: 52 ids, each once, equal to the spoken order.
+2. In the public game scripts the tile (`ButtonOperatorSelect`) has a crew image behind the picture, shown only for
+   operators made for this game. The same test build showed that image on THE WARDEN and a plain colour of ours on
+   T.E.D.D. The crew image is background and effect in one, so the user's "only the background" is the plain colour.
+3. The first colour was too blue. Measured on the user's screenshot (Windows' own decoder through WPF, no Python
+   here): crew purple about 116, 68, 120; ours 142, 83, 224. The screen shows a colour about 1.5 times as bright as set,
+   so the new one is set darker and redder.
+4. Seeing the plain colour beside the crew, the user chose the crew's own image (with its effect) for both. The plain
+   colour stays as the `plain` setting.
+
+### Pitfalls and their fixes
+
+| Pitfall | Fix |
+|---|---|
+| The user saw the test build's order unchanged and thought it had failed | The first build only logged the order; say so in the test steps in plain words, as the expected result |
+| PowerShell variables ignore case: `$r` and `$R` were one variable, so every average came out 0 | Use different names (`$sum_red`, `$pixel_red`) |
+
+## 2026-12-17: Camo categories in the user's order, BO7 Cut and BO7 PAP (branch `chore/standard-modes-gums-and-hud`)
+
+The user asked to split Kronos's BO7 Cut Content (44 camos) into BO7 Cut (10 cut camos) and BO7 PAP (the maps'
+Pack-a-Punch and relic camos, the duplicate last) and to put the categories in their own order.
+
+1. A log-only build listed the camos by name (`sat_camo_exotic_`, `sat_camo_pap_`, `sat_camo_relic_`) and found
+   that `debug.getupvalue` does not exist here, so Kronos's note of its wrapped functions can't be reached.
+2. Kronos re-wraps its three camo functions before every widget build, so we change the tile list in place just
+   before the Camos tab is built, and answer the tile-number, arrow and category-camos functions from our note.
+3. Coming back from a category mixed the old and new order: the game fills the list again but
+   `TAB[0xe48c3b2eb6514028]` keeps the open tab. The same step now also runs before that function.
+
+| Pitfall | Fix |
+|---|---|
+| Our step hung on the tab's build, which doesn't happen when the tab is already open | Also run it before the tab function, which the Gunsmith calls after every fill |
+| Kronos logs its fill a dozen times per weapon | Normal: count the fills against our log lines to find a missed path |
+
+## 2026-12-17 and 18: BO7 and BO6 tabs, and menu and HUD tidy-ups (branch `feature/bo7-carry-forward`)
+
+### The goal
+With Kronos's Carry Forward and BO6 Operators on, the weapon lists and the operator screen mix both games. The
+user wanted a BO7 and a BO6 tab on each, switched with the right stick, as in a video of Vega Menu. Only BO7 and
+BO6, every Zombies mode, always opening on BO7. Planned as the OpenSpec change `bo7-bo6-menu-tabs`. On the way the
+user asked for a start in the Black Ops 7 menu, a cleaner top bar and main menu, a BO6 camo order, and the ammo
+count in the weapon circle.
+
+### How it went
+1. The UI inspector and five runs showed the game's own tab rows exist but break in Zombies (a "Legacy Weapons"
+   screen, a failed operator screen): route B, our own tabs (`design.md` has every run).
+2. `lootIndex` tells BO7 operators from BO6 ones; the operator screen is rebuilt from its own `_operators` list.
+3. The weapon list is cut in place just before the game shows it; a tab switch asks the game to fill it again.
+4. The header went from text tabs to the user's own pictures, with the game's right-stick icon, clickable, hidden
+   with mouse and keyboard, and was scaled down after screenshots.
+5. Menus: the level widget and the main menu mode box were found with the inspector's widget chain and hidden by
+   type; on a BO6 weapon the camo tiles got their own order without Unlocked.
+6. The ammo circle: the gun picture hidden, the numbers centred by digit count (no text measuring in the game Lua),
+   tuned on three rounds of screenshots until the user called it perfectly centred.
+
+| Pitfall | Fix |
+|---|---|
+| The right stick did nothing at first: we listened for D-pad-like left/right | The stick comes as its own event with `rightStickYaw`; one switch per push, back to the middle before the next |
+| Text tabs were not clickable | Our own buttons with the click event; then the user's PNG pictures |
+| The stick switched tabs while a weapon's builds were open | No switching while the builds list has the focus |
+| Back from a BO6 operator's skins landed on the BO7 tab | Remember the tab and operator on the skin screen's build |
+| A BO6 operator pick loads T.E.D.D. | Kronos's own bug, also with our mod off (`docs/NOTES.md`); task 2.4 blocked |
+| `deploy.ps1` failed while the game ran | The game holds the PNGs open: copy only pictures that changed |
+| The level widget showed for a few seconds after start | The first top bar is built before our hook: also search the screen for 3 minutes |
+| The ammo numbers sat left of the circle | They are one widget deeper than the dump suggested (`ZMAmmoCounterPanel` > `AmmoCounterPanel`), so 0 digits were read |
+| The circle's middle is not the weapon picture's | Measured on screenshots: 222, 107 in the corner |
+| The game's place flashed for 0.1 s after switching from the knife | Subscribe to the weapon name and check at once |
+| The stick still switched tabs in a weapon's builds (branch `fix/weapon-tabs-stick`) | We guessed the view from the focus; the game has a value for the open view, read that |
+| BO6 weapons from the box and the ground had their attachments but no camo | Not our pickup code: the build itself said `camo_none`. Kronos leaves the camo out of saved BO6 builds; we add it to its settings |
+| The RS prompt beside STATS / MASTERY flashed at every tab switch | The game fades it in again when another weapon is selected; empty its text instead of only hiding it |
+| After editing a BO6 weapon the list came back on BO7 | The game builds a new picker on the way back. The scoped data (`LUI.FlowManager.GetScopedData`) did not keep our tab either (no such line in the log, 2026-12-18), so a new picker also looks at the open view (a weapon's builds: the tab you left) and at the equipped weapon |
+
+## 2026-12-18: CVP OPTIONS, and the start without armor in standard matches (branch `feature/start-without-armor-switch`)
+
+1. A box above SELECT MATCH, only to prove that an option reaches the match. It worked with the mouse only, so it became a
+   button that opens a page of our own in the game's settings screen.
+2. The armor part was already free of any mode check; only `init()` kept it to the Cursed modes.
+3. The HUD option: our HUD always in the Cursed modes, in standard and Survival only by choice, nowhere else. At the user's request
+   the same option brings back the game's own score feed, which Kronos had replaced with the Cursed one.
+4. The user's look at it in a match: the empty GobbleGum slots follow the option too; the START :: EQUIPPED frame and the bright
+   numeral boxes stay on everywhere; and the Pack-a-Punch tier moved opposite the ammo mod icon (two tries, on screenshots).
+5. Does the Scarab boss attack break without a vest? It divides by vest level 0: the test tool showed the game gives 0 and goes on.
+
+| Pitfall | Fix |
+|---|---|
+| Kronos turns the game's score feed off in a later load step than our `init()` | Wait until its flag is set, then clear it |
+| The match did not see a new dvar made by the menu | The game refuses it; the match reads the entry we keep in Kronos's BO6 build settings |
+| The page opened when the button was only passed over | That event means "got the focus"; "pressed" is another one |
+| Closing the page brought up the settings drawer | Open the screen "by shortcut" |
+| Right after the lobby appeared the options read as empty | Kronos has not read its file yet: changes wait until it has |
+| A vest from a quest would have been taken at the next respawn, in the Cursed modes too (read in the code) | Only the starting vest is taken; any later one is the player's |
+| BO6 builds had no reticle either (the user) | Kronos leaves it out in the menus and sets "none" in the match: our menu file writes it down, our script puts it on the build |
+| First version of that script wrote no log line at all | It had a `foreach` in the loop that waits, against our own rule, and the game gives no error, so the exact cause is not proven. Rewritten with counters in `level.` fields and a log line for each step |
+| The weapon you start with never uses the build | The game makes its reticle "none" in its own check; we build that weapon once more in the loadout callback |
+| With both in place no map could be booted | The log shows the reticles on the weapons, then the match drops. Third version does only what Kronos does with the camo: it writes the reticle into the build (the user's idea) |
+
+## 2026-12-19: Rogue Run upgrades, and the HUD option there (branch `feature/rogue-run-unlocks`)
+
+1. The game decides everything from one list on the player, so we fill that list instead of touching the pistol, portals or rewards.
+2. Kronos's `challenges.tsv` was the first idea (the user): the launcher checks it by its hash, so a script it is.
+3. The HUD option counts in Rogue Run too, the armor option does not: two separate questions in `init()` now.
