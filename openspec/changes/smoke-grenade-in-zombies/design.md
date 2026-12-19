@@ -2,7 +2,7 @@
 
 ## Context
 
-Read in the public copy of the game's scripts and data; not yet seen in a match.
+Read in the public copy of the game's scripts and data (the newer one, 2026-10-17, read on 2026-12-20); not yet seen in a match.
 
 **What is there**
 - `smoke_grenade.gsc` is a common script, not a multiplayer one. It makes the smoke, and tells each player inside about it.
@@ -10,12 +10,13 @@ Read in the public copy of the game's scripts and data; not yet seen in a match.
 - `points.gsc` counts kills from inside the smoke and gives the medal at five (`medal_smokedout`). The medal's picture is there too.
 - The Zombies statistics script already looks for `equip_smoke`.
 - Giving a tactical is one call, `equipment_mp::giveequipment( ref, "secondary" )`. Picked-up items and the workbench both use it.
-- The multiplayer grenade is a tactical with a radius of 330 and 13 seconds of smoke.
+- The equipment list of Zombies (33 of its 46 entries are `_zm` weapons) **has `equip_smoke`**: a tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 seconds, icon `sat_ui_icon_tactical_grenade_smoke`. It is the only grenade there without a `_zm` weapon of its own, except for launcher ones.
+- The Zombies data has a ready pickup for it, `itemspawnentry:zm_t10_item_smoke` (model `zmloot_sat_offhand_smoke`, carry 2, only for Zombies). Five item lists name it, with the same chance as the Decoy. They look like lists left over from Black Ops 6: no script names them.
+- `zm_loot_buddy_chompy.gsc` names `smoke_grenade_mp` among the grenades that Chompy knows, next to the `_zm` ones.
 
 **What may be missing**
-- Other Zombies grenades have a weapon of their own that ends in `_zm`. For smoke the data has only `sat_smoke_grenade_mp` and `sat_smoke_grenade_ob`, and its list of modes does not name Zombies.
-- Each mode loads its own equipment list into `level.equipment.table`. The public data does not show the names in those lists, so we do not know if `equip_smoke` is in the Zombies one.
-- The workbench takes its items from a list in the game data (`purchasemenu`), used by both the script and the menu.
+- The model, smoke and sounds may not be loaded in a Zombies match: the weapon is the multiplayer one. Only a match shows it.
+- The workbench takes its items from a list in the game data (`purchasemenu`), used by both the script and the menu. Every item there has an entry of its own with price, name and icon, and there is none for smoke. The script reads that entry again at each purchase.
 - In the Cursed modes the tactical card of the loadout is locked, and our mod keeps it locked on purpose.
 
 ## Goals / Non-Goals
@@ -26,7 +27,7 @@ Read in the public copy of the game's scripts and data; not yet seen in a match.
 
 ## Decisions
 
-- **Prove it first with a test tool**, like the ones in `tools/`. It logs whether `equip_smoke` is in the equipment table and gives the player two. Everything later depends on the result:
+- **Prove it first with a test tool**, like the ones in `tools/`. It logs whether `equip_smoke` is in the equipment table, gives the player two and drops the pickup once. Since the data has it in the table, the first result is the expected one. Everything later depends on the result:
   1. It is there and works: go on as planned.
   2. It is not in the table, but the weapon loads: add an entry of our own to the table, built like the game builds its own.
   3. The weapon does not load in Zombies: stop and decide together. An option is to let another grenade make the smoke, but then model and icon would not be right.

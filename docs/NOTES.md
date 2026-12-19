@@ -461,6 +461,16 @@ instead of their rarity color. Quick look, cause not found:
 - `..._magic_box_bunny_rarity_white` in the Mayhem scripts is only a smoke effect.
 - Next step: compare with normal Survival, and with Cursed Survival without any mod.
 
+## Smoke Grenade in Zombies
+
+From the public copy of the game's data (2026-10-17), not yet seen in a match:
+
+- The Zombies equipment list (`level.equipment.table`) has `equip_smoke`: tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 s.
+- Ready Zombies pickup: `itemspawnentry:zm_t10_item_smoke`. The workbench's item list has no entry for it.
+- `zm.gsc` sets `self.smoke_end_time` while a player is in smoke, and `ignoreme` (zombies ignore the player) when no enemy is within
+  60 units. `points.gsc` counts `self.smoke_kills`; the "Smoked Out" medal comes at 5.
+- Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade`, writes `kronos/test_tools/smoke_<mode>.json`.
+
 ## Kill Essence in the Cursed modes
 
 From the public copy of `zombie_mode_modifiers.gsc` and `points.gsc`, all confirmed in the logs of 2026-12-15:
