@@ -2,13 +2,14 @@
 
 ## 1. Is it possible?
 
-- [ ] 1.1 Add a Smoke Grenade test to `tools/test_tools` that logs whether `equip_smoke` is in the Zombies equipment table, its weapon name and slot; verify with the compile check and one Cursed match
-- [ ] 1.2 Let the tool give the player two Smoke Grenades; verify that they can be held and thrown, with the right model, smoke, sound, HUD icon and count
-- [ ] 1.3 Stand in the smoke with zombies nearby; verify that they lose the player, and that the log shows `ignoreme` on and off
-- [ ] 1.4 Walk over the dropped pickup; verify its model and prompt, and that the count goes up
-- [ ] 1.5 Write the result in the notes and choose the way in `design.md`; stop here if the weapon does not load
-
-- [ ] 1.6 Run the test in a standard match too; verify that the log shows the same entry as in Cursed
+- [x] 1.1 Add a Smoke Grenade test to `tools/test_tools` that logs whether `equip_smoke` is in the Zombies equipment table, its weapon name and slot; verify with the compile check and one Cursed match
+- [x] 1.2 Let the tool give the player two Smoke Grenades; verify that they can be held and thrown, with the right model, smoke, sound, HUD icon and count
+- [x] 1.3 Stand in the smoke with zombies nearby; verify that they lose the player, and that the log shows `ignoreme` on and off
+- [x] 1.4 Walk over the dropped pickup; verify its model and prompt, and that the count goes up
+- [x] 1.5 Write the result in the notes and choose the way in `design.md`; stop here if the weapon does not load
+- [x] 1.6 Run the test in a standard match too; verify that the log shows the same entry as in Cursed
+- [ ] 1.7 Let the tool show the medals "Popcorn" and "Smoked Out", the second one before and after the repair; verify which of them appear, in Cursed and in standard
+- [ ] 1.8 Log every equipment item that lands on the ground; verify that a zombie's drop can be told from a player's
 
 ## 2. Into the mod
 

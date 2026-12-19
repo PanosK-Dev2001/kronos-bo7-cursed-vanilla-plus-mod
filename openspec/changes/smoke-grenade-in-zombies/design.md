@@ -13,11 +13,11 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 - The Zombies statistics script already looks for `equip_smoke`.
 - Giving a tactical is one call, `equipment_mp::giveequipment( ref, "secondary" )`. Picked-up items and the workbench both use it.
 - The equipment list of Zombies (33 of its 46 entries are `_zm` weapons) **has `equip_smoke`**: a tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 seconds, icon `sat_ui_icon_tactical_grenade_smoke`. It is the only grenade there without a `_zm` weapon of its own, except for launcher ones.
-- The Zombies data has a ready pickup for it, `itemspawnentry:zm_t10_item_smoke` (model `zmloot_sat_offhand_smoke`, carry 2, only for Zombies). Five item lists name it, with the same chance as the Decoy. They look like lists left over from Black Ops 6: no script names them.
+- The Zombies data has a ready pickup for it, `itemspawnentry:zm_sat_item_smoke` (model `zmloot_sat_offhand_smoke`, carry 2, only for Zombies). The Zombies drop list `zm_sat_items_equipment` names it, but without a weight, so it never drops. (The Decoy has 100, the Stun Grenade 200.)
+- The score event lists of standard and Cursed mark the "Smoked Out" medal as `omitted`, the only one of the equipment medals.
 - `zm_loot_buddy_chompy.gsc` names `smoke_grenade_mp` among the grenades that Chompy knows, next to the `_zm` ones.
 
 **What may be missing**
-- The model, smoke and sounds may not be loaded in a Zombies match: the weapon is the multiplayer one. Only a match shows it.
 - The workbench takes its items from a list in the game data (`purchasemenu`), used by both the script and the menu. Every item there has an entry of its own with price, name and icon, and there is none for smoke. The script reads that entry again at each purchase.
 - The data has only one equipment list with Zombies weapons, so every Zombies mode should have the same `equip_smoke`. The test checks it per mode.
 - In the Cursed modes the tactical card of the loadout is locked, and our mod keeps it locked on purpose.
@@ -30,6 +30,7 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 
 ## Decisions
 
+- **Result of the first test (2026-12-20, Cursed and standard): way 1.** The grenade is in the list, loads and works, and zombies ignore the player in it. Only the medal and a way to get the grenade are missing.
 - **Prove it first with a test tool**, like the ones in `tools/`. It logs whether `equip_smoke` is in the equipment table, gives the player two and drops the pickup once. Since the data has it in the table, the first result is the expected one. Everything later depends on the result:
   1. It is there and works: go on as planned.
   2. It is not in the table, but the weapon loads: add an entry of our own to the table, built like the game builds its own.

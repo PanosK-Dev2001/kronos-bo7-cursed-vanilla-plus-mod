@@ -60,11 +60,18 @@
 
 // SMOKE GRENADE. The public copy of the game's data says the Zombies equipment list has
 // it: name "equip_smoke", weapon "sat_smoke_grenade_mp", tactical slot, radius 330, 13 s.
-// There is a ready Zombies pickup too, "zm_t10_item_smoke". Not known: does the game
-// load the grenade's model, smoke and sounds in a Zombies match. In order, after round 1 starts:
+// Proved 2026-12-20 in Cursed and standard: it loads and works, and zombies ignore you in it.
+// There is a ready Zombies pickup too, "zm_sat_item_smoke" ("zm_t10_item_smoke" is the one of
+// Black Ops 6: no entry, so nothing drops). In order, after round 1 starts:
 //   2 s   writes the list's entry for it, next to the Stun Grenade's to compare
 //   4 s   gives every player two, as the crafting table does. Empty for 5 s: two new ones
-//   20 s  drops the pickup in front of the first player
+//   12 s  medal 1: "Popcorn", one that works, to see how a medal looks in this mode
+//   18 s  medal 2: "Smoked Out" as the game has it. Nothing should show: the score event
+//         lists of standard and Cursed mark only this one of the equipment medals "omitted"
+//   24 s  medal 3: "Smoked Out" again, after copying what the game knows about Popcorn to it
+//   30 s  drops the pickup in front of the first player
+// It also writes every equipment item that lands on the ground (the game's callback
+// "item_spawn_begin"): who dropped it and how, to tell a zombie's drop from a player's.
 // The log is saved after every line, so the last line shows where the game stopped if it
 // crashes. After that it writes a line each time something about a player changes:
 // tactical and count, in the smoke or not (self.smoke_end_time, set by the game's zm.gsc),
@@ -80,6 +87,8 @@
 #using scripts\mp\equipment;
 #using scripts\mp\loot\common_item;
 #using scripts\mp\magicbox;
+#using scripts\mp\rank;
+#using scripts\mp\zm\points;
 
 #namespace test_tools;
 
@@ -134,6 +143,7 @@ function init()
     {
         level.tt_smoke_lines = [];
         level.tt_smoke_file = "smoke_" + mode;
+        level callback::add( #"item_spawn_begin", &tt_on_item_spawn );
         level thread tt_test_smoke( mode );
     }
     if ( level.tt_give_essence || level.tt_give_salvage )
@@ -378,7 +388,9 @@ function private tt_test_smoke( mode )
     {
         player thread tt_smoke_player();
     }
-    wait 16;
+    wait 8;
+    tt_test_smoke_medal();
+    wait 6;
     tt_drop_smoke_pickup( level.players[ 0 ] );
 }
 
@@ -477,8 +489,81 @@ function private tt_drop_smoke_pickup( player )
     }
     place = player.origin + anglestoforward( player.angles ) * 100;
     tt_smoke_line( "dropping the pickup" );
-    level.tt_smoke_pickup = common_item::function_57b88e025e5fb03e( %"itemspawnentry:zm_t10_item_smoke", 1, common_item::items_initspawnoptions_spawnfromposition( place, player.angles ) );
+    level.tt_smoke_pickup = common_item::function_57b88e025e5fb03e( %"itemspawnentry:zm_sat_item_smoke", 1, common_item::items_initspawnoptions_spawnfromposition( place, player.angles ) );
     tt_smoke_line( "pickup dropped=" + isdefined( level.tt_smoke_pickup ) );
+}
+
+// Shows three medals, 6 s apart (see SMOKE GRENADE at the top).
+function private tt_test_smoke_medal()
+{
+    tt_show_medal( "medal 1, Popcorn", #"medal_popcorn" );
+    wait 6;
+    tt_show_medal( "medal 2, Smoked Out as it is", #"medal_smokedout" );
+    wait 6;
+    tt_repair_smoke_medal();
+    tt_show_medal( "medal 3, Smoked Out repaired", #"medal_smokedout" );
+}
+
+function private tt_show_medal( title, medal )
+{
+    tt_smoke_line( title + ": " + tt_medal_text( medal ) );
+    foreach ( player in level.players )
+    {
+        player points::zm_do_score_event( medal );
+    }
+}
+
+// What the game knows about a medal. Hashed level lists, one value per score event:
+// var_bbf4f9dff7b0244e = is a medal ("isaward"), var_34bd1761d511a113 = show its text,
+// var_c03337b0d81a9e27 = blocked.
+function private tt_medal_text( medal )
+{
+    return "is_medal=" + tt_text( level.var_bbf4f9dff7b0244e[ medal ] ) + " show_text=" + tt_text( level.var_34bd1761d511a113[ medal ] ) + " blocked=" + tt_text( level.var_c03337b0d81a9e27[ medal ] ) + " points=" + tt_text( level.scoreinfo_value[ medal ] ) + " xp=" + tt_text( level.scoreinfo_xp[ medal ] ) + " group=" + isdefined( level.scoreinfo_group[ medal ] );
+}
+
+// Gives "Smoked Out" the same values as "Popcorn", with the game's own function.
+// #"hash_582866801a05178b" is its name for "show its text".
+function private tt_repair_smoke_medal()
+{
+    if ( isdefined( level.var_c03337b0d81a9e27[ #"medal_smokedout" ] ) )
+    {
+        level.var_c03337b0d81a9e27[ #"medal_smokedout" ] = undefined;
+    }
+    rank::registerscoreinfo( #"medal_smokedout", #"isaward", level.var_bbf4f9dff7b0244e[ #"medal_popcorn" ] ?? 1 );
+    if ( isdefined( level.var_34bd1761d511a113[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"hash_582866801a05178b", level.var_34bd1761d511a113[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_value[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"value", level.scoreinfo_value[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_xp[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"xp", level.scoreinfo_xp[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_group[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"group", level.scoreinfo_group[ #"medal_popcorn" ] );
+    }
+}
+
+// Runs before an item lands on the ground. self = what dropped it. Only equipment is written.
+// by_table: the mark the crafting table puts on the item it makes you drop
+// (var_90cdc5dbcd319e5d, hashed name).
+function private tt_on_item_spawn( params )
+{
+    item = params.itembundle;
+    if ( isxhashasset( item ) )
+    {
+        item = getscriptbundle( item );
+    }
+    if ( !isdefined( item ) || !isdefined( item.ref ) || !issubstr( "" + item.ref, "equip_" ) )
+    {
+        return;
+    }
+    options = params.spawnoptions;
+    tt_smoke_line( "on the ground: " + item.ref + " count=" + tt_text( params.count ) + " self_is_player=" + isplayer( self ) + " from_entity=" + isdefined( options.spawningentity ) + " from_player=" + ( isdefined( options.spawningentity ) && isplayer( options.spawningentity ) ) + " by_table=" + tt_text( options.var_90cdc5dbcd319e5d ) );
 }
 
 function private tt_weapon_text( weapon )

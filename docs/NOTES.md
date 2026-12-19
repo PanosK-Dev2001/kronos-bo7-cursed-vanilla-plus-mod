@@ -463,12 +463,21 @@ instead of their rarity color. Quick look, cause not found:
 
 ## Smoke Grenade in Zombies
 
-From the public copy of the game's data (2026-10-17), not yet seen in a match:
+From the public copy of the game's data (2026-10-17). Tested 2026-12-20 on Mantis, in Cursed and in standard (`zm_rb`): the grenade,
+its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in every smoke and 0 outside, 2 is the most you can carry.
 
 - The Zombies equipment list (`level.equipment.table`) has `equip_smoke`: tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 s.
-- Ready Zombies pickup: `itemspawnentry:zm_t10_item_smoke`. The workbench's item list has no entry for it.
+- Ready Zombies pickup: `itemspawnentry:zm_sat_item_smoke`. (`zm_t10_item_smoke` is a Black Ops 6 name without an entry: dropping it
+  gives nothing.) Crafting another tactical drops your Smoke Grenades, and they can be picked up again (user, log).
+- The drop list of Zombies, `zm_sat_items_equipment`, and five others (probably its `_lv2` to `_lv6`) have the pickup **without a weight**, so it never drops. (Stun
+  Grenade 200, Decoy 100.) The engine rolls the list from its own data, so a script cannot change the weight. The callback
+  `#"item_spawn_begin"` can change the item before it lands (`params.itembundle`).
+- The workbench's item list has no entry for it.
 - `zm.gsc` sets `self.smoke_end_time` while a player is in smoke, and `ignoreme` (zombies ignore the player) when no enemy is within
   60 units. `points.gsc` counts `self.smoke_kills`; the "Smoked Out" medal comes at 5.
+- **No medal** (standard match, log: 8 and 9 kills from one smoke). The score event lists of standard (`score_event_list_zm_rb_sat_mp`) and
+  Cursed (`score_event_list_zm_rb_r_mod_sat_mp`) mark `medal_smokedout` as `omitted`, and none of the other equipment medals. In Cursed there was no
+  smoke with more than 1 kill, so it could not come there.
 - Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade`, writes `kronos/test_tools/smoke_<mode>.json`.
 
 ## Kill Essence in the Cursed modes
