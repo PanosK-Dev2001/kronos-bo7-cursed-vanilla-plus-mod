@@ -486,8 +486,9 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **Description in the loadout** (2026-12-20): the picker ignores `desc` of the list entry and asks `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ); other screens ask
   `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). The workbench does use its list's text.
 - **Medals and the HUD option** (user, 2026-12-20: with the HUD rework on, medals never show). The flag `level.var_f5062c36d13e920c` stops all of
-  `killeventtextpopup()`, the medals included, see "The score feed". From the public scripts, not tested: with that flag off, `level.var_46dc170ddb18e3e9` = 1 stops the score text
-  but not the medals. `scr_disablescoresplash` is no use: it stops both.
+  `killeventtextpopup()`, the medals included, see "The score feed". So with the HUD option on we set that flag back to 0 and `level.var_46dc170ddb18e3e9` to 1,
+  which stops the score text but not the medals (from the public scripts, waiting for a test). Kronos's points beside the card read the Essence balance, not these.
+  In Cursed the game's own script sets the first flag; we leave that alone. `scr_disablescoresplash` is no use: it stops both.
 - **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.
 - Third test (standard, 2026-12-20): workbench 250, refused when full; 1 of 7 common tacticals became smoke in 18 minutes.
 - **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by

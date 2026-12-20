@@ -44,6 +44,7 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 
 - **All random loot, not only zombies** (the user, 2026-12-20). Everything goes through the same step of the game. Our first rule left out two groups by mistake: loot given by name (dig piles and motes on Rex Infernus, barnacles, geodes, Easter egg rewards) and loot a player causes (Vulture Aid). The rule is now one thing: random loot comes without a count, everything a quest or a player puts down has one.
 - **A description of its own.** The game's text is about Multiplayer. The loadout's details panel asks the game for the text again instead of using the list, so we answer there too, only for the Zombies Smoke Grenade.
+- **Medals with the HUD option on** (the user, 2026-12-20: the game has its own setting for medals, so we should not turn them off). Kronos's switch for the kill text also stops medals. We undo it and use the game's other switch, for the text only. Cursed keeps the game's own choice.
 - **Medal Collection: one more entry.** The screen walks through the mode's medal list, and the game left this medal out of it. We add it when the game is done. The count is the game's own.
 
 ## Quests checked (public scripts, 2026-12-20)

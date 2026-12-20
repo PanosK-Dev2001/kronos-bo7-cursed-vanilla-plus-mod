@@ -28,6 +28,7 @@
 - [ ] 3.7 Let all random loot give it (crystals, dig sites, barnacles, Easter egg rewards, Vulture Aid), with the same chance; verify in the log that such loot becomes smoke, also "by name"
 - [ ] 3.8 Use a description of its own in Zombies; verify it in the loadout and at the workbench
 - [ ] 3.9 Show "Smoked Out" on the Medal Collection screen; verify its picture, name and count
+- [ ] 3.10 Show medals in standard, Survival and Rogue Run with the HUD option on; verify a medal pops up, no kill text in the middle of the screen, the points beside the card still work, and the game's medal setting turns them off
 - [ ] 3.3 Play with the HUD mods SOE, Giant and BO3; verify that each shows the grenade
 
 ## 4. Whole check

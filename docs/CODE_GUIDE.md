@@ -111,7 +111,7 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 | `cvp_hud_option_decides()` | 197 | True in standard, Survival and Rogue Run: the modes where the HUD option counts |
 | `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival and Rogue Run with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
 | `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival and Rogue Run with the HUD option off |
-| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival and Rogue Run with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_bring_back_game_score_feed( with_kill_text )` | 235 | With 1 where `cvp_shows_game_hud()` is true (Directed; standard, Survival and Rogue Run with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again. With 0 where the HUD option is on: the same wait, but only the medals come back |
 | `cvp_option( name )` | 249 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
 | `cvp_start_armor_in_standard_modes()` | 232 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
 | `cvp_is_cursed_mode()` | 266 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
