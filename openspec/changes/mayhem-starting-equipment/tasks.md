@@ -20,3 +20,4 @@
 First test (2026-12-20, Mister Peeks Mayhem, map `zm_sat_mantis`): the menu log shows every slot open with Mister Peeks Mayhem and locked without it.
 After the resume our script gave nothing, as planned. The fresh start is not proven: the resumed match wrote over its log. The save of round 5 had Frag x2 and Smoke Grenade x3.
 Since then a resumed match has a log of its own, `debug_<mode>_resumed.json`.
+The user confirmed starting that match with the chosen lethal (2026-12-20). No log of it.
