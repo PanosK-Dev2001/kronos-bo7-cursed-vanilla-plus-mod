@@ -857,9 +857,11 @@ One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc](
 no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
 that question. Nothing is written.
 
-`show_as_complete( fix_name, function_hash, full_value )` makes the three fixes of the reward box: no lock, a full bar, 100 percent.
-Each game function gives back the function the box calls for its value; we put ours around that one. No map chosen yet: the
-game's own value. Offline test: `test_intel.lua` (9 checks).
+`show_rewards_as_complete( place_name, place, is_map_reward )` makes the three fixes of the reward box in one place: no lock, a full
+bar, 100 percent (`FULL_VALUES`). Each game function gives back the function the box calls for its value; we put ours around that one.
+There are two places: `INTEL_SCREEN` (no map chosen yet: the game's own value) and `CHALLENGES_PANEL`, the panel at map selection
+and in the lobby, which shows other challenges with the same functions; those keep the game's values. Offline test:
+`test_intel.lua` (12 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
 

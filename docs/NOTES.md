@@ -1015,6 +1015,9 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 - The reward box (`PlaylistChallengeItem`, with `BarracksChallengeItem` inside) gets its values from `ZMIntelUtils`: `0x01b1778e0bc04138` complete (the lock),
   `0x6057d90710e09899` the bar, `0x840057fcf1394a0f` the percentage. They are used for this box only, and asked for when the Intel screen first opens,
   so our menu fix changes them there and the challenge stays as it is. Not checked in-game yet.
+- The same box at map selection is page `0x1122c352f5918515` (`PlaylistChallenges`). It asks `PlaylistUtils` instead: `0x2e14f2a942bbbe52` complete,
+  `0x9a265b103329b52d` the bar, `0xb7b3ba969fa8b7bf` the percentage (empty at 0). They are for every challenge of that panel; the third
+  thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Not checked in-game yet.
 
 ## The CVP OPTIONS button and page (2026-12-18)
 
