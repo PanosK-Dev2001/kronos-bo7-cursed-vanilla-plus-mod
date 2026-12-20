@@ -8,16 +8,17 @@
 
 ## 2. In the game
 
-- [ ] 2.1 Cursed with Mister Peeks Mayhem: choose both in the menu; verify in the match and in the log (`EQUIPMENT` lines)
-- [ ] 2.2 Switch Mister Peeks Mayhem off again; verify that the cards are locked and the match starts with two Frags
+- [x] 2.1 Cursed with Mister Peeks Mayhem: choose both in the menu; verify in the match and in the log (`EQUIPMENT` lines)
+- [x] 2.2 Switch Mister Peeks Mayhem off again; verify that the cards are locked and the match starts with two Frags
 - [ ] 2.3 Cursed Survival with Mister Peeks Mayhem; verify the same as 2.1
-- [ ] 2.4 Save and quit, then resume; verify that the saved equipment stays
+- [x] 2.4 Save and quit, then resume; verify that the saved equipment stays
 
 ## 3. Documentation
 
-- [ ] 3.1 Update README, feature list, code guide, notes, devlog and `CLAUDE.md`
+- [x] 3.1 Update README, feature list, code guide, notes, devlog and `CLAUDE.md`
 
 First test (2026-12-20, Mister Peeks Mayhem, map `zm_sat_mantis`): the menu log shows every slot open with Mister Peeks Mayhem and locked without it.
 After the resume our script gave nothing, as planned. The fresh start is not proven: the resumed match wrote over its log. The save of round 5 had Frag x2 and Smoke Grenade x3.
 Since then a resumed match has a log of its own, `debug_<mode>_resumed.json`.
 The user confirmed starting that match with the chosen lethal (2026-12-20). No log of it.
+Also confirmed by the user: the resumed match kept its equipment and counts, and without Mister Peeks Mayhem the start is two Frags and no tactical. Cursed Survival with Mister Peeks Mayhem (2.3) is not confirmed yet.

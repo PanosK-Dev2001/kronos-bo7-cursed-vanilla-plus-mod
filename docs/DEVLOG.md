@@ -600,3 +600,18 @@ count in the weapon circle.
 1. The game decides everything from one list on the player, so we fill that list instead of touching the pistol, portals or rewards.
 2. Kronos's `challenges.tsv` was the first idea (the user): the launcher checks it by its hash, so a script it is.
 3. The HUD option counts in Rogue Run too, the armor option does not: two separate questions in `init()` now.
+
+## 2026-12-20: the Smoke Grenade, and your own equipment with Mister Peeks Mayhem (branch `feature/smoke-grenade-in-zombies`)
+
+1. A test tool first: the Zombies equipment list has a finished Smoke Grenade, only no way to get it. Zombies already lose you in its smoke.
+2. Loot: every random drop passes one callback. Quest items and a player's own drops carry a count, so they are left alone.
+3. The workbench tile has a number the game does not know; our script answers it with the game's own Stun Grenade purchase.
+4. The medal: the game counts the five kills, but leaves "Smoked Out" out of the list in standard and Cursed.
+5. The user's next idea: your own lethal and tactical with Mister Peeks Mayhem. Given right after the game's hand-out, not instead of it, so saved matches stay as they are.
+
+| Pitfall | Fix |
+|---|---|
+| The medal tables looked the same as Popcorn's, yet no medal | The game also keeps text, splash and priority; one game function fills all of them |
+| The loadout picker went on showing the game's description | It asks a third function with the item's whole data; our two hooks covered other screens |
+| Medals are gone with the HUD option | That option turns the game's kill text off, medals included. A try to keep them was taken out again (the user's decision) |
+| Resuming a match wrote over the log of its first part | Resumed matches write to `debug_<mode>_resumed.json` |

@@ -499,8 +499,20 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
   counting them, so an item added too early shifts the numbers of the next tabs.
 - **Loadout menu:** the tactical list leaves out equipment without the "show in the menu" mark; the Zombies smoke misses it.
-- **Picky Eater** (Vulture Aid) drops what you hold with 3 %, only the Wonder tacticals less. The Mule Kick augments work with every piece of equipment. Read in the scripts, not tested yet.
+- **Picky Eater** (Vulture Aid) drops what you hold with 3 %, only the Wonder tacticals less. The Mule Kick augments work with every piece of equipment. Read in the scripts, confirmed in-game by the user (2026-12-20).
+- Drop chance: in the logs up to 2026-12-20, 4 of 20 common tacticals became smoke (about 1 in 4 expected).
 - Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade` (off now), writes `kronos/test_tools/smoke_<mode>.json`.
+
+## Starting equipment in the Cursed modes
+
+Read in the public `zombie_mode_modifiers.gsc` and `zm_rb_r_mod.gsc`, 2026-12-20:
+
+- You spawn with the whole loadout. One second later the game takes everything and gives the 1911, the knife and two `sat_frag_grenade_zm`
+  (`melee_override`, `lethal_override`). It has no tactical to give. Cursed and Mister Peeks Mayhem share this.
+- `self.loadoutequipmentprimary` (lethal) and `self.loadoutequipmentsecondary` (tactical) keep the loadout's picks.
+- `ZMRELIC[0xd2720f9b536bb057]( controller )`: is Mister Peeks Mayhem chosen in the lobby? Kronos asks the same for Cursed and Cursed Survival.
+- Test (Mister Peeks Mayhem, 2026-12-20): the cards were open and the player started with the chosen lethal; a resumed match kept its saved equipment;
+  without Mister Peeks Mayhem the cards were locked and the start was two Frags. The fresh start has no log: the resumed match wrote over it, so resumed matches now have their own file.
 
 ## Kill Essence in the Cursed modes
 

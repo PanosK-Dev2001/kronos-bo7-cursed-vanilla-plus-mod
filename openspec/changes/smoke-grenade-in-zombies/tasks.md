@@ -33,7 +33,7 @@
 ## 4. Whole check
 
 - [x] 4.1 Play Cursed, Cursed Survival, Mister Peeks Mayhem, standard, Survival, Directed and Rogue Run, on at least two maps; verify that the grenade works in each
-- [ ] 4.2 Update README, feature list, code guide, notes, devlog and the list of every-mode features in `CLAUDE.md`; verify that they name the new setting and the test results
+- [x] 4.2 Update README, feature list, code guide, notes, devlog and the list of every-mode features in `CLAUDE.md`; verify that they name the new setting and the test results
 
 Results of 2026-12-20, all confirmed by the user. In the logs 4 of 20 common tacticals became smoke (1 in 7 and 3 in 13; about 1 in 4 expected). They do not say what gave the item.
 The logs have Smoke Grenade lines from standard, Cursed, Cursed Survival and Rogue Run. Survival, Directed and Mister Peeks Mayhem have no log newer than the feature.
