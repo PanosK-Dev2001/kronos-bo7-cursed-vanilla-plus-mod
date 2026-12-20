@@ -15,6 +15,8 @@ do
   local SMOKE = "equip_smoke"
   local STUN = "equip_concussion"
   local ZOMBIES_STUN_WEAPON = "sat_concussion_grenade_zm"
+  -- The game's text is about Multiplayer ("blocks vision and automated targeting systems").
+  local SMOKE_DESCRIPTION = "Deploys a smoke screen. Zombies lose track of you inside it, unless one is already next to you."
 
   -- The game's names, as hashes. EQUIPMENT:
   local EQUIPMENT_DATA = "0x15b97d8cf426b333"      -- (ref) -> the game's data of a piece of equipment
@@ -22,7 +24,6 @@ do
   -- Fields of that data:
   local DATA = {
     name = "0xc4bcadba8e631b86",
-    description = "0x0cc44970c8397929",
     picture = "0x2ab612888528489a",
     weapon = "0x84553caac3243e18",
     model = "0x9de543933e6e703a",
@@ -61,7 +62,7 @@ do
     for field, value in pairs(stun) do smoke[field] = value end
     smoke.ref = SMOKE
     smoke.nameRef = data[key(DATA.name)] or "Smoke Grenade"
-    smoke.desc = data[key(DATA.description)] or ""
+    smoke.desc = SMOKE_DESCRIPTION
     smoke.image = data[key(DATA.picture)] or ""
     smoke.useWeapon = data[key(DATA.weapon)] or ""
     smoke.model = data[key(DATA.model)] or ""

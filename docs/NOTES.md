@@ -480,8 +480,11 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
   smoke with more than 1 kill, so it could not come there.
 - Second test (standard): "Popcorn" appeared, "Smoked Out" did not, although the tables we had filled looked the same. The game also keeps the text,
   splash and priority of each medal. `events::function_592cb76dd6724256( entry )` fills all of them from one entry.
-- **Random drops** reach `item_spawn_begin` with the item's data and no `count`, with self = the zombie. Quest drops have a count or come by name (an asset),
-  a player's drops have self = the player.
+- **Random loot** reaches `item_spawn_begin` without a `count`: zombies, crystals (`loot_crystal.gsc`), breakables (`spawn_loot.gsc`) and Vulture Aid (self = the player) with
+  the item's data; Rex Infernus motes, `zm_barnacle.gsc` and every `zm_round_reward_bundle` with its name (an asset). Quest items (`zm_quest::spawn_quest_item`, `drop_quest_item`)
+  and a player's own drops always have a count. `common_item::function_a87dc047f584d2c7` (main quest rewards) skips this callback.
+- **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.
+- Third test (standard, 2026-12-20): workbench 250, refused when full; 1 of 7 common tacticals became smoke in 18 minutes.
 - **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
   counting them, so an item added too early shifts the numbers of the next tabs.
 - **Loadout menu:** the tactical list leaves out equipment without the "show in the menu" mark; the Zombies smoke misses it.

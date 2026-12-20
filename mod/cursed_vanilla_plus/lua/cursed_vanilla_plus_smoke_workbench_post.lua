@@ -18,6 +18,8 @@ do
   local OUR_NUMBER = 941                 -- the same as level.cvp_smoke_workbench_number in the script
   local MOST_YOU_CARRY = 2               -- the Stun Grenade's tile says 4; the game adds the Mule Kick augment itself
   local SMOKE_PICTURE = "sat_ui_icon_tactical_grenade_smoke"
+  -- The game's text is about Multiplayer. The same text as in cursed_vanilla_plus_menu_smoke_grenade_post.lua.
+  local SMOKE_DESCRIPTION = "Deploys a smoke screen. Zombies lose track of you inside it, unless one is already next to you."
 
   -- The game's names, as hashes.
   local TAB_ITEMS = "0x3e7884bf4f412c6f"
@@ -37,7 +39,6 @@ do
   -- EQUIPMENT: (ref) -> the game's data of a piece of equipment
   local EQUIPMENT_DATA = "0x15b97d8cf426b333"
   local DATA_NAME = "0xc4bcadba8e631b86"
-  local DATA_DESCRIPTION = "0x0cc44970c8397929"
 
   local fix = {
     module_name = "PurchaseMenuUtils",
@@ -68,7 +69,7 @@ do
     smoke[key(ITEM.ref)] = SMOKE
     smoke[key(ITEM.name)] = data[key(DATA_NAME)] or "Smoke Grenade"
     smoke[key(ITEM.short_name)] = smoke[key(ITEM.name)]
-    smoke[key(ITEM.description)] = data[key(DATA_DESCRIPTION)] or "Zombies ignore you in its smoke."
+    smoke[key(ITEM.description)] = SMOKE_DESCRIPTION
     smoke[key(ITEM.picture)] = SMOKE_PICTURE
     smoke[key(ITEM.most_you_carry)] = MOST_YOU_CARRY
     smoke[key(ITEM.number)] = OUR_NUMBER

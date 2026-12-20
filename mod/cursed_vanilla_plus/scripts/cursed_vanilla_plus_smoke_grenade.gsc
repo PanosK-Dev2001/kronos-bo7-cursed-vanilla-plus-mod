@@ -6,7 +6,8 @@
 // (seen in matches and read in the public copy of the game's scripts, 2026-12-20).
 //
 // This file does three things:
-//  1. Drops. When a zombie drops a common tactical, it is a Smoke Grenade one time
+//  1. Random loot: zombies, crystals, dig sites, barnacles, Easter egg rewards, Vulture
+//     Aid. When it gives a common tactical, it is a Smoke Grenade one time
 //     in four. That makes it as common as the Stun Grenade: the Stun Grenade is one in
 //     three of them, keeps three quarters of that, so both end up at one in four.
 //  2. The workbench. Our menu part (lua/cursed_vanilla_plus_smoke_workbench_post.lua)
@@ -19,9 +20,9 @@
 //
 // The loadout menu: lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua.
 //
-// Quests: only random drops change. An item a quest puts down comes with a count, or
-// by its name, and is left alone (Kowakujo's trap gives Decoys, Ashes of the Damned
-// has quest Stun Grenades). Lethals never change: T.E.D.D.'s tasks and a relic
+// Quests: only random loot changes. An item a quest puts down comes with a count, and
+// so does everything a player drops (also by Picky Eater): left alone. Kowakujo's trap
+// gives Decoys, Ashes of the Damned has quest Stun Grenades. Lethals never change: T.E.D.D.'s tasks and a relic
 // challenge hand those out for their explosive kills.
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
@@ -65,19 +66,21 @@ function start()
 // ---------------------------------------------------------------------
 
 // The game runs this just before an item lands on the ground, and reads the item again after it.
-// self = what drops it: the zombie, the level or a player.
+// self = what drops it: the zombie, the level or a player (Vulture Aid).
 function private cvp_on_item_drop( params )
 {
-    // A player's own drop (also Picky Eater), a quest's item, or an item asked for by its name.
-    if ( isplayer( self ) || isdefined( params.count ) || !isdefined( params.itembundle ) || isxhashasset( params.itembundle ) )
+    // Only random loot comes without a count. A player's own drop and a quest's item have one.
+    if ( isdefined( params.count ) || !isdefined( params.itembundle ) )
     {
         return;
     }
-    if ( !isdefined( params.itembundle.ref ) || !arraycontains( level.cvp_common_tacticals, params.itembundle.ref ) )
+    // The item's data, or only its name: dig sites, barnacles and Easter egg rewards give the name.
+    item = isxhashasset( params.itembundle ) ? getscriptbundle( params.itembundle ) : params.itembundle;
+    if ( !isdefined( item ) || !isstring( item.ref ) || !arraycontains( level.cvp_common_tacticals, item.ref ) )
     {
         return;
     }
-    dropped = params.itembundle.ref;
+    dropped = item.ref + ( isxhashasset( params.itembundle ) ? " (by name)" : "" );
     if ( randomintrange( 0, 100 ) < level.cvp_smoke_drop_percent )
     {
         params.itembundle = %"itemspawnentry:zm_sat_item_smoke";

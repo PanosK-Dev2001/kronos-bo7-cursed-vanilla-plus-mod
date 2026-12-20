@@ -42,10 +42,15 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 - **Loadout menu: add the entry the game leaves out.** The Zombies data of the grenade misses the "show in the menu" mark. The Cursed modes keep their locked card.
 - **Medal: give the game the whole entry.** Our first repair filled only some of its tables. Now the game's own function reads an entry like the one of "Popcorn".
 
+- **All random loot, not only zombies** (the user, 2026-12-20). Everything goes through the same step of the game. Our first rule left out two groups by mistake: loot given by name (dig piles and motes on Rex Infernus, barnacles, geodes, Easter egg rewards) and loot a player causes (Vulture Aid). The rule is now one thing: random loot comes without a count, everything a quest or a player puts down has one.
+- **A description of its own.** The game's text is about Multiplayer.
+- **Medal Collection: one more entry.** The screen walks through the mode's medal list, and the game left this medal out of it. We add it when the game is done. The count is the game's own.
+
 ## Quests checked (public scripts, 2026-12-20)
 
 - Kowakujo, Murder Holes: the trap gives Decoys with a count. Left alone, as every drop with a count.
-- Ashes of the Damned, Europa unlock: quest Stun Grenades are placed by name. Left alone.
+- Ashes of the Damned, Europa unlock: quest Stun Grenades are placed with a count. Left alone.
+- Chompy's shop gives the bought item without a count, but sells only crystals, tools and perks.
 - T.E.D.D. tasks and the relic challenge with only explosive kills hand out lethals. Lethals never change.
 - Picky Eater and everything a player drops: left alone, so nobody gets smoke for a tactical they dropped.
 

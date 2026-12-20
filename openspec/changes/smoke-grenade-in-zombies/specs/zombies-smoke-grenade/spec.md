@@ -43,8 +43,8 @@ The workbench SHALL offer the Smoke Grenade as a tactical for the same Salvage a
 - **WHEN** a player who carries the most Smoke Grenades tries to buy another
 - **THEN** nothing is taken and nothing is given
 
-### Requirement: Zombies drop it
-Zombies SHALL drop the Smoke Grenade as often as the Stun Grenade. Items that a quest or a player puts down SHALL stay what they are.
+### Requirement: Random loot gives it
+Random loot SHALL give the Smoke Grenade as often as the Stun Grenade: from zombies, crystals, dig sites, barnacles, Easter egg rewards and Vulture Aid. Items that a quest or a player puts down SHALL stay what they are.
 
 #### Scenario: Random drop
 - **WHEN** zombies drop many common tacticals
@@ -66,7 +66,7 @@ In every mode where the loadout menu lets a player pick a tactical, the menu SHA
 - **THEN** the Smoke Grenade is in the tactical slot
 
 ### Requirement: The Smoked Out medal
-In the modes that show medals, a player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal. The Cursed modes show no medals.
+In the modes that show medals, a player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal. The Cursed modes show no medals. The Medal Collection screen SHALL show it under Gear, Zombies, with how often it was earned.
 
 #### Scenario: Five kills
 - **WHEN** a player kills five zombies from inside one smoke
