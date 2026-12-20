@@ -486,10 +486,10 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **Description in the loadout** (2026-12-20): the picker ignores `desc` of the list entry and asks `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ); other screens ask
   `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). The workbench does use its list's text.
 - **Medals and the HUD option** (user, 2026-12-20: with the HUD rework on, medals never show). The flag `level.var_f5062c36d13e920c` stops all of
-  `killeventtextpopup()`, the medals included, see "The score feed". So with the HUD option on we set that flag back to 0 and `level.var_46dc170ddb18e3e9` to 1,
-  which stops the score text but not the medals (confirmed in standard 2026-12-20: medals show, log `SCORE FEED medals are back`). Kronos's points beside the card read the Essence balance, not these.
+  `killeventtextpopup()`, the medals included, see "The score feed". We tried that flag at 0 and `level.var_46dc170ddb18e3e9` at 1,
+  which stops the score text but not the medals (worked in standard, 2026-12-20), and took it out again: the user's decision the same day. So with the HUD option on there are no medals. Kronos's points beside the card read the Essence balance, not these.
   In Cursed the game's own script sets the first flag; we leave that alone. `scr_disablescoresplash` is no use: it stops both.
-- **The game's medal setting** (open, 2026-12-20): "Smoked Out" still showed with medals turned off (user). Its score event entry and splash data are the same as
+- **The game's medal setting** (2026-12-20, not followed up): during that try "Smoked Out" still showed with medals turned off (user). Its score event entry and splash data are the same as
   Popcorn's, apart from text, picture and rank, and nothing from `showsplash()` to the Lua `SplashManager` looks at which medal it is. So the setting should treat all medals alike.
   Which setting it was, and whether other medals stayed away, is not known yet.
 - **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.

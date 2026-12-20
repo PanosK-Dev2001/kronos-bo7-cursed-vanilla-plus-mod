@@ -145,12 +145,7 @@ function init()
     if ( cvp_shows_game_hud() )
     {
         setdvar( "cvp_game_hud", "1" );
-        level thread cvp_bring_back_game_score_feed( 1 );
-    }
-    // With the HUD option on: only the medals, so the game's own medal setting decides (the user, 2026-12-20).
-    else if ( cvp_hud_option_decides() )
-    {
-        level thread cvp_bring_back_game_score_feed( 0 );
+        level thread cvp_bring_back_game_score_feed();
     }
     setdvar( "cvp_self_revive_icon_on_portrait", level.cvp_self_revive_icon_on_portrait ? "1" : "0" );
     setdvar( "cvp_show_only_area_name", level.cvp_show_only_area_name ? "1" : "0" );
@@ -231,13 +226,12 @@ function private cvp_shows_game_hud()
     return cvp_hud_option_decides() && !cvp_shows_our_hud();
 }
 
-// The medals again, and with with_kill_text also kills in the middle of the screen ("+150 Critical Melee Kill").
-// level.var_f5062c36d13e920c (hashed name): 1 turns both off. level.var_46dc170ddb18e3e9: 1 turns
-// only the text off, so without the text we use that one instead. The game sets the first in
+// Kills in the middle of the screen again ("+150 Critical Melee Kill").
+// level.var_f5062c36d13e920c (hashed name): 1 turns that text off. The game sets it in
 // Cursed only; Kronos (cursedpointshud.gscc) sets it in the other modes too, once, in a
 // later step of the match load than ours. So we wait until it has. The other half, the numbers Kronos
 // draws beside the player card: lua/cursed_vanilla_plus_score_feed_post.lua.
-function private cvp_bring_back_game_score_feed( with_kill_text )
+function private cvp_bring_back_game_score_feed()
 {
     level.cvp_frames_waited_for_score_feed = 0;
     while ( !istrue( level.var_f5062c36d13e920c ) )
@@ -250,12 +244,8 @@ function private cvp_bring_back_game_score_feed( with_kill_text )
         level.cvp_frames_waited_for_score_feed++;
         waitframe();
     }
-    if ( !with_kill_text )
-    {
-        level.var_46dc170ddb18e3e9 = 1;
-    }
     level.var_f5062c36d13e920c = 0;
-    cvp_debug_log::add_line( "SCORE FEED " + ( with_kill_text ? "the game's own is back" : "medals are back, kill text stays off" ) + ", frames waited=" + level.cvp_frames_waited_for_score_feed );
+    cvp_debug_log::add_line( "SCORE FEED the game's own is back, frames waited=" + level.cvp_frames_waited_for_score_feed );
 }
 
 // Standard and Survival start without a vest when the player turned the armor option on.

@@ -66,7 +66,7 @@ In every mode where the loadout menu lets a player pick a tactical, the menu SHA
 - **THEN** the Smoke Grenade is in the tactical slot
 
 ### Requirement: The Smoked Out medal
-In the modes that show medals, a player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal. The Cursed modes show no medals. The Medal Collection screen SHALL show it under Gear, Zombies, with how often it was earned.
+In the modes that show medals, a player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal. The Cursed modes show no medals, and neither does a match with the HUD option on. The Medal Collection screen SHALL show it under Gear, Zombies, with how often it was earned.
 
 #### Scenario: Five kills
 - **WHEN** a player kills five zombies from inside one smoke
