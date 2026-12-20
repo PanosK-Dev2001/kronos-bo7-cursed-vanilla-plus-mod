@@ -875,6 +875,8 @@ Read 2026-12-18 in Kronos's files and the public game scripts. Our change works 
 - **Directed (`zm_guided`, 2026-12-19):** it had Kronos's numbers too (user). It is now always as
   standard with both options off: `cvp_game_hud` = 1, so the empty GobbleGum slots show too. No option reaches it: tested with both on
   (user, and the log: `SCORE FEED the game's own is back, frames waited=1`, no `ARMOR` line).
+- **Starting Room (`zm_rb_startroom`, 2026-12-20):** runs the standard script plus a few rules of its own; neither it nor the maps' Starting Room scripts use the flag.
+  It follows the HUD option as Rogue Run does. Kronos's numbers are now only left in `zm_training_course` and `zm_rb_daisy`.
 - The flag stops the text and the medals: Essence and score events are given elsewhere.
 
 ## The permanent upgrades of Rogue Run
