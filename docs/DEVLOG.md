@@ -615,3 +615,21 @@ count in the weapon circle.
 | The loadout picker went on showing the game's description | It asks a third function with the item's whole data; our two hooks covered other screens |
 | Medals are gone with the HUD option | That option turns the game's kill text off, medals included. A try to keep them was taken out again (the user's decision) |
 | Resuming a match wrote over the log of its first part | Resumed matches write to `debug_<mode>_resumed.json` |
+
+## 2026-12-20: the Zombies lobby as one list (branch `feature/improved-lobby-menu`)
+
+1. The user's idea: no tabs at the top, but their pages as buttons with CVP OPTIONS and SELECT MATCH, and the challenges down where SELECT MATCH was.
+2. The buttons don't open pages themselves: they tell the game's own tabs to go there, so Back, sounds and the rest stay the game's.
+3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.
+4. First test: the user likes it. Then SELECT MATCH first, more space between the buttons, and no challenges in the lobby of a match about to begin.
+5. Second test: looks right. The bumpers go on the other pages too, and the lobby of a match about to begin gets the same buttons, with WEAPONS grey: the game has its tab switched off there.
+6. Third test (controller): Back from CVP OPTIONS selected SELECT MATCH, Up from the top button went to the player name, and CAREER opened with nothing selected. Back on CAREER showed only PROGRESSION and STATS for about a second, then the lobby came back (user): the game's own closing of that page, left as it is.
+
+| Pitfall | Fix |
+|---|---|
+| The bumpers still changed the page in the lobby, with no tabs to see | The game's own switch on the row of tabs, first only while the lobby showed, now on every page |
+| Back from WEAPONS selected SELECT MATCH | The game builds the page again and always selects that one. The tabs remember the page before, so we select its button |
+| A hidden challenges panel still listens to its buttons | It is closed, not only made invisible |
+| Up from the top button went to the player name | An empty route makes the game ask the parent page for its route. Up from the top (and down from the bottom in the match lobby) now points at the button itself |
+| Back from CVP OPTIONS selected SELECT MATCH | Its button says which screen it opens; the lobby notices that screen close and selects the button, also when the page is built again |
+| CAREER opened with nothing selected | After its 460 ms animation we send its row the game's own "got the focus" event |

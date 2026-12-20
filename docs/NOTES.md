@@ -1057,6 +1057,37 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
   `0xa99b06b32753ff62`, only in a match. `CONDITIONS[0x3f4ec3ecb1cadeb4]()` is "in a match", `GameModesUtils[0x589367a5b3c4aa7f]()` "Zombies"
   (Kronos uses it too). From the public dump; our change there is confirmed in-game (user, 2026-12-20).
 
+## The tabs of the Zombies lobby (2026-12-20)
+
+From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs gone, all pages open, Back goes to the lobby.
+
+- The lobby is `ZMMainMenu` (`0x89e9918304f5ed42`). Its field `0xa4b3acf19c88894f` (`MainMenuTabs`) has the logo, the row of tabs
+  (`0xd92753ef0779b5cd`) and the open page. The PLAY page is `ZMPlayMenu`. The lobby of a match about to begin is another screen (`0x5581b8d8a3324627`).
+- `MAINMENUTABS.Layouts` lists the tabs of every screen: PLAY, WEAPONS `0x422b75235c38fd23`, OPERATORS `0x6f5877a0229c03a2`, CAREER `0x3744606a3e0acbbc`,
+  and event and Battle Pass tabs that are hidden offline.
+- `MainMenuTabs:FocusTabByID( page, focus type )` opens a page, and answers false for a tab that is hidden or switched off.
+- Back on another tab goes to PLAY (`backButtonCallback`), or one tab to the left when `MAINMENUTABS[0x5ece094f00432c2d]()` is true. Our log says which.
+- The game's own `HideTabs` also stops the bumpers, and `ShowTabs` is called by other screens, so we move the row off the screen instead.
+- The bumpers stop with `tabs:DisableAll()` (`_isAllDisabled`) and work again with `EnableAll()`; `FocusTabByID` does not look at it.
+  `ShowTabs` switches them on again, so our timer looks every time. In-game 2026-12-20: works (off in the lobby only then; off on every page since, not checked yet).
+- Every change of page builds the new page again. By then `tabs.previousTabIndex` is the page before (0 is the first), and
+  `_tabsData[ index + 1 ].id` its name. `ZMPlayMenu` selects SELECT MATCH with two functions in `ACTIONS` (`0x64668e5bfbaf4efc`, `0xe421f7cd8120e08d`);
+  we call the same two again for our button. In-game 2026-12-20: works (log).
+- **The match lobby** is `ZMPublicLobby` (`0x5581b8d8a3324627`) with the same `MainMenuTabs`; its page is `LobbyPlayTab` (`0xfa33f32901703730`), shared with
+  Multiplayer. The screen sets a dvar that switches the WEAPONS tab off; `tabs:GetTabElementById( page ):IsEnabled()` says so. Our buttons there: not checked in-game yet.
+- In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
+- A button's outline has corners that reach about 9 below it (screenshot).
+- The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
+- **Controller routes** (public copy, `LUI.UIElement.GetNextFocusableElement`): a widget's `navigation.up` etc. may be a widget or a function. When it is empty the
+  game asks the parent widget, and so on upwards: that is how Up from the top button reached the player name. A route to the widget itself keeps the focus there
+  (it loses and gets the focus again). Not checked in-game yet.
+- `ACTIONS[0xe421f7cd8120e08d]( widget, player, sound )` ("select now") only sends the widget the event "got the focus" (`0xb0a3c7cac3e03af5`);
+  `ACTIONS[0x64668e5bfbaf4efc]( page, widget )` removes the page's own handler of that event and makes the widget its default focus.
+- **CAREER** is `MPBarracksMenu` (`0x3744606a3e0acbbc`). Its row of PROGRESSION, STATS... is the field `0x9bb14b296de16337`, built at scale 0 and
+  grown by an animation of 460 ms. Opened through the tabs it selects nothing; we send the row "got the focus" 500 ms later. Not checked in-game yet.
+  Back on CAREER first sends the page the tab-switch event (probably the page's handler `0x34c16afd32db3d21`, which animates that row), then goes to PLAY like every tab (`backButtonCallback`).
+  In-game (user, 2026-12-20): Back shows only PROGRESSION and STATS for about a second, then the lobby. The same handler also changes the 3D scene; we leave it.
+
 ## Zombies Intel (2026-12-20)
 
 - Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself

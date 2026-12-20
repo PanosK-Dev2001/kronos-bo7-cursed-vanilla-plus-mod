@@ -7,6 +7,9 @@
 --     with their "View available tokens" button and the XP bonus beside them (2026-12-20).
 --     Also in the lobby where a match is about to begin. Multiplayer has the same lobby
 --     and keeps them.
+--   - the challenges panel at the top left of the lobby where a match is about to begin
+--     (2026-12-20). The Zombies lobby before it and the pause menu keep theirs. This one is
+--     closed, not only hidden: it would still listen to its buttons "Next" and "All challenges".
 --
 -- How: the game builds every widget with MenuBuilder.BuildRegisteredType(type,
 -- options). When it builds one of these types we hide the new widget: invisible and
@@ -28,6 +31,7 @@ do
   -- With a "field" only that part of the widget is hidden, not the widget. The widget also
   -- forgets the part: the lobby moves and fades its parts when its state changes (such as
   -- the countdown), which would show it again. It does that only for parts it has.
+  -- With "close" the part is taken off the screen for good, for parts that listen to buttons.
   -- With "only_in_zombies" other modes, which have the same widget, keep the part.
   ---------------------------------------------------------------------------
   local HIDDEN_PARTS = {
@@ -42,6 +46,10 @@ do
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0xfa33f32901703730", only_in_zombies = true },
     { widget_type = "0xe068147fcd4509ae", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the second match lobby",
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0xe068147fcd4509ae", only_in_zombies = true },
+    { widget_type = "0xfa33f32901703730", field = "0xee20bb189595aaaf", name = "challenges of the match lobby",
+      id = "0xee20bb189595aaaf", parent_id = "0xfa33f32901703730", only_in_zombies = true, close = true },
+    { widget_type = "0xe068147fcd4509ae", field = "0xee20bb189595aaaf", name = "challenges of the second match lobby",
+      id = "0xee20bb189595aaaf", parent_id = "0xe068147fcd4509ae", only_in_zombies = true, close = true },
   }
   local IS_ZOMBIES = "0x589367a5b3c4aa7f"   -- in GameModesUtils: is the chosen mode a Zombies one?
   -- Looking through the screen for parts built before the hook: every LOOK_EVERY_MS,
@@ -75,6 +83,7 @@ do
     if widget == nil then return false end
     hide(widget)
     owner[name_hash(part.field)] = nil
+    if part.close then call_method(widget, "closeTree") end
     return true
   end
 
@@ -139,6 +148,7 @@ do
       nodes = nodes + 1
       local child = call_method(widget, "getFirstChild")
       while child ~= nil do
+        local next_child = call_method(child, "getNextSibling")    -- asked first: a closed part has none
         for _, part in ipairs(wanted[id_of(child) or ""] or {}) do
           if not found[part] and id_of(widget) == to_hash(part.parent_id) and belongs_to_this_mode(part) then
             hide(child)
@@ -149,7 +159,7 @@ do
           end
         end
         stack[#stack + 1] = child
-        child = call_method(child, "getNextSibling")
+        child = next_child
       end
     end
     for _, part in ipairs(HIDDEN_PARTS) do

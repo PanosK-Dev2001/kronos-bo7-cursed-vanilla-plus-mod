@@ -63,14 +63,15 @@ Directed never follows them.
 
 | Feature | What changes |
 |---|---|
+| [Lobby menu](../README.md#menus) | Zombies lobby: no tabs at the top, but SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS in one list at the top left; the challenges are at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there. No bumpers. Experiment |
 | [Map order](../README.md#menus) | The maps are in our order, per mode |
 | [Operators](../README.md#menus) | Broken and duplicate operators are hidden; the rest are in [our order](OPERATOR_ORDER.md) |
 | [Operator backgrounds](../README.md#menus) | THE WARDEN, T.E.D.D., KLAUS and BRUTUS get the crew's purple background |
 | [BO7 and BO6 tabs](../README.md#menus) | On the weapon lists (with Carry Forward) and the operator screen (with BO6 Operators) |
 | [Camo categories](../README.md#menus) | In our order, the BO6 tile under its own name, Kronos's cut content split into BO7 Cut and BO7 PAP |
-| [Less clutter](../README.md#menus) | No level widget in the top bar, no mode box in the main menu, no XP tokens in the Zombies lobbies |
+| [Less clutter](../README.md#menus) | No level widget in the top bar, no mode box in the main menu, no XP tokens in the Zombies lobbies, no challenges in the lobby of a match about to begin |
 | [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved |
-| [Challenges panel](../README.md#menus) | In the Zombies lobbies and the pause menu: no weekly page, and no empty space under the daily challenges |
+| [Challenges panel](../README.md#menus) | In the Zombies lobby and the pause menu: no weekly page, and no empty space under the daily challenges |
 | [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
 | [Survival challenges](../README.md#menus) | The three challenges of every Survival map show as complete at map selection. Nothing is saved |
 | [Debug Options](../README.md#menus) | Kronos's page in the settings has an icon, and no "Combat Roll Camera" twice at its end |

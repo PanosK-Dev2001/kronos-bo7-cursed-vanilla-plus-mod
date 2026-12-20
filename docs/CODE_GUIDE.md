@@ -42,7 +42,8 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
-| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
+| `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
@@ -601,8 +602,36 @@ while our page is open we answer with ours. A new option is one line in `OPTION_
 | `new_page()`, `page_groups()`, `row_data( option )` | The page, its one group of rows, and one row with its name, description, and how to read and change it |
 | `open_page( player )` | Keeps what the settings screen remembers, then opens it at our page |
 | `check_page()` | Timer: notices that the page was closed, and calls `put_back_memory` |
-| `build_button( player )` | The CVP OPTIONS button: the game's own button of LOADOUT and AUGMENTS, at our size and with our text |
-| `link_button()` | Controller: up from SELECT MATCH goes to our button, down goes back |
+
+Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLobbyButtons`; the next file builds and places it.
+
+## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
+
+Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
+has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
+(`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (58 checks).
+
+| Function | Does |
+|---|---|
+| `find_tab_part( lobby )` | The part of the screen that has the tabs, searched upwards from the lobby's page |
+| `hide_tabs( lobby, tab_part )` | Moves the row of tabs above the screen and switches the bumpers off, with the game's own switch on that row |
+| `show_tabs( lobby )` | Both back, when our buttons can't be built |
+| `select_career_row_later( lobby, tab_part, player )` | CAREER selects nothing when it opens: after its animation, its row gets the focus (PROGRESSION) |
+| `open_page( lobby, page_button, player )` | Tells the game's own tabs to go to a page, as a click on the tab did |
+| `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
+| `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
+| `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
+| `move_challenges( page )` | The challenges panel to the bottom left, only in the Zombies lobby |
+| `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
+| `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
+| `link_player_list( lobby, player_list )` | Match lobby: left from the players goes to our first button when the game has nothing there |
+| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Up from the top button stays on it (and down from the bottom one in the match lobby). Again whenever the game writes its routes anew |
+| `check_button_screen( lobby )` | Timer: notices that a button's own screen opened and closed; on the same page it selects that button |
+| `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
+
+Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
 ## Functions: `cursed_vanilla_plus_menu_operators_post.lua`
 
@@ -936,14 +965,16 @@ Offline test: `test_challenges_panel.lua` (29 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
-Hides three parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One only in Zombies: the XP tokens, a `field`
+Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
 (`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
 (`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
-mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has. One fix runner fix per part,
+mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has.
+The fourth is the challenges panel (`0xee20bb189595aaaf`) of that LOBBY tab. It has `close`, so it is also closed (`closeTree`): hidden only, it
+would still listen to its buttons NEXT and ALL CHALLENGES. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (16 checks).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (21 checks).
 
 | Function | Does |
 |---|---|
