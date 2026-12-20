@@ -1115,6 +1115,24 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
   Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
 
+## The player panel of the Zombies lobbies (2026-12-20)
+
+- The panel at the right when a party member is selected is `SocialPlayerInfos` (`0xcb92e10599bc6354`). The Zombies
+  PLAY tab (`ZMPlayMenu`) builds it and only shows or hides it whole. Its parts (fields): header `0x3a506cb501761960`
+  (names), box `0xdf1b346ca03f7d6c` (a plain frame, `GenericPanel`), Presence `0x2e0a485f7ffcf924` ("ONLINE", "Party is closed"),
+  level card (Progression) `0xdffc2cf2d66f1248`, showcase `0xd7f8f87220a5dceb` (calling cards, mastery badges, more details).
+- Kronos gives every player Activision id "0" and a Steam id. The game treats that as a player whose details it can't fetch:
+  - `SOCIAL[0xc3d5eb1c731442cb]` (no Activision id, but a platform id) makes the showcase and the level card see-through;
+  - `SOCIAL[0xb7df1d383652d1c6]` switches on the header's "*No details on this player" text (`0x42b5bc3744982c89`) and hides Presence;
+  - and the showcase and the level card are switched off without their `SetVisible`: by animations from a file
+    (`AnimateSequenceBinary`), every few seconds, when the header refreshes. The panel's own "no details" clip
+    (`ACTIONS.AnimateSequence`) is not what does it: it was never played.
+- The data is all there: 3 calling cards, the badges, level 1000. Shown again (see the code guide), the panel works,
+  NEXT SHOWCASE and EDIT included. Confirmed in-game 2026-12-20, also that the flicker ended once the parts were put
+  right right after each `AnimateSequenceBinary` (a check every 250 ms alone left a blink).
+- Places in the panel (500 x 820): the box from 100 to 464 holds Presence above the level card online. Without Presence
+  we use box 100 to 270, the level card 118 to 252 and 20 to the left, the showcase 286 to 626 (user: "amazing").
+
 ## The CVP OPTIONS button and page (2026-12-18)
 
 - First test box, log of 14:44: a click was remembered (`cvpnoarmor` in `kronos_bo6_zmb39`, written to Kronos's

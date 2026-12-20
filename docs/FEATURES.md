@@ -64,6 +64,7 @@ Directed never follows them.
 | Feature | What changes |
 |---|---|
 | [Lobby menu](../README.md#menus) | Zombies lobby: no tabs at the top, but SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS in one list at the top left; the challenges are at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there. No bumpers. Experiment |
+| [Lobby menu](../README.md#menus) | Zombies lobbies: your player panel shows your level card and calling card showcase, in a smaller box, instead of "*No details on this player" |
 | [Map order](../README.md#menus) | The maps are in our order, per mode |
 | [Operators](../README.md#menus) | Broken and duplicate operators are hidden; the rest are in [our order](OPERATOR_ORDER.md) |
 | [Operator backgrounds](../README.md#menus) | THE WARDEN, T.E.D.D., KLAUS and BRUTUS get the crew's purple background |

@@ -44,6 +44,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
 | `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
 | `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
+| `lua/cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", in a smaller box |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
@@ -962,6 +963,25 @@ Offline test: `test_challenges_panel.lua` (29 checks).
 | `fit_box( panel, log_line )`, called once per panel by `watch_box` | Wraps the panel's own `UpdateContainerHeight`, which the game calls with the new page at every change of page. Daily page: sets the height found last at once (`FIRST_HEIGHT`, 358, the first time), then measures every 100 ms (after 3 s every second) and gives the game's function a stand-in page with our height whenever the box, standing still, really has another one. Never higher than the game has it, at most 20 changes. Other pages: the game's height |
 | `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
 | `panel_fix` | The same for the panel itself, wherever it is built while `is_zombies()` says yes: the match lobby and the side menu behind the pause menu |
+
+## Functions: `cursed_vanilla_plus_menu_player_showcase_post.lua`
+
+The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb92e10599bc6354`; also the restricted one,
+`0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".
+Hooks `MenuBuilder.BuildRegisteredType` for the two panel types, only while the chosen mode is a Zombies one.
+Offline test: `test_player_showcase.lua` (22 checks).
+
+| Function | Does |
+|---|---|
+| `fix_panel( panel, player, log_line )` | On each new panel: the showcase's own `SetAlpha` always passes 1, `lock_part` on every part of `LOCKED_PARTS`, logs the parts and how many showcase pages there are, then `put_right_after_animations` and `keep_checking` |
+| `lock_part( widget, part, counts, log_line )` | Replaces the part's own `SetVisible`: whatever it is told, the game gets `part.shown`. Logs a few "was told" lines |
+| `put_parts_right( panel, counts, log_line, cause )` | `move_parts`, then every locked part that is on or off the wrong way is put right, with its cause in the log |
+| `move_parts( panel )` | The new places of `PLACES` (box, level card, showcase), only in the player panel |
+| `put_right_after_animations( panel, counts, log_line )` | Wraps `AnimateSequenceBinary` (animations from a file) of the panel, the showcase and the level card: right after each, `put_parts_right`. This is what ended the flicker: those animations switched the parts off without `SetVisible` |
+| `keep_checking( panel, counts, log_line )` | Every 250 ms while the panel is on the screen: `put_parts_right`. Stops once the panel, after being placed, has no parent any more |
+| `find_part( panel, path )` | The widget at a path of fields from the panel, or nil |
+| `log_a_few( counts, key, log_line, text )` | At most 3 log lines per part and kind |
+| `page_count( player )` | How many showcase pages the game has for the player; for the log |
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 

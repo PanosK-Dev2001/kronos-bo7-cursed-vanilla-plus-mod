@@ -25,6 +25,7 @@ and the challenges panel of the Zombies lobbies and pause menu without the weekl
 So does the Zombies lobby menu (`lua/cursed_vanilla_plus_menu_lobby_menu_post.lua`, 2026-12-20, an experiment; the user likes it): no tabs at the top, but SELECT MATCH, WEAPONS,
 OPERATORS, CAREER and CVP OPTIONS in one list at the top left, the challenges panel at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there, and no challenges panel (hidden menu parts). No bumpers on any of these pages.
 So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
+So does your level card and calling card showcase in the player panel of the Zombies lobbies, instead of "*No details on this player" (`lua/cursed_vanilla_plus_menu_player_showcase_post.lua`, 2026-12-20).
 So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
 So does the tidied Debug Options page of the settings (`lua/cursed_vanilla_plus_menu_debug_options_post.lua`, 2026-12-20): icon, no double Combat Roll Camera. It works for the whole game.
 In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).

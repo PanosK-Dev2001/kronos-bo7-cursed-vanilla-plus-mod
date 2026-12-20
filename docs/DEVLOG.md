@@ -633,3 +633,18 @@ count in the weapon circle.
 | Up from the top button went to the player name | An empty route makes the game ask the parent page for its route. Up from the top (and down from the bottom in the match lobby) now points at the button itself |
 | Back from CVP OPTIONS selected SELECT MATCH | Its button says which screen it opens; the lobby notices that screen close and selects the button, also when the page is built again |
 | CAREER opened with nothing selected | After its 460 ms animation we send its row the game's own "got the focus" event |
+
+## 2026-12-20: your player card in the lobby's player panel (branch `fix/small-fixes`)
+
+1. The user's ask: the panel says "*No details on this player"; it should show their player card showcase.
+2. The menu scripts: the panel hides the showcase for a player with a Steam id but Activision id "0", which is every Kronos player. Kept it solid: still nothing.
+3. A look inside the panel in-game: the showcase holds all three calling cards. It is switched off, not see-through, and so is the level card.
+4. A swap of the panel's "no details" clip: never played. Then a check that switches both parts on four times a second: everything shows, but it blinks.
+5. Their own `SetVisible` locked, and the "*No details" text locked off: the text is gone, the blink stays. The log says the parts are never told to switch off: an animation from a file does it.
+6. Put right in the same moment after each such animation: no blink. Then a smaller box with the level card centred, and the showcase moved up below it. The user: "amazing".
+
+| Pitfall | Fix |
+|---|---|
+| The panel looked "gone" at once, and the checks stopped | The game builds a part first and places it after: no parent yet. Stop only once it was placed and then lost its parent |
+| A check every 250 ms left a blink | Put the parts right right after each `AnimateSequenceBinary`, before the screen is drawn |
+| Hooking the clip that hides the showcase did nothing | That clip was never played; the parts are hidden by animations from files |
