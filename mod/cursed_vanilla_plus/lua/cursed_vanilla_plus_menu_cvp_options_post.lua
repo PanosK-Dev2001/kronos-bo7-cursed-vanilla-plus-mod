@@ -318,7 +318,8 @@ do
     lobby_buttons = {}
     rawset(_G, "CursedVanillaPlusLobbyButtons", lobby_buttons)
   end
-  lobby_buttons["cvp options"] = { text = BUTTON_TEXT, on_press = open_page }
+  -- screen: back from the settings screen the lobby selects CVP OPTIONS again.
+  lobby_buttons["cvp options"] = { text = BUTTON_TEXT, on_press = open_page, screen = SETTINGS_SCREEN }
 
   ---------------------------------------------------------------------------
   -- Start: the hooks and the timer

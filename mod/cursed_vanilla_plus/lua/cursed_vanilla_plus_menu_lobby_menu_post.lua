@@ -7,7 +7,9 @@
 --   2. ONE LIST at the top left: SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS.
 --      WEAPONS, OPERATORS and CAREER open the same pages as the tabs: they tell the game's own
 --      tabs to go there. Back on such a page returns to the lobby, which is the game's own
---      doing. The button of the page you came from is then selected, not SELECT MATCH.
+--      doing. The button of the page you came from is then selected, not SELECT MATCH; the
+--      same for a button that opens a screen of its own (CVP OPTIONS). The controller stays
+--      in the list: up from the top button and down from the bottom one go nowhere.
 --   3. THE CHALLENGES PANEL at the bottom left, where SELECT MATCH was.
 --
 -- THE MATCH LOBBY, where a match is about to begin, is another screen of the game. The same
@@ -21,7 +23,9 @@
 -- So the tabs go only when our buttons are there, and come back when building those failed.
 --
 -- Another file adds a button by putting it in the global table CursedVanillaPlusLobbyButtons:
--- name -> { text = "...", on_press = function( player ) }, and its name in MENU_ORDER below.
+-- name -> { text = "...", on_press = function( player ), screen = "0x..." }, and its name in
+-- MENU_ORDER below. screen is the hash of the screen the press opens: on its way back the
+-- lobby selects that button again.
 --
 -- The hooks on the game functions are in cursed_vanilla_plus_menu_fix_runner_post.lua.
 -- Log lines "[cvp] lobby menu: ..." in cod25\poi_reg.log.
@@ -47,6 +51,11 @@ do
   local BUMPERS_OFF = true                         -- only together with HIDE_TABS
   local SELECT_BUTTON_OF_LAST_PAGE = true
   local CHECK_EVERY_MS = 500
+  -- A button's own screen (CVP OPTIONS) that did not show up after this many checks: forget it.
+  local CHECKS_FOR_A_SCREEN_TO_OPEN = 10
+  -- The CAREER page builds its row of PROGRESSION, STATS... with an animation of 460 ms, and
+  -- selects none of them. After this wait we select the row: the first of them is selected.
+  local CAREER_ROW_SELECT_AFTER_MS = 500
   local MAX_LOG_LINES = 60
 
   ---------------------------------------------------------------------------
@@ -67,7 +76,8 @@ do
   local FEATURED_BOXES = { "0xfb2b8544672caf8c", "0x7298fab469cf283d" }  -- a box at 615 to 825, only with an online event
   -- The pages our buttons open: the game's names of the tabs.
   local WEAPONS_PAGE, OPERATORS_PAGE = "0x422b75235c38fd23", "0x6f5877a0229c03a2"
-  local CAREER_PAGE = "0x3744606a3e0acbbc"
+  local CAREER_PAGE = "0x3744606a3e0acbbc"        -- MPBarracksMenu
+  local CAREER_ROW = "0x9bb14b296de16337"         -- its field: the row of PROGRESSION, STATS...
   -- MPWeaponMenuButton: the button of LOADOUT, AUGMENTS and FIRING RANGE. It brings its own
   -- frame, centred text, colours when selected and sounds, at any size.
   local BUTTON_WIDGET = "0x5347348e83c176eb"
@@ -97,6 +107,7 @@ do
   --   linked_to         what the controller routes were made for
   --   is_being_built    the game is building the whole screen anew
   --   failed            our buttons could not be built
+  --   come_back_to      a button that opened a screen of its own: { button, text, screen, player, checks, seen }
   shared.lobbies = shared.lobbies or { {}, {} }
   local LOBBY, MATCH_LOBBY = shared.lobbies[1], shared.lobbies[2]
   LOBBY.log_name, LOBBY.order = "", MENU_ORDER
@@ -167,12 +178,59 @@ do
     career = { text = "CAREER", page = CAREER_PAGE },
   }
 
-  local function open_page(lobby, page_button)
+  -- For waits of our own; the game uses the Wait of its own widgets.
+  local wait_timer = LUI.UIElement.new()
+  LUI.GetRoot():addElement(wait_timer)
+
+  -- The CAREER page selects nothing when it opens: the controller had to press a direction
+  -- first. When its animation is done we give its row the focus, as the game's own
+  -- "select now" does: the row then selects its first entry, PROGRESSION.
+  local function select_career_row_later(lobby, tab_part, player)
+    wait_timer:Wait(CAREER_ROW_SELECT_AFTER_MS).onComplete = function()
+      local succeeded, error_message = pcall(function()
+        local page = tab_part.activeTabWidget
+        if page == nil or page.id ~= name_hash(CAREER_PAGE) or page:getParent() == nil then return end
+        local row = page[name_hash(CAREER_ROW)]
+        if row == nil then log_line("ERROR: CAREER has no row") return end
+        rawget(_G, "ACTIONS")[name_hash(SELECT_NOW)](row, player, "false")
+        log_line(lobby.log_name .. "CAREER: its row selected")
+      end)
+      if not succeeded then log_line("ERROR: CAREER row: " .. tostring(error_message)) end
+    end
+  end
+
+  local function open_page(lobby, page_button, player)
     local text, tab_part = lobby.log_name .. page_button.text, find_tab_part(lobby)
     if tab_part == nil then log_line("ERROR: " .. text .. ": no tabs found") return end
     -- Active: as a click on the tab, with its sound. The answer is false for a tab the game has switched off.
     local opened = tab_part:FocusTabByID(name_hash(page_button.page), rawget(_G, "FocusType").Active)
     log_line((opened and "" or "ERROR: ") .. text .. (opened and " opened" or " did not open"))
+    if opened and page_button.page == CAREER_PAGE then select_career_row_later(lobby, tab_part, player) end
+  end
+
+  ---------------------------------------------------------------------------
+  -- Which button is selected
+  ---------------------------------------------------------------------------
+  -- The button selected when the page opens or gets the focus back, instead of SELECT MATCH
+  -- (or, in the match lobby, the list of players).
+  local function select_first(lobby, page, button)
+    local player_list = page[name_hash(PLAYER_LIST)]
+    page[name_hash(SELECT_MATCH)]:SetDefaultFocusFlag(false)
+    if lobby == MATCH_LOBBY and player_list ~= nil then player_list:GetFocusableContainer():SetDefaultFocusFlag(false) end
+    rawget(_G, "ACTIONS")[name_hash(SELECT_FIRST)](page, button)
+  end
+
+  local function select_now(lobby, page, button, player)
+    select_first(lobby, page, button)
+    rawget(_G, "ACTIONS")[name_hash(SELECT_NOW)](button, player, "false")    -- "false" as text, as the game does
+  end
+
+  -- A button that opens a screen of its own (CVP OPTIONS): back from that screen the game
+  -- selected SELECT MATCH. Now that button: at once by the game when it gives the page its
+  -- focus back, else by add_menu_to_page or the timer.
+  local function come_back_to(lobby, button, lobby_button, player)
+    lobby.come_back_to = { button = button, text = lobby_button.text, screen = lobby_button.screen, player = player, checks = 0, seen = false }
+    if lobby.page ~= nil then select_first(lobby, lobby.page, button) end
   end
 
   ---------------------------------------------------------------------------
@@ -191,8 +249,12 @@ do
       local presser = type(event) == "table" and event.controller or player
       local succeeded, error_message
       if page_button then
-        succeeded, error_message = pcall(open_page, lobby, page_button)
+        succeeded, error_message = pcall(open_page, lobby, page_button, presser)
       else
+        if lobby_buttons[name].screen ~= nil then
+          succeeded, error_message = pcall(come_back_to, lobby, button, lobby_buttons[name], presser)
+          if not succeeded then log_line("ERROR: " .. name .. ": " .. tostring(error_message)) end
+        end
         succeeded, error_message = pcall(lobby_buttons[name].on_press, presser)
       end
       if not succeeded then log_line("ERROR after a press on " .. name .. ": " .. tostring(error_message)) end
@@ -277,11 +339,7 @@ do
     for _, button in ipairs(lobby.buttons) do
       local page_button = button.cvp_page_button
       if page_button ~= nil and name_hash(page_button.page) == last_page.id then
-        local actions, player_list = rawget(_G, "ACTIONS"), page[name_hash(PLAYER_LIST)]
-        page[name_hash(SELECT_MATCH)]:SetDefaultFocusFlag(false)
-        if lobby == MATCH_LOBBY and player_list ~= nil then player_list:GetFocusableContainer():SetDefaultFocusFlag(false) end
-        actions[name_hash(SELECT_FIRST)](page, button)
-        actions[name_hash(SELECT_NOW)](button, player, "false")    -- "false" as text, as the game does
+        select_now(lobby, page, button, player)
         log_line(lobby.log_name .. "back from " .. page_button.text .. ": its button selected")
         return
       end
@@ -305,9 +363,11 @@ do
     end
   end
 
-  -- Up and down go through the list. Left and right of every button, and up from the first,
-  -- go where SELECT MATCH went. The game writes the routes of its own widgets again at times,
-  -- in new tables, so the timer looks every time.
+  -- Up and down go through the list. Left and right of every button go where SELECT MATCH
+  -- went. Up from the first button stays on it: an empty route makes the game ask the page,
+  -- which went to the player's name. Down from the last does the same in the match lobby; in
+  -- the Zombies lobby it is left to the game (the challenges are below). The game writes the
+  -- routes of its own widgets again at times, in new tables, so the timer looks every time.
   local function link_buttons(lobby)
     local select_match = lobby.page[name_hash(SELECT_MATCH)]
     local chain, has_select_match = {}, false
@@ -324,17 +384,15 @@ do
       if type(routes) == "table" and select_match:IsVisible() then
         chain[#chain + 1] = select_match    -- below our buttons, where the game has it
       else
-        lobby.own_routes = lobby.own_routes or { right = player_list, up = player_list }
+        lobby.own_routes = lobby.own_routes or { right = player_list }
         routes = lobby.own_routes
       end
     end
     if type(routes) ~= "table" or routes == lobby.linked_to then return end
-    -- Read once for each table of the game: after that its "up" is ours.
-    if routes.cvp_game_up == nil then routes.cvp_game_up = routes.up or false end
     for number, button in ipairs(chain) do
       if button ~= select_match then button.navigation = { left = routes.left, right = routes.right } end
-      button.navigation.up = chain[number - 1] or routes.cvp_game_up or nil
-      button.navigation.down = chain[number + 1]
+      button.navigation.up = chain[number - 1] or button
+      button.navigation.down = chain[number + 1] or (lobby == MATCH_LOBBY and button or nil)
     end
     lobby.linked_to = routes
     log_line(lobby.log_name .. "controller: " .. #chain .. " buttons linked")
@@ -368,7 +426,19 @@ do
     local tab_part = not lobby.is_being_built and lobby.tab_part or nil
     grey_out_buttons(lobby, tab_part)
     link_buttons(lobby)
-    if tab_part ~= nil and SELECT_BUTTON_OF_LAST_PAGE then select_button_of_last_page(lobby, player) end
+    -- Built again on the way back from a button's own screen: select that button.
+    local back = lobby.come_back_to
+    if back ~= nil and back.seen and not LUI.FlowManager.IsInStack(name_hash(back.screen)) then
+      lobby.come_back_to = nil
+      for _, button in ipairs(buttons) do
+        if button.id == back.button.id then
+          select_now(lobby, page, button, player)
+          log_line(lobby.log_name .. "back from " .. back.text .. ": page built again, its button selected")
+        end
+      end
+    elseif tab_part ~= nil and SELECT_BUTTON_OF_LAST_PAGE then
+      select_button_of_last_page(lobby, player)
+    end
   end
 
   local function add_fixes(lobby, page_fix_name, screen_fix_name)
@@ -405,9 +475,29 @@ do
   add_fixes(LOBBY, "lobby menu: play page", "lobby menu: lobby screen")
   add_fixes(MATCH_LOBBY, "lobby menu: match lobby page", "lobby menu: match lobby screen")
 
+  -- A button's own screen: notices that it opened and closed. When the lobby page was not
+  -- built again, it selects that button here; when it was, add_menu_to_page did.
+  local function check_button_screen(lobby)
+    local back = lobby.come_back_to
+    if back == nil then return end
+    back.checks = back.checks + 1
+    if LUI.FlowManager.IsInStack(name_hash(back.screen)) then
+      back.seen = true
+    elseif not back.seen then
+      if back.checks >= CHECKS_FOR_A_SCREEN_TO_OPEN then lobby.come_back_to = nil end
+    elseif lobby.page ~= nil and lobby.page:getParent() ~= nil then
+      lobby.come_back_to = nil
+      if back.button:getParent() == lobby.page then
+        select_now(lobby, lobby.page, back.button, back.player)
+        log_line(lobby.log_name .. "back from " .. back.text .. ": same page, its button selected")
+      end
+    end
+  end
+
   local function check_lobby(lobby)
     -- Also while another page is open: the game can switch the bumpers on again.
     if HIDE_TABS and lobby.tab_part ~= nil then hide_tabs(lobby, lobby.tab_part) end
+    check_button_screen(lobby)
     if lobby.page == nil or lobby.page:getParent() == nil then return end
     -- A lobby built before our hook was ready still has its tabs.
     local tab_part = find_tab_part(lobby)

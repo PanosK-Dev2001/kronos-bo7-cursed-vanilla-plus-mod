@@ -1076,6 +1076,14 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
 - A button's outline has corners that reach about 9 below it (screenshot).
 - The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
+- **Controller routes** (public copy, `LUI.UIElement.GetNextFocusableElement`): a widget's `navigation.up` etc. may be a widget or a function. When it is empty the
+  game asks the parent widget, and so on upwards: that is how Up from the top button reached the player name. A route to the widget itself keeps the focus there
+  (it loses and gets the focus again). Not checked in-game yet.
+- `ACTIONS[0xe421f7cd8120e08d]( widget, player, sound )` ("select now") only sends the widget the event "got the focus" (`0xb0a3c7cac3e03af5`);
+  `ACTIONS[0x64668e5bfbaf4efc]( page, widget )` removes the page's own handler of that event and makes the widget its default focus.
+- **CAREER** is `MPBarracksMenu` (`0x3744606a3e0acbbc`). Its row of PROGRESSION, STATS... is the field `0x9bb14b296de16337`, built at scale 0 and
+  grown by an animation of 460 ms. Opened through the tabs it selects nothing; we send the row "got the focus" 500 ms later. Not checked in-game yet.
+  Back on CAREER first sends the page the tab-switch event (probably the page's handler `0x34c16afd32db3d21`, which animates that row), then goes to PLAY like every tab (`backButtonCallback`).
 
 ## Zombies Intel (2026-12-20)
 

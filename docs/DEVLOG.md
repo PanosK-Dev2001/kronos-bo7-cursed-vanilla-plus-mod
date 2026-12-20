@@ -623,9 +623,13 @@ count in the weapon circle.
 3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.
 4. First test: the user likes it. Then SELECT MATCH first, more space between the buttons, and no challenges in the lobby of a match about to begin.
 5. Second test: looks right. The bumpers go on the other pages too, and the lobby of a match about to begin gets the same buttons, with WEAPONS grey: the game has its tab switched off there.
+6. Third test (controller): Back from CVP OPTIONS selected SELECT MATCH, Up from the top button went to the player name, and CAREER opened with nothing selected. Back on CAREER showed only PROGRESSION and STATS for a moment (asked: for good or a second?).
 
 | Pitfall | Fix |
 |---|---|
 | The bumpers still changed the page in the lobby, with no tabs to see | The game's own switch on the row of tabs, first only while the lobby showed, now on every page |
 | Back from WEAPONS selected SELECT MATCH | The game builds the page again and always selects that one. The tabs remember the page before, so we select its button |
 | A hidden challenges panel still listens to its buttons | It is closed, not only made invisible |
+| Up from the top button went to the player name | An empty route makes the game ask the parent page for its route. Up from the top (and down from the bottom in the match lobby) now points at the button itself |
+| Back from CVP OPTIONS selected SELECT MATCH | Its button says which screen it opens; the lobby notices that screen close and selects the button, also when the page is built again |
+| CAREER opened with nothing selected | After its 460 ms animation we send its row the game's own "got the focus" event |
