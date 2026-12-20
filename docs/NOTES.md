@@ -1004,7 +1004,10 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
   themselves use the "collected" and "played" signals. Small set pieces stay: hay bales, paper stacks, the chalk drawings of Paradox Junction.
 - The menus ask `ZMIntelUtils[0xfca24e6bb4f19e9e]`, which first asks an "all unlocked" function that always says no. Our menu
   fix answers yes there. Only one other place asks it: an item label in the open-world mode.
-- In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward bar follows a challenge.
+- In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward box follows a challenge.
+- The reward box (`PlaylistChallengeItem`, with `BarracksChallengeItem` inside) gets its values from `ZMIntelUtils`: `0x01b1778e0bc04138` complete (the lock),
+  `0x6057d90710e09899` the bar, `0x840057fcf1394a0f` the percentage. They are used for this box only, and asked for when the Intel screen first opens,
+  so our menu fix changes them there and the challenge stays as it is. Not checked in-game yet.
 
 ## The CVP OPTIONS button and page (2026-12-18)
 

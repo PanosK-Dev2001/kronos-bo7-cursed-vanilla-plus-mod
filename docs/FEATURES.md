@@ -67,7 +67,7 @@ Directed never follows them.
 | [BO7 and BO6 tabs](../README.md#menus) | On the weapon lists (with Carry Forward) and the operator screen (with BO6 Operators) |
 | [Camo categories](../README.md#menus) | In our order, the BO6 tile under its own name, Kronos's cut content split into BO7 Cut and BO7 PAP |
 | [Less clutter](../README.md#menus) | No level widget in the top bar, no mode box in the main menu, no XP tokens in the Zombies lobby |
-| [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, and none lies on the maps any more. Nothing is saved |
+| [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved |
 | [Challenges panel](../README.md#menus) | In the Zombies lobby and the pause menu: no weekly page, and no empty space under the daily challenges |
 | [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
 

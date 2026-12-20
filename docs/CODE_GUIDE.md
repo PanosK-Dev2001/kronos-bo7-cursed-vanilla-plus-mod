@@ -853,7 +853,11 @@ plus `NAME_STARTS`, `LOG_WEAPON_LIST` and `SWITCH_PANEL_EVERY_MS`. The RS prompt
 
 One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc]()`, "is all intel unlocked?", always says
 no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
-that question. Nothing is written. Offline test: `test_intel.lua` (5 checks).
+that question. Nothing is written.
+
+`show_as_complete( fix_name, function_hash, full_value )` makes the three fixes of the reward box: no lock, a full bar, 100 percent.
+Each game function gives back the function the box calls for its value; we put ours around that one. No map chosen yet: the
+game's own value. Offline test: `test_intel.lua` (9 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
 
