@@ -56,7 +56,10 @@ do
   -- The CAREER page builds its row of PROGRESSION, STATS... with an animation of 460 ms, and
   -- selects none of them. After this wait we select the row: the first of them is selected.
   local CAREER_ROW_SELECT_AFTER_MS = 500
-  local MAX_LOG_LINES = 60
+  -- Test of 2026-12-20: log how long a press takes until its page or screen is there.
+  local LOG_PRESS_TIMES = true
+  local WATCH_EVERY_MS, WATCH_FOR_MS = 20, 3000
+  local MAX_LOG_LINES = 160   -- 60 before the timing test of 2026-12-20
 
   ---------------------------------------------------------------------------
   -- Names in the game (hashes)
@@ -92,6 +95,8 @@ do
   local TABS_LEFT, TABS_RIGHT = -449.5, 450.5
   local TABS_SHOWN = { top = 8, bottom = 88 }
   local TABS_HIDDEN = { top = -300, bottom = -220 }
+
+  local GAME_TIME_MS = "0x06991337ae950f99"        -- in Engine: the clock the tabs use for their own wait
 
   local function name_hash(name) return rawget(_G, "CLUA").PushXHash(name) end
 
@@ -199,13 +204,64 @@ do
     end
   end
 
+  ---------------------------------------------------------------------------
+  -- Test of 2026-12-20: where the time goes between a press and the page. Remove after.
+  ---------------------------------------------------------------------------
+  local press_number = 0
+  local watch_timer = LUI.UIElement.new()
+  LUI.GetRoot():addElement(watch_timer)
+
+  -- The game's clock in milliseconds: the tabs use it for their own wait. nil if not readable.
+  local function now_ms()
+    local succeeded, time = pcall(function() return rawget(_G, "Engine")[name_hash(GAME_TIME_MS)]() end)
+    return succeeded and tonumber(time) or nil
+  end
+
+  local function since(start)
+    local time = now_ms()
+    return (time and start) and tostring(time - start) .. " ms" or "?"
+  end
+
+  -- Looks every WATCH_EVERY_MS until is_there() says yes, then logs how long it took.
+  local function log_when_there(text, start, is_there, looks)
+    looks = looks or 0
+    local succeeded, there = pcall(is_there)
+    if succeeded and there then log_line(text .. " there after " .. since(start)) return end
+    if looks * WATCH_EVERY_MS >= WATCH_FOR_MS then log_line(text .. " not there after " .. since(start)) return end
+    watch_timer:Wait(WATCH_EVERY_MS).onComplete = function() log_when_there(text, start, is_there, looks + 1) end
+  end
+
   local function open_page(lobby, page_button, player)
     local text, tab_part = lobby.log_name .. page_button.text, find_tab_part(lobby)
     if tab_part == nil then log_line("ERROR: " .. text .. ": no tabs found") return end
+    press_number = press_number + 1
+    local test_text, start = "time " .. press_number .. ": " .. text, now_ms()
+    if LOG_PRESS_TIMES and tab_part._waitingOnTabChange then log_line(test_text .. ": the tabs were still busy") end
     -- Active: as a click on the tab, with its sound. The answer is false for a tab the game has switched off.
     local opened = tab_part:FocusTabByID(name_hash(page_button.page), rawget(_G, "FocusType").Active)
     log_line((opened and "" or "ERROR: ") .. text .. (opened and " opened" or " did not open"))
+    if LOG_PRESS_TIMES and opened then
+      -- The game's own wait before a tab changes: _waitingOnTabChange, until _newTabTimestamp.
+      local waits = tab_part._waitingOnTabChange and tab_part._newTabTimestamp and now_ms()
+      log_line(test_text .. ": the call took " .. since(start)
+        .. (waits and (", the game waits " .. tostring(tab_part._newTabTimestamp - waits) .. " ms more") or ", no wait of the game"))
+      log_when_there(test_text .. ": page", start, function()
+        local page = tab_part.activeTabWidget
+        return page ~= nil and page.id == name_hash(page_button.page) and page:getParent() ~= nil
+      end)
+    end
     if opened and page_button.page == CAREER_PAGE then select_career_row_later(lobby, tab_part, player) end
+  end
+
+  -- The same for a button that opens a screen of its own (CVP OPTIONS).
+  local function log_press_time(lobby, lobby_button, run_press)
+    if not LOG_PRESS_TIMES or lobby_button.screen == nil then return run_press() end
+    press_number = press_number + 1
+    local test_text, start = "time " .. press_number .. ": " .. lobby.log_name .. lobby_button.text, now_ms()
+    local answer = run_press()
+    log_line(test_text .. ": the call took " .. since(start))
+    log_when_there(test_text .. ": its screen", start, function() return LUI.FlowManager.IsInStack(name_hash(lobby_button.screen)) end)
+    return answer
   end
 
   ---------------------------------------------------------------------------
@@ -255,7 +311,7 @@ do
           succeeded, error_message = pcall(come_back_to, lobby, button, lobby_buttons[name], presser)
           if not succeeded then log_line("ERROR: " .. name .. ": " .. tostring(error_message)) end
         end
-        succeeded, error_message = pcall(lobby_buttons[name].on_press, presser)
+        succeeded, error_message = pcall(log_press_time, lobby, lobby_buttons[name], function() return lobby_buttons[name].on_press(presser) end)
       end
       if not succeeded then log_line("ERROR after a press on " .. name .. ": " .. tostring(error_message)) end
       return true
