@@ -1075,6 +1075,10 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
   we call the same two again for our button. In-game 2026-12-20: works (log).
 - **The match lobby** is `ZMPublicLobby` (`0x5581b8d8a3324627`) with the same `MainMenuTabs`; its page is `LobbyPlayTab` (`0xfa33f32901703730`), shared with
   Multiplayer. The screen sets a dvar that switches the WEAPONS tab off; `tabs:GetTabElementById( page ):IsEnabled()` says so. Our buttons there: not checked in-game yet.
+- **The game waits 350 ms before a tab changes page** (timing test, 2026-12-20, log): `FocusTabByID` itself takes 2-3 ms, then `MainMenuTabs` sets
+  `_waitingOnTabChange` and `_newTabTimestamp` 350 ms ahead and builds the page only then (a game setting, hash `0xBEC0FD256AD997E1`, read only there; skipped
+  in some modes we don't have). Pages were there 378-443 ms after the press. The bumpers get the same wait, but there the tab highlight moves at once.
+  The function that finishes the change is local to the tab code, not reachable from ours. CVP OPTIONS: its screen is there about 105 ms after the press.
 - In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
 - A button's outline has corners that reach about 9 below it (screenshot).
 - The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
