@@ -24,6 +24,10 @@ So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cur
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
+The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): `scripts/cursed_vanilla_plus_smoke_grenade.gsc`,
+`lua/cursed_vanilla_plus_smoke_workbench_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua`.
+The start with your own lethal and tactical is only for Mister Peeks Mayhem, in Cursed and Cursed Survival
+(`scripts/cursed_vanilla_plus_starting_equipment.gsc`, the user's decision, 2026-12-20); the other Cursed matches keep two Frags and locked cards.
 Weapons picked up from the ground get the player's full Zombie Build in every Zombies mode too
 (`scripts/cursed_vanilla_plus_weapon_pickup_builds.gsc`, the user's decision, 2026-12-15); Multiplayer is untouched.
 So do the camos and reticles of BO6 Zombie Builds (`lua/cursed_vanilla_plus_bo6_build_camos_post.lua`, 2026-12-18): it adds what Kronos leaves out of its own
@@ -78,6 +82,7 @@ So does the map's own Wonder Weapon in the Mystery Box before its quest
    The game keeps Lua files loaded: it must be closed completely and started again.
 3. User plays a Cursed match (launcher: this mod on, others as the test says).
 4. Read `D:\Games\Kronos BO7\cod25\kronos\cursed_vanilla_plus\debug_<mode>.json`.
+   A match resumed from a save has its own file, `debug_<mode>_resumed.json`.
    Only keys `l000` .. `l<count-1>` belong to the last run; older keys can linger.
    Menu part: lines with `[cvp]` in `cod25\poi_reg.log` (rewritten at every game start).
 5. Commit; push only when the user says so.

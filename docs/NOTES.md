@@ -461,6 +461,59 @@ instead of their rarity color. Quick look, cause not found:
 - `..._magic_box_bunny_rarity_white` in the Mayhem scripts is only a smoke effect.
 - Next step: compare with normal Survival, and with Cursed Survival without any mod.
 
+## Smoke Grenade in Zombies
+
+From the public copy of the game's data (2026-10-17). Tested 2026-12-20 on Mantis, in Cursed and in standard (`zm_rb`): the grenade,
+its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in every smoke and 0 outside, 2 is the most you can carry.
+
+- The Zombies equipment list (`level.equipment.table`) has `equip_smoke`: tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 s.
+- Ready Zombies pickup: `itemspawnentry:zm_sat_item_smoke`. (`zm_t10_item_smoke` is a Black Ops 6 name without an entry: dropping it
+  gives nothing.) Crafting another tactical drops your Smoke Grenades, and they can be picked up again (user, log).
+- The drop list of Zombies, `zm_sat_items_equipment`, and five others (probably its `_lv2` to `_lv6`) have the pickup **without a weight**, so it never drops. (Stun
+  Grenade 200, Decoy 100.) The engine rolls the list from its own data, so a script cannot change the weight. The callback
+  `#"item_spawn_begin"` can change the item before it lands (`params.itembundle`).
+- The workbench's item list has no entry for it.
+- `zm.gsc` sets `self.smoke_end_time` while a player is in smoke, and `ignoreme` (zombies ignore the player) when no enemy is within
+  60 units. `points.gsc` counts `self.smoke_kills`; the "Smoked Out" medal comes at 5.
+- **No medal** (standard match, log: 8 and 9 kills from one smoke). The score event lists of standard (`score_event_list_zm_rb_sat_mp`) and
+  Cursed (`score_event_list_zm_rb_r_mod_sat_mp`) mark `medal_smokedout` as `omitted`, and none of the other equipment medals. In Cursed there was no
+  smoke with more than 1 kill, so it could not come there.
+- Second test (standard): "Popcorn" appeared, "Smoked Out" did not, although the tables we had filled looked the same. The game also keeps the text,
+  splash and priority of each medal. `events::function_592cb76dd6724256( entry )` fills all of them from one entry.
+- **Random loot** reaches `item_spawn_begin` without a `count`: zombies, crystals (`loot_crystal.gsc`), breakables (`spawn_loot.gsc`) and Vulture Aid (self = the player) with
+  the item's data; Rex Infernus motes, `zm_barnacle.gsc` and every `zm_round_reward_bundle` with its name (an asset). Quest items (`zm_quest::spawn_quest_item`, `drop_quest_item`)
+  and a player's own drops always have a count. `common_item::function_a87dc047f584d2c7` (main quest rewards) skips this callback.
+- **Description in the loadout** (2026-12-20): the picker ("EquipmentSelect") ignores `desc` of the list entry. It gives the item's whole data to
+  `LOOT[0x8aed306887947ea1]` ( controller, data ), which returns the text field. Other screens ask `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ) or
+  `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). We first hooked only those two, and the picker went on showing the game's text. The workbench does use its list's text.
+- **Medals and the HUD option** (user, 2026-12-20: with the HUD rework on, medals never show). The flag `level.var_f5062c36d13e920c` stops all of
+  `killeventtextpopup()`, the medals included, see "The score feed". We tried that flag at 0 and `level.var_46dc170ddb18e3e9` at 1,
+  which stops the score text but not the medals (worked in standard, 2026-12-20), and took it out again: the user's decision the same day. So with the HUD option on there are no medals. Kronos's points beside the card read the Essence balance, not these.
+  In Cursed the game's own script sets the first flag; we leave that alone. `scr_disablescoresplash` is no use: it stops both.
+- **The game's medal setting** (2026-12-20, not followed up): during that try "Smoked Out" still showed with medals turned off (user). Its score event entry and splash data are the same as
+  Popcorn's, apart from text, picture and rank, and nothing from `showsplash()` to the Lua `SplashManager` looks at which medal it is. So the setting should treat all medals alike.
+  Which setting it was, and whether other medals stayed away, is not known yet.
+- **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.
+- Murder Holes test (Kowakujo, standard, 2026-12-20): the first upgrade gave Decoys and the log has no `SMOKE drop` line, so our rule skipped them because of their count, not by luck.
+- Third test (standard, 2026-12-20): workbench 250, refused when full; 1 of 7 common tacticals became smoke in 18 minutes.
+- **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
+  counting them, so an item added too early shifts the numbers of the next tabs.
+- **Loadout menu:** the tactical list leaves out equipment without the "show in the menu" mark; the Zombies smoke misses it.
+- **Picky Eater** (Vulture Aid) drops what you hold with 3 %, only the Wonder tacticals less. The Mule Kick augments work with every piece of equipment. Read in the scripts, confirmed in-game by the user (2026-12-20).
+- Drop chance: in the logs up to 2026-12-20, 4 of 20 common tacticals became smoke (about 1 in 4 expected).
+- Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade` (off now), writes `kronos/test_tools/smoke_<mode>.json`.
+
+## Starting equipment in the Cursed modes
+
+Read in the public `zombie_mode_modifiers.gsc` and `zm_rb_r_mod.gsc`, 2026-12-20:
+
+- You spawn with the whole loadout. One second later the game takes everything and gives the 1911, the knife and two `sat_frag_grenade_zm`
+  (`melee_override`, `lethal_override`). It has no tactical to give. Cursed and Mister Peeks Mayhem share this.
+- `self.loadoutequipmentprimary` (lethal) and `self.loadoutequipmentsecondary` (tactical) keep the loadout's picks.
+- `ZMRELIC[0xd2720f9b536bb057]( controller )`: is Mister Peeks Mayhem chosen in the lobby? Kronos asks the same for Cursed and Cursed Survival.
+- Test (Mister Peeks Mayhem, 2026-12-20): the cards were open and the player started with the chosen lethal; a resumed match kept its saved equipment;
+  without Mister Peeks Mayhem the cards were locked and the start was two Frags. The fresh start has no log: the resumed match wrote over it, so resumed matches now have their own file.
+
 ## Kill Essence in the Cursed modes
 
 From the public copy of `zombie_mode_modifiers.gsc` and `points.gsc`, all confirmed in the logs of 2026-12-15:
@@ -814,7 +867,7 @@ Read 2026-12-18 in Kronos's files and the public game scripts. Our change works 
 - **Directed (`zm_guided`, 2026-12-19):** it had Kronos's numbers too (user). It is now always as
   standard with both options off: `cvp_game_hud` = 1, so the empty GobbleGum slots show too. No option reaches it: tested with both on
   (user, and the log: `SCORE FEED the game's own is back, frames waited=1`, no `ARMOR` line).
-- The flag only stops the text: Essence and score events are given elsewhere.
+- The flag stops the text and the medals: Essence and score events are given elsewhere.
 
 ## The permanent upgrades of Rogue Run
 From the public copy of `zm_rb_echo.gsc` (2026-12-19). Confirmed in a match on Kowakujo the same day, with both options on (user, and the
