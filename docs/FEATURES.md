@@ -63,6 +63,7 @@ Directed never follows them.
 
 | Feature | What changes |
 |---|---|
+| [Lobby menu](../README.md#menus) | Zombies lobby: no tabs at the top, but WEAPONS, OPERATORS, CAREER, CVP OPTIONS and SELECT MATCH in one list at the top left; the challenges are at the bottom left. Experiment |
 | [Map order](../README.md#menus) | The maps are in our order, per mode |
 | [Operators](../README.md#menus) | Broken and duplicate operators are hidden; the rest are in [our order](OPERATOR_ORDER.md) |
 | [Operator backgrounds](../README.md#menus) | THE WARDEN, T.E.D.D., KLAUS and BRUTUS get the crew's purple background |

@@ -615,3 +615,9 @@ count in the weapon circle.
 | The loadout picker went on showing the game's description | It asks a third function with the item's whole data; our two hooks covered other screens |
 | Medals are gone with the HUD option | That option turns the game's kill text off, medals included. A try to keep them was taken out again (the user's decision) |
 | Resuming a match wrote over the log of its first part | Resumed matches write to `debug_<mode>_resumed.json` |
+
+## 2026-12-20: the Zombies lobby as one list (branch `feature/improved-lobby-menu`)
+
+1. The user's idea: no tabs at the top, but their pages as buttons with CVP OPTIONS and SELECT MATCH, and the challenges down where SELECT MATCH was.
+2. The buttons don't open pages themselves: they tell the game's own tabs to go there, so Back, sounds and the rest stay the game's.
+3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.

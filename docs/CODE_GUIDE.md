@@ -42,7 +42,8 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
-| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
+| `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
@@ -601,8 +602,25 @@ while our page is open we answer with ours. A new option is one line in `OPTION_
 | `new_page()`, `page_groups()`, `row_data( option )` | The page, its one group of rows, and one row with its name, description, and how to read and change it |
 | `open_page( player )` | Keeps what the settings screen remembers, then opens it at our page |
 | `check_page()` | Timer: notices that the page was closed, and calls `put_back_memory` |
-| `build_button( player )` | The CVP OPTIONS button: the game's own button of LOADOUT and AUGMENTS, at our size and with our text |
-| `link_button()` | Controller: up from SELECT MATCH goes to our button, down goes back |
+
+Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLobbyButtons`; the next file builds and places it.
+
+## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
+
+Two hooks: on the PLAY page (`ZMPlayMenu`), to build the list and move the challenges panel, and on the whole lobby
+(`ZMMainMenu`), to move the tabs away before they are drawn. The order of the list is the setting `MENU_ORDER`.
+
+| Function | Does |
+|---|---|
+| `find_tab_part()` | The part of the lobby that has the tabs, searched upwards from the PLAY page |
+| `place_tabs( tab_part, place )` | Moves the row of tabs above the screen, or back to its place |
+| `open_page( page, text )` | Tells the game's own tabs to go to a page, as a click on the tab did |
+| `build_button( name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
+| `build_menu( screen, player )` | Builds all buttons first, then places them, SELECT MATCH and the challenges panel |
+| `link_buttons()` | Controller: up and down through the list. Again whenever the game writes its routes anew |
+| `check_lobby()` | Timer: the routes, and the tabs of a lobby that was built before our hook |
+
+Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
 ## Functions: `cursed_vanilla_plus_menu_operators_post.lua`
 

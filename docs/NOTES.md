@@ -1055,6 +1055,19 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
   `0xa99b06b32753ff62`, only in a match. `CONDITIONS[0x3f4ec3ecb1cadeb4]()` is "in a match", `GameModesUtils[0x589367a5b3c4aa7f]()` "Zombies"
   (Kronos uses it too). From the public dump; our change there is confirmed in-game (user, 2026-12-20).
 
+## The tabs of the Zombies lobby (2026-12-20)
+
+From the public dump of the menu Lua; not checked in-game yet.
+
+- The lobby is `ZMMainMenu` (`0x89e9918304f5ed42`). Its field `0xa4b3acf19c88894f` (`MainMenuTabs`) has the logo, the row of tabs
+  (`0xd92753ef0779b5cd`) and the open page. The PLAY page is `ZMPlayMenu`. The lobby of a match about to begin is another screen (`0x5581b8d8a3324627`).
+- `MAINMENUTABS.Layouts` lists the tabs of every screen: PLAY, WEAPONS `0x422b75235c38fd23`, OPERATORS `0x6f5877a0229c03a2`, CAREER `0x3744606a3e0acbbc`,
+  and event and Battle Pass tabs that are hidden offline.
+- `MainMenuTabs:FocusTabByID( page, focus type )` opens a page, and answers false for a tab that is hidden or switched off.
+- Back on another tab goes to PLAY (`backButtonCallback`), or one tab to the left when `MAINMENUTABS[0x5ece094f00432c2d]()` is true. Our log says which.
+- The game's own `HideTabs` also stops the bumpers, and `ShowTabs` is called by other screens, so we move the row off the screen instead.
+- The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
+
 ## Zombies Intel (2026-12-20)
 
 - Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself

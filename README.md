@@ -85,7 +85,7 @@ You spawn with no armor vest and no plates. The armor wall buy sells one level a
 
 ### CVP OPTIONS
 
-A button above SELECT MATCH in the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
+A button in the menu of the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
 stays as you left it after a restart.
 
 | Option | When On |
@@ -253,6 +253,10 @@ game drew box III brighter: only box III got the small full-colour piece on its 
 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
 shared with the rest of the game, so you may see those two changes outside Zombies as well.
+
+**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. WEAPONS, OPERATORS, CAREER, CVP OPTIONS and SELECT MATCH
+stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby;
+the bumpers still go from page to page. The lobby of a match that is about to begin keeps its tabs.
 
 **Maps.** The Map Selection screen lists the maps in this order. Maps that are not named here keep their place.
 
@@ -446,7 +450,7 @@ Each setting is at the top of its file:
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
-| `BUTTON_PLACE`, `TEXT_SIZE` in the same file | see the file | Where the button sits in the lobby, and the size of its text |
+| `MENU_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the Zombies lobby from top to bottom, and where they and the challenges sit |
 | `DEBUG_LOG` in `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
 
 ## Repository layout
