@@ -623,7 +623,7 @@ count in the weapon circle.
 3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.
 4. First test: the user likes it. Then SELECT MATCH first, more space between the buttons, and no challenges in the lobby of a match about to begin.
 5. Second test: looks right. The bumpers go on the other pages too, and the lobby of a match about to begin gets the same buttons, with WEAPONS grey: the game has its tab switched off there.
-6. Third test (controller): Back from CVP OPTIONS selected SELECT MATCH, Up from the top button went to the player name, and CAREER opened with nothing selected. Back on CAREER showed only PROGRESSION and STATS for a moment (asked: for good or a second?).
+6. Third test (controller): Back from CVP OPTIONS selected SELECT MATCH, Up from the top button went to the player name, and CAREER opened with nothing selected. Back on CAREER showed only PROGRESSION and STATS for about a second, then the lobby came back (user): the game's own closing of that page, left as it is.
 
 | Pitfall | Fix |
 |---|---|

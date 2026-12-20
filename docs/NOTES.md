@@ -1084,6 +1084,7 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - **CAREER** is `MPBarracksMenu` (`0x3744606a3e0acbbc`). Its row of PROGRESSION, STATS... is the field `0x9bb14b296de16337`, built at scale 0 and
   grown by an animation of 460 ms. Opened through the tabs it selects nothing; we send the row "got the focus" 500 ms later. Not checked in-game yet.
   Back on CAREER first sends the page the tab-switch event (probably the page's handler `0x34c16afd32db3d21`, which animates that row), then goes to PLAY like every tab (`backButtonCallback`).
+  In-game (user, 2026-12-20): Back shows only PROGRESSION and STATS for about a second, then the lobby. The same handler also changes the 3D scene; we leave it.
 
 ## Zombies Intel (2026-12-20)
 
