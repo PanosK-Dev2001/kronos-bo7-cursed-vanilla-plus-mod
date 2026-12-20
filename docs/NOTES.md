@@ -483,6 +483,11 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **Random loot** reaches `item_spawn_begin` without a `count`: zombies, crystals (`loot_crystal.gsc`), breakables (`spawn_loot.gsc`) and Vulture Aid (self = the player) with
   the item's data; Rex Infernus motes, `zm_barnacle.gsc` and every `zm_round_reward_bundle` with its name (an asset). Quest items (`zm_quest::spawn_quest_item`, `drop_quest_item`)
   and a player's own drops always have a count. `common_item::function_a87dc047f584d2c7` (main quest rewards) skips this callback.
+- **Description in the loadout** (2026-12-20): the picker ignores `desc` of the list entry and asks `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ); other screens ask
+  `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). The workbench does use its list's text.
+- **Medals and the HUD option** (user, 2026-12-20: with the HUD rework on, medals never show). The flag `level.var_f5062c36d13e920c` stops all of
+  `killeventtextpopup()`, the medals included, see "The score feed". From the public scripts, not tested: with that flag off, `level.var_46dc170ddb18e3e9` = 1 stops the score text
+  but not the medals. `scr_disablescoresplash` is no use: it stops both.
 - **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.
 - Third test (standard, 2026-12-20): workbench 250, refused when full; 1 of 7 common tacticals became smoke in 18 minutes.
 - **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
@@ -844,7 +849,7 @@ Read 2026-12-18 in Kronos's files and the public game scripts. Our change works 
 - **Directed (`zm_guided`, 2026-12-19):** it had Kronos's numbers too (user). It is now always as
   standard with both options off: `cvp_game_hud` = 1, so the empty GobbleGum slots show too. No option reaches it: tested with both on
   (user, and the log: `SCORE FEED the game's own is back, frames waited=1`, no `ARMOR` line).
-- The flag only stops the text: Essence and score events are given elsewhere.
+- The flag stops the text and the medals: Essence and score events are given elsewhere.
 
 ## The permanent upgrades of Rogue Run
 From the public copy of `zm_rb_echo.gsc` (2026-12-19). Confirmed in a match on Kowakujo the same day, with both options on (user, and the

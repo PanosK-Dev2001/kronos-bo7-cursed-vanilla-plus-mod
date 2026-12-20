@@ -9,7 +9,11 @@
 -- Multiplayer and Warzone stay as they are. Where the game locks the tactical slot
 -- (Cursed), it stays locked.
 --
--- The hook on the game function is in cursed_vanilla_plus_menu_fix_runner_post.lua.
+-- The panel with an item's details does not use that list for the description. It asks
+-- two other functions of the game, one for equipment and one for any item. For the
+-- Smoke Grenade we give our own text there, also only with the Zombies equipment.
+--
+-- The hooks on the game functions are in cursed_vanilla_plus_menu_fix_runner_post.lua.
 
 do
   local SMOKE = "equip_smoke"
@@ -21,7 +25,7 @@ do
   -- The game's names, as hashes. EQUIPMENT:
   local EQUIPMENT_DATA = "0x15b97d8cf426b333"      -- (ref) -> the game's data of a piece of equipment
   local IS_EQUIPPED = "0xce030565af62a482"         -- (controller, ref) -> in the loadout being edited?
-  -- Fields of that data:
+  -- Fields of that data (the Stun Grenade's weapon also tells us we have the Zombies equipment):
   local DATA = {
     name = "0xc4bcadba8e631b86",
     picture = "0x2ab612888528489a",
@@ -36,7 +40,35 @@ do
     function_hash = "0xaa07c09d38fa4e9e",   -- (controller) -> the list of the slot being edited
   }
 
-  local function key(hash) return fix.game_hash("PushXHash", hash) end
+  -- The descriptions, see the top of this file.
+  local equipment_text = {
+    module_name = "EQUIPMENT",
+    function_hash = "0x2792b7f52ad7cc62",   -- (ref, game mode or nothing) -> the description
+  }
+  local item_text = {
+    module_name = "LOOT",
+    function_hash = "0x5417e90e7479211a",   -- (kind, ref, loot number, game mode or nothing) -> the description
+  }
+
+  local function key(hash) return rawget(_G, "CLUA").PushXHash(hash) end
+
+  local function is_zombies_smoke(ref, game_mode)
+    if ref ~= SMOKE then return false end
+    local stun = rawget(_G, "EQUIPMENT")[key(EQUIPMENT_DATA)](STUN, game_mode)
+    return type(stun) == "table" and stun[key(DATA.weapon)] == ZOMBIES_STUN_WEAPON
+  end
+
+  function equipment_text.change_answers(answers, log_line, ref, game_mode)
+    if not is_zombies_smoke(ref, game_mode) then return end
+    answers[1] = SMOKE_DESCRIPTION
+    log_line("our description shown")
+  end
+
+  function item_text.change_answers(answers, log_line, _, ref, _, game_mode)
+    if not is_zombies_smoke(ref, game_mode) then return end
+    answers[1] = SMOKE_DESCRIPTION
+    log_line("our description shown")
+  end
 
   function fix.change_answers(answers, log_line, controller)
     local list = answers[1]
@@ -92,4 +124,6 @@ do
     rawset(_G, "CursedVanillaPlusMenuFixes", fixes)
   end
   fixes["smoke loadout"] = fix
+  fixes["smoke equipment text"] = equipment_text
+  fixes["smoke item text"] = item_text
 end
