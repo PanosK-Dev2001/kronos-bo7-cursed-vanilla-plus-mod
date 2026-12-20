@@ -285,10 +285,10 @@ the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
-menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby (Multiplayer keeps them).
+menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin (Multiplayer keeps them).
 The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
 
-**Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
+**Challenges panel.** In the Zombies lobby, also while a match is about to begin, and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
 around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
 panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
 

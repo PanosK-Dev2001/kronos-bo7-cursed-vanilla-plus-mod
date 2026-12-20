@@ -983,6 +983,9 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 
 - Both are fields of `ZMPlayMenu` (`0x7b4082f076a1aac5`), named after their type: `ChallengePlaylistContainer`
   (`0xee20bb189595aaaf`) and `LobbyTokensButton` (`0x3f5ce2c88a2f6a6d`). The Multiplayer and Warzone menus have their own copies.
+- Once a match is about to begin the screen is another one: `LobbyPlayTab` (`0xfa33f32901703730`) or `PrelobbyMainTab` (`0xe068147fcd4509ae`), shared with
+  Multiplayer, with the same two fields (seen by the user, 2026-12-20). `GameModesUtils[0x589367a5b3c4aa7f]()` says whether the chosen mode is Zombies.
+  `LobbyPlayTab` plays animations on its tokens at every change of state, but only if the field is there. Our change there is not checked in-game yet.
 - The panel fills `_orderedChallengeTypes` about 100 ms after it was built, through `WEAPON[0xe63f17cb67ff4bed]`. Weekly goes in
   when `CONDITIONS[0xf6b62727dc4f49ec]()` is true. The number of small bars at the top right follows the length of that list.
 - Only the open page exists (made new at every change). `panel:UpdateContainerHeight( page )` takes the page's height from

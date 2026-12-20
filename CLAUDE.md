@@ -21,7 +21,7 @@ So do the equally bright Roman numeral boxes beside the ammo
 (`lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua`, with every HUD theme, 2026-12-17).
 So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua`,
 `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`),
-and the challenges panel of the Zombies lobby and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
+and the challenges panel of the Zombies lobbies and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
 So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
 So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
 In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).

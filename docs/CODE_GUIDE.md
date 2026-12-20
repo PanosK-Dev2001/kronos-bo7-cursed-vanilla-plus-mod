@@ -869,8 +869,8 @@ fix may add an item to the same list by its order number; which of the two runs 
 ## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
 
 Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
-Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything in a Zombies match does (the pause menu).
-Offline test: `test_challenges_panel.lua` (28 checks).
+Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything else while the chosen mode is a Zombies one (the lobby of a match that is about to begin, the pause menu).
+Offline test: `test_challenges_panel.lua` (29 checks).
 
 | Function | Does |
 |---|---|
@@ -879,16 +879,18 @@ Offline test: `test_challenges_panel.lua` (28 checks).
 | `height_for_rows( panel, page )` | Measures the box and the rows on the screen: the height that leaves the same space under the last row as above the first |
 | `fit_box( panel, log_line )`, called once per panel by `watch_box` | Wraps the panel's own `UpdateContainerHeight`, which the game calls with the new page at every change of page. Daily page: sets the height found last at once (`FIRST_HEIGHT`, 358, the first time), then measures every 100 ms (after 3 s every second) and gives the game's function a stand-in page with our height whenever the box, standing still, really has another one. Never higher than the game has it, at most 20 changes. Other pages: the game's height |
 | `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
-| `pause_fix` | The same for the panel itself, only while `is_zombies_match()` says yes: in a match only the side menu behind the pause menu has it |
+| `panel_fix` | The same for the panel itself, wherever it is built while `is_zombies()` says yes: the match lobby and the side menu behind the pause menu |
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
 Hides three parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One only in the Zombies lobby: the XP tokens, a `field`
-(`0x3f5ce2c88a2f6a6d`) of its PLAY tab (type `0x7b4082f076a1aac5`), so Multiplayer keeps them. One fix runner fix per part,
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One only in Zombies: the XP tokens, a `field`
+(`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
+(`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
+mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (10 checks).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (16 checks).
 
 | Function | Does |
 |---|---|

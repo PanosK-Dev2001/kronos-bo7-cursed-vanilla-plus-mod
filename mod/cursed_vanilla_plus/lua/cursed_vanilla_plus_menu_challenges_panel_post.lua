@@ -1,5 +1,5 @@
--- Cursed Vanilla Plus: the challenges panel on the PLAY tab of the Zombies lobby and in the
--- pause menu of a Zombies match (2026-12-20).
+-- Cursed Vanilla Plus: the challenges panel of Zombies, on the PLAY tab, in the lobby where a
+-- match is about to begin and in the pause menu (2026-12-20).
 --
 -- Two changes:
 --   1. NO WEEKLY PAGE: the panel shows one page at a time (daily challenges, weekly
@@ -13,8 +13,9 @@
 --      ends and give the box that height, plus the same space as above the first row. The
 --      game moves the buttons under the box along.
 --
--- The lobby has the panel on its PLAY tab, the pause menu in the game's side menu
--- (GlobalPanelBase). Only Zombies: Multiplayer has the same panel and keeps all of it.
+-- The PLAY tab has its own widget in Zombies (ZMPlayMenu). The match lobby (LobbyPlayTab) and
+-- the pause menu (GlobalPanelBase) are shared with Multiplayer, so there we ask the game for
+-- the mode. Only Zombies: Multiplayer has the same panel and keeps all of it.
 --
 -- The hooks on the game functions are in cursed_vanilla_plus_menu_fix_runner_post.lua.
 -- Log lines "[cvp] challenges panel: ..." in cod25\poi_reg.log.
@@ -42,8 +43,7 @@ do
   local ROWS = "0x7214997f83f34938"                -- in the daily page: the list of rows
   local RUN_LATER = "0xe63f17cb67ff4bed"           -- in WEAPON: ( widget, function, milliseconds )
   local ARE_WEEKLY_CHALLENGES_ON = "0xf6b62727dc4f49ec"   -- in CONDITIONS
-  local IS_IN_A_MATCH = "0x3f4ec3ecb1cadeb4"              -- in CONDITIONS: false in the lobby and the main menu
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"                 -- in GameModesUtils
+  local IS_ZOMBIES = "0x589367a5b3c4aa7f"                 -- in GameModesUtils: is the chosen mode a Zombies one?
 
   local function name_hash(name) return rawget(_G, "CLUA").PushXHash(name) end
 
@@ -72,7 +72,7 @@ do
   ---------------------------------------------------------------------------
   -- 1. No weekly page
   ---------------------------------------------------------------------------
-  local is_our_panel_being_built = false                  -- the one of the Zombies lobby or the pause menu
+  local is_our_panel_being_built = false                  -- a panel of Zombies
   local our_panels = setmetatable({}, { __mode = "k" })   -- the panels we change: panel -> true once its box is watched
   local watch_box                                         -- function( panel, log_line ), in part 2
 
@@ -217,23 +217,21 @@ do
   end
   fixes["challenges panel"] = tab_fix
 
-  -- The pause menu: in a match the side menu is the only one that has the panel, so there we
-  -- take the panel itself. In the lobby this does nothing (other lobby screens have it too).
-  local function is_zombies_match()
-    return rawget(_G, "CONDITIONS")[name_hash(IS_IN_A_MATCH)]() == true
-      and rawget(_G, "GameModesUtils")[name_hash(IS_ZOMBIES)]() == true
+  -- Every other place: the panel itself, when the chosen mode is a Zombies one.
+  local function is_zombies()
+    return rawget(_G, "GameModesUtils")[name_hash(IS_ZOMBIES)]() == true
   end
 
-  local pause_fix = { module_name = "MenuBuilder", function_name = "BuildRegisteredType", only_for = PANEL }
-  function pause_fix.before_call()
-    if is_zombies_match() then is_our_panel_being_built = true end
+  local panel_fix = { module_name = "MenuBuilder", function_name = "BuildRegisteredType", only_for = PANEL }
+  function panel_fix.before_call()
+    if is_zombies() then is_our_panel_being_built = true end
   end
   -- answers: the new panel.
-  function pause_fix.change_answers(answers, log_line)
-    if not is_zombies_match() then return end
+  function panel_fix.change_answers(answers, log_line)
+    if not is_zombies() then return end
     is_our_panel_being_built = false
     if answers[1] == nil then log_line("no panel") return end
     watch_box(answers[1], log_line)    -- normally done already, when its pages went in
   end
-  fixes["challenges panel: pause menu"] = pause_fix
+  fixes["challenges panel: match lobby and pause menu"] = panel_fix
 end
