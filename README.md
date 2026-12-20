@@ -256,8 +256,8 @@ shared with the rest of the game, so you may see those two changes outside Zombi
 
 **Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS
 stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby,
-with the button of that page selected. The bumpers do nothing in the lobby; on the other pages they go from page to page. The lobby of a match that is
-about to begin keeps its tabs, but has no challenges panel.
+with the button of that page selected. The bumpers do nothing any more, in the lobby and on those pages. The lobby of a match that is
+about to begin has WEAPONS, OPERATORS and CAREER in the same place, and no challenges panel. WEAPONS is grey there, because the game switches it off.
 
 **Maps.** The Map Selection screen lists the maps in this order. Maps that are not named here keep their place.
 
@@ -452,7 +452,7 @@ Each setting is at the top of its file:
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
-| `MENU_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the Zombies lobby from top to bottom, and where they and the challenges sit |
+| `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
 | `DEBUG_LOG` in `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
 
 ## Repository layout

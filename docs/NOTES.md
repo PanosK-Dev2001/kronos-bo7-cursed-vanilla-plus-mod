@@ -1067,10 +1067,13 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - Back on another tab goes to PLAY (`backButtonCallback`), or one tab to the left when `MAINMENUTABS[0x5ece094f00432c2d]()` is true. Our log says which.
 - The game's own `HideTabs` also stops the bumpers, and `ShowTabs` is called by other screens, so we move the row off the screen instead.
 - The bumpers stop with `tabs:DisableAll()` (`_isAllDisabled`) and work again with `EnableAll()`; `FocusTabByID` does not look at it.
-  `ShowTabs` switches them on again, so our timer looks every time. Not checked in-game yet.
+  `ShowTabs` switches them on again, so our timer looks every time. In-game 2026-12-20: works (off in the lobby only then; off on every page since, not checked yet).
 - Every change of page builds the new page again. By then `tabs.previousTabIndex` is the page before (0 is the first), and
   `_tabsData[ index + 1 ].id` its name. `ZMPlayMenu` selects SELECT MATCH with two functions in `ACTIONS` (`0x64668e5bfbaf4efc`, `0xe421f7cd8120e08d`);
-  we call the same two again for our button. Not checked in-game yet.
+  we call the same two again for our button. In-game 2026-12-20: works (log).
+- **The match lobby** is `ZMPublicLobby` (`0x5581b8d8a3324627`) with the same `MainMenuTabs`; its page is `LobbyPlayTab` (`0xfa33f32901703730`), shared with
+  Multiplayer. The screen sets a dvar that switches the WEAPONS tab off; `tabs:GetTabElementById( page ):IsEnabled()` says so. Our buttons there: not checked in-game yet.
+- In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
 - A button's outline has corners that reach about 9 below it (screenshot).
 - The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
 

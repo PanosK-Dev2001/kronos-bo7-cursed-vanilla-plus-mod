@@ -607,21 +607,25 @@ Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLo
 
 ## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
 
-Two hooks: on the PLAY page (`ZMPlayMenu`), to build the list and move the challenges panel, and on the whole lobby
-(`ZMMainMenu`), to move the tabs away before they are drawn. The order of the list is the setting `MENU_ORDER`.
+Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
+has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
+(`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (47 checks).
 
 | Function | Does |
 |---|---|
-| `find_tab_part()` | The part of the lobby that has the tabs, searched upwards from the PLAY page |
-| `place_tabs( tab_part, place )` | Moves the row of tabs above the screen, or back to its place |
-| `is_lobby_open( tab_part )` | Do the tabs show the lobby now, and not another page? |
-| `switch_bumpers( tab_part, are_off )` | Bumpers off in the lobby, on again on the other pages, with the game's own switch on the row of tabs |
-| `open_page( page, text )` | Tells the game's own tabs to go to a page, as a click on the tab did |
-| `build_button( name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
-| `build_menu( screen, player )` | Builds all buttons first, then places them, SELECT MATCH and the challenges panel |
-| `select_button_of_last_page( tab_part, screen, buttons, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
-| `link_buttons()` | Controller: up and down through the list. Again whenever the game writes its routes anew |
-| `check_lobby()` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
+| `find_tab_part( lobby )` | The part of the screen that has the tabs, searched upwards from the lobby's page |
+| `hide_tabs( lobby, tab_part )` | Moves the row of tabs above the screen and switches the bumpers off, with the game's own switch on that row |
+| `show_tabs( lobby )` | Both back, when our buttons can't be built |
+| `open_page( lobby, page_button )` | Tells the game's own tabs to go to a page, as a click on the tab did |
+| `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
+| `move_challenges( page )` | The challenges panel to the bottom left, only in the Zombies lobby |
+| `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
+| `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
+| `link_player_list( lobby, player_list )` | Match lobby: left from the players goes to our first button when the game has nothing there |
+| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Again whenever the game writes its routes anew |
+| `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
 
 Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
