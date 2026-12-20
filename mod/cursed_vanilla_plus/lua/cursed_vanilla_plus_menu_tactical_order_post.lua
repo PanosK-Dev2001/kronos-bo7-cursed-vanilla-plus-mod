@@ -6,8 +6,8 @@
 -- The screen shows the list as it comes, so nothing else changes: not what is equipped,
 -- unlocked or restricted. Only Zombies has the Kazimir, so other lists stay as they are.
 --
--- Another fix may add an item to the same list by its order number; which of the two runs
--- first makes no difference.
+-- The Smoke Grenade goes into the same list (cursed_vanilla_plus_menu_smoke_grenade_post.lua),
+-- by its order number; which of the two runs first makes no difference.
 -- The hook on the game function is in cursed_vanilla_plus_menu_fix_runner_post.lua.
 
 do

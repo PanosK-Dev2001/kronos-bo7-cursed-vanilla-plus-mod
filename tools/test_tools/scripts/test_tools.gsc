@@ -2,7 +2,7 @@
 // Deploy with: .\deploy.ps1 -TestTools
 // (Before 2026-12-17 two tools: test_box and test_essence.)
 //
-// Five tests, each with its switch below (1 = on, 0 = off). They don't get in each
+// Six tests, each with its switch below (1 = on, 0 = off). They don't get in each
 // other's way, but turn on only what you are testing:
 // - Wonder Weapons: every spin of the Mystery Box asks for the map's own Wonder
 //   Weapon, so a test does not wait for luck.
@@ -15,6 +15,10 @@
 // - Dividing by 0: two minutes after round 1 starts, divides by 0 the way the Scarab
 //   boss fight does for a player without a vest, and writes what came out.
 //   Writes kronos/test_tools/divide_<mode>.json.
+// - Smoke Grenade: is it in the game's Zombies equipment list, can it be held and
+//   thrown, do zombies lose you in the smoke, and does its pickup work.
+//   Writes kronos/test_tools/smoke_<mode>.json. Not together with the Ballistic Knife
+//   test: both write the same keys (l000, l001, ...).
 // Everything this tool adds starts with tt_.
 //
 // WONDER WEAPONS. How (public copy of the game's scripts, magicbox.gsc): after the
@@ -54,13 +58,37 @@
 // division runs in a thread of its own, so one that stops does not stop the other:
 // a line "started" without a line "result" means the script was stopped.
 
+// SMOKE GRENADE. The public copy of the game's data says the Zombies equipment list has
+// it: name "equip_smoke", weapon "sat_smoke_grenade_mp", tactical slot, radius 330, 13 s.
+// Proved 2026-12-20 in Cursed and standard: it loads and works, and zombies ignore you in it.
+// There is a ready Zombies pickup too, "zm_sat_item_smoke" ("zm_t10_item_smoke" is the one of
+// Black Ops 6: no entry, so nothing drops). In order, after round 1 starts:
+//   2 s   writes the list's entry for it, next to the Stun Grenade's to compare
+//   4 s   gives every player two, as the crafting table does. Empty for 5 s: two new ones
+//   12 s  medal 1: "Popcorn", one that works, to see how a medal looks in this mode
+//   18 s  medal 2: "Smoked Out" as the game has it. Nothing should show: the score event
+//         lists of standard and Cursed mark only this one of the equipment medals "omitted"
+//   24 s  medal 3: "Smoked Out" again, after copying what the game knows about Popcorn to it
+//   30 s  drops the pickup in front of the first player
+// It also writes every equipment item that lands on the ground (the game's callback
+// "item_spawn_begin"): who dropped it and how, to tell a zombie's drop from a player's.
+// The log is saved after every line, so the last line shows where the game stopped if it
+// crashes. After that it writes a line each time something about a player changes:
+// tactical and count, in the smoke or not (self.smoke_end_time, set by the game's zm.gsc),
+// ignored by zombies or not (self.ignoreme), kills from the smoke (self.smoke_kills, the
+// game's "Smoked Out" medal comes at 5), enemies within 60 units (the game ignores you
+// only when there are none).
+
 #using scripts\common\callbacks;
 #using scripts\common\system;
 #using scripts\common\utility;
 #using scripts\mp\common\utility\game_utility;
 #using scripts\mp\currency;
+#using scripts\mp\equipment;
 #using scripts\mp\loot\common_item;
 #using scripts\mp\magicbox;
+#using scripts\mp\rank;
+#using scripts\mp\zm\points;
 
 #namespace test_tools;
 
@@ -72,12 +100,13 @@ function private autoexec __init__system__()
 function init()
 {
     // SWITCHES: 1 = on, 0 = off
-    level.tt_test_wonder_weapons = 1;     // every box spin asks for the map's own Wonder Weapon
+    level.tt_test_wonder_weapons = 0;     // every box spin asks for the map's own Wonder Weapon
     level.tt_test_ballistic_knife = 0;    // count Ballistic Knives in 3000 rolls of each box list
     level.tt_give_essence = 1;            // every player gets level.tt_essence when round 1 starts
     level.tt_give_salvage = 1;            // every player gets level.tt_salvage then
 
-    level.tt_test_divide_by_zero = 1;     // divide by 0 once, and write what came out
+    level.tt_test_divide_by_zero = 0;     // divide by 0 once, and write what came out
+    level.tt_test_smoke_grenade = 0;      // give Smoke Grenades, and write what the game does with them
 
     // SETTINGS
     level.tt_essence = 900000;    // the game's own maximum is 999999
@@ -88,6 +117,9 @@ function init()
     level.tt_rolls_between_waits = 100;    // a short wait now and then, so the game does not stall
     level.tt_seconds_after_box_is_set = 5;    // our mod puts the standard list in within 1 s
     level.tt_log_store = "test_tools";    // kronos/test_tools/
+    level.tt_smoke = "equip_smoke";       // the game's name for the Smoke Grenade
+    level.tt_smoke_count = 2;
+    level.tt_max_smoke_lines = 300;
 
     mode = game_utility::getgametype();
     if ( !isstring( mode ) || !issubstr( mode, "zm_" ) )
@@ -106,6 +138,13 @@ function init()
     if ( level.tt_test_divide_by_zero )
     {
         level thread tt_divide_by_zero( mode );
+    }
+    if ( level.tt_test_smoke_grenade )
+    {
+        level.tt_smoke_lines = [];
+        level.tt_smoke_file = "smoke_" + mode;
+        level callback::add( #"item_spawn_begin", &tt_on_item_spawn );
+        level thread tt_test_smoke( mode );
     }
     if ( level.tt_give_essence || level.tt_give_salvage )
     {
@@ -325,6 +364,247 @@ function private tt_write_division( division, text )
 {
     nengine_store_set( level.tt_log_store, division, text );
     nengine_store_save( level.tt_log_store, level.tt_divide_file );
+}
+
+// ---------------------------------------------------------------------
+// Smoke Grenade
+// ---------------------------------------------------------------------
+
+function private tt_test_smoke( mode )
+{
+    level endon( #"game_ended" );
+    level utility::flag_wait( "begin_round_logic" );
+    wait 2;
+    tt_smoke_line( "mode=" + mode + " map=" + level.mapname + " entries in the equipment list=" + level.equipment.table.size );
+    tt_smoke_line( "Smoke Grenade: " + tt_equipment_entry( level.tt_smoke ) );
+    tt_smoke_line( "Stun Grenade: " + tt_equipment_entry( "equip_concussion" ) );
+    if ( !isdefined( level.equipment.table[ level.tt_smoke ] ) )
+    {
+        tt_smoke_line( "not in the list: nothing to give, test stops" );
+        return;
+    }
+    wait 2;
+    foreach ( player in level.players )
+    {
+        player thread tt_smoke_player();
+    }
+    wait 8;
+    tt_test_smoke_medal();
+    wait 6;
+    tt_drop_smoke_pickup( level.players[ 0 ] );
+}
+
+// The list's entry in words. objweapon is the weapon the game made from the name.
+function private tt_equipment_entry( equipment_name )
+{
+    entry = level.equipment.table[ equipment_name ];
+    if ( !isdefined( entry ) )
+    {
+        return "NOT in the list";
+    }
+    return "id=" + tt_text( entry.id ) + " slot=" + tt_text( entry.defaultslot ) + " weapon=" + tt_weapon_text( entry.objweapon ) + " radius=" + tt_text( entry.bundle.smokeradius ) + " seconds=" + tt_text( entry.bundle.smokeduration );
+}
+
+// self = player. Gives the grenades, then follows this player to the end of the match.
+function private tt_smoke_player()
+{
+    self endon( #"disconnect" );
+    level endon( #"game_ended" );
+    self tt_give_smoke();
+    self.tt_last_state = "";
+    empty_since = undefined;
+    while ( true )
+    {
+        state = self tt_smoke_state();
+        if ( state != self.tt_last_state )
+        {
+            self.tt_last_state = state;
+            tt_smoke_line( self.name + ": " + state );
+        }
+        if ( !self tt_out_of_smoke_grenades() )
+        {
+            empty_since = undefined;
+        }
+        else if ( !isdefined( empty_since ) )
+        {
+            empty_since = gettime();
+        }
+        else if ( gettime() - empty_since > 5000 )
+        {
+            empty_since = undefined;
+            self tt_give_smoke();
+        }
+        wait 0.1;
+    }
+}
+
+// True with no tactical, or with Smoke Grenades used up. Another tactical stays.
+function private tt_out_of_smoke_grenades()
+{
+    if ( !isalive( self ) )
+    {
+        return 0;
+    }
+    tactical = self equipment_mp::getcurrentequipment( "secondary" );
+    if ( !isdefined( tactical ) )
+    {
+        return 1;
+    }
+    return tactical == level.tt_smoke && ( self equipment_mp::getequipmentslotammo( "secondary" ) ?? 0 ) == 0;
+}
+
+// "secondary" is the game's name for the tactical slot.
+function private tt_give_smoke()
+{
+    tt_smoke_line( self.name + ": giving " + level.tt_smoke_count + ", had " + tt_text( self equipment_mp::getcurrentequipment( "secondary" ) ) );
+    self equipment_mp::giveequipment( level.tt_smoke, "secondary" );
+    self equipment_mp::setequipmentslotammo( "secondary", level.tt_smoke_count );
+    tt_smoke_line( self.name + ": given, most you can carry=" + tt_text( self equipment_mp::getequipmentmaxammo( level.tt_smoke ) ) );
+}
+
+function private tt_smoke_state()
+{
+    in_smoke = isdefined( self.smoke_end_time );
+    enemies_close = 0;
+    if ( in_smoke )
+    {
+        foreach ( ai in getaiarrayinradius( self.origin, 60 ) )
+        {
+            if ( isdefined( ai.team ) && ai.team != self.team )
+            {
+                enemies_close++;
+            }
+        }
+    }
+    return "tactical=" + tt_text( self equipment_mp::getcurrentequipment( "secondary" ) ) + " count=" + tt_text( self equipment_mp::getequipmentslotammo( "secondary" ) ) + " in_smoke=" + in_smoke + " ignored=" + tt_text( self.ignoreme ) + " smoke_kills=" + tt_text( self.smoke_kills ) + " enemies_close=" + enemies_close;
+}
+
+// 100 units in front of the player. function_57b88e025e5fb03e (hashed name) is the game's
+// "drop this item": item, how many, where.
+function private tt_drop_smoke_pickup( player )
+{
+    if ( !isdefined( player ) )
+    {
+        return;
+    }
+    place = player.origin + anglestoforward( player.angles ) * 100;
+    tt_smoke_line( "dropping the pickup" );
+    level.tt_smoke_pickup = common_item::function_57b88e025e5fb03e( %"itemspawnentry:zm_sat_item_smoke", 1, common_item::items_initspawnoptions_spawnfromposition( place, player.angles ) );
+    tt_smoke_line( "pickup dropped=" + isdefined( level.tt_smoke_pickup ) );
+}
+
+// Shows three medals, 6 s apart (see SMOKE GRENADE at the top).
+function private tt_test_smoke_medal()
+{
+    tt_show_medal( "medal 1, Popcorn", #"medal_popcorn" );
+    wait 6;
+    tt_show_medal( "medal 2, Smoked Out as it is", #"medal_smokedout" );
+    wait 6;
+    tt_repair_smoke_medal();
+    tt_show_medal( "medal 3, Smoked Out repaired", #"medal_smokedout" );
+}
+
+function private tt_show_medal( title, medal )
+{
+    tt_smoke_line( title + ": " + tt_medal_text( medal ) );
+    foreach ( player in level.players )
+    {
+        player points::zm_do_score_event( medal );
+    }
+}
+
+// What the game knows about a medal. Hashed level lists, one value per score event:
+// var_bbf4f9dff7b0244e = is a medal ("isaward"), var_34bd1761d511a113 = show its text,
+// var_c03337b0d81a9e27 = blocked.
+function private tt_medal_text( medal )
+{
+    return "is_medal=" + tt_text( level.var_bbf4f9dff7b0244e[ medal ] ) + " show_text=" + tt_text( level.var_34bd1761d511a113[ medal ] ) + " blocked=" + tt_text( level.var_c03337b0d81a9e27[ medal ] ) + " points=" + tt_text( level.scoreinfo_value[ medal ] ) + " xp=" + tt_text( level.scoreinfo_xp[ medal ] ) + " group=" + isdefined( level.scoreinfo_group[ medal ] );
+}
+
+// Gives "Smoked Out" the same values as "Popcorn", with the game's own function.
+// #"hash_582866801a05178b" is its name for "show its text".
+function private tt_repair_smoke_medal()
+{
+    if ( isdefined( level.var_c03337b0d81a9e27[ #"medal_smokedout" ] ) )
+    {
+        level.var_c03337b0d81a9e27[ #"medal_smokedout" ] = undefined;
+    }
+    rank::registerscoreinfo( #"medal_smokedout", #"isaward", level.var_bbf4f9dff7b0244e[ #"medal_popcorn" ] ?? 1 );
+    if ( isdefined( level.var_34bd1761d511a113[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"hash_582866801a05178b", level.var_34bd1761d511a113[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_value[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"value", level.scoreinfo_value[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_xp[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"xp", level.scoreinfo_xp[ #"medal_popcorn" ] );
+    }
+    if ( isdefined( level.scoreinfo_group[ #"medal_popcorn" ] ) )
+    {
+        rank::registerscoreinfo( #"medal_smokedout", #"group", level.scoreinfo_group[ #"medal_popcorn" ] );
+    }
+}
+
+// Runs before an item lands on the ground. self = what dropped it. Only equipment is written.
+// by_table: the mark the crafting table puts on the item it makes you drop
+// (var_90cdc5dbcd319e5d, hashed name).
+function private tt_on_item_spawn( params )
+{
+    item = params.itembundle;
+    if ( isxhashasset( item ) )
+    {
+        item = getscriptbundle( item );
+    }
+    if ( !isdefined( item ) || !isdefined( item.ref ) || !issubstr( "" + item.ref, "equip_" ) )
+    {
+        return;
+    }
+    options = params.spawnoptions;
+    tt_smoke_line( "on the ground: " + item.ref + " count=" + tt_text( params.count ) + " self_is_player=" + isplayer( self ) + " from_entity=" + isdefined( options.spawningentity ) + " from_player=" + ( isdefined( options.spawningentity ) && isplayer( options.spawningentity ) ) + " by_table=" + tt_text( options.var_90cdc5dbcd319e5d ) );
+}
+
+function private tt_weapon_text( weapon )
+{
+    if ( !isweapon( weapon ) )
+    {
+        return "none";
+    }
+    return weapon.basename;
+}
+
+function private tt_text( value )
+{
+    if ( !isdefined( value ) )
+    {
+        return "undefined";
+    }
+    return "" + value;
+}
+
+// Adds a line and saves at once.
+function private tt_smoke_line( text )
+{
+    line_number = level.tt_smoke_lines.size;
+    if ( line_number >= level.tt_max_smoke_lines )
+    {
+        return;
+    }
+    level.tt_smoke_lines[ line_number ] = "t" + gettime() + " " + text;
+    key = "l" + line_number;
+    if ( line_number < 10 )
+    {
+        key = "l00" + line_number;
+    }
+    else if ( line_number < 100 )
+    {
+        key = "l0" + line_number;
+    }
+    nengine_store_set( level.tt_log_store, "count", level.tt_smoke_lines.size );
+    nengine_store_set( level.tt_log_store, key, level.tt_smoke_lines[ line_number ] );
+    nengine_store_save( level.tt_log_store, level.tt_smoke_file );
 }
 
 // ---------------------------------------------------------------------

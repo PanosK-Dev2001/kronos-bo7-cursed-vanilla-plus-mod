@@ -7,6 +7,8 @@ The normal Cursed modes, with a few improvements:
 - **Your own starting weapons.** Cursed always starts you with the 1911 and the
   knife. Here you start with the pistol and melee weapon from your normal Zombies
   loadout, built with your saved Zombie Build (attachments, camo, everything).
+  With Mister Peeks Mayhem on you also start with your own lethal and tactical.
+- **The Smoke Grenade, in every Zombies mode:** a tactical from loot, the workbench or your loadout. Zombies lose track of you in its smoke.
 - **Start without an armor vest** and buy your way up from level 1.
 - **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
@@ -47,10 +49,12 @@ Called "Cursed Starting Loadout" up to v0.3.
 | Melee weapon picked | That melee weapon, with its Zombie Build |
 | No melee picked | The knife, with your knife Zombie Build |
 | No Zombie Build saved for the weapon | The weapon as your loadout built it, or the plain default |
+| Lethal and tactical, with Mister Peeks Mayhem on | Your own ones, with the game's normal count |
+| Lethal and tactical, without Mister Peeks Mayhem | Two Frags and no tactical, as in normal Cursed |
 
 - Active in **Cursed**, **Cursed Survival** and **Mister Peeks Mayhem** only. In every other mode
-  matches are untouched, unless you turn an option on (see CVP OPTIONS); only the menus, the HUD, the power-up GobbleGums, weapons picked up from the ground and the
-  Mystery Box's Wonder Weapons change (see Menus, HUD, GobbleGums, Weapons from the ground and Wonder Weapons in the Mystery Box).
+  matches are untouched, unless you turn an option on (see CVP OPTIONS); only the menus, the HUD, the power-up GobbleGums, the Smoke Grenade, weapons picked up from the ground and the
+  Mystery Box's Wonder Weapons change (see Menus, HUD, GobbleGums, Smoke Grenade, Weapons from the ground and Wonder Weapons in the Mystery Box).
 - Works **with or without** [Cursed Reimagined](https://github.com/MeowRaK/bo7-cursed-reimagined).
   With it, your starting pistol keeps its full build at spawn even when Cursed
   Reimagined's "Zombie Builds = PaP" option is on. So does a weapon you pick up from the ground. Everything else (Mystery Box,
@@ -59,7 +63,9 @@ Called "Cursed Starting Loadout" up to v0.3.
   game still makes the 1911 akimbo when you Pack-a-Punch it.
 - **Pick right before the match:** on the Confirm Loadout screen of a Cursed
   match, Edit Loadout now opens the pistol and melee slots. The pistol slot
-  offers pistols only; tactical and lethal stay locked, as in normal Cursed.
+  offers pistols only. Tactical and lethal open only with Mister Peeks Mayhem on
+  (Cursed and Cursed Survival); without it they stay locked, as in normal Cursed.
+- An empty lethal slot keeps the two Frags. A match you resume keeps the equipment you saved it with.
 - Your picks are saved in your normal Zombies loadout, so picking them in the
   Zombies menu works too.
 
@@ -145,6 +151,23 @@ in front of you, as in Black Ops 6, so you pick it up when you want it.
 - Reign Drops and all other GobbleGums work as the game made them.
 - In every Zombies mode: Cursed, standard and Survival (since 2026-12-17; before, Cursed only).
 - The Z-Tron arcade game gives GobbleGums its own rules; there we leave them alone.
+
+### Smoke Grenade
+
+As in Black Ops 6 Zombies: zombies lose track of you while you stand in its smoke, unless they are very close.
+In every Zombies mode. Multiplayer is untouched.
+
+| How to get it | Details |
+|---|---|
+| Loot | As often as the Stun Grenade, about one in four of the common tacticals: from zombies, crystals, dig sites and other random loot |
+| Workbench | 250 salvage, the Stun Grenade's price |
+| Loadout | In the tactical list of the Zombies loadout, wherever the mode lets you pick a tactical |
+
+- Max Ammo, swapping, Vulture Aid's Picky Eater and the Mule Kick augments work with it.
+- **Smoked Out:** five kills from inside one smoke give this medal, and it is on the Medal Collection screen. Modes and
+  options that show no medals (Cursed, or our HUD option) do not show this one either.
+- Items a quest gives you never turn into smoke.
+- Setting: `level.cvp_smoke_grenade` in `scripts/cursed_vanilla_plus.gsc`.
 
 ### Camos and reticles of BO6 Zombie Builds
 

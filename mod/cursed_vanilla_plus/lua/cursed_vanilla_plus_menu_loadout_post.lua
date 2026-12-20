@@ -3,10 +3,12 @@
 -- Before a Cursed match, the Confirm Loadout (Ready Up) and Edit Loadout
 -- screens lock every slot. This file changes that, in Cursed modes only:
 --   1. The pistol (primary) and melee slots can be edited.
---   2. Tactical and lethal stay locked, and show the game's own padlock.
+--   2. Tactical and lethal stay locked, and show the game's own padlock. With
+--      Mister Peeks Mayhem chosen they open too (the user's decision, 2026-12-20).
 --   3. The primary slot's weapon picker offers pistols only, also when
 --      something else is equipped.
--- The scripts folder then gives the player those weapons in the match.
+-- The scripts folder then gives the player those weapons in the match, and the
+-- tactical and lethal in cursed_vanilla_plus_starting_equipment.gsc.
 -- The debug log is in cursed_vanilla_plus_menu_debug_log_post.lua.
 --
 -- Words used here:
@@ -54,6 +56,7 @@ do
   local IS_WEAPON_RESTRICTED = "#x01a8455c98823a980"          -- Restrictions: (weapon name) -> restricted?
   local GET_EQUIPPED_WEAPON = "#x05332ce251602c7a1"           -- LOADOUT: (controller, slot) -> weapon name
   local GET_WEAPON_CLASS = "#x05bc2faa8af806c59"              -- WEAPON: (weapon name) -> class name
+  local IS_MAYHEM_CHOSEN = "#x0d2720f9b536bb057"              -- ZMRELIC: (controller) -> Mister Peeks Mayhem on in the lobby? Cursed and Cursed Survival
 
   local EQUIPMENT_CARD_FILE = "#x43864af90e0c92084"           -- game file of the tactical and lethal cards
 
@@ -239,16 +242,22 @@ do
   end
 
   ---------------------------------------------------------------------------
-  -- 1. The lock: open for pistol and melee, kept for tactical and lethal.
+  -- 1. The lock: open for pistol and melee, kept for tactical and lethal
+  -- unless Mister Peeks Mayhem is chosen.
   -- The game asks one question for the whole mode, without saying for which
   -- slot, so we look at which game file is asking.
   ---------------------------------------------------------------------------
-  local function answer_lock_check(is_locked)
+  local function is_mayhem_chosen(controller)
+    return call_game_function("ZMRELIC", IS_MAYHEM_CHOSEN, controller or 0) == true
+  end
+
+  local function answer_lock_check(is_locked, controller)
     if not state.in_loadout_menus or is_locked ~= true then return is_locked end
     state.is_cursed = true               -- only the Cursed modes say "locked" here
     -- Two steps on purpose: "return was_called_from(...)" would change how
     -- many callers it can see.
     local stays_locked = was_called_from(EQUIPMENT_CARD_FILE)
+    if stays_locked and is_mayhem_chosen(controller) then return false end
     return stays_locked
   end
 
@@ -350,8 +359,12 @@ do
     if state.picker_open and is_weapon_picker(screen_name) then
       list_the_pistols(screen, screen_data)
     elseif state.is_cursed and is_screen_in_list(screen_name, LOADOUT_SCREENS) then
-      log_line("Cursed loadout screen: pistol and melee open, tactical and lethal locked")
-      show_padlocks(screen)
+      if is_mayhem_chosen(get_field(screen_data, "controllerIndex")) then
+        log_line("Cursed loadout screen with Mister Peeks Mayhem: every slot open")
+      else
+        log_line("Cursed loadout screen: pistol and melee open, tactical and lethal locked")
+        show_padlocks(screen)
+      end
     end
   end
 

@@ -39,7 +39,9 @@
 #using custom_scripts\cursed_vanilla_plus_box_wonder_weapons;    // our ninth file: the map's Wonder Weapon in the Mystery Box from the start
 #using custom_scripts\cursed_vanilla_plus_bo6_build_reticles;    // our tenth file: the reticles of your BO6 Zombie Builds
 #using custom_scripts\cursed_vanilla_plus_rogue_run_unlocks;    // our eleventh file: every permanent upgrade of Rogue Run
-#using custom_scripts\cursed_vanilla_plus_no_intel;    // our twelfth file: no Zombies Intel on the maps
+#using custom_scripts\cursed_vanilla_plus_smoke_grenade;    // our twelfth file: the Smoke Grenade from drops and the workbench
+#using custom_scripts\cursed_vanilla_plus_starting_equipment;    // our thirteenth file: your own lethal and tactical with Mister Peeks Mayhem
+#using custom_scripts\cursed_vanilla_plus_no_intel;    // our fourteenth file: no Zombies Intel on the maps
 
 #namespace cursed_vanilla_plus;
 
@@ -64,6 +66,8 @@ function init()
     level.cvp_box_survival_only_ray_guns = 1;    // 1 = in Survival the box keeps the map's own Wonder Weapon out: Ray Gun and Ray Gun Mark II only (not with Mister Peeks Mayhem)
     level.cvp_box_same_weapons_as_standard = 1;    // 1 = in Cursed the box gives the same weapons as in the standard mode (Cursed adds the Ballistic Knife)
     level.cvp_rogue_run_all_upgrades = 1;    // 1 = in Rogue Run you own all eight permanent upgrades from the first match
+    level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
+    level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
     level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
 
     // CONSTANTS (GSC has no const keyword: these are set once here and never changed)
@@ -130,6 +134,10 @@ function init()
     // Also in every Zombies mode (the user's decision, 2026-12-17): GobbleGums that
     // give a power-up drop it in front of you: cursed_vanilla_plus_power_up_gums.gsc.
     cvp_power_up_gums::start();
+
+    // Also in every Zombies mode (the user's decision, 2026-12-20): the Smoke Grenade:
+    // cursed_vanilla_plus_smoke_grenade.gsc.
+    cvp_smoke_grenade::start();
 
     // Also in every Zombies mode (the user, 2026-12-20): no Zombies Intel on the maps:
     // cursed_vanilla_plus_no_intel.gsc.
@@ -411,6 +419,8 @@ function private cvp_on_player_spawned( params )
     }
     cvp_debug_log::add_line( "SPAWN " + cvp_debug_log::to_text( self.name ) + " armed pistol=" + istrue( self.cvp_pistol_swap_pending ) + " melee=" + istrue( self.cvp_melee_swap_pending ) );
     self thread cvp_cancel_swap_after_window();
+    // With Mister Peeks Mayhem also the lethal and tactical: cursed_vanilla_plus_starting_equipment.gsc.
+    self cvp_starting_equipment::give_after_hand_out();
 }
 
 // level.zm_mode_modifiers.var_a551bdc7e905a4fd (hashed name): true when the
@@ -480,6 +490,10 @@ function private cvp_on_add_base_attachments( requested_weapon )
 {
     if ( isdefined( self ) && isplayer( self ) && isweapon( requested_weapon ) )
     {
+        if ( istrue( self.cvp_melee_swap_pending ) && requested_weapon.basename == cvp_mp_name( level.cvp_weapon_knife ) )
+        {
+            self.cvp_hand_out_seen = 1;    // for the starting equipment
+        }
         if ( istrue( self.cvp_pistol_swap_pending ) && requested_weapon.basename == cvp_mp_name( level.cvp_weapon_1911 ) )
         {
             // Cancel FIRST: building the replacement calls this hook again.

@@ -2,12 +2,14 @@
 // Everything in this file only writes the debug log. Nothing here changes the
 // game: with level.cvp_debug = 0 (set in cursed_vanilla_plus.gsc) the
 // log stays off and none of this runs.
-// Output: cod25/kronos/cursed_vanilla_plus/debug_<mode>.json
+// Output: cod25/kronos/cursed_vanilla_plus/debug_<mode>.json, and debug_<mode>_resumed.json
+//   for a saved match, so resuming does not write over the log of the first part.
 //   keys l000, l001, ... in order; "count" = how many belong to the last run.
 //
 // The main file calls in here as cvp_debug_log::<function>( ... ).
 
 #using scripts\common\callbacks;
+#using scripts\common\utility;
 
 #namespace cvp_debug_log;
 
@@ -20,13 +22,29 @@ function start_if_enabled()
 
     level.cvp_log_lines = [];
     level.cvp_log_has_unsaved_lines = 0;
+    level.cvp_log_file = "debug_" + level.cvp_gametype;
     if ( !istrue( level.cvp_debug ) )
     {
         return;
     }
     // "on_add_pap_attachments": the game's callback when a weapon is Pack-a-Punched.
     level callback::add( "on_add_pap_attachments", &on_pack_a_punch );
+    level thread notice_saved_match();
     level thread save_every_second();
+}
+
+// The game says it is loading a save only early in the match, so ask during the whole first second.
+function private notice_saved_match()
+{
+    for ( tries = 0; tries < 18; tries++ )
+    {
+        if ( utility::issharedfuncdefined( #"zombie", #"is_loading_saved_round" ) && istrue( utility::callsharedfunc( #"zombie", #"is_loading_saved_round" ) ) )
+        {
+            level.cvp_log_file = "debug_" + level.cvp_gametype + "_resumed";
+            return;
+        }
+        wait 0.05;
+    }
 }
 
 // Adds one line ("t<milliseconds> <message>") to the debug log.
@@ -82,7 +100,7 @@ function private save_every_second()
             nengine_store_set( level.cvp_debug_store, "l" + pad_to_three_digits( line_number ), level.cvp_log_lines[ line_number ] );
         }
         // One file per mode (debug_zm_rb_r_mod.json, ...), so test runs in different modes don't overwrite each other.
-        nengine_store_save( level.cvp_debug_store, "debug_" + level.cvp_gametype );
+        nengine_store_save( level.cvp_debug_store, level.cvp_log_file );
     }
 }
 

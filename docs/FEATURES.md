@@ -11,6 +11,7 @@ The details, prices and settings are in the [README](../README.md).
 |---|---|
 | [Your own starting weapons](../README.md#what-it-does) | You start with the pistol and melee weapon of your Zombies loadout, with their Zombie Builds, instead of the 1911 and knife |
 | [Edit Loadout before the match](../README.md#what-it-does) | The Confirm Loadout screen opens the pistol and melee slots |
+| [Your own lethal and tactical](../README.md#what-it-does) | Mister Peeks Mayhem only: you start with the ones of your loadout instead of two Frags, and both cards open in Edit Loadout |
 | [Ammo crate prices](../README.md#ammo-crate-prices) | Our own prices, 1000 to 10000; lower in Mister Peeks Mayhem |
 | [Critical melee kills](../README.md#critical-melee-kills) | 150 Essence instead of 130 |
 | [Standard Mystery Box weapons](../README.md#wonder-weapons-in-the-mystery-box) | The Ballistic Knife is no longer in the box |
@@ -44,6 +45,7 @@ Directed never follows them.
 | Feature | What changes |
 |---|---|
 | [Power-up GobbleGums](../README.md#gobblegums) | Six GobbleGums drop their power-up in front of you instead of starting it at once |
+| [Smoke Grenade](../README.md#smoke-grenade) | A tactical from loot, the workbench and your loadout: zombies lose track of you in its smoke. With the "Smoked Out" medal |
 | [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build |
 | [BO6 camos and reticles](../README.md#camos-and-reticles-of-bo6-zombie-builds) | BO6 weapons keep the camo and reticle of your Zombie Build |
 | [Wonder Weapons in the Mystery Box](../README.md#wonder-weapons-in-the-mystery-box) | The map's own Wonder Weapon can come out before its quest. In Survival only the Ray Guns, except with Mister Peeks Mayhem |

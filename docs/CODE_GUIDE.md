@@ -13,7 +13,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus.gsc` | The mod: settings, constants, remembering the picks, the swap |
 | `scripts/cursed_vanilla_plus_armor.gsc` | The start without an armor vest (namespace `cvp_armor`), started by `init()` as `cvp_armor::start()` |
 | `scripts/cursed_vanilla_plus_ammo_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_prices`), started by `init()` as `cvp_ammo_prices::start()` |
-| `scripts/cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? (`cvp_mister_peeks_mayhem::is_on()`) |
+| `scripts/cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem::is_on()`) |
 | `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Fixes a bug of the game: no second gun from the Pack-a-Punch machine (namespace `cvp_pack_a_punch_fix`), started by `init()` |
 | `scripts/cursed_vanilla_plus_melee_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_essence`), started by `init()` |
 | `scripts/cursed_vanilla_plus_power_up_gums.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_power_up_gums`), started by `init()` |
@@ -22,8 +22,13 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_build_reticles`), started by `init()` |
 | `scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_unlocks`), started by `init()` in Rogue Run only |
 | `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
+| `scripts/cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
+| `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
+| `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
+| `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
+| `lua/cursed_vanilla_plus_smoke_workbench_post.lua` | The Smoke Grenade's tile at the workbench |
 | `lua/cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_operators_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
 | `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | Gives chosen operators the crew's purple background on the operator select screen |
@@ -99,6 +104,9 @@ later       cvp_on_zombie_killed()              melee kill -> note critical / ki
                 cvp_points_change()             +20 (times Double Points) for a critical melee kill, then the map's function
 later       cvp_drop_power_up()                 a power-up GobbleGum is used -> the game's drop in front of the player
 later       cvp_on_weapon_pickup()              a weapon picked up from the ground -> the player's full build, unless it must stay as it is
+t ≈ 1.3 s   cvp_starting_equipment: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
+t = 0       cvp_smoke_grenade::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
+later       cvp_on_item_drop()                  random loot gives a common tactical -> one in four becomes a Smoke Grenade
 later       cvp_debug_log::on_pack_a_punch()    Pack-a-Punch -> log only
 every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything changed
 ```
@@ -411,6 +419,27 @@ How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Ro
 | `cvp_stop_achievement_check()`, `cvp_clear_achievement_numbers()` | Waits for the game's list of upgrades and sets their achievement numbers to 0, so no answer can lock one again |
 | `cvp_on_player_spawned( params )`, `cvp_log_upgrades_later()` | Log only: how many are owned 15 s after a spawn |
 
+## Functions: `cursed_vanilla_plus_smoke_grenade.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | Constants and the two callbacks, unless `level.cvp_smoke_grenade` is 0 |
+| `cvp_on_item_drop( params )` | Random loot only: an item with a count is a quest's or a player's, left alone. A common tactical becomes smoke with `level.cvp_smoke_drop_percent` |
+| `cvp_on_workbench_purchase( channel, number )` | Our tile's number: the game's own Stun Grenade purchase, with the Smoke Grenade as the item |
+| `cvp_number_of_stun_grenade( menu_name )` | Finds that purchase in the game's workbench list |
+| `cvp_bring_back_smoked_out_medal()` | Waits for the game's medal list and adds "Smoked Out", which standard and Cursed leave out |
+
+Its three Lua files use the fix runner; the comment at the top of each says which game functions it hooks and why.
+
+## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
+
+| Function | Does |
+|---|---|
+| `give_after_hand_out()` | Called by the main file at every spawn it arms. Stops unless `level.cvp_mayhem_starting_equipment` is 1 and Mister Peeks Mayhem is on |
+| `cvp_wait_and_give()` | Waits for `self.cvp_hand_out_seen`, which the main file sets when the game builds the knife, then two frames. Never seen (a saved match): gives nothing |
+| `cvp_give( slot, ref )` | The game's `giveequipment` with the loadout's pick; an empty slot stays as it is. Logs what was there and what is there now |
+| `cvp_slot_text( slot )` | "equip_frag x2", for the log |
+
 ## Functions: `cursed_vanilla_plus_armor_title_post.lua`
 
 Runs during the match. Catches the purchase prompt when the game builds it, and
@@ -439,7 +468,8 @@ only used inside this file.
 | `add_line( message )` | 33 | Adds `"t<ms> <message>"` to `level.cvp_log_lines` (max 200 lines) |
 | `on_pack_a_punch( params )` | 46 | private. Logs the weapon, PaP level and its attachment list |
 | `log_pack_a_punch_after_callbacks( params )` | 57 | private. One frame later logs the list again, after every PaP callback ran |
-| `save_every_second()` | 69 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `debug_<gametype>` |
+| `save_every_second()` | 69 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `level.cvp_log_file` |
+| `notice_saved_match()` | 37 | private. In the first second: a saved match gets the file `debug_<gametype>_resumed`, so it does not write over the first part's log |
 | `pad_to_three_digits( number )` | 90 | private. `7` → `"007"` (keys sort in order) |
 | `to_text( value )` | 108 | Any value → text (`undefined`, `[array n]`) |
 | `list_to_text( list )` | 122 | Array → `"a,b,c,"`, skipping `"none"` |
@@ -448,6 +478,7 @@ only used inside this file.
 
 Runs in the menus, before the match. Independent of the scripts: it only lets
 the player edit the normal Zombies loadout, which the scripts read later.
+Offline test: `test_menu_loadout.lua` (21 checks).
 
 | Function | Does |
 |---|---|
@@ -459,8 +490,9 @@ the player edit the normal Zombies loadout, which the scripts read later.
 | `find_widget( start_widget, wanted_id )` | Searches down from a screen or card |
 | `new_timer`, `run_later`, `keep_trying_on_screen` | Timers of our own; stop when the screen is gone |
 | `find_game_function`, `call_game_function`, `wrap_game_function` | Find a game function by its hash, call it, or wrap it (once) |
-| `answer_lock_check( is_locked )` | The lock: lifted, except when the tactical / lethal card's file asks. Also how we know it is Cursed |
-| `show_padlocks( screen )` | Switches on the padlock icon of both cards |
+| `answer_lock_check( is_locked, controller )` | The lock: lifted, except when the tactical / lethal card's file asks and Mister Peeks Mayhem is off. Also how we know it is Cursed |
+| `is_mayhem_chosen( controller )` | Asks the game if Mister Peeks Mayhem is chosen in the lobby, for Cursed and Cursed Survival |
+| `show_padlocks( screen )` | Switches on the padlock icon of both cards; not with Mister Peeks Mayhem |
 | `answer_class_check`, `answer_weapon_check` | While the picker is open: restrict everything but pistols and melee. |
 | `equipped_primary_class( controller )` | Class of the equipped primary, such as `weapon_assault` |
 | `list_the_pistols( picker, picker_data )` | With a non-pistol equipped: gives the PISTOLS tab focus once, so the game lists the pistols. Never touch the tab after that: the game reuses it for BUILDS |
@@ -867,8 +899,8 @@ game's values. Offline test: `test_intel.lua` (14 checks).
 ## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
 
 One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controller )`: the game builds the tactical or lethal list
-there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. Another
-fix may add an item to the same list by its order number; which of the two runs first makes no difference. Offline test:
+there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. The
+Smoke Grenade is added in the same function's answer; the order of the two fixes makes no difference. Offline test:
 `test_tactical_order.lua` (7 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_debug_options_post.lua`
