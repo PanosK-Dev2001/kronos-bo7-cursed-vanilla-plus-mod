@@ -49,7 +49,7 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 
 ## Quests checked (public scripts, 2026-12-20)
 
-- Kowakujo, Murder Holes: the trap gives Decoys with a count. Left alone, as every drop with a count.
+- Kowakujo, Murder Holes: the trap gives Decoys with a count. Left alone, as every drop with a count. Tested in standard (2026-12-20): the first upgrade gave Decoys, and the log has no line for them.
 - Ashes of the Damned, Europa unlock: quest Stun Grenades are placed with a count. Left alone.
 - Chompy's shop gives the bought item without a count, but sells only crystals, tools and perks.
 - T.E.D.D. tasks and the relic challenge with only explosive kills hand out lethals. Lethals never change.

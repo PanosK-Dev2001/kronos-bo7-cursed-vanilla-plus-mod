@@ -494,6 +494,7 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
   Popcorn's, apart from text, picture and rank, and nothing from `showsplash()` to the Lua `SplashManager` looks at which medal it is. So the setting should treat all medals alike.
   Which setting it was, and whether other medals stayed away, is not known yet.
 - **Medal Collection** (Lua `MEDALS`): `0x4b22ee7eecf174c6` ( kind, tab, function ) calls the function once per medal of the mode's list; `omitted` ones have no data and are skipped.
+- Murder Holes test (Kowakujo, standard, 2026-12-20): the first upgrade gave Decoys and the log has no `SMOKE drop` line, so our rule skipped them because of their count, not by luck.
 - Third test (standard, 2026-12-20): workbench 250, refused when full; 1 of 7 common tacticals became smoke in 18 minutes.
 - **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
   counting them, so an item added too early shifts the numbers of the next tabs.
