@@ -913,6 +913,10 @@ From the same public copies, checked with the log (2026-12-14).
   (`0x6c9c8cfe88a4825e` gives "tiles before", 1 for Unlocked) and then `WEAPON_CAMO[0xcc8ead9ead6e2a32]( controller,
   category )`, which fills `WEAPON_CAMO[0x5e80d963c7f29703]` and sets the grid's count. The `<` `>` arrows use
   `0xe3f525aa32807849` and `0x3b7ace65b86ba5d5` on the game's own categories only.
+- **Equipping a camo fills the open category again** (2026-12-20): opening a tile closes the Camos tab, which empties the
+  tile list (`WEAPON_CAMO_CATEGORY[0x61a00636711f6e88]`). `WEAPON_CAMO[0x57bc3805b5c60779]` (equip) then calls
+  `WEAPON_CAMO[0x6c91dfb8acc7781e]`, which turns the tile's number into its category again. We stopped answering once the
+  list was empty, so the number was read in the game's order and another category opened. Not checked in-game yet.
 - `ACTIONS[0x52ba1b6fe5fa3c7b]( widget, controller, look )` gives a widget another look;
   `0x7ad14c6e7156b923` is the normal one.
 - **Watching a value:** `widget:AddDataSourceSubscriber( target, get_value_from_data, on_value )`.

@@ -632,7 +632,8 @@ then its categories), Kronos adds MWII, MWIII, BO6 and BO7 Cut Content at the en
 change that list in place just before the tab shows: two runner fixes call the same step, `camo order` before the tab
 `0x362dd8d6deed5589` is built, and `camo order (open tab)` before `TAB[0xe48c3b2eb6514028]`, which keeps the open tab
 when you come back from a category (the game fills the list again then). Then four game functions that turn a
-tile's number into its category answer from our note, while the screen shows our list. Kronos wraps the
+tile's number into its category answer from our note, while the screen shows our list or an opened category of it
+(the game empties the list then, and looks the category up again after every camo you equip). Kronos wraps the
 tile-number function too, so each time the tab shows we put ours back on top if needed (`keep_on_top`), outside
 the runner.
 
@@ -644,7 +645,7 @@ the runner.
 | `LOG_CAMO_TILES` | Setting. `true` logs the split and the finished list |
 | `PAP_CATEGORY` | BO7 PAP's category: a table of our own (global, so a reloaded file keeps the same one) |
 | `screen` | What the screen shows now: our list, the tiles before category number 1, number -> category, the reading order, positions, Kronos's BO7 Cut Content category |
-| `shows_our_list()` | True while the game's tile list is still the one we put in order |
+| `shows_our_list()` | True while the game's tile list is the one we put in order, or is empty: a category of ours is open |
 | `split_camos( camos, get_camo )` | Kronos's camos as BO7 Cut and BO7 PAP, the last ones moved to the end |
 | `count_text( kronos_text, owned, total )` | Kronos's coloured "44/44" with our numbers |
 | `make_tile( kronos_tile, name, category, camos, controller )` | A tile like Kronos's: preview of 5, counts, its command |
