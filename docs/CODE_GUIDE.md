@@ -464,6 +464,7 @@ the player edit the normal Zombies loadout, which the scripts read later.
 | `answer_class_check`, `answer_weapon_check` | While the picker is open: restrict everything but pistols and melee. |
 | `equipped_primary_class( controller )` | Class of the equipped primary, such as `weapon_assault` |
 | `list_the_pistols( picker, picker_data )` | With a non-pistol equipped: gives the PISTOLS tab focus once, so the game lists the pistols. Never touch the tab after that: the game reuses it for BUILDS |
+| `is_weapon_picker( screen_name )`, `is_picker_below_popup()` | Is this the weapon picker? Is it the full screen below the popups now? Then the picker still counts as open, and stays pistols only |
 | `before_screen_is_built`, `after_screen_is_built`, `hook_build_menu`, `keep_trying_to_hook` | The hook on `MenuBuilder.buildMenu`; tries again until `MenuBuilder` exists |
 | `state.stop()` | Undoes everything when the file is loaded again |
 

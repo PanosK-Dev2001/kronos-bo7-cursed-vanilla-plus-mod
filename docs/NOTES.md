@@ -225,6 +225,10 @@ Found with `tools/loadout_menu_diag` (2026-12-11 to 2026-12-13, versions 0.1 to 
     `#x0cb1a77bc71036960_1`, 0.7 s after the picker opens) lists all pistols.
     The mod now does this, confirmed in-game (2026-12-13). Also seen: a tab's `SetAlpha(0, 0)` lasts, but the
     same tab then stays invisible as BUILDS.
+  - **Popups are built with `MenuBuilder.buildMenu` too**, and the screen below stays open without being built again. The menu of a
+    build (rename, duplicate, reset: `0x5de686daa6eaed8c`) is one. Our filter took it for leaving the picker, so the next time
+    the game made the class tabs (circle, out of the builds) every class was there. `LUI.FlowManager.GetFirstNonPopUpMenu()` gives
+    the full screen below the popups. Fix of 2026-12-20, not checked in-game yet.
 - **One mod can hold both GSC and Lua.** Vega Menu does: `"type": "ui"` with a
   `lua` and a `scripts` folder. Kronos's log also lists the `scripts` folder of
   our `"type": "ui"` diagnostic when it loads scripts ("gsc: custom scripts
