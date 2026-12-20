@@ -33,7 +33,7 @@ Zombies SHALL ignore a player who stands in the smoke, for as long as the smoke 
 - **THEN** zombies chase that player again
 
 ### Requirement: Players can get it at the workbench
-The workbench SHALL offer the Smoke Grenade as a tactical for Salvage, up to the number a player can carry.
+The workbench SHALL offer the Smoke Grenade as a tactical for the same Salvage as the Stun Grenade, up to the number a player can carry. The Mule Kick augments SHALL work with it as with any other tactical.
 
 #### Scenario: Buy one
 - **WHEN** a player with enough Salvage picks the Smoke Grenade at the workbench
@@ -43,8 +43,30 @@ The workbench SHALL offer the Smoke Grenade as a tactical for Salvage, up to the
 - **WHEN** a player who carries the most Smoke Grenades tries to buy another
 - **THEN** nothing is taken and nothing is given
 
+### Requirement: Zombies drop it
+Zombies SHALL drop the Smoke Grenade as often as the Stun Grenade. Items that a quest or a player puts down SHALL stay what they are.
+
+#### Scenario: Random drop
+- **WHEN** zombies drop many common tacticals
+- **THEN** about as many are Smoke Grenades as Stun Grenades
+
+#### Scenario: Quest item
+- **WHEN** a quest puts down a Decoy or a Stun Grenade
+- **THEN** it stays a Decoy or a Stun Grenade
+
+#### Scenario: Picky Eater
+- **WHEN** a player with the Vulture Aid augment Picky Eater carries Smoke Grenades
+- **THEN** zombies can drop more of them, like any other common tactical
+
+### Requirement: Players can start with it
+In every mode where the loadout menu lets a player pick a tactical, the menu SHALL offer the Smoke Grenade, and the match SHALL start with it.
+
+#### Scenario: Picked in the menu
+- **WHEN** a player picks the Smoke Grenade in the loadout and starts a standard match
+- **THEN** the Smoke Grenade is in the tactical slot
+
 ### Requirement: The Smoked Out medal
-A player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal.
+In the modes that show medals, a player who gets five kills from inside one smoke SHALL get the game's "Smoked Out" medal. The Cursed modes show no medals.
 
 #### Scenario: Five kills
 - **WHEN** a player kills five zombies from inside one smoke

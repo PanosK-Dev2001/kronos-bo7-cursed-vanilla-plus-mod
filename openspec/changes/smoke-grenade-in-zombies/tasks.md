@@ -8,20 +8,23 @@
 - [x] 1.4 Walk over the dropped pickup; verify its model and prompt, and that the count goes up
 - [x] 1.5 Write the result in the notes and choose the way in `design.md`; stop here if the weapon does not load
 - [x] 1.6 Run the test in a standard match too; verify that the log shows the same entry as in Cursed
-- [ ] 1.7 Let the tool show the medals "Popcorn" and "Smoked Out", the second one before and after the repair; verify which of them appear, in Cursed and in standard
-- [ ] 1.8 Log every equipment item that lands on the ground; verify that a zombie's drop can be told from a player's
+- [x] 1.7 Let the tool show the medals "Popcorn" and "Smoked Out", the second one before and after the repair; verify which of them appear, in Cursed and in standard
+- [x] 1.8 Log every equipment item that lands on the ground; verify that a zombie's drop can be told from a player's
 
 ## 2. Into the mod
 
-- [ ] 2.1 Add the script file for every Zombies mode; verify with the compile check, and in a standard match that the loadout's own tactical is kept
+- [x] 2.1 Add the script file for every Zombies mode; verify with the compile check
 - [ ] 2.2 Search the public scripts for quests and Easter eggs that use the tactical slot, dropped equipment or `ignoreme`; list them in `design.md` and test one
 - [ ] 2.3 Check maximum count, pickup of another tactical, Max Ammo and going down; verify each in-game
-- [ ] 2.4 Get five kills from inside one smoke; verify the "Smoked Out" medal
+- [ ] 2.4 Get five kills from inside one smoke in a standard match; verify the "Smoked Out" medal (Cursed shows no medals)
 
 ## 3. Getting it
 
-- [ ] 3.1 Read how the workbench menu gets its items, and log them in a match; verify that the list can be extended, or choose the drop
-- [ ] 3.2 Add the Smoke Grenade there; verify price, icon, name, and that a full player pays nothing
+- [x] 3.1 Read how the workbench menu gets its items; verify that the list can be extended
+- [ ] 3.2 Add the Smoke Grenade there; verify the Stun Grenade's price, icon, name, and that a full player pays nothing
+- [ ] 3.4 Let zombies drop it as often as the Stun Grenade; verify in the log that about one common tactical in four becomes smoke
+- [ ] 3.5 Add it to the loadout menu's tactical list; verify that a standard match starts with it, and that another tactical is kept
+- [ ] 3.6 Check the Vulture Aid augment Picky Eater and the Mule Kick augments (Buy One Get One, Fully Equipped, Free Throw) with it; verify each in-game
 - [ ] 3.3 Play with the HUD mods SOE, Giant and BO3; verify that each shows the grenade
 
 ## 4. Whole check

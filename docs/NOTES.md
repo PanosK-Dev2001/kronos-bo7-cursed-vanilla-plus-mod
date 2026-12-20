@@ -478,7 +478,15 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **No medal** (standard match, log: 8 and 9 kills from one smoke). The score event lists of standard (`score_event_list_zm_rb_sat_mp`) and
   Cursed (`score_event_list_zm_rb_r_mod_sat_mp`) mark `medal_smokedout` as `omitted`, and none of the other equipment medals. In Cursed there was no
   smoke with more than 1 kill, so it could not come there.
-- Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade`, writes `kronos/test_tools/smoke_<mode>.json`.
+- Second test (standard): "Popcorn" appeared, "Smoked Out" did not, although the tables we had filled looked the same. The game also keeps the text,
+  splash and priority of each medal. `events::function_592cb76dd6724256( entry )` fills all of them from one entry.
+- **Random drops** reach `item_spawn_begin` with the item's data and no `count`, with self = the zombie. Quest drops have a count or come by name (an asset),
+  a player's drops have self = the player.
+- **Workbench:** the menu sends `"craft_purchase"` and the item's number; the game ignores a number it does not know. The menu numbers the items of all tabs by
+  counting them, so an item added too early shifts the numbers of the next tabs.
+- **Loadout menu:** the tactical list leaves out equipment without the "show in the menu" mark; the Zombies smoke misses it.
+- **Picky Eater** (Vulture Aid) drops what you hold with 3 %, only the Wonder tacticals less. The Mule Kick augments work with every piece of equipment. Read in the scripts, not tested yet.
+- Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade` (off now), writes `kronos/test_tools/smoke_<mode>.json`.
 
 ## Kill Essence in the Cursed modes
 

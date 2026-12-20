@@ -106,7 +106,7 @@ function init()
     level.tt_give_salvage = 1;            // every player gets level.tt_salvage then
 
     level.tt_test_divide_by_zero = 0;     // divide by 0 once, and write what came out
-    level.tt_test_smoke_grenade = 1;      // give Smoke Grenades, and write what the game does with them
+    level.tt_test_smoke_grenade = 0;      // give Smoke Grenades, and write what the game does with them
 
     // SETTINGS
     level.tt_essence = 900000;    // the game's own maximum is 999999

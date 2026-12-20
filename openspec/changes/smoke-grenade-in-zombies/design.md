@@ -36,16 +36,27 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
   2. It is not in the table, but the weapon loads: add an entry of our own to the table, built like the game builds its own.
   3. The weapon does not load in Zombies: stop and decide together. An option is to let another grenade make the smoke, but then model and icon would not be right.
 - **Do not write our own "zombies ignore you" code.** The game's rules run as soon as the smoke reports a player.
-- **The workbench is how players get it**, since Cursed starts without equipment and the loadout card is locked. If its list cannot be extended, zombies drop the grenade like other equipment.
+- **Three ways to get it** (the user's decision, 2026-12-20): zombies drop it as often as the Stun Grenade, the workbench sells it at the Stun Grenade's price, and it is in the loadout menu wherever the mode lets you pick a tactical.
+- **Drops: turn one common tactical in four into smoke.** A script cannot change the chances of the drop list, but it can change the item before it lands (`item_spawn_begin`). The Stun Grenade is 200 of the 600 of the five common tacticals; with one in four changed, both are one in four. Only tacticals change, so the number of drops and every lethal stay the same.
+- **Workbench: a tile of ours, sold by the game's own function.** The menu's list is extended in Lua, after the game has numbered its items. Our tile sends a number the game does not know. Our script then calls the game's Stun Grenade purchase with `equip_smoke` as the item. So the price, the limit, the drop of the old tactical and Buy One Get One are the game's.
+- **Loadout menu: add the entry the game leaves out.** The Zombies data of the grenade misses the "show in the menu" mark. The Cursed modes keep their locked card.
+- **Medal: give the game the whole entry.** Our first repair filled only some of its tables. Now the game's own function reads an entry like the one of "Popcorn".
+
+## Quests checked (public scripts, 2026-12-20)
+
+- Kowakujo, Murder Holes: the trap gives Decoys with a count. Left alone, as every drop with a count.
+- Ashes of the Damned, Europa unlock: quest Stun Grenades are placed by name. Left alone.
+- T.E.D.D. tasks and the relic challenge with only explosive kills hand out lethals. Lethals never change.
+- Picky Eater and everything a player drops: left alone, so nobody gets smoke for a tactical they dropped.
 
 ## Risks / Trade-offs
 
 - [Weapon, model or smoke effect is not loaded in Zombies] → First task. No other work before its answer.
 - [Adding a new weapon during a match can fail or crash the game] → Test only with the test tool at first, never in the mod that players install.
 - [The workbench menu may not show an item that is not in its data] → Its own step, with the drop as the fallback.
+- [The other tacticals drop less often: each keeps three quarters of its chance] → The total number of drops stays the same.
 - [Smoke is too strong at high rounds] → Start with the game's numbers and decide after playing.
 
 ## Open Questions
 
-- Standard modes have a tactical card in the loadout menu. Should the Smoke Grenade be there too, or is finding it in the match enough? Decide after the first test.
-- Price at the workbench. Proposal: the same as the Stun Grenade.
+None. (Loadout menu: yes. Price: the Stun Grenade's. Both decided by the user, 2026-12-20.)
