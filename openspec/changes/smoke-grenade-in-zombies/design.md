@@ -43,7 +43,7 @@ Read in the public copy of the game's scripts and data (the newer one, 2026-10-1
 - **Medal: give the game the whole entry.** Our first repair filled only some of its tables. Now the game's own function reads an entry like the one of "Popcorn".
 
 - **All random loot, not only zombies** (the user, 2026-12-20). Everything goes through the same step of the game. Our first rule left out two groups by mistake: loot given by name (dig piles and motes on Rex Infernus, barnacles, geodes, Easter egg rewards) and loot a player causes (Vulture Aid). The rule is now one thing: random loot comes without a count, everything a quest or a player puts down has one.
-- **A description of its own.** The game's text is about Multiplayer. The loadout's details panel asks the game for the text again instead of using the list, so we answer there too, only for the Zombies Smoke Grenade.
+- **A description of its own.** The game's text is about Multiplayer. The loadout's details panel reads the text from the item's data, and other screens ask for it again, instead of using the list. So we answer in all three places, only for the Zombies Smoke Grenade.
 - **No medals with the HUD option on** (the user, 2026-12-20). Kronos's switch for the kill text also stops medals. A change that brought them back worked, but "Smoked Out" also showed with medals turned off in the game's settings, so the user had it taken out.
 - **Medal Collection: one more entry.** The screen walks through the mode's medal list, and the game left this medal out of it. We add it when the game is done. The count is the game's own.
 

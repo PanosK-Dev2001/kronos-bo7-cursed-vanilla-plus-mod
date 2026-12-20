@@ -9,9 +9,10 @@
 -- Multiplayer and Warzone stay as they are. Where the game locks the tactical slot
 -- (Cursed), it stays locked.
 --
--- The panel with an item's details does not use that list for the description. It asks
--- two other functions of the game, one for equipment and one for any item. For the
--- Smoke Grenade we give our own text there, also only with the Zombies equipment.
+-- The panel with an item's details does not use that list for the description. In the
+-- tactical picker it reads the text out of the item's data. Other screens ask one of two
+-- functions, one for equipment and one for any item. For the Smoke Grenade we give our
+-- own text in all three, also only with the Zombies equipment.
 --
 -- The hooks on the game functions are in cursed_vanilla_plus_menu_fix_runner_post.lua.
 
@@ -49,6 +50,10 @@ do
     module_name = "LOOT",
     function_hash = "0x5417e90e7479211a",   -- (kind, ref, loot number, game mode or nothing) -> the description
   }
+  local data_text = {
+    module_name = "LOOT",
+    function_hash = "0x8aed306887947ea1",   -- (controller, the item's data) -> the description
+  }
 
   local function key(hash) return rawget(_G, "CLUA").PushXHash(hash) end
 
@@ -66,6 +71,17 @@ do
 
   function item_text.change_answers(answers, log_line, _, ref, _, game_mode)
     if not is_zombies_smoke(ref, game_mode) then return end
+    answers[1] = SMOKE_DESCRIPTION
+    log_line("our description shown")
+  end
+
+  -- Here we only get the item's data, so its weapon has to tell us it is the Smoke Grenade.
+  function data_text.change_answers(answers, log_line, _, item_data)
+    local weapon = type(item_data) == "table" and item_data[key(DATA.weapon)]
+    if not weapon then return end
+    local smoke_data = rawget(_G, "EQUIPMENT")[key(EQUIPMENT_DATA)](SMOKE)
+    if type(smoke_data) ~= "table" or smoke_data[key(DATA.weapon)] ~= weapon then return end
+    if not is_zombies_smoke(SMOKE) then return end
     answers[1] = SMOKE_DESCRIPTION
     log_line("our description shown")
   end
@@ -126,4 +142,5 @@ do
   fixes["smoke loadout"] = fix
   fixes["smoke equipment text"] = equipment_text
   fixes["smoke item text"] = item_text
+  fixes["smoke picker text"] = data_text
 end

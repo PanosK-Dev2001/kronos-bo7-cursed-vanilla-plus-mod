@@ -483,8 +483,9 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - **Random loot** reaches `item_spawn_begin` without a `count`: zombies, crystals (`loot_crystal.gsc`), breakables (`spawn_loot.gsc`) and Vulture Aid (self = the player) with
   the item's data; Rex Infernus motes, `zm_barnacle.gsc` and every `zm_round_reward_bundle` with its name (an asset). Quest items (`zm_quest::spawn_quest_item`, `drop_quest_item`)
   and a player's own drops always have a count. `common_item::function_a87dc047f584d2c7` (main quest rewards) skips this callback.
-- **Description in the loadout** (2026-12-20): the picker ignores `desc` of the list entry and asks `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ); other screens ask
-  `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). The workbench does use its list's text.
+- **Description in the loadout** (2026-12-20): the picker ("EquipmentSelect") ignores `desc` of the list entry. It gives the item's whole data to
+  `LOOT[0x8aed306887947ea1]` ( controller, data ), which returns the text field. Other screens ask `EQUIPMENT[0x2792b7f52ad7cc62]` ( ref, game mode ) or
+  `LOOT[0x5417e90e7479211a]` ( kind, ref, loot number, game mode ). We first hooked only those two, and the picker went on showing the game's text. The workbench does use its list's text.
 - **Medals and the HUD option** (user, 2026-12-20: with the HUD rework on, medals never show). The flag `level.var_f5062c36d13e920c` stops all of
   `killeventtextpopup()`, the medals included, see "The score feed". We tried that flag at 0 and `level.var_46dc170ddb18e3e9` at 1,
   which stops the score text but not the medals (worked in standard, 2026-12-20), and took it out again: the user's decision the same day. So with the HUD option on there are no medals. Kronos's points beside the card read the Essence balance, not these.
