@@ -34,6 +34,8 @@ The normal Cursed modes, with a few improvements:
   class and the operator screen get a BO7 and a BO6 tab, switched with the right stick or a click.
 - **Start in the Black Ops 7 menu** instead of Call of Duty HQ.
 
+All changes on one page, by mode: [docs/FEATURES.md](docs/FEATURES.md).
+
 Called "Cursed Starting Loadout" up to v0.3.
 
 ## What it does
@@ -222,6 +224,7 @@ game drew box III brighter: only box III got the small full-colour piece on its 
   GobbleGums. The game drew it 88 pixels too far left and 5 too low, over two and a half GobbleGums.
   Its "START :: EQUIPPED" text sits centred above the second GobbleGum, clear of the frame (the game
   left it behind, with the tail of the Q inside the frame).
+- **Your GobbleGum pack while you leave a match** sits just below "Saving..." instead of on top of it.
 
 ### Menus
 
@@ -282,7 +285,20 @@ the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
-menu is gone too. The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby (Multiplayer keeps them).
+The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+
+**Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
+around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
+panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
+
+**Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
+maps any more, in every Zombies mode. Quests work as always. Nothing is saved, so each map's reward bar stays where it is, and
+with the setting off the pieces you have not found are back. Files: `lua/cursed_vanilla_plus_menu_intel_post.lua` and
+`scripts/cursed_vanilla_plus_no_intel.gsc`.
+
+**Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
+File: `lua/cursed_vanilla_plus_menu_tactical_order_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
@@ -352,6 +368,7 @@ Each setting is at the top of its file:
 | `level.cvp_box_map_wonder_weapons` in the same file | `1` | `0`: the Mystery Box gives the map's own Wonder Weapon only after its quest, as in Black Ops 7 (and Survival as in Black Ops 7 too) |
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
+| `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
@@ -386,12 +403,17 @@ Each setting is at the top of its file:
 | `TILE_ORDER_ON_BO6` in the same file | see Menus | The camo category order on a BO6 weapon |
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
-| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDE_WEEKLY_PAGE` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
+| `UNLOCK_ALL_INTEL` in `lua/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
+| `FIT_BOX_TO_DAILY_ROWS` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
 | `HIDE_EMPTY_SLOTS` in `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |
 | `BLOCK_OPEN_WHEN_ALL_EMPTY` in the same file | `true` | `false` lets D-pad left open the GobbleGum menu with no GobbleGums (then your second press reaches the weapon) |
 | `CENTRE_FRAME_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED frame where the game puts it |
 | `CENTRE_LABEL_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED text where the game puts it |
+| `KEEP_PACK_BELOW_SAVING` in the same file | `true` | `false` leaves the GobbleGum pack over "Saving..." while you leave a match |
+| `GAP_BELOW_SAVING` in the same file | `8` | Pixels between "Saving..." and the pack |
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
@@ -408,6 +430,7 @@ Each setting is at the top of its file:
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
 | `tools/test_tools/` | Test tools, every Zombies mode, five switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
+| `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/CODE_GUIDE.md` | What every function and variable does, and the rules the code must keep |
 | `docs/DEVLOG.md` | How the mod was built, and the pitfalls on the way |

@@ -1,0 +1,84 @@
+# Feature list
+
+Everything Cursed Vanilla Plus changes, one line each, grouped by where it works.
+The details, prices and settings are in the [README](../README.md).
+
+"The Cursed modes" are Cursed, Cursed Survival and Mister Peeks Mayhem.
+
+## Only in the Cursed modes
+
+| Feature | What changes |
+|---|---|
+| [Your own starting weapons](../README.md#what-it-does) | You start with the pistol and melee weapon of your Zombies loadout, with their Zombie Builds, instead of the 1911 and knife |
+| [Edit Loadout before the match](../README.md#what-it-does) | The Confirm Loadout screen opens the pistol and melee slots |
+| [Ammo crate prices](../README.md#ammo-crate-prices) | Our own prices, 1000 to 10000; lower in Mister Peeks Mayhem |
+| [Critical melee kills](../README.md#critical-melee-kills) | 150 Essence instead of 130 |
+| [Standard Mystery Box weapons](../README.md#wonder-weapons-in-the-mystery-box) | The Ballistic Knife is no longer in the box |
+| [Pack-a-Punch fix](../README.md#pack-a-punch) | Mister Peeks Mayhem only: akimbo pistols held as one pistol no longer give a second gun |
+
+## In the Cursed modes, and elsewhere with a CVP option
+
+The options are on the [CVP OPTIONS](../README.md#cvp-options) page in the Zombies lobby, both Off at first.
+Directed never follows them.
+
+**Option "Armor - CVP rework in Standard"**: adds standard and Survival.
+
+| Feature | What changes |
+|---|---|
+| [Start without armor](../README.md#start-without-armor) | No vest at the start; the armor wall sells level I, II and III one at a time. Off when Cursed Reimagined is on |
+
+**Option "HUD - CVP rework in Standard"**: adds standard, Survival and Rogue Run.
+
+| Feature | What changes |
+|---|---|
+| [Area name without the compass](../README.md#hud) | The name of a new area shows for 5 seconds. Aetherium theme only |
+| [Self-revive icon](../README.md#hud) | On the corner of your portrait. Aetherium theme only |
+| [Ammo in the weapon circle](../README.md#hud) | The ammo count instead of the gun's picture. Aetherium theme only |
+| [No empty GobbleGum slots](../README.md#hud) | Used GobbleGums leave no empty circle. Every theme |
+| [Kill points](../README.md#cvp-options) | Beside your player card, as in Cursed. With the option Off, and always in Directed, the game's own score feed is back in the middle of the screen |
+
+## In every Zombies mode
+
+### Weapons and GobbleGums
+
+| Feature | What changes |
+|---|---|
+| [Power-up GobbleGums](../README.md#gobblegums) | Six GobbleGums drop their power-up in front of you instead of starting it at once |
+| [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build |
+| [BO6 camos and reticles](../README.md#camos-and-reticles-of-bo6-zombie-builds) | BO6 weapons keep the camo and reticle of your Zombie Build |
+| [Wonder Weapons in the Mystery Box](../README.md#wonder-weapons-in-the-mystery-box) | The map's own Wonder Weapon can come out before its quest. In Survival only the Ray Guns, except with Mister Peeks Mayhem |
+
+### HUD
+
+| Feature | What changes |
+|---|---|
+| [Roman numeral boxes](../README.md#hud) | Boxes I, II and III beside the ammo are equally bright |
+| [Pack-a-Punch tier](../README.md#cvp-options) | Sits opposite the ammo mod icon. Aetherium theme only |
+| [START :: EQUIPPED frame](../README.md#hud) | The frame and its text sit on the first three GobbleGums |
+| [Saving... in view](../README.md#hud) | Leaving a match, your GobbleGum pack sits below "Saving..." instead of over it |
+
+### Menus
+
+| Feature | What changes |
+|---|---|
+| [Map order](../README.md#menus) | The maps are in our order, per mode |
+| [Operators](../README.md#menus) | Broken and duplicate operators are hidden; the rest are in [our order](OPERATOR_ORDER.md) |
+| [Operator backgrounds](../README.md#menus) | THE WARDEN, T.E.D.D., KLAUS and BRUTUS get the crew's purple background |
+| [BO7 and BO6 tabs](../README.md#menus) | On the weapon lists (with Carry Forward) and the operator screen (with BO6 Operators) |
+| [Camo categories](../README.md#menus) | In our order, the BO6 tile under its own name, Kronos's cut content split into BO7 Cut and BO7 PAP |
+| [Less clutter](../README.md#menus) | No level widget in the top bar, no mode box in the main menu, no XP tokens in the Zombies lobby |
+| [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, and none lies on the maps any more. Nothing is saved |
+| [Challenges panel](../README.md#menus) | In the Zombies lobby and the pause menu: no weekly page, and no empty space under the daily challenges |
+| [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
+
+## Only in Rogue Run
+
+| Feature | What changes |
+|---|---|
+| Every permanent upgrade | You own all eight from the first match: the uncommon and rare starting pistol, both extra portals, and Pack-a-Punch crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved |
+
+## The whole game
+
+| Feature | What changes |
+|---|---|
+| [Start in Black Ops 7](../README.md#menus) | The game opens the Black Ops 7 menu instead of staying in Call of Duty HQ. Not with Vega Menu on |

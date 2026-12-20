@@ -1,7 +1,7 @@
 -- Cursed Vanilla Plus: the GobbleGum HUD.
 --
--- Two fixes, in every Zombies mode and with every HUD theme (the user's
--- decision, 2026-12-15). Only the second one in Directed, and in standard, Survival
+-- Three fixes, in every Zombies mode and with every HUD theme (the user's
+-- decision, 2026-12-15). Only the second and third in Directed, and in standard, Survival
 -- and Rogue Run with the HUD option of CVP OPTIONS off (2026-12-19): our script then sets GAME_HUD_DVAR to 1.
 --   1. EMPTY SLOTS: the GobbleGum slots on the match HUD (right side) stayed on
 --      the screen as empty circles after you used the GobbleGum in them. We hide
@@ -17,6 +17,11 @@
 --      centre it on them up and down too (it sat 5 low, on the pack's border).
 --      Its "START :: EQUIPPED" text stayed behind too, and touched the frame: we
 --      centre it above the second GobbleGum, a little above the frame (2026-12-17).
+--   3. THE PACK WHEN YOU LEAVE: Kronos adds your GobbleGum pack to the scoreboard
+--      screen, 290 to 470 down from the top. When you leave a match that gets saved,
+--      the same screen shows "Exiting Match" and "Saving...", and the pack covered
+--      "Saving..." (264 to 322). We move the pack down, just below that text
+--      (2026-12-20). Without that text (Select in a match) it stays where it is.
 --
 -- What we learned in a match (poi_reg.log, 2026-12-15):
 --   - A slot's data says which GobbleGum is in it. An empty slot holds the
@@ -33,6 +38,7 @@
 --              GobbleGum place (3 of them).
 --   frame      the "START :: EQUIPPED" box drawn over the first GobbleGums.
 --   row        the row of five GobbleGums under that frame.
+--   pack       the box around both: the pack's name, the frame and the row.
 --   rectangle  where something really is on the screen: left, top, right, bottom.
 
 do
@@ -45,6 +51,8 @@ do
   local CENTRE_FRAME_ON_FIRST_THREE = true
   local CENTRE_LABEL_ON_FIRST_THREE = true        -- the "START :: EQUIPPED" text over the frame, above the second GobbleGum
   local LABEL_GAP_ABOVE_FRAME = 5                 -- screen pixels (on 1920 x 1080) between the text's box and the frame; the game had -1
+  local KEEP_PACK_BELOW_SAVING = true             -- leaving a match: the pack goes below "Saving..."
+  local GAP_BELOW_SAVING = 8                      -- screen pixels (on 1920 x 1080) between the text's box and the pack
 
   ---------------------------------------------------------------------------
   -- Names in the game (all hashed: the real names come from the public dump
@@ -59,6 +67,8 @@ do
   -- slots. The game shows it only while the GobbleGum menu is open (see the devlog, 2026-12-15).
   local ROW = "0xda540426d753409c"                -- the row of GobbleGums, next to the frame in its parent
   local LABEL = "0x00c5df7b7eff8b6a"              -- the "START :: EQUIPPED" text, next to the frame in its parent (GobbleGumPack)
+  local SAVING_STATUS = "0x76a642e0e2bbc8f5"      -- "Exiting Match", map and "Saving...", next to the pack in the scoreboard screen
+  local SAVING_TEXT = "0xbe5026b5336c8ae0"        -- in SAVING_STATUS: the "Saving..." text
   local SLOT_GOBBLEGUM = "0x83cf8e8f9081468b"     -- in a slot's data: which GobbleGum is in it
   -- In the game's global table GOBBLEGUM:
   local NO_GOBBLEGUM = "0x145efcb6929e31e1"       -- the value SLOT_GOBBLEGUM has when the slot is empty
@@ -91,7 +101,7 @@ do
     active = true,                       -- false once a newer copy of this file took over
     slot_lists = {},                     -- { widget, player, last_logged }
     hidden = setmetatable({}, { __mode = "k" }),   -- slot or prompt we hid -> its alpha before; forgotten with it
-    frames = {},                         -- { widget, moves, last_logged }
+    frames = {},                         -- { widget, moves, last_logged, and the same for its label and pack }
     log_lines = 0,
   }
   rawset(_G, "CursedVanillaPlusGobbleGumHud", state)
@@ -331,10 +341,39 @@ do
     end
   end
 
+  -- The pack while you leave a match: just below "Saving...". Only ever down, and
+  -- only on a screen that has that text. The player table stays clear: with four
+  -- players it starts at 566, and the pack then ends at about 510.
+  local function keep_pack_below_saving(entry, pack)
+    local saving_text = get_field(get_field(call_method(pack, "getParent"), SAVING_STATUS), SAVING_TEXT)
+    local saving_rectangle, pack_rectangle = measure(saving_text), measure(pack)
+    if saving_rectangle == nil or pack_rectangle == nil then return end
+    local distance_down = saving_rectangle.bottom + GAP_BELOW_SAVING - pack_rectangle.top
+    local text = "pack " .. describe(pack_rectangle) .. ", Saving text " .. describe(saving_rectangle)
+    if text ~= entry.pack_last_logged then
+      entry.pack_last_logged = text
+      log_line(text)
+    end
+    if distance_down <= SMALL_DIFFERENCE then
+      entry.pack_moves = 0
+      return
+    end
+    entry.pack_moves = entry.pack_moves or 0
+    if entry.pack_moves >= MAX_MOVES_IN_A_ROW then return end    -- something keeps moving it back: leave it
+    entry.pack_moves = entry.pack_moves + 1
+    if move_on_screen(pack, pack_rectangle, 0, distance_down) then
+      log_line(string.format("pack moved %.0f down, below Saving (screen pixels)", distance_down))
+    elseif entry.pack_moves == 1 then
+      log_line("pack can't be moved: no place we can use")
+    end
+  end
+
   local function centre_frame(entry)
     local frame = entry.widget
     local parent = call_method(frame, "getParent")
     if parent == nil then return end    -- not on a screen (yet, or any more)
+    if KEEP_PACK_BELOW_SAVING then keep_pack_below_saving(entry, parent) end
+    if not CENTRE_FRAME_ON_FIRST_THREE then return end
     local frame_rectangle = measure(frame)
     if frame_rectangle == nil then return end
     -- The GobbleGums of the row, from left to right.
@@ -466,7 +505,7 @@ do
         if game_hud then show_all_again() end
       end
       if HIDE_EMPTY_SLOTS and not game_hud then hide_empty_slots() end
-      if CENTRE_FRAME_ON_FIRST_THREE then
+      if CENTRE_FRAME_ON_FIRST_THREE or KEEP_PACK_BELOW_SAVING then
         for _, entry in ipairs(state.frames) do centre_frame(entry) end
       end
     end)

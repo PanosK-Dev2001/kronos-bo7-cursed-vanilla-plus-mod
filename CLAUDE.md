@@ -20,7 +20,11 @@ So do the power-up GobbleGums that drop in front of you (the user's decision, 20
 So do the equally bright Roman numeral boxes beside the ammo
 (`lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua`, with every HUD theme, 2026-12-17).
 So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua`,
-`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`).
+`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`),
+and the challenges panel of the Zombies lobby and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
+So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
+So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
+In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
@@ -39,6 +43,7 @@ So does the map's own Wonder Weapon in the Mystery Box before its quest
 | `docs/CODE_GUIDE.md` | What every function and variable in the mod does, and the rules the code must keep |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, Cursed Reimagined, weapon names, test results |
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
+| `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
 
 ## How we work

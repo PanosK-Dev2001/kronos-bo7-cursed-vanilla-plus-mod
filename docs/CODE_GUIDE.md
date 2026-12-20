@@ -21,6 +21,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_box_wonder_weapons`), started by `init()` |
 | `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_build_reticles`), started by `init()` |
 | `scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_unlocks`), started by `init()` in Rogue Run only |
+| `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 | `lua/cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
@@ -29,7 +30,10 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_fix_runner_post.lua` | What all menu fixes share: hooks the game function of each fix |
 | `lua/cursed_vanilla_plus_menu_camo_categories_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
 | `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
-| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar and the mode box of the Black Ops 7 main menu |
+| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby |
+| `lua/cursed_vanilla_plus_menu_intel_post.lua` | All Zombies Intel open in the menus |
+| `lua/cursed_vanilla_plus_menu_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
+| `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
 | `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
@@ -383,6 +387,16 @@ whose weapon list is the standard one plus the Ballistic Knife. The box reads it
 | `cvp_weapon_label( item_entry )` | 194 | Log only: the name of a map's own Wonder Weapon entry (`zm_sat_item_weapon_ww_<map>`), else `other` |
 | `cvp_value_text( value )` | 224 | Text for the log: only text and numbers are written out, never a hashed name |
 
+## Functions: `cursed_vanilla_plus_no_intel.gsc`
+
+How the game places intel: `docs/NOTES.md`, "Zombies Intel".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in every Zombies mode; acts if `level.cvp_no_intel_on_maps` is 1 |
+| `cvp_take_over_question()` | Waits until the game registered its shared function `get_intel_collected`, puts `cvp_has_intel` in its place and empties the game's list of places for intel |
+| `cvp_has_intel( intel_name )` | "Does this player have this piece?": always yes |
+
 ## Functions: `cursed_vanilla_plus_rogue_run_unlocks.gsc`
 
 How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Rogue Run".
@@ -516,6 +530,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `only_for` | Optional hash. Calls with another first argument are left alone; needed for functions the game uses everywhere |
 | `change_answers( answers, log_line, ... )` | Optional. Changes the list `answers`, which holds all the function returned. `...` is what the game gave the function |
 | `before_call( log_line, ... )` | Optional. Runs just before the game function, with what the game gave it |
+| `change_inputs( inputs, log_line )` | Optional. Changes the list of what the game function is given; `before_call` and `change_answers` still see what the game gave |
 | `own_answer( log_line, ... )` | Optional. When it returns something, the game gets that and its own function is not called |
 | `game_hash` | Filled in by the runner, see below |
 
@@ -690,11 +705,12 @@ and `CROSS_OVERHANG` (how much of the cross sticks out of the corner).
 
 ## Functions: `cursed_vanilla_plus_gobblegum_hud_post.lua`
 
-Two GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival and Rogue Run with the HUD option off
-(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
+Three GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival and Rogue Run with the HUD option off
+(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame and the pack, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
 game builds them (`MenuBuilder.BuildRegisteredType`): the slot list on the match HUD (`ZMGobbleGumModalList`)
 and the START :: EQUIPPED frame (`GobbleGumStartEquipped`). Every 100 ms it hides empty slots and centres
 each frame on the first three GobbleGums of its row, and its START :: EQUIPPED text (`0x00c5df7b7eff8b6a`, a sibling of the frame) above them.
+A third fix, also with the option off: while you leave a match it keeps the pack around the frame below "Saving..." (2026-12-20).
 
 | Function | Does |
 |---|---|
@@ -705,6 +721,7 @@ each frame on the first three GobbleGums of its row, and its START :: EQUIPPED t
 | `place_label( entry, parent, first_three, frame_rectangle )` | Centres the START :: EQUIPPED text on the first three GobbleGums (so above the second) with its bottom `LABEL_GAP_ABOVE_FRAME` above the frame. The game centres it on the frame's first place, so it stayed behind and the tail of the Q reached inside the frame. Gives up after 20 moves in a row |
 | `children_of( widget )`, `keep( list, entry )` | A widget's children in order; keep at most 6 caught widgets of a kind |
 | `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to catch the slot list (with its player) and the frames |
+| `keep_pack_below_saving( entry, pack )` | Called by `centre_frame` with the frame's parent. Only on a scoreboard screen with the "Saving..." text (`0x76a642e0e2bbc8f5`, in it `0xbe5026b5336c8ae0`): moves the pack down until it is `GAP_BELOW_SAVING` below that text. Never up. Gives up after 20 moves in a row |
 | `slot_has_gobblegum( slot, player )` | true / false / nil (can't tell). Asks the game's own check (`GOBBLEGUM`, `0xc1dbbf2e5176f527`), else compares the slot's GobbleGum with the game's "no GobbleGum" value |
 | `hide( widget )`, `show( widget )` | Make a slot or prompt see-through (its own alpha kept first, also 0, set again every check); give that alpha back |
 | `hide_empty_slots()` | Every check: hides each empty slot and shows a slot that has a GobbleGum again; slots are never moved. When every slot is empty, also hides the "Open" prompt (`0x5f77d88236631736`). The D-pad up / down hint beside the slots (`0xbd508949ec3104f9`) is never touched: the game shows it only while the menu is open |
@@ -832,13 +849,42 @@ plus `NAME_STARTS`, `LOG_WEAPON_LIST` and `SWITCH_PANEL_EVERY_MS`. The RS prompt
 | `on_click( picker, tab )`, `on_stick( picker, event )` | A click or a right stick push switches tabs |
 | `check_again()` | Every 150 ms: stick back in the middle, stick icon shown or hidden |
 
+## Functions: `cursed_vanilla_plus_menu_intel_post.lua`
+
+One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc]()`, "is all intel unlocked?", always says
+no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
+that question. Nothing is written. Offline test: `test_intel.lua` (5 checks).
+
+## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
+
+One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controller )`: the game builds the tactical or lethal list
+there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. Another
+fix may add an item to the same list by its order number; which of the two runs first makes no difference. Offline test:
+`test_tactical_order.lua` (7 checks).
+
+## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
+
+Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
+Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything in a Zombies match does (the pause menu).
+Offline test: `test_challenges_panel.lua` (28 checks).
+
+| Function | Does |
+|---|---|
+| `without_weekly_page( add_pages, log_line )` | Wraps the function that puts the pages in the panel: while it runs, the game's condition "weekly challenges are on" (`CONDITIONS`, `0xf6b62727dc4f49ec`) says no; then the game's own is back, also after an error |
+| `pages_fix.change_inputs( inputs, log_line )` | On "run later" (`WEAPON`, `0xe63f17cb67ff4bed`: widget, function, ms): starts `watch_box` and swaps that function, only for our panels. Before the pages go in, because once the weapon data is loaded the game seems to run the function at once, during the build |
+| `height_for_rows( panel, page )` | Measures the box and the rows on the screen: the height that leaves the same space under the last row as above the first |
+| `fit_box( panel, log_line )`, called once per panel by `watch_box` | Wraps the panel's own `UpdateContainerHeight`, which the game calls with the new page at every change of page. Daily page: sets the height found last at once (`FIRST_HEIGHT`, 358, the first time), then measures every 100 ms (after 3 s every second) and gives the game's function a stand-in page with our height whenever the box, standing still, really has another one. Never higher than the game has it, at most 20 changes. Other pages: the game's height |
+| `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
+| `pause_fix` | The same for the panel itself, only while `is_zombies_match()` says yes: in a match only the side menu behind the pause menu has it |
+
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
-Hides two parts of the menus, in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One fix runner fix per part,
+Hides three parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One only in the Zombies lobby: the XP tokens, a `field`
+(`0x3f5ce2c88a2f6a6d`) of its PLAY tab (type `0x7b4082f076a1aac5`), so Multiplayer keeps them. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (8 checks).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (10 checks).
 
 | Function | Does |
 |---|---|

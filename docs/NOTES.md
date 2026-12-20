@@ -536,6 +536,10 @@ From the public dump of the HUD Lua (`ProjectHiNAtyu/CoDs_Lua_Dump_IW8Plus`, `So
 - **In the overview of a match** (Select) the pack is `GobbleGumPack` drawn **870** wide: the row moved, the frame did not.
   It sat 88 too far left and 5 too low, its bottom on the pack's border. Moving it with `SetAnchorsAndPosition` works
   (log: 88 off, then 0).
+- **That pack is Kronos's, not the game's:** `scoreboardInfo` in `kronos/Assets/Lua/ui/LUIFPSCounter.lua` adds it to every
+  `ZMScoreboardMenu` (`0x849e44d7e67e2975`), 290 to 470 from the top. Leaving a match that gets saved shows the same screen with
+  `ZMScoreboardSavingStatus` (field `0x76a642e0e2bbc8f5`); its "Saving..." text (`0xbe5026b5336c8ae0`) is at 264 to 322, so under
+  the pack. The player table grows upwards from 840: it starts at 566 with four players (stock HUD Lua, 2026-12-20).
 - Hiding a slot with `SetAlpha( 0, 0 )` keeps the others where they are (log and user, Cursed and standard).
 - **D-pad left** opens the GobbleGum menu in `LUI.GobbleGumLayer.TrapsInput` (Lua, not GSC): it sets the "menu open" value
   (`0xc79f52deef151ec9`) and tells the server, without asking whether the player has a GobbleGum. The keyboard key
@@ -972,6 +976,35 @@ runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; th
   and keyboard are in use (the stick icon hides then).
 - **Pictures of our own:** `images/<name>.png` of the mod, used by name (`cvp_tab_bo7`). The game keeps them open
   while it runs, so `deploy.ps1` copies only pictures that changed.
+
+## The challenges panel and the XP tokens of the Zombies lobby (2026-12-20)
+
+From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, box 358 instead of 430 with 4 rows).
+
+- Both are fields of `ZMPlayMenu` (`0x7b4082f076a1aac5`), named after their type: `ChallengePlaylistContainer`
+  (`0xee20bb189595aaaf`) and `LobbyTokensButton` (`0x3f5ce2c88a2f6a6d`). The Multiplayer and Warzone menus have their own copies.
+- The panel fills `_orderedChallengeTypes` about 100 ms after it was built, through `WEAPON[0xe63f17cb67ff4bed]`. Weekly goes in
+  when `CONDITIONS[0xf6b62727dc4f49ec]()` is true. The number of small bars at the top right follows the length of that list.
+- Only the open page exists (made new at every change). `panel:UpdateContainerHeight( page )` takes the page's height from
+  `getLocalRect` and moves the box and the button prompts in 150 ms. The daily page gets the 430 of its holder, whatever its rows need.
+- **Pause menu:** it opens the side menu `GlobalPanelBase` (`0x82939243d08c3159`), which builds the same panel as its field
+  `0xa99b06b32753ff62`, only in a match. `CONDITIONS[0x3f4ec3ecb1cadeb4]()` is "in a match", `GameModesUtils[0x589367a5b3c4aa7f]()` "Zombies"
+  (Kronos uses it too). From the public dump; our change there is confirmed in-game (user, 2026-12-20).
+
+## Zombies Intel (2026-12-20)
+
+- Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself
+  (`scripts/mp/zombie_intel.gsc`, `getplayerdata`); Kronos's menu code (`syncIntel`) adds what it recorded.
+- So never write all of it into the save to unlock it: the match would take those pieces for found.
+- **No intel in matches** (`scripts/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
+  before every spawn, button and hand-out. It calls the shared function `#"intel"`, `#"get_intel_collected"`, registered in `zmpostinit` before the first
+  round; ours says yes. Pieces built into a map skip the question, so the list of places (`level.var_d269a296de42db6b`) is emptied too.
+- Quests checked (public scripts, all six maps): 14 quest and Easter egg scripts hand out intel with `collect_intel` as an extra, Kowakujo's
+  `zm_sat_hornet_sq_quest.gsc` puts an audio log on the map at its end, and Rex Infernus spawns two documents. None waits for a piece: only the intel scripts
+  themselves use the "collected" and "played" signals. Small set pieces stay: hay bales, paper stacks, the chalk drawings of Paradox Junction.
+- The menus ask `ZMIntelUtils[0xfca24e6bb4f19e9e]`, which first asks an "all unlocked" function that always says no. Our menu
+  fix answers yes there. Only one other place asks it: an item label in the open-world mode.
+- In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward bar follows a challenge.
 
 ## The CVP OPTIONS button and page (2026-12-18)
 

@@ -3,6 +3,9 @@
 --     XP ring, "1000"). The two groups right of it stay: the menu buttons and the party.
 --   - the box at the bottom right of the Black Ops 7 main menu that explains the
 --     mode in focus ("ROUND BASED CO-OP SURVIVAL ...", with its picture).
+--   - the double XP tokens at the bottom right of the PLAY tab in the Zombies lobby,
+--     with their "View available tokens" button and the XP bonus beside them (2026-12-20).
+--     Multiplayer has the same widget and keeps it.
 --
 -- How: the game builds every widget with MenuBuilder.BuildRegisteredType(type,
 -- options). When it builds one of these types we hide the new widget: invisible and
@@ -21,12 +24,15 @@ do
   ---------------------------------------------------------------------------
   -- Settings: the widget types to hide (the game's names, hashes), each with a
   -- name for the log. Take one out of the list to show it again.
+  -- With a "field" only that part of the widget is hidden, not the widget.
   ---------------------------------------------------------------------------
   local HIDDEN_PARTS = {
     { widget_type = "0xddc1f7838e9f0e4e", name = "level in the top bar",
       id = "0xdffc2cf2d66f1248", parent_id = "0x2e79be206b9120b3" },
     { widget_type = "0x3a8b7ba4b90a9302", name = "mode box of the main menu",
       id = "0x3a8b7ba4b90a9302", parent_id = "0xbf762ad5a72088ed" },
+    { widget_type = "0x7b4082f076a1aac5", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the Zombies lobby",
+      id = "0x3f5ce2c88a2f6a6d", parent_id = "0x7b4082f076a1aac5" },
   }
   -- Looking through the screen for parts built before the hook: every LOOK_EVERY_MS,
   -- until each part was found once or LOOK_FOR_MS has passed.
@@ -61,8 +67,10 @@ do
     }
     -- answers: the new widget.
     function fix.change_answers(answers, log_line)
-      if answers[1] == nil then return end
-      hide(answers[1])
+      local widget = answers[1]
+      if widget ~= nil and part.field ~= nil then widget = widget[rawget(_G, "CLUA").PushXHash(part.field)] end
+      if widget == nil then return end
+      hide(widget)
       log_line("hidden")
     end
     fixes["hidden " .. part.name] = fix
