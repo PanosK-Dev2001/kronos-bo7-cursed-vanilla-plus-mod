@@ -621,3 +621,10 @@ count in the weapon circle.
 1. The user's idea: no tabs at the top, but their pages as buttons with CVP OPTIONS and SELECT MATCH, and the challenges down where SELECT MATCH was.
 2. The buttons don't open pages themselves: they tell the game's own tabs to go there, so Back, sounds and the rest stay the game's.
 3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.
+4. First test: the user likes it. Then SELECT MATCH first, more space between the buttons, and no challenges in the lobby of a match about to begin.
+
+| Pitfall | Fix |
+|---|---|
+| The bumpers still changed the page in the lobby, with no tabs to see | The game's own switch on the row of tabs, off only while the lobby shows |
+| Back from WEAPONS selected SELECT MATCH | The game builds the page again and always selects that one. The tabs remember the page before, so we select its button |
+| A hidden challenges panel still listens to its buttons | It is closed, not only made invisible |

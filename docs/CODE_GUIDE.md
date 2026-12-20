@@ -614,11 +614,14 @@ Two hooks: on the PLAY page (`ZMPlayMenu`), to build the list and move the chall
 |---|---|
 | `find_tab_part()` | The part of the lobby that has the tabs, searched upwards from the PLAY page |
 | `place_tabs( tab_part, place )` | Moves the row of tabs above the screen, or back to its place |
+| `is_lobby_open( tab_part )` | Do the tabs show the lobby now, and not another page? |
+| `switch_bumpers( tab_part, are_off )` | Bumpers off in the lobby, on again on the other pages, with the game's own switch on the row of tabs |
 | `open_page( page, text )` | Tells the game's own tabs to go to a page, as a click on the tab did |
 | `build_button( name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
 | `build_menu( screen, player )` | Builds all buttons first, then places them, SELECT MATCH and the challenges panel |
+| `select_button_of_last_page( tab_part, screen, buttons, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
 | `link_buttons()` | Controller: up and down through the list. Again whenever the game writes its routes anew |
-| `check_lobby()` | Timer: the routes, and the tabs of a lobby that was built before our hook |
+| `check_lobby()` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
 
 Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
@@ -954,14 +957,16 @@ Offline test: `test_challenges_panel.lua` (29 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
-Hides three parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One only in Zombies: the XP tokens, a `field`
+Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
 (`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
 (`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
-mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has. One fix runner fix per part,
+mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has.
+The fourth is the challenges panel (`0xee20bb189595aaaf`) of that LOBBY tab. It has `close`, so it is also closed (`closeTree`): hidden only, it
+would still listen to its buttons NEXT and ALL CHALLENGES. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (16 checks).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (21 checks).
 
 | Function | Does |
 |---|---|

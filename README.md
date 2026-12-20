@@ -254,9 +254,10 @@ game drew box III brighter: only box III got the small full-colour piece on its 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
 shared with the rest of the game, so you may see those two changes outside Zombies as well.
 
-**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. WEAPONS, OPERATORS, CAREER, CVP OPTIONS and SELECT MATCH
-stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby;
-the bumpers still go from page to page. The lobby of a match that is about to begin keeps its tabs.
+**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS
+stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby,
+with the button of that page selected. The bumpers do nothing in the lobby; on the other pages they go from page to page. The lobby of a match that is
+about to begin keeps its tabs, but has no challenges panel.
 
 **Maps.** The Map Selection screen lists the maps in this order. Maps that are not named here keep their place.
 
@@ -313,9 +314,10 @@ the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
 menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin (Multiplayer keeps them).
+The challenges panel of the lobby where a match is about to begin is gone as well (Zombies only).
 The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
 
-**Challenges panel.** In the Zombies lobby, also while a match is about to begin, and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
+**Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
 around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
 panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
 
@@ -434,7 +436,7 @@ Each setting is at the top of its file:
 | `TILE_ORDER_ON_BO6` in the same file | see Menus | The camo category order on a BO6 weapon |
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
-| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby | Menu parts that are hidden. Remove a line to bring one back |
 | `HIDE_WEEKLY_PAGE` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
 | `UNLOCK_ALL_INTEL` in `lua/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
 | `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |

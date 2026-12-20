@@ -1057,7 +1057,7 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 
 ## The tabs of the Zombies lobby (2026-12-20)
 
-From the public dump of the menu Lua; not checked in-game yet.
+From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs gone, all pages open, Back goes to the lobby.
 
 - The lobby is `ZMMainMenu` (`0x89e9918304f5ed42`). Its field `0xa4b3acf19c88894f` (`MainMenuTabs`) has the logo, the row of tabs
   (`0xd92753ef0779b5cd`) and the open page. The PLAY page is `ZMPlayMenu`. The lobby of a match about to begin is another screen (`0x5581b8d8a3324627`).
@@ -1066,6 +1066,12 @@ From the public dump of the menu Lua; not checked in-game yet.
 - `MainMenuTabs:FocusTabByID( page, focus type )` opens a page, and answers false for a tab that is hidden or switched off.
 - Back on another tab goes to PLAY (`backButtonCallback`), or one tab to the left when `MAINMENUTABS[0x5ece094f00432c2d]()` is true. Our log says which.
 - The game's own `HideTabs` also stops the bumpers, and `ShowTabs` is called by other screens, so we move the row off the screen instead.
+- The bumpers stop with `tabs:DisableAll()` (`_isAllDisabled`) and work again with `EnableAll()`; `FocusTabByID` does not look at it.
+  `ShowTabs` switches them on again, so our timer looks every time. Not checked in-game yet.
+- Every change of page builds the new page again. By then `tabs.previousTabIndex` is the page before (0 is the first), and
+  `_tabsData[ index + 1 ].id` its name. `ZMPlayMenu` selects SELECT MATCH with two functions in `ACTIONS` (`0x64668e5bfbaf4efc`, `0xe421f7cd8120e08d`);
+  we call the same two again for our button. Not checked in-game yet.
+- A button's outline has corners that reach about 9 below it (screenshot).
 - The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
 
 ## Zombies Intel (2026-12-20)

@@ -2,15 +2,16 @@
 --
 -- The game has the tabs PLAY, WEAPONS, OPERATORS and CAREER at the top centre, the
 -- challenges panel at the top left and SELECT MATCH at the bottom left. Here:
---   1. NO TABS AT THE TOP: they are moved above the edge of the screen. They still work:
---      the bumpers of a controller go from one to the next, as before.
---   2. ONE LIST at the top left: WEAPONS, OPERATORS, CAREER, CVP OPTIONS and SELECT MATCH.
---      The first three open the same pages as the tabs: they tell the game's own tabs to
---      go there. Back on such a page returns to the lobby, which is the game's own doing.
+--   1. NO TABS AT THE TOP: they are moved above the edge of the screen. The bumpers of a
+--      controller do nothing in the lobby. On the other pages they still go from one to the next.
+--   2. ONE LIST at the top left: SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS.
+--      WEAPONS, OPERATORS and CAREER open the same pages as the tabs: they tell the game's own
+--      tabs to go there. Back on such a page returns to the lobby, which is the game's own
+--      doing. The button of the page you came from is then selected, not SELECT MATCH.
 --   3. THE CHALLENGES PANEL at the bottom left, where SELECT MATCH was.
 --
 -- Only this lobby. The lobby where a match is about to begin is another screen of the
--- game and keeps its tabs. Multiplayer and Warzone have screens of their own too.
+-- game and keeps its tabs (its challenges panel goes in cursed_vanilla_plus_menu_hidden_parts_post.lua). Multiplayer and Warzone have screens of their own too.
 --
 -- Safety: without tabs and without our buttons there would be no way to the other pages.
 -- So the tabs go only when our buttons are there, and come back when building those failed.
@@ -26,16 +27,19 @@ do
   -- Settings. The PLAY tab is 1920 wide and 1080 high; all places are in those units.
   ---------------------------------------------------------------------------
   -- From top to bottom. "select match" is the game's own button, the others are ours.
-  local MENU_ORDER = { "weapons", "operators", "career", "cvp options", "select match" }
-  local MENU_LEFT, MENU_TOP, MENU_WIDTH = 90, 130, 430
-  local BUTTON_HEIGHT, SPACE_BETWEEN = 46, 10
+  local MENU_ORDER = { "select match", "weapons", "operators", "career", "cvp options" }
+  local MENU_LEFT, MENU_TOP, MENU_WIDTH = 90, 140, 430
+  local BUTTON_HEIGHT, SPACE_BETWEEN = 46, 22      -- the corners of a button's outline reach 9 below it
   local SELECT_MATCH_HEIGHT = 89                   -- the game's own
   local SPACE_ABOVE_SELECT_MATCH = 47              -- its small decorations start 37 above it
+  local SPACE_BELOW_SELECT_MATCH = 30
   local TEXT_SIZE = 33                             -- the game has 36 on its buttons of 50 high
   -- The panel was at 130. With the daily challenges its lowest part, the NEXT button, ends
   -- 382 below its top: so at 946, where SELECT MATCH ended before.
   local CHALLENGES_PLACE = { left = 84, top = 564, width = 424, height = 360 }
   local HIDE_TABS = true
+  local BUMPERS_OFF_IN_LOBBY = true                -- only together with HIDE_TABS
+  local SELECT_BUTTON_OF_LAST_PAGE = true
   local CHECK_EVERY_MS = 500
   local MAX_LOG_LINES = 40
 
@@ -60,6 +64,9 @@ do
   local BUTTON_LABEL = "0x39f7fcec8fcb623d"        -- its text, a field of the button
   -- (0xb0a3c7cac3e03af5 is "got the focus", not "pressed": it fires on passing over.)
   local PRESSED_EVENT = "0xe7eefe998522ec88"
+  -- In ACTIONS, both used by the game on SELECT MATCH when it builds the page:
+  local SELECT_FIRST = "0x64668e5bfbaf4efc"        -- ( page, button ): the button selected when the page opens
+  local SELECT_NOW = "0xe421f7cd8120e08d"          -- ( button, player, with sound )
   local DOES_BACK_GO_ONE_TAB_LEFT = "0x5ece094f00432c2d"   -- in MAINMENUTABS; no: back goes to PLAY
   -- The row of tabs: centred, 8 to 88 from the top in the game.
   local TABS_LEFT, TABS_RIGHT = -449.5, 450.5
@@ -114,12 +121,34 @@ do
     log_line(place == TABS_HIDDEN and "tabs hidden" or "tabs shown")
   end
 
+  -- The lobby is what the tabs show now, not WEAPONS or another page.
+  local function is_lobby_open(tab_part)
+    return shared.screen ~= nil and tab_part.activeTabWidget == shared.screen
+  end
+
+  -- The game's own switch on the row of tabs: off, it ignores the bumpers. Our buttons
+  -- still open the pages. We only switch on again what we switched off.
+  local function switch_bumpers(tab_part, are_off)
+    local tabs = tab_part ~= nil and tab_part[name_hash(TABS)]
+    if not tabs or not BUMPERS_OFF_IN_LOBBY then return end
+    if are_off then
+      if not tabs._isAllDisabled then tabs:DisableAll() end
+      shared.tabs_without_bumpers = tabs
+      log_line("bumpers off in the lobby")
+    elseif shared.tabs_without_bumpers == tabs then
+      tabs:EnableAll()
+      shared.tabs_without_bumpers = nil
+      log_line("bumpers on again on the other pages")
+    end
+  end
+
   local function open_page(page, text)
     local tab_part = find_tab_part()
     if tab_part == nil then log_line("ERROR: " .. text .. ": no tabs found") return end
     -- Active: as a click on the tab, with its sound. The answer is false for a tab the game has switched off.
     local opened = tab_part:FocusTabByID(name_hash(page), rawget(_G, "FocusType").Active)
     log_line((opened and "" or "ERROR: ") .. text .. (opened and " opened" or " did not open"))
+    if opened and not is_lobby_open(tab_part) then switch_bumpers(tab_part, false) end
   end
 
   local OUR_BUTTONS = {
@@ -137,6 +166,7 @@ do
   local function build_button(name, player)
     local button = rawget(_G, "MenuBuilder").BuildRegisteredType(name_hash(BUTTON_WIDGET), { controllerIndex = player })
     button.id = "cvp_lobby_button_" .. name:gsub(" ", "_")
+    button.cvp_name = name
     local label = button[name_hash(BUTTON_LABEL)]
     label:SetFontSize(TEXT_SIZE * (tonumber(rawget(_G, "_PT")) or 1))
     label:setText(lobby_buttons[name].text)
@@ -176,7 +206,7 @@ do
         place_widget(button, MENU_LEFT, top, MENU_WIDTH, SELECT_MATCH_HEIGHT)
         local beside = screen[name_hash(BESIDE_SELECT_MATCH)]
         if beside ~= nil then place_widget(beside, 540, top + 41, 133, 48) end
-        top = top + SELECT_MATCH_HEIGHT + SPACE_BETWEEN
+        top = top + SELECT_MATCH_HEIGHT + SPACE_BELOW_SELECT_MATCH
       else
         place_widget(button, MENU_LEFT, top, MENU_WIDTH, BUTTON_HEIGHT)
         screen:addElement(button)
@@ -189,6 +219,25 @@ do
       if screen[name_hash(box)] ~= nil then log_line("the game shows its event box too: it may lie under the challenges") end
     end
     return buttons
+  end
+
+  -- Back from WEAPONS, OPERATORS or CAREER the game builds this page again and selects
+  -- SELECT MATCH. The tabs remember which page was open before: we select its button.
+  local function select_button_of_last_page(tab_part, screen, buttons, player)
+    local tabs = tab_part[name_hash(TABS)]
+    local last_page = tabs.previousTabIndex ~= nil and (tab_part._tabsData or {})[tabs.previousTabIndex + 1]
+    if not last_page then return end
+    for _, button in ipairs(buttons) do
+      local ours = OUR_BUTTONS[button.cvp_name]
+      if ours ~= nil and name_hash(ours.page) == last_page.id then
+        local select_match, actions = screen[name_hash(SELECT_MATCH)], rawget(_G, "ACTIONS")
+        select_match:SetDefaultFocusFlag(false)
+        actions[name_hash(SELECT_FIRST)](screen, button)
+        actions[name_hash(SELECT_NOW)](button, player, "false")    -- "false" as text, as the game does
+        log_line("back from " .. ours.text .. ": its button selected")
+        return
+      end
+    end
   end
 
   -- The controller: up and down go through the list. Left and right of every button, and up
@@ -228,12 +277,21 @@ do
       shared.failed = not succeeded
       if not succeeded then
         shared.screen, shared.buttons = nil, nil
+        switch_bumpers(shared.tab_part_without_tabs, false)
         place_tabs(shared.tab_part_without_tabs, TABS_SHOWN)
         error(buttons, 0)
       end
       shared.screen, shared.buttons, shared.linked_routes = screen, buttons, nil
       log_line("menu built")
       link_buttons()
+      -- With a new lobby around it the tabs we know are those of the lobby before.
+      local tab_part = not shared.is_new_lobby and shared.tab_part_without_tabs or nil
+      if tab_part == nil then return end
+      switch_bumpers(tab_part, true)
+      if SELECT_BUTTON_OF_LAST_PAGE then
+        local selected, error_message = pcall(select_button_of_last_page, tab_part, screen, buttons, player)
+        if not selected then log_line("ERROR: button of the last page: " .. tostring(error_message)) end
+      end
     end,
   }
 
@@ -242,11 +300,15 @@ do
     module_name = "MenuBuilder",
     function_name = "BuildRegisteredType",
     only_for = LOBBY_SCREEN,
+    before_call = function() shared.is_new_lobby = true end,
     change_answers = function(answers)
+      shared.is_new_lobby = false
       local runner = rawget(_G, "CursedVanillaPlusMenuFixRunner")
       local will_have_buttons = type(runner) == "table" and runner.hooks["lobby menu: play page"] ~= nil and not shared.failed
       if HIDE_TABS and will_have_buttons and answers[1] ~= nil then
-        place_tabs(answers[1][name_hash(TAB_PART)], TABS_HIDDEN)
+        local tab_part = answers[1][name_hash(TAB_PART)]
+        place_tabs(tab_part, TABS_HIDDEN)
+        if tab_part ~= nil and is_lobby_open(tab_part) then switch_bumpers(tab_part, true) end
       end
       local tab_functions = rawget(_G, "MAINMENUTABS")
       log_line("back goes to " .. (tab_functions[name_hash(DOES_BACK_GO_ONE_TAB_LEFT)]() and "the tab before" or "the lobby"))
@@ -254,6 +316,9 @@ do
   }
 
   local function check_lobby()
+    -- The game can leave or open the lobby page without our buttons.
+    local known = shared.tab_part_without_tabs
+    if known ~= nil then switch_bumpers(known, is_lobby_open(known)) end
     if shared.screen == nil or shared.screen:getParent() == nil then return end
     link_buttons()
     -- A lobby built before our hook was ready still has its tabs.
