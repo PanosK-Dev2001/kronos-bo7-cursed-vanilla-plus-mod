@@ -24,6 +24,7 @@ So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cur
 and the challenges panel of the Zombies lobbies and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
 So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
 So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
+So does the tidied Debug Options page of the settings (`lua/cursed_vanilla_plus_menu_debug_options_post.lua`, 2026-12-20): icon, no double Combat Roll Camera. It works for the whole game.
 In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)

@@ -300,6 +300,10 @@ only there: no calling card or XP is given. Nothing is saved, and with the setti
 **Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
 File: `lua/cursed_vanilla_plus_menu_tactical_order_post.lua`.
 
+**Debug Options.** Kronos's Debug Options page in the settings has the icon of PATCH NOTES instead of a white square, and
+the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page.
+File: `lua/cursed_vanilla_plus_menu_debug_options_post.lua`.
+
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
 told to start in Multiplayer or Warzone. File: `lua/cursed_vanilla_plus_boot_into_bo7_post.lua`.

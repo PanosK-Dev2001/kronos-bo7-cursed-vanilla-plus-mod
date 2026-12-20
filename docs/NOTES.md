@@ -1034,6 +1034,10 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 - Button events: `0xb0a3c7cac3e03af5` is "got the focus" and `0xe7eefe998522ec88` is "pressed".
 - The settings screen brings up the settings drawer when it closes, unless it was opened "by shortcut" (third value
   of the open function). A group of rows without a name is shown as UNAVAILABLE.
+- **The Debug Options page** (2026-12-20) is the game's own hidden page `OPTIONS.TabIds.DEBUG`. Kronos opens it (`OPTIONS[0x48ae2d737a67eea6]`
+  says yes) and puts its rows before the game's five: Debug Keyboard, Print Weapon Attributes, Show Uno ID and twice Combat Roll
+  Camera. The settings drawer and the icon column of the settings screen both draw a page's field `0xdbff4cc56c2092f0` with
+  `RegisterMaterial`, and this page has no working picture there; PATCH NOTES uses `icon_section_patch_notes`. Not checked in-game yet.
 
 ## A vest level of 0 in the game's own scripts (2026-12-18)
 

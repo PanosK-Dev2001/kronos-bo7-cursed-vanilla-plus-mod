@@ -33,6 +33,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby |
 | `lua/cursed_vanilla_plus_menu_intel_post.lua` | All Zombies Intel open in the menus |
 | `lua/cursed_vanilla_plus_menu_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
+| `lua/cursed_vanilla_plus_menu_debug_options_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
 | `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
@@ -866,6 +867,22 @@ One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controlle
 there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. Another
 fix may add an item to the same list by its order number; which of the two runs first makes no difference. Offline test:
 `test_tactical_order.lua` (7 checks).
+
+## Functions: `cursed_vanilla_plus_menu_debug_options_post.lua`
+
+One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
+page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
+wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
+adds its own rows to what our function gives. Offline test: `test_debug_options.lua` (13 checks).
+
+| Name | Meaning |
+|---|---|
+| `PAGE_ICON`, `HIDE_DOUBLE_ROWS` | Settings |
+| `for_each_row( list, use_row )` | Goes through the rows of all sections and groups |
+| `row_name( row_id, player )` | The name on the screen, or nil when the game does not know it yet |
+| `find_double_rows( sections, player )` | The rows whose name another row of the game's own page has too |
+| `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
+| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
 
 ## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
 
