@@ -857,11 +857,11 @@ One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc](
 no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
 that question. Nothing is written.
 
-`show_rewards_as_complete( place_name, place, is_map_reward )` makes the three fixes of the reward box in one place: no lock, a full
-bar, 100 percent (`FULL_VALUES`). Each game function gives back the function the box calls for its value; we put ours around that one.
+`show_as_complete( place_name, place, full_values_for )` makes the three fixes of the reward box in one place: no lock, a full
+bar, 100 percent (`MAP_REWARD`) or "1/1" (`SURVIVAL_CHALLENGE`). Each game function gives back the function the box calls for its value; we put ours around that one.
 There are two places: `INTEL_SCREEN` (no map chosen yet: the game's own value) and `CHALLENGES_PANEL`, the panel at map selection
-and in the lobby, which shows other challenges with the same functions; those keep the game's values. Offline test:
-`test_intel.lua` (12 checks).
+and in the lobby. In Zombies that panel also has the challenges of the Survival maps; every other kind, and Multiplayer, keeps the
+game's values. Offline test: `test_intel.lua` (14 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
 

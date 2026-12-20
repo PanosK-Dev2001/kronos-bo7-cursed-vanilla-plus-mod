@@ -916,7 +916,7 @@ From the same public copies, checked with the log (2026-12-14).
 - **Equipping a camo fills the open category again** (2026-12-20): opening a tile closes the Camos tab, which empties the
   tile list (`WEAPON_CAMO_CATEGORY[0x61a00636711f6e88]`). `WEAPON_CAMO[0x57bc3805b5c60779]` (equip) then calls
   `WEAPON_CAMO[0x6c91dfb8acc7781e]`, which turns the tile's number into its category again. We stopped answering once the
-  list was empty, so the number was read in the game's order and another category opened. Not checked in-game yet.
+  list was empty, so the number was read in the game's order and another category opened. Fixed (user, 2026-12-20).
 - `ACTIONS[0x52ba1b6fe5fa3c7b]( widget, controller, look )` gives a widget another look;
   `0x7ad14c6e7156b923` is the normal one.
 - **Watching a value:** `widget:AddDataSourceSubscriber( target, get_value_from_data, on_value )`.
@@ -989,7 +989,7 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
   (`0xee20bb189595aaaf`) and `LobbyTokensButton` (`0x3f5ce2c88a2f6a6d`). The Multiplayer and Warzone menus have their own copies.
 - Once a match is about to begin the screen is another one: `LobbyPlayTab` (`0xfa33f32901703730`) or `PrelobbyMainTab` (`0xe068147fcd4509ae`), shared with
   Multiplayer, with the same two fields (seen by the user, 2026-12-20). `GameModesUtils[0x589367a5b3c4aa7f]()` says whether the chosen mode is Zombies.
-  `LobbyPlayTab` plays animations on its tokens at every change of state, but only if the field is there. Our change there is not checked in-game yet.
+  `LobbyPlayTab` plays animations on its tokens at every change of state, but only if the field is there. Our change there works (user, 2026-12-20).
 - The panel fills `_orderedChallengeTypes` about 100 ms after it was built, through `WEAPON[0xe63f17cb67ff4bed]`. Weekly goes in
   when `CONDITIONS[0xf6b62727dc4f49ec]()` is true. The number of small bars at the top right follows the length of that list.
 - Only the open page exists (made new at every change). `panel:UpdateContainerHeight( page )` takes the page's height from
@@ -1014,10 +1014,12 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 - In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward box follows a challenge.
 - The reward box (`PlaylistChallengeItem`, with `BarracksChallengeItem` inside) gets its values from `ZMIntelUtils`: `0x01b1778e0bc04138` complete (the lock),
   `0x6057d90710e09899` the bar, `0x840057fcf1394a0f` the percentage. They are used for this box only, and asked for when the Intel screen first opens,
-  so our menu fix changes them there and the challenge stays as it is. Not checked in-game yet.
+  so our menu fix changes them there and the challenge stays as it is. Works (user, 2026-12-20).
 - The same box at map selection is page `0x1122c352f5918515` (`PlaylistChallenges`). It asks `PlaylistUtils` instead: `0x2e14f2a942bbbe52` complete,
   `0x9a265b103329b52d` the bar, `0xb7b3ba969fa8b7bf` the percentage (empty at 0). They are for every challenge of that panel; the third
-  thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Not checked in-game yet.
+  thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Works (user, 2026-12-20).
+- The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
+  Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
 
 ## The CVP OPTIONS button and page (2026-12-18)
 
@@ -1040,7 +1042,7 @@ From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, b
 - **The Debug Options page** (2026-12-20) is the game's own hidden page `OPTIONS.TabIds.DEBUG`. Kronos opens it (`OPTIONS[0x48ae2d737a67eea6]`
   says yes) and puts its rows before the game's five: Debug Keyboard, Print Weapon Attributes, Show Uno ID and twice Combat Roll
   Camera. The settings drawer and the icon column of the settings screen both draw a page's field `0xdbff4cc56c2092f0` with
-  `RegisterMaterial`, and this page has no working picture there; PATCH NOTES uses `icon_section_patch_notes`. Not checked in-game yet.
+  `RegisterMaterial`, and this page has no working picture there; PATCH NOTES uses `icon_section_patch_notes`. Works (user, 2026-12-20; log: the icon was empty).
 
 ## A vest level of 0 in the game's own scripts (2026-12-18)
 

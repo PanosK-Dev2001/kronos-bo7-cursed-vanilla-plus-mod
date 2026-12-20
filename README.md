@@ -293,8 +293,8 @@ around the daily challenges ends right under the last one. The weekly challenges
 panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
 
 **Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
-maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, but
-only there: no calling card or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `lua/cursed_vanilla_plus_menu_intel_post.lua` and
+maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, and the
+three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `lua/cursed_vanilla_plus_menu_intel_post.lua` and
 `scripts/cursed_vanilla_plus_no_intel.gsc`.
 
 **Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
@@ -411,6 +411,7 @@ Each setting is at the top of its file:
 | `HIDE_WEEKLY_PAGE` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
 | `UNLOCK_ALL_INTEL` in `lua/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
 | `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |
+| `SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE` in the same file | `true` | `false` shows your real progress in the challenges of the Survival maps |
 | `FIT_BOX_TO_DAILY_ROWS` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
 | `HIDE_EMPTY_SLOTS` in `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |

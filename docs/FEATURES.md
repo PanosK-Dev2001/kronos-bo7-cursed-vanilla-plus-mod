@@ -70,6 +70,7 @@ Directed never follows them.
 | [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved |
 | [Challenges panel](../README.md#menus) | In the Zombies lobbies and the pause menu: no weekly page, and no empty space under the daily challenges |
 | [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
+| [Survival challenges](../README.md#menus) | The three challenges of every Survival map show as complete at map selection. Nothing is saved |
 | [Debug Options](../README.md#menus) | Kronos's page in the settings has an icon, and no "Combat Roll Camera" twice at its end |
 
 ## Only in Rogue Run
