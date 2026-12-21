@@ -645,6 +645,9 @@ From the public dump of the HUD Lua (`ProjectHiNAtyu/CoDs_Lua_Dump_IW8Plus`, `So
   match script had been linked yet (no `frontend=0` line in `poi_reg.log`, no debug log). Cursed loaded on both maps later that day with the
   same mod files. Cause not found. Searched the public scripts: no quest remembers the starting weapon; `primaryweaponobj` is only
   used for statistics and by a killstreak.
+  **Again 2026-12-21** (standard, Ashes of the Damned, Carry Forward on): again no `frontend=0` line, so again before any match script; a match with the
+  same mod files had loaded at 18:52. Same evening, crashes at `cod25-cod.exe+815e2ff` (18:05 and 18:56; the first before that build was installed)
+  and `ntdll.dll+1f5a3` within 3 s of a launch, before any mod loads (also on 12-19 and 12-20). Cause still not found.
 - A saved build: `WeaponBuildEntry.new( controller, WeaponBuildUtils[0x63f4d0aba52160b4]( place ) )`, with
   `0x296e1ad6c0c05ba1` valid, `0xe8d8971e4e50aed8` weapon, `0x8ba57ffc3d100343` camo (public copy, 2026-12-18).
 - If the game refuses a build with its camo, Kronos drops the attachments too ("blueprint only" in `bo6zmbapply`).
@@ -1078,6 +1081,18 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
   `DataSources.alwaysLoaded.player.currentWeapon.name` (`SubscribeToModel`, as the game's own
   WeaponImage does) and check at once.
 
+- **The gun's name** beside the corner is a plain text in it, `0x2989878a1c3a5cd1` (the widget `WeaponName` is only for other HUDs). It is
+  written with `setText` from `_DataSources` `0x08a25107b54a1a2f` > `0x4580fab03b7eb9c0` > `0xa55a4e6de0bb623a` > `0x455f116bf695c8f6`,
+  the first time while the corner is being built (2026-12-21).
+- **Gun damage by rarity** (2026-12-21): times 1, 1.5, 2, 3, 4 for grey to legendary (public weapon data) and **5 for ultra (measured; the public data
+  says 1, so the installed game differs)**. Pack-a-Punch 1, 2, 3: times 2, 4, 8, stored on each gun.
+  Critical hits with all perks, no drop-off, Pack-a-Punch 0 / 1 / 2 / 3 (user and log):
+  legendary XM4 556 / 1171 / 2342 / 4685; ultra XM4 with our x6 4029 / 8421 / 16843 / 33686;
+  legendary MP40 793 / 1587 / not measured / 6350; ultra MP40 (`sat_sm_mammoth_mp`, Totenreich) 1346 / 3083 / 6166 / 12332.
+  Body hits: legendary XM4 176 = 44 x 4, ultra 1320 = 44 x 5 x our 6. So without us the ultra XM4 is only about 1.2 times the legendary one.
+  Health of a normal zombie, round 10 / 20 / 30 / 40 / 50 / 60: 575 / 2045 / 10084 / 25209 / 41869 / 50000.
+  `level.var_f7d8c385fccc43b4[ gun name ]` holds a function per gun that changes its damage afterwards: self = the zombie, it gets the hit, gives back the damage.
+
 ## The operator and camo screens
 From the same public copies, checked with the log (2026-12-14).
 
@@ -1340,6 +1355,41 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
   thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Works (user, 2026-12-20).
 - The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
   Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
+
+## Ultra guns in the Mystery Box (2026-12-21)
+
+From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_damage.gsc`, then checked in the game
+(log lines `ULTRA` in `debug_<mode>.json`, `[cvp] ultra gun names:` in `poi_reg.log`).
+
+- **Spin hooks:** `magicbox::function_1b154b89e87377fa( fn )` adds a function the box asks at every spin, on the box,
+  with ( player, forced rarity, is respin ). The first that gives back a list wins; Wonderbar and Respin Cycle register
+  theirs first. A list given back also skips the box's "already holds this gun type" check.
+- **The box's own fields:** `self.var_3c704de0975a27cf` = a map-only gun item to give (without `itemspawnentry:`);
+  `self.var_182083fc5337ebe9` = the item chosen; `self.var_c472ba9c1811f8cf` = 1 on a map-only gun spin.
+  Forced results it reads, on the box or on level: `var_a28a6b70b096f4e5` (any item), `var_aef038a20b4915b3`,
+  `var_1eb327601c5d083f`, `var_1d277c93fff5ec4d`, `var_3c704de0975a27cf`, `var_63e8ca608d91f693`.
+- **Item notes:** `item.var_6828becb300b1c44` holds rarity, attachments and camo. The pickup copies it to the player;
+  a dropped gun gets it back. Changing `rarity` to 5 there makes the gun ultra for the HUD and the damage.
+- **Rarity of a held gun:** `item_weapon::function_fb81bd2fe070faa6( weapon )` (on the player).
+- **The announcement:** `#"item_spawn_begin"` gives `params.spawnoptions.weapon` (the gun to make, the Zombie Build at
+  first) and `params.metadatapayload[ 1 ]` (the rarity the prompt reads). Both can be changed there.
+- **No ultra box items** exist for the BO6 guns, only the legendary ones: `zm_t10_item_weapon_ar_p01_coslo723_orange`
+  (XM4), `zm_t10_item_weapon_sh_p27_jhavana_orange` (Maelstrom), `zm_t10_item_weapon_ar_p05_fable_orange` (Krig C).
+  The guns: `t10_ar_p01_coslo723_mp`, `t10_sh_p27_jhavana_mp`, `t10_ar_p05_fable_mp`. Without Carry Forward the gun
+  name comes back as "none".
+- **A swapped-away ultra gun** vanished: the game picks it and takes it, but its function that makes the item gives
+  nothing (our own call too). Cause unknown; we make the item from the box entry instead.
+- **Damage:** `level.var_f7d8c385fccc43b4[ basename ]` = a function per gun (self = zombie, gets the hit, gives back the
+  damage), asked after rarity, Pack-a-Punch and critical. Flag 65536 on `idflags` = a hit without rarity. Rarity and the
+  numbers measured: see "Gun damage by rarity" above.
+- **Odds of the box** (public data, `level.s_magicbox_scaling`): any Wonder Weapon 3% in rounds 1 to 15, 4% to 25, 5% to 30,
+  7% to 35, 10% from 36, shared equally by the Ray Gun, the Ray Gun Mark II and the map's own. Ours: 1, 2, 3%.
+- **Carry Forward** is read from Kronos's launcher settings at game start, before any script; `kronos_cfwd` only tells
+  if it is on. One file holds all 69 BO6 guns (`global_stream_cfwd_mp.ff`), and Kronos raises the weapon pool from
+  1300 to 2000 for it (a match used 815 without, 1424 with). A mod can't load a file of its own.
+- **Seen in the game (build 9, 2026-12-21):** all three in the box, red, no attachments, both names, Pack-a-Punch kept,
+  swap and pickup, time travel on Paradox Junction. Critical hits with all perks, Pack-a-Punch 0 and 3: Commando 1678 /
+  14036, Galil's Wrath 2162 / 18513, Unbalanced 378 / 6292 per pellet.
 
 ## Finding the real name behind a hash
 The hashes in the screen files (Lua) are plain FNV-1a, 64 bit, of the name in lower case:

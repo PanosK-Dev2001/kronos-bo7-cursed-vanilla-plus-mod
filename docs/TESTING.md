@@ -13,6 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Maelstrom and the Krig C, Carry Forward off, saved match | not open yet |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
@@ -30,6 +31,55 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Together with Cursed Reimagined](#together-with-cursed-reimagined) | Non-pistol start, armor and HUD | merged |
 
 **Finished:** nothing moved here yet.
+
+## Ultra gun in the Mystery Box
+
+**The idea:** Totenreich, Kowakujo and Rex Infernus have ultra guns that only come from the Mystery Box. The first three maps get one
+each from Black Ops 6: XM4 on Ashes of the Damned (Commando, Pack-a-Punched Predator), Maelstrom on Astra Malorum (Unbalanced, Patch Pending),
+Krig C on Paradox Junction (Galil's Wrath, Lamentation II). Only with Kronos's Carry Forward on.
+
+**So far:** all three guns tested (build 9); left are the side cases below. The game multiplies a legendary gun's damage by 4 and an
+ultra one's by 5; we multiply ours once more, by 2 (`level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath`), for about 2.5 times legendary (the user's decision, 2026-12-22; it was 2.5 for about 3 times until then). In the log: lines with `ULTRA`; names in `poi_reg.log`, lines `[cvp] ultra gun names:`.
+The test tool writes the odds of our roll in `test_tools/odds_<map>.json` (3000 rolls per round).
+The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
+
+| Test | Status | Result |
+|---|---|---|
+| Every spin gives a gun the screen calls XM4 (test tool) | ✅ | 2026-12-21: XM4, red light and red outline in the box |
+| Its rarity on the HUD is ultra after the pickup | ✅ | 2026-12-21: red, log says rarity 5 |
+| No attachments and no camo, with an XM4 Zombie Build saved | ✅ | 2026-12-21, in the hand |
+| The plain gun already in the box, not the Zombie Build | ✅ | 2026-12-21, build 3 |
+| A normal BO6 gun from the box still has your Zombie Build | ✅ | 2026-12-21 (the user) |
+| Swapped for another gun it lies on the ground, picked up again still ultra and at its Pack-a-Punch level | ✅ | 2026-12-21, build 4 (screenshot and log): at a wall buy and for a gun on the ground |
+| Swapped while Pack-a-Punched: keeps its camo on the ground | ✅ | 2026-12-21, build 5 (the user) |
+| Carrying it, a normal XM4 is picked up: ours lies on the ground, and the other way round | ✅ | 2026-12-21, build 5 (the user and log) |
+| Holding a normal XM4, the box still gives the Commando; taking it drops the XM4 | ✅ | 2026-12-21, build 6 (the user and log) |
+| In the prompt: called Commando, Pack-a-Punched Predator, no attachments (box, knocked out of it, ground) | ✅ | 2026-12-21, builds 3 and 4 |
+| In the hand: called Commando, Pack-a-Punched Predator; a normal XM4 keeps its names (XM4, Xyster Meister) | ✅ | 2026-12-21, build 5 (the user and log) |
+| Prompt of the gun is red | ✅ | 2026-12-21, build 3 |
+| The box set to BO7 guns only (Kronos): the gun still comes | ✅ | 2026-12-21 |
+| The box set to BO6 guns only (Kronos) | ⬜ | Should work the same, from the code |
+| Pack-a-Punched: still ultra | ✅ | 2026-12-21 (log): rarity 5 at levels 1, 2 and 3 |
+| Knocked out of the box: plain, and ultra after the pickup | ✅ | 2026-12-21, build 2 (screenshot and log) |
+| How it looks in the box and on the ground | ⬜ | |
+| Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box |
+| Odds: 3000 rolls per round give about 30 (rounds 1 to 15), 60 (16 to 35), 90 (from 36) | ✅ | 2026-12-21, build 10, Astra Malorum and Paradox Junction (test tool): 1.04% (187 of 18000), 1.99% (359 of 18000), 2.85% (342 of 12000) |
+| Wonderbar and Crate Power: Wonderbar gives a Wonder Weapon, Crate Power gives the gun Pack-a-Punched (Predator) | ✅ | 2026-12-21, build 10 (the user) |
+| Respin Cycle on the ultra gun: the re-spin gives the same rarity or higher | ✅ | 2026-12-21 (the user): gave a blue gun. The game does the same with a Wonder Weapon from the box (seen by the user without the mod), so left as it is (the user's decision) |
+| Directed, Cursed, Mister Peeks Mayhem and Starting Room: it runs; Survival and Cursed Survival: it does not | ✅ | 2026-12-21, build 10 (the user and logs): Directed on Astra Malorum, Cursed on Ashes of the Damned, Mister Peeks Mayhem and Starting Room on Paradox Junction all gave it; Survival on Ashes of the Damned had no ultra part. Cursed Survival by the user only (its log was not rewritten) |
+| A saved match resumed with the ultra gun in hand: still there and ultra | ✅ | 2026-12-21 (the user): Kronos gives every BO6 gun back invisible after a resume, ours too. A Kronos issue, not ours |
+| A quest or Easter egg finished with the ultra gun in hand: its reward works | ✅ | 2026-12-21 (the user): the bear quest on Ashes of the Damned gave the Commando back and its reward worked |
+| Damage per hit: legendary XM4, Commando, Predator on Ashes of the Damned | ✅ | 2026-12-21, build 7 with x6 (the user and log): about 7.2 times a legendary one, too strong. Numbers in `docs/NOTES.md` |
+| Damage per hit of an ultra gun of a later map, to compare | ✅ | 2026-12-21, build 7: the ultra MP40 of Totenreich, about 1.9 times a legendary MP40 |
+| A normal XM4 does the damage it always did | ✅ | 2026-12-21, build 7 (log): exactly the game's x4 on a body hit |
+| Commando with x2: critical hits about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks) | ⬜ | Build 11, 2026-12-22 |
+| Commando with x2.5: critical hits about 1680, 3510, 7020, 14040 (Pack-a-Punch 0 to 3, all perks) | ✅ | 2026-12-21, build 9 (the user and log): 1678 and 14036, 3.0 times the legendary XM4 |
+| Astra Malorum: the box gives the Maelstrom, red, no attachments, called Unbalanced, Pack-a-Punched Patch Pending | ✅ | 2026-12-21, build 9 (the user) |
+| Astra Malorum: it does about 3 times a legendary Maelstrom, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 378 and 6292 per pellet at Pack-a-Punch 0 and 3; the same numbers as the XM4, so 3 times by calculation. Kept as it is (the user, 2026-12-21) |
+| Paradox Junction: the box gives the Krig C, red, no attachments, called Galil's Wrath, Pack-a-Punched Lamentation II | ✅ | 2026-12-21, build 9 (log): attachments taken off, both names |
+| Paradox Junction: it does about 3 times a legendary Krig C, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 2162 and 18513 at Pack-a-Punch 0 and 3; 3 times by calculation |
+| Paradox Junction: still there and still ultra after travelling to the other time | ✅ | 2026-12-21, build 9 (the user) |
+| Both: swapped for another gun it lies on the ground, picked up again still ultra | ✅ | Paradox Junction: three times, still Lamentation II (log, 2026-12-21); Astra Malorum (the user, 2026-12-21) |
 
 ## Der Wunderfizz at round 25
 

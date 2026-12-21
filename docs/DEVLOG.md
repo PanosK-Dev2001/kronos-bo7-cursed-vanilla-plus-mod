@@ -701,3 +701,13 @@ count in the weapon circle.
 2. The scripts: one waiting loop with two limits, both in the rules of the mode. We change the two numbers and leave the waiting, sound and machine to the game.
 3. Survival was part of the first idea. The scripts showed that Der Wunderfizz is the only perk machine there and stands from the start, so the user left it out.
 4. Clearing the game's "enough perks" mark was the other way. The boss rush on Rex Infernus uses that mark to bring the machine, so we leave it alone.
+
+## 2026-12-21: ultra guns in the Mystery Box (branch `feature/ultra-box-weapons`)
+
+1. The user's idea: the first three maps have no box-only ultra gun, unlike Totenreich, Kowakujo and Rex Infernus. Each gets a BO6 gun: XM4 (Commando, Predator), Maelstrom (Unbalanced, Patch Pending), Krig C (Galil's Wrath, Lamentation II).
+2. The BO6 guns only exist with Kronos's Carry Forward on. Loading just three guns without it needs a BO7 fastfile writer (none exists; the bundled linker writes Black Ops 3, Black Ops 4 and Cold War only) and a way for mods to load a file (Kronos has none). So: Carry Forward only, and with it off the box is as in BO7.
+3. No ultra item exists for these guns, only legendary. We force the legendary item into the box's map-only field and change the item's notes to rarity 5. The box first showed the player's Zombie Build and an orange prompt: both come from the item announcement, which we now change too.
+4. Swapped away, the gun vanished: the game's own function that makes an item from it gives nothing back, cause unknown. We make the item ourselves when the game didn't. Its Pack-a-Punch camo is kept.
+5. The name in the hand stayed "XM4": the corner name is a plain text written from a data source, so the Lua part rewrites it.
+6. Damage: the public data says ultra x1, so we first added x6. Measured, the installed game gives ultra x5 already, and the Commando did about 7 times a legendary XM4. Then x2.5, about 3 times, the user's rule; on 2026-12-22 x2, about 2.5 times: stronger than legendary, not better than the Wonder Weapon. The Maelstrom's per-pellet numbers look low only because a Maelstrom pellet is weak.
+7. The box refused our gun while a normal XM4 was held. On a hit we answer with the box's own list, which skips that check.

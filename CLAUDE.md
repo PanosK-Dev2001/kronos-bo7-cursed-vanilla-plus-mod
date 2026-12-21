@@ -43,6 +43,9 @@ Weapons picked up from the ground get the player's full Zombie Build in every Zo
 (`scripts/cursed_vanilla_plus_weapon_pickup_builds.gsc`, the user's decision, 2026-12-15); Multiplayer is untouched.
 So do the camos and reticles of BO6 Zombie Builds (`lua/cursed_vanilla_plus_bo6_build_camos_post.lua`, 2026-12-18): it adds what Kronos leaves out of its own
 saved BO6 builds. The reticle also needs `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc`, since Kronos's match script reads no reticle (written into the builds; the starting weapon is swapped some seconds into the match. A version that rebuilt it during loading and test-built every build made matches drop, see `docs/NOTES.md`).
+So does an ultra rarity BO6 gun in the Mystery Box on the first three maps (`scripts/cursed_vanilla_plus_ultra_box_weapons.gsc`, `lua/cursed_vanilla_plus_ultra_gun_names_post.lua`,
+the user's decision, 2026-12-21): Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum, Galil's Wrath (Krig C) on Paradox Junction,
+about 2.5 times legendary damage; only with Kronos's Carry Forward on; standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room, never Survival or Cursed Survival.
 Rogue Run: every player owns its eight permanent upgrades from the first match (`scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc`, the user's decision, 2026-12-19); nothing is saved.
 Rogue Run sells nothing but the trash can: a perk machine that switches itself on again is switched off (`scripts/cursed_vanilla_plus_rogue_run_no_shops.gsc`, the user's request, 2026-12-20). Only the map's traps and the trash can may be bought from.
 Rogue Run on Ashes of the Damned starts with the power on, its power quest done (`scripts/cursed_vanilla_plus_rogue_run_power.gsc`, the user's request, 2026-12-20).

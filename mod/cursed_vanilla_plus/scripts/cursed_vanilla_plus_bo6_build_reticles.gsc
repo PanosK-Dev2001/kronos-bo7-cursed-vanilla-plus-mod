@@ -288,6 +288,16 @@ function private cvp_reason_not_to_swap( old_weapon, new_weapon )
     {
         return "already your build";
     }
+    // A resumed match: an ultra gun from the box has no attachments and must stay so
+    // (cursed_vanilla_plus_ultra_box_weapons.gsc). 5 = ultra, only from the box.
+    if ( utility::issharedfuncdefined( #"zombie", #"GetPlayerWeaponRarity" ) )
+    {
+        rarity = self utility::callsharedfunc( #"zombie", #"GetPlayerWeaponRarity", old_weapon );
+        if ( isdefined( rarity ) && rarity >= 5 )
+        {
+            return "ultra rarity, from the box";
+        }
+    }
     if ( istrue( old_weapon.isdualwield ) || old_weapon != old_weapon getnoaltweapon() )
     {
         return "akimbo or an alternate version";
