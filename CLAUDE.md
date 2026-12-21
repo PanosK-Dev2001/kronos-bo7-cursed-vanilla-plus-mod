@@ -107,7 +107,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 
 1. Edit in this repo (`mod/cursed_vanilla_plus/`).
 2. Deploy to the game: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
-   (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It clears the compiled
+   (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage, division by 0, the map's ultra gun from every spin, odds of its roll, damage per gun), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It clears the compiled
    cache so Kronos recompiles.
    The game keeps Lua files loaded: it must be closed completely and started again.
 3. User plays a Cursed match (launcher: this mod on, others as the test says).

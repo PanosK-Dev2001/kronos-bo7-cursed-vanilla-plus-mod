@@ -204,7 +204,7 @@ up gives you your Zombie Build of that weapon: its attachments, camo and everyth
 - Left as they are: weapons you have no Zombie Build for (Wonder Weapons too), Pack-a-Punched weapons
   (they keep their Pack-a-Punch parts, such as the 1911's explosive rounds), weapons from the
   Pack-a-Punch machine, and weapons a quest or challenge puts on the ground (such as the relic pistol
-  on Ruby and the Hornet Easter egg weapons with their charms).
+  on Astra Malorum and the Kowakujo Easter egg weapons with their charms).
 
 ### Wonder Weapons in the Mystery Box
 
@@ -214,11 +214,11 @@ map's own Wonder Weapon from the start.
 
 - In **every Zombies mode**, the standard one too. Multiplayer is untouched.
 - **Survival is the other way round:** there the box never gives the map's own Wonder Weapon, only the Ray Gun
-  and the Ray Gun Mark II, also on the Locust lighthouse, which adds it without the mod. With **Mister Peeks Mayhem**
+  and the Ray Gun Mark II, also on the Totenreich lighthouse, which adds it without the mod. With **Mister Peeks Mayhem**
   on, Survival is like the other modes: the map's own Wonder Weapon can come out.
 - The odds stay the game's own: a Wonder Weapon is rare, the map's own the rarest of them.
-- The box's limits stay too: before the quest, one Mantis, Locust or Hornet Wonder Weapon at a time and
-  two Ruby ones; Firefly and Scarab have no limit. The quests raise them as usual.
+- The box's limits stay too: before the quest, one Paradox Junction, Totenreich or Kowakujo Wonder Weapon at a time and
+  two Astra Malorum ones; Ashes of the Damned and Rex Infernus have no limit. The quests raise them as usual.
 - The quests still work and give their reward. Main quests, upgrades and Easter eggs that need the
   Wonder Weapon accept one from the box. Steps that need the Wonder Weapon *quest* done still need it:
   Astra Malorum's main quest (Oscar's code) and Rex Infernus's anvil Easter egg.
@@ -227,7 +227,7 @@ map's own Wonder Weapon from the start.
   third special zombie of the upgrade is dead. From then on the workbench upgrades instead of builds, and parts left
   on it are gone. Its four side Easter eggs open when the weapon is built or at that moment. Not in Directed, whose
   guidance follows the quest.
-- On Ashes of the Damned the quest's reward can't be picked up while you hold a Firefly Wonder Weapon
+- On Ashes of the Damned the quest's reward can't be picked up while you hold an Ashes of the Damned Wonder Weapon
   (the game's rule): swap the one from the box away first.
 - **Cursed box = standard box:** Cursed has its own box whose weapons are the standard ones plus the
   Ballistic Knife. In the Cursed modes the box uses the standard list, so the Ballistic Knife is not in it.
@@ -420,7 +420,7 @@ Options:
 | `-Diag` | Also deploys the diagnostic tool (`tools/starting_loadout_diag`) |
 | `-MenuDiag` | Also deploys the menu diagnostic (`tools/loadout_menu_diag`). Never enable it together with the mod |
 | `-ArmorDiag` | Also deploys the armor diagnostic (`tools/armor_wallbuy_diag`). Never enable it together with the mod |
-| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, and a division by 0 as in the Scarab boss fight. Switches at the top of its script |
+| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, and the damage of every gun. Switches at the top of its script |
 | `-UiInspector` | Also deploys the UI inspector (`tools/ui_inspector`), which logs HUD and menu parts. Changes nothing |
 | `-KronosDir "<path>\cod25\kronos"` | Your Kronos install is not at the default `D:\Games\Kronos BO7\cod25\kronos` |
 
