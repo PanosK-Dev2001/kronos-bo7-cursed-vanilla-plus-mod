@@ -26,6 +26,8 @@ The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo
 works for the whole game.
 The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): `scripts/cursed_vanilla_plus_smoke_grenade.gsc`,
 `lua/cursed_vanilla_plus_smoke_workbench_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua`.
+So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
+In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).
 The start with your own lethal and tactical is only for Mister Peeks Mayhem, in Cursed and Cursed Survival
 (`scripts/cursed_vanilla_plus_starting_equipment.gsc`, the user's decision, 2026-12-20); the other Cursed matches keep two Frags and locked cards.
 Weapons picked up from the ground get the player's full Zombie Build in every Zombies mode too

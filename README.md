@@ -303,6 +303,11 @@ or click a tab, to switch. The stick icon beside them shows only while you use a
 The files are `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` and `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`;
 the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
+**Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
+maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, and the
+three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `lua/cursed_vanilla_plus_menu_intel_post.lua` and
+`scripts/cursed_vanilla_plus_no_intel.gsc`.
+
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
 menu is gone too. The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
@@ -375,6 +380,7 @@ Each setting is at the top of its file:
 | `level.cvp_box_map_wonder_weapons` in the same file | `1` | `0`: the Mystery Box gives the map's own Wonder Weapon only after its quest, as in Black Ops 7 (and Survival as in Black Ops 7 too) |
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
+| `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
@@ -398,6 +404,9 @@ Each setting is at the top of its file:
 | `NAME_STARTS` in `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | `sat_`, `t10_` | How a weapon's game name tells BO7 from BO6 |
 | `SWITCH_PANEL_EVERY_MS` in the same file | `10000` | How often the STATS / MASTERY panel switches by itself while the tabs are shown, in milliseconds; `0` = never |
 | `LOG_WEAPON_LIST` in the same file | `false` | `true` writes each weapon list to the log, weapon by weapon |
+| `UNLOCK_ALL_INTEL` in `lua/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
+| `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |
+| `SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE` in the same file | `true` | `false` shows your real progress in the challenges of the Survival maps |
 | `BACKGROUND_OPERATORS` in `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |
