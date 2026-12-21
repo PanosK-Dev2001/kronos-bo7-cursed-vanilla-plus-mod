@@ -19,6 +19,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Mission Tracker setting](#mission-tracker-setting) | Directed | 30 |
 | [Zombies Intel](#zombies-intel) | Survival challenges shown as complete | 32 |
 | [Zombies lobby menu](#zombies-lobby-menu) | A few controller steps, match lobby buttons | 33 |
+| [Full player card in both lobbies](#full-player-card-in-both-lobbies) | Co-op | 37 |
 | [Pistols only after renaming a build](#pistols-only-after-renaming-a-build) | Everything | 33 |
 | [Operator order](#operator-order) | Everything | 33 |
 | [HUD option in Starting Room](#hud-option-in-starting-room) | Option On and Off | 34 |
@@ -126,6 +127,21 @@ WEAPONS (grey), OPERATORS and CAREER in the same place.
 | Controller: Up on the top button stays there | ⬜ | It went to the player name before |
 | Controller: Back from CVP OPTIONS selects CVP OPTIONS | ⬜ | |
 | Controller: CAREER opens with its row selected | ⬜ | |
+
+## Full player card in both lobbies
+
+**The problem:** in the lobby of a match about to begin, your emblem and calling card lay on top of your level card:
+we had made the box smaller, because the main Zombies lobby leaves that space empty.
+
+**The fix:** the main lobby now shows the emblem, calling card, "Online" and "Party is closed" too, and both lobbies
+use the game's full height.
+
+| Test | Status | Result |
+|---|---|---|
+| Match lobby: emblem and calling card, the online lines, the level card, the showcase, nothing on top of each other | ✅ | Confirmed with the first version, same places (user, 2026-12-21) |
+| Main Zombies lobby: looks the same as the match lobby, with your own emblem and calling card | ✅ | Confirmed (user, 2026-12-21) |
+| Main Zombies lobby: nothing blinks after half a minute, or after coming back from CAREER | ✅ | Confirmed (user, 2026-12-21), the log shows no errors |
+| Co-op: a party member's panel in the main lobby | ⬜ | |
 
 ## Pistols only after renaming a build
 
