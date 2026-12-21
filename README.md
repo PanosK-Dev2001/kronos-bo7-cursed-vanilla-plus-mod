@@ -481,6 +481,7 @@ Each setting is at the top of its file:
 | `docs/CODE_GUIDE.md` | What every function and variable does, and the rules the code must keep |
 | `docs/DEVLOG.md` | How the mod was built, and the pitfalls on the way |
 | `docs/OPERATOR_ORDER.md` | The order of the operator screen, BO7 and BO6 |
+| `docs/TESTING.md` | What is tested in the game and what is not yet, by feature |
 | `openspec/` | Specs of the features, and the archived plans behind them |
 | `CLAUDE.md` | Project guide for AI-assisted development sessions |
 | `deploy.ps1` | Copies the mod into the Kronos mods folder |
