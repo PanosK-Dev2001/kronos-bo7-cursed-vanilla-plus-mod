@@ -20,6 +20,9 @@
 --                    number of the player (controller). Optional.
 --   before_call      optional, function( log_line, ... ): runs just before the
 --                    game function, with what the game gave it.
+--   change_inputs    optional, function( inputs, log_line ): changes the list "inputs",
+--                    what the game function is given. The other parts of the fix still
+--                    see what the game gave.
 --   own_answer       optional, function( log_line, ... ): when it returns something,
 --                    the game gets that and its own function is not called.
 --   game_hash        filled in by this file: game_hash( kind, name ) gives the
@@ -106,7 +109,14 @@ do
         local succeeded, error_message = pcall(current_fix.before_call, log_line, ...)
         if not succeeded then log_line("ERROR before the call: " .. tostring(error_message)) end
       end
-      local answers = keep_all_results(original_function(...))
+      local inputs = keep_all_results(...)
+      if state.active and current_fix.change_inputs ~= nil then
+        -- A copy here too: a fix that stops halfway changes nothing.
+        local changed_inputs = keep_all_results(...)
+        local succeeded, error_message = pcall(current_fix.change_inputs, changed_inputs, log_line)
+        if succeeded then inputs = changed_inputs else log_line("ERROR in the inputs: " .. tostring(error_message)) end
+      end
+      local answers = keep_all_results(original_function(unpack(inputs, 1, inputs.count)))
       if not state.active or current_fix.change_answers == nil then return unpack(answers, 1, answers.count) end
       -- The fix gets a copy, so a fix that stops halfway changes nothing.
       local changed_answers = keep_all_results(unpack(answers, 1, answers.count))

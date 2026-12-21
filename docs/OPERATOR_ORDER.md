@@ -11,6 +11,8 @@ The order of the BO7 operators, the user's own choice (2026-12-17). The same day
 COMPETITORs of row 4 moved up beside the fourth, and THE REPLACER (twice) and TERRY CREWS went down to
 row 4; then the four COMPETITORs were put in this order. Later that day ROOK went from row 2 to the
 8th tile of row 3, and DORNE before BLACKJACK, which moved DORNE up to the end of row 2.
+On 2026-12-21 HUNTER KILLER (the 5th tile of row 2) went to the very end, after the BlackCell ones,
+and NICK CAGE moved up from there to right after DOOM SLAYER; everything between moved one place up.
 
 In the code: `OPERATOR_ORDER` in `mod/cursed_vanilla_plus/lua/cursed_vanilla_plus_menu_operators_post.lua`,
 by loot id. Names below are as the game shows them in English.
@@ -43,34 +45,34 @@ by loot id. Names below are as the game shows them in English.
 | 15 | SAMUELS | 93423 | |
 | 16 | KARMA | 96946 | |
 | 17 | ANDERSON | 91966 | |
-| 18 | HUNTER KILLER | 135693 | |
-| 19 | JAVELIN | 130129 | |
-| 20 | SPECTRE | 143692 | |
-| 21 | VERMAAK | 92016 | |
-| 22 | WEI LIN | 98140 | |
-| 23 | SCORN | 123508 | |
-| 24 | KAGAN | 94415 | |
-| 25 | ATWOOD | 124262 | |
-| 26 | DORNE | 117220 | |
+| 18 | JAVELIN | 130129 | |
+| 19 | SPECTRE | 143692 | |
+| 20 | VERMAAK | 92016 | |
+| 21 | WEI LIN | 98140 | |
+| 22 | SCORN | 123508 | |
+| 23 | KAGAN | 94415 | |
+| 24 | ATWOOD | 124262 | |
+| 25 | DORNE | 117220 | |
+| 26 | BLACKJACK | 149898 | |
 | **Row 3** | | | |
-| 27 | BLACKJACK | 149898 | |
-| 28 | FALKNER | 92061 | |
-| 29 | GRIMM | 98769 | |
-| 30 | JURADO | 98980 | |
-| 31 | RAZOR | 98347 | |
-| 32 | ZAVERI | 99163 | |
-| 33 | REAPER EWR-3 | 97029 | |
-| 34 | ROOK | 135574 | |
-| 35 | PHANTOM | 124934 | grey balaclava |
-| 36 | COMPETITOR | 117515 | 21 skins |
-| 37 | COMPETITOR | 117513 | 21 skins |
-| 38 | COMPETITOR | 117514 | 29 skins |
-| 39 | COMPETITOR | 117516 | 29 skins |
+| 27 | FALKNER | 92061 | |
+| 28 | GRIMM | 98769 | |
+| 29 | JURADO | 98980 | |
+| 30 | RAZOR | 98347 | |
+| 31 | ZAVERI | 99163 | |
+| 32 | REAPER EWR-3 | 97029 | |
+| 33 | ROOK | 135574 | |
+| 34 | PHANTOM | 124934 | grey balaclava |
+| 35 | COMPETITOR | 117515 | 21 skins |
+| 36 | COMPETITOR | 117513 | 21 skins |
+| 37 | COMPETITOR | 117514 | 29 skins |
+| 38 | COMPETITOR | 117516 | 29 skins |
+| 39 | THE REPLACER | 125089 | the man with a beard |
 | **Row 4** | | | |
-| 40 | THE REPLACER | 125089 | the man with a beard |
-| 41 | THE REPLACER | 123107 | the woman |
-| 42 | TERRY CREWS | 134466 | |
-| 43 | DOOM SLAYER | 148781 | |
+| 40 | THE REPLACER | 123107 | the woman |
+| 41 | TERRY CREWS | 134466 | |
+| 42 | DOOM SLAYER | 148781 | |
+| 43 | NICK CAGE | 140503 | |
 | 44 | ROBOCOP | 134403 | |
 | 45 | LUCY | 122570 | |
 | 46 | MAXIMUS | 122561 | |
@@ -81,7 +83,7 @@ by loot id. Names below are as the game shows them in English.
 | 51 | REVENANT | 149897 | BlackCell |
 | 52 | VALKYRIE | 130292 | BlackCell |
 | **Row 5** | | | |
-| 53 | NICK CAGE | 140503 | |
+| 53 | HUNTER KILLER | 135693 | hooded, 1 skin |
 
 ## BO6 order (the BO6 tab)
 

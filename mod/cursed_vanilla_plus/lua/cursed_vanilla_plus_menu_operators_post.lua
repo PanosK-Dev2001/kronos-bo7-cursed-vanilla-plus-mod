@@ -31,7 +31,8 @@ do
     [97857] = true,                      -- red-faced monster without a name, 1 skin
   }
   -- The order of the screen, the user's own choice of 2026-12-17 (rows 3 and 4
-  -- changed once the same day); the same list
+  -- changed once the same day; on 2026-12-21 NICK CAGE went beside DOOM SLAYER
+  -- and HUNTER KILLER to the very end); the same list
   -- is in docs/OPERATOR_ORDER.md. Place 1 is the shuffle tile, so the first
   -- operator here is place 2. The screen has 13 tiles in a row.
   local OPERATOR_ORDER = {
@@ -53,34 +54,34 @@ do
     93423,                               -- 15: SAMUELS
     96946,                               -- 16: KARMA
     91966,                               -- 17: ANDERSON
-    135693,                              -- 18: HUNTER KILLER
-    130129,                              -- 19: JAVELIN
-    143692,                              -- 20: SPECTRE
-    92016,                               -- 21: VERMAAK
-    98140,                               -- 22: WEI LIN
-    123508,                              -- 23: SCORN
-    94415,                               -- 24: KAGAN
-    124262,                              -- 25: ATWOOD
-    117220,                              -- 26: DORNE
+    130129,                              -- 18: JAVELIN
+    143692,                              -- 19: SPECTRE
+    92016,                               -- 20: VERMAAK
+    98140,                               -- 21: WEI LIN
+    123508,                              -- 22: SCORN
+    94415,                               -- 23: KAGAN
+    124262,                              -- 24: ATWOOD
+    117220,                              -- 25: DORNE
+    149898,                              -- 26: BLACKJACK
     -- row 3
-    149898,                              -- 27: BLACKJACK
-    92061,                               -- 28: FALKNER
-    98769,                               -- 29: GRIMM
-    98980,                               -- 30: JURADO
-    98347,                               -- 31: RAZOR
-    99163,                               -- 32: ZAVERI
-    97029,                               -- 33: REAPER EWR-3
-    135574,                              -- 34: ROOK
-    124934,                              -- 35: PHANTOM (grey balaclava)
-    117515,                              -- 36: COMPETITOR, 21 skins
-    117513,                              -- 37: COMPETITOR, 21 skins
-    117514,                              -- 38: COMPETITOR, 29 skins
-    117516,                              -- 39: COMPETITOR, 29 skins
+    92061,                               -- 27: FALKNER
+    98769,                               -- 28: GRIMM
+    98980,                               -- 29: JURADO
+    98347,                               -- 30: RAZOR
+    99163,                               -- 31: ZAVERI
+    97029,                               -- 32: REAPER EWR-3
+    135574,                              -- 33: ROOK
+    124934,                              -- 34: PHANTOM (grey balaclava)
+    117515,                              -- 35: COMPETITOR, 21 skins
+    117513,                              -- 36: COMPETITOR, 21 skins
+    117514,                              -- 37: COMPETITOR, 29 skins
+    117516,                              -- 38: COMPETITOR, 29 skins
+    125089,                              -- 39: THE REPLACER, the man with a beard
     -- row 4
-    125089,                              -- 40: THE REPLACER, the man with a beard
-    123107,                              -- 41: THE REPLACER, the woman
-    134466,                              -- 42: TERRY CREWS
-    148781,                              -- 43: DOOM SLAYER
+    123107,                              -- 40: THE REPLACER, the woman
+    134466,                              -- 41: TERRY CREWS
+    148781,                              -- 42: DOOM SLAYER
+    140503,                              -- 43: NICK CAGE
     134403,                              -- 44: ROBOCOP
     122570,                              -- 45: LUCY
     122561,                              -- 46: MAXIMUS
@@ -91,7 +92,7 @@ do
     149897,                              -- 51: REVENANT (BlackCell)
     130292,                              -- 52: VALKYRIE (BlackCell)
     -- row 5
-    140503,                              -- 53: NICK CAGE
+    135693,                              -- 53: HUNTER KILLER
   }
   -- The BO6 operators (Kronos's BO6 Operators setting), the user's own order of
   -- 2026-12-17 for the BO6 tab; the same list is in docs/OPERATOR_ORDER.md. A BO6

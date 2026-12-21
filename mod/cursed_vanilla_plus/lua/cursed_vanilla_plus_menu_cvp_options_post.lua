@@ -1,7 +1,8 @@
 -- Cursed Vanilla Plus: the CVP OPTIONS button in the Zombies lobby and its page (2026-12-18).
 --
--- The button stands above SELECT MATCH on the PLAY tab, for mouse and controller (up
--- from SELECT MATCH). It opens the game's own settings screen with one page in it, ours,
+-- The button stands in the list of the Zombies lobby, for mouse and controller. The list is
+-- built in cursed_vanilla_plus_menu_lobby_menu_post.lua; this file gives it the text and what
+-- a press does. It opens the game's own settings screen with one page in it, ours,
 -- with an on/off row for each option. To add an option, add a line to OPTION_ROWS.
 -- Every option is off until the player turns it on, then remembered.
 --
@@ -31,7 +32,7 @@ do
   -- SETTINGS
   ---------------------------------------------------------------------------
   local BUTTON_TEXT, PAGE_TITLE = "CVP OPTIONS", "CVP OPTIONS"
-  local ROWS_HEADING = "Standard and Survival matches"   -- above the rows; without one the game writes UNAVAILABLE
+  local ROWS_HEADING = "Cursed Vanilla Plus Options"   -- above the rows; without one the game writes UNAVAILABLE
   -- id: any number no setting of the game has. entry: the name it is remembered under.
   local OPTION_ROWS = {
     { id = "0x6376700000000001", entry = "cvpnoarmor", name = "Armor - CVP rework in Standard",
@@ -39,10 +40,6 @@ do
     { id = "0x6376700000000002", entry = "cvphud", name = "HUD - CVP rework in Standard",
       description = "Standard, Survival and Rogue Run matches show the mod's HUD: the area name instead of the compass, the self-revive icon on the portrait, the ammo count in the weapon circle, no empty GobbleGum slots, and points beside your player card as in Cursed. Off: the game's own HUD, with kills in the middle of the screen. The Cursed modes always show the mod's HUD. The first three need the Aetherium HUD theme." },
   }
-  -- The button's place on the PLAY tab, which is 1920 wide and 1080 high. SELECT MATCH
-  -- is at 90 to 520, from 857 down, with small decorations from about 820.
-  local BUTTON_PLACE = { left = 90, top = 764, width = 430, height = 46 }
-  local TEXT_SIZE = 33                             -- the game has 36 on its buttons of 50 high
   local CHECK_EVERY_MS = 500
   local MAX_CHECKS_TO_OPEN = 10                    -- 5 seconds for the page to open
   local CHECKS_UNTIL_NOTHING_SAVED = 10            -- settings still empty after 5 seconds in the lobby: the player has none
@@ -52,15 +49,7 @@ do
   -- Names of the game and of Kronos
   ---------------------------------------------------------------------------
   local PLAY_TAB_WIDGET = "0x7b4082f076a1aac5"     -- ZMPlayMenu: the PLAY tab of the Zombies lobby
-  local SELECT_MATCH = "0x7440db132e41f482"        -- the SELECT MATCH button, a field of that tab
-  -- MPWeaponMenuButton: the button of LOADOUT, AUGMENTS and FIRING RANGE. It brings its own
-  -- frame, centred text, colours when selected and sounds, at any size.
-  local BUTTON_WIDGET = "0x5347348e83c176eb"
-  local BUTTON_LABEL = "0x39f7fcec8fcb623d"        -- its text, a field of the button
   local SETTINGS_SCREEN = "0x62fef28ef5004504"     -- OptionsMenuLayout
-  -- Events of a button.
-  -- (0xb0a3c7cac3e03af5 is "got the focus", not "pressed": it opened the page on passing over.)
-  local PRESSED_EVENT = "0xe7eefe998522ec88"
   -- Functions. The first is in ACTIONS, the others are in OPTIONS.
   local OPEN_SETTINGS = "0x8ae007e284e3fc26"       -- (player, page id, by shortcut, without page list, refresh)
   local GET_PAGE_LIST = "0x8efe237d7efb0f68"       -- (player, pages to add) -> list of pages
@@ -322,36 +311,15 @@ do
   end
 
   ---------------------------------------------------------------------------
-  -- The button
+  -- The button, for cursed_vanilla_plus_menu_lobby_menu_post.lua
   ---------------------------------------------------------------------------
-  local function build_button(player)
-    local place = BUTTON_PLACE
-    local button = rawget(_G, "MenuBuilder").BuildRegisteredType(name_hash(BUTTON_WIDGET), { controllerIndex = player })
-    button.id = "cvp_options_button"
-    button:SetAnchorsAndPosition(0, 1, 0, 1, place.left, place.left + place.width, place.top, place.top + place.height)
-    local label = button[name_hash(BUTTON_LABEL)]
-    label:SetFontSize(TEXT_SIZE * (tonumber(rawget(_G, "_PT")) or 1))
-    label:setText(BUTTON_TEXT)
-    button:addEventHandler(name_hash(PRESSED_EVENT), function(_, event)
-      local succeeded, error_message = pcall(open_page, type(event) == "table" and event.controller or player)
-      if not succeeded then log_line("ERROR after a press: " .. tostring(error_message)) end
-      return true
-    end)
-    return button
+  local lobby_buttons = rawget(_G, "CursedVanillaPlusLobbyButtons")
+  if type(lobby_buttons) ~= "table" then
+    lobby_buttons = {}
+    rawset(_G, "CursedVanillaPlusLobbyButtons", lobby_buttons)
   end
-
-  -- The controller: up from SELECT MATCH goes to our button, and from there down goes
-  -- back, up and right go where SELECT MATCH went. The game writes these routes again at
-  -- times, so the timer looks every time.
-  local function link_button()
-    local select_match = shared.screen[name_hash(SELECT_MATCH)]
-    local routes = select_match and select_match.navigation
-    if type(routes) ~= "table" or routes.up == shared.button then return end
-    shared.button.navigation = { up = routes.up, down = select_match, left = routes.left, right = routes.right }
-    routes.up = shared.button
-    if not shared.linked then log_line("controller: up from SELECT MATCH reaches the button") end
-    shared.linked = true
-  end
+  -- screen: back from the settings screen the lobby selects CVP OPTIONS again.
+  lobby_buttons["cvp options"] = { text = BUTTON_TEXT, on_press = open_page, screen = SETTINGS_SCREEN }
 
   ---------------------------------------------------------------------------
   -- Start: the hooks and the timer
@@ -366,14 +334,7 @@ do
     module_name = "MenuBuilder",
     function_name = "BuildRegisteredType",   -- builds every widget of the game: (type, options) -> the widget
     only_for = PLAY_TAB_WIDGET,
-    change_answers = function(answers, _, _, options)
-      local screen = answers[1]
-      local button = build_button(type(options) == "table" and options.controllerIndex or 0)
-      screen:addElement(button)
-      shared.screen, shared.button = screen, button
-      log_line("button shown")
-      link_button()
-    end,
+    change_answers = function(answers) shared.screen = answers[1] end,   -- for the timer: is the lobby open?
   }
   -- Our page joins the game's pages only while the screen is being built, so the settings
   -- drawer never lists it. The screen keeps the game's pages too: the gear button still
@@ -429,9 +390,9 @@ do
     if shared.copy ~= this_copy then return end
     local succeeded, error_message = pcall(check_page)
     if not succeeded then log_line("ERROR: " .. tostring(error_message)) end
-    if shared.button ~= nil and shared.screen:getParent() ~= nil then
+    if shared.screen ~= nil and shared.screen:getParent() ~= nil then
       shared.lobby_checks = shared.lobby_checks + 1
-      for _, work in ipairs({ link_button, log_loaded_options, remember_wanted }) do
+      for _, work in ipairs({ log_loaded_options, remember_wanted }) do
         succeeded, error_message = pcall(work)
         if not succeeded then log_line("ERROR: " .. tostring(error_message)) end
       end

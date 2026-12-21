@@ -31,13 +31,18 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_operators_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
 | `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | Gives chosen operators the crew's purple background on the operator select screen |
+| `lua/cursed_vanilla_plus_menu_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
+| `lua/cursed_vanilla_plus_menu_debug_options_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
+| `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_fix_runner_post.lua` | What all menu fixes share: hooks the game function of each fix |
 | `lua/cursed_vanilla_plus_menu_camo_categories_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
 | `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
 | `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar and the mode box of the Black Ops 7 main menu |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
-| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
+| `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
+| `lua/cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", in a smaller box |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
@@ -463,7 +468,7 @@ only used inside this file.
 
 Runs in the menus, before the match. Independent of the scripts: it only lets
 the player edit the normal Zombies loadout, which the scripts read later.
-Offline test: `test_menu_loadout.lua` (12 checks).
+Offline test: `test_menu_loadout.lua` (21 checks).
 
 | Function | Does |
 |---|---|
@@ -481,6 +486,7 @@ Offline test: `test_menu_loadout.lua` (12 checks).
 | `answer_class_check`, `answer_weapon_check` | While the picker is open: restrict everything but pistols and melee. |
 | `equipped_primary_class( controller )` | Class of the equipped primary, such as `weapon_assault` |
 | `list_the_pistols( picker, picker_data )` | With a non-pistol equipped: gives the PISTOLS tab focus once, so the game lists the pistols. Never touch the tab after that: the game reuses it for BUILDS |
+| `is_weapon_picker( screen_name )`, `is_picker_below_popup()` | Is this the weapon picker? Is it the full screen below the popups now? Then the picker still counts as open, and stays pistols only |
 | `before_screen_is_built`, `after_screen_is_built`, `hook_build_menu`, `keep_trying_to_hook` | The hook on `MenuBuilder.buildMenu`; tries again until `MenuBuilder` exists |
 | `state.stop()` | Undoes everything when the file is loaded again |
 
@@ -548,6 +554,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `only_for` | Optional hash. Calls with another first argument are left alone; needed for functions the game uses everywhere |
 | `change_answers( answers, log_line, ... )` | Optional. Changes the list `answers`, which holds all the function returned. `...` is what the game gave the function |
 | `before_call( log_line, ... )` | Optional. Runs just before the game function, with what the game gave it |
+| `change_inputs( inputs, log_line )` | Optional. Changes the list of what the game function is given; `before_call` and `change_answers` still see what the game gave |
 | `own_answer( log_line, ... )` | Optional. When it returns something, the game gets that and its own function is not called |
 | `game_hash` | Filled in by the runner, see below |
 
@@ -584,8 +591,37 @@ while our page is open we answer with ours. A new option is one line in `OPTION_
 | `new_page()`, `page_groups()`, `row_data( option )` | The page, its one group of rows, and one row with its name, description, and how to read and change it |
 | `open_page( player )` | Keeps what the settings screen remembers, then opens it at our page |
 | `check_page()` | Timer: notices that the page was closed, and calls `put_back_memory` |
-| `build_button( player )` | The CVP OPTIONS button: the game's own button of LOADOUT and AUGMENTS, at our size and with our text |
-| `link_button()` | Controller: up from SELECT MATCH goes to our button, down goes back |
+
+Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLobbyButtons`; the next file builds and places it.
+
+## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
+
+Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
+has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
+(`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (65 checks).
+
+| Function | Does |
+|---|---|
+| `find_tab_part( lobby )` | The part of the screen that has the tabs, searched upwards from the lobby's page |
+| `hide_tabs( lobby, tab_part )` | Moves the row of tabs above the screen and switches the bumpers off, with the game's own switch on that row |
+| `show_tabs( lobby )` | Both back, when our buttons can't be built |
+| `select_career_row_later( lobby, tab_part, player )` | CAREER selects nothing when it opens: after its animation, its row gets the focus (PROGRESSION) |
+| `open_page( lobby, page_button, player )` | Tells the game's own tabs to go to a page, as a click on the tab did |
+| `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
+| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, since the rows come later. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
+| `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
+| `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
+| `move_challenges( page )` | The challenges panel to the bottom left, only in the Zombies lobby |
+| `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
+| `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
+| `link_player_list( lobby, player_list )` | Match lobby: left from the players goes to our first button when the game has nothing there |
+| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Up from the top button stays on it (and down from the bottom one in the match lobby). Again whenever the game writes its routes anew |
+| `check_button_screen( lobby )` | Timer: notices that a button's own screen opened and closed; on the same page it selects that button |
+| `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
+
+Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
 ## Functions: `cursed_vanilla_plus_menu_operators_post.lua`
 
@@ -649,7 +685,8 @@ then its categories), Kronos adds MWII, MWIII, BO6 and BO7 Cut Content at the en
 change that list in place just before the tab shows: two runner fixes call the same step, `camo order` before the tab
 `0x362dd8d6deed5589` is built, and `camo order (open tab)` before `TAB[0xe48c3b2eb6514028]`, which keeps the open tab
 when you come back from a category (the game fills the list again then). Then four game functions that turn a
-tile's number into its category answer from our note, while the screen shows our list. Kronos wraps the
+tile's number into its category answer from our note, while the screen shows our list or an opened category of it
+(the game empties the list then, and looks the category up again after every camo you equip). Kronos wraps the
 tile-number function too, so each time the tab shows we put ours back on top if needed (`keep_on_top`), outside
 the runner.
 
@@ -661,7 +698,7 @@ the runner.
 | `LOG_CAMO_TILES` | Setting. `true` logs the split and the finished list |
 | `PAP_CATEGORY` | BO7 PAP's category: a table of our own (global, so a reloaded file keeps the same one) |
 | `screen` | What the screen shows now: our list, the tiles before category number 1, number -> category, the reading order, positions, Kronos's BO7 Cut Content category |
-| `shows_our_list()` | True while the game's tile list is still the one we put in order |
+| `shows_our_list()` | True while the game's tile list is the one we put in order, or is empty: a category of ours is open |
 | `split_camos( camos, get_camo )` | Kronos's camos as BO7 Cut and BO7 PAP, the last ones moved to the end |
 | `count_text( kronos_text, owned, total )` | Kronos's coloured "44/44" with our numbers |
 | `make_tile( kronos_tile, name, category, camos, controller )` | A tile like Kronos's: preview of 5, counts, its command |
@@ -863,6 +900,63 @@ plus `NAME_STARTS`, `LOG_WEAPON_LIST` and `SWITCH_PANEL_EVERY_MS`. The RS prompt
 | `find_prompts( picker, state )`, `hide_prompt( prompt, hide )`, `panel.show_prompt( picker, state )` | Finds every RS prompt in the picker (again every second) and, while the tabs take the stick, hides it and empties its text, so the game has nothing to fade in. Gives the text back in the builds view and without tabs |
 | `on_click( picker, tab )`, `on_stick( picker, event )` | A click or a right stick push switches tabs |
 | `check_again()` | Every 150 ms: stick back in the middle, stick icon shown or hidden |
+
+## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
+
+One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controller )`: the game builds the tactical or lethal list
+there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. The
+Smoke Grenade is added in the same function's answer; the order of the two fixes makes no difference. Offline test:
+`test_tactical_order.lua` (7 checks).
+
+## Functions: `cursed_vanilla_plus_menu_debug_options_post.lua`
+
+One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
+page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
+wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
+adds its own rows to what our function gives. Offline test: `test_debug_options.lua` (13 checks).
+
+| Name | Meaning |
+|---|---|
+| `PAGE_ICON`, `HIDE_DOUBLE_ROWS` | Settings |
+| `for_each_row( list, use_row )` | Goes through the rows of all sections and groups |
+| `row_name( row_id, player )` | The name on the screen, or nil when the game does not know it yet |
+| `find_double_rows( sections, player )` | The rows whose name another row of the game's own page has too |
+| `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
+| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
+
+## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
+
+Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
+Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything else while the chosen mode is a Zombies one (the lobby of a match that is about to begin, the pause menu).
+Offline test: `test_challenges_panel.lua` (29 checks).
+
+| Function | Does |
+|---|---|
+| `without_weekly_page( add_pages, log_line )` | Wraps the function that puts the pages in the panel: while it runs, the game's condition "weekly challenges are on" (`CONDITIONS`, `0xf6b62727dc4f49ec`) says no; then the game's own is back, also after an error |
+| `pages_fix.change_inputs( inputs, log_line )` | On "run later" (`WEAPON`, `0xe63f17cb67ff4bed`: widget, function, ms): starts `watch_box` and swaps that function, only for our panels. Before the pages go in, because once the weapon data is loaded the game seems to run the function at once, during the build |
+| `height_for_rows( panel, page )` | Measures the box and the rows on the screen: the height that leaves the same space under the last row as above the first |
+| `fit_box( panel, log_line )`, called once per panel by `watch_box` | Wraps the panel's own `UpdateContainerHeight`, which the game calls with the new page at every change of page. Daily page: sets the height found last at once (`FIRST_HEIGHT`, 358, the first time), then measures every 100 ms (after 3 s every second) and gives the game's function a stand-in page with our height whenever the box, standing still, really has another one. Never higher than the game has it, at most 20 changes. Other pages: the game's height |
+| `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
+| `panel_fix` | The same for the panel itself, wherever it is built while `is_zombies()` says yes: the match lobby and the side menu behind the pause menu |
+
+## Functions: `cursed_vanilla_plus_menu_player_showcase_post.lua`
+
+The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb92e10599bc6354`; also the restricted one,
+`0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".
+Hooks `MenuBuilder.BuildRegisteredType` for the two panel types, only while the chosen mode is a Zombies one.
+Offline test: `test_player_showcase.lua` (22 checks).
+
+| Function | Does |
+|---|---|
+| `fix_panel( panel, player, log_line )` | On each new panel: the showcase's own `SetAlpha` always passes 1, `lock_part` on every part of `LOCKED_PARTS`, logs the parts and how many showcase pages there are, then `put_right_after_animations` and `keep_checking` |
+| `lock_part( widget, part, counts, log_line )` | Replaces the part's own `SetVisible`: whatever it is told, the game gets `part.shown`. Logs a few "was told" lines |
+| `put_parts_right( panel, counts, log_line, cause )` | `move_parts`, then every locked part that is on or off the wrong way is put right, with its cause in the log |
+| `move_parts( panel )` | The new places of `PLACES` (box, level card, showcase), only in the player panel |
+| `put_right_after_animations( panel, counts, log_line )` | Wraps `AnimateSequenceBinary` (animations from a file) of the panel, the showcase and the level card: right after each, `put_parts_right`. This is what ended the flicker: those animations switched the parts off without `SetVisible` |
+| `keep_checking( panel, counts, log_line )` | Every 250 ms while the panel is on the screen: `put_parts_right`. Stops once the panel, after being placed, has no parent any more |
+| `find_part( panel, path )` | The widget at a path of fields from the panel, or nil |
+| `log_a_few( counts, key, log_line, text )` | At most 3 log lines per part and kind |
+| `page_count( player )` | How many showcase pages the game has for the player; for the log |
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 

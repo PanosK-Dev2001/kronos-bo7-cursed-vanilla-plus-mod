@@ -20,7 +20,13 @@ So do the power-up GobbleGums that drop in front of you (the user's decision, 20
 So do the equally bright Roman numeral boxes beside the ammo
 (`lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua`, with every HUD theme, 2026-12-17).
 So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua`,
-`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`).
+`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`),
+and the challenges panel of the Zombies lobbies and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
+So does the Zombies lobby menu (`lua/cursed_vanilla_plus_menu_lobby_menu_post.lua`, 2026-12-20, an experiment; the user likes it): no tabs at the top, but SELECT MATCH, WEAPONS,
+OPERATORS, CAREER and CVP OPTIONS in one list at the top left, the challenges panel at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there, and no challenges panel (hidden menu parts). No bumpers on any of these pages.
+So does your level card and calling card showcase in the player panel of the Zombies lobbies, instead of "*No details on this player" (`lua/cursed_vanilla_plus_menu_player_showcase_post.lua`, 2026-12-20).
+So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
+So does the tidied Debug Options page of the settings (`lua/cursed_vanilla_plus_menu_debug_options_post.lua`, 2026-12-20): icon, no double Combat Roll Camera. It works for the whole game.
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
