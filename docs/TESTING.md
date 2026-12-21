@@ -13,7 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Everything | not opened yet |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Rex Infernus, the real round 25, saved match, modes that keep their machine, co-op | not opened yet |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
@@ -42,11 +42,11 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 
 | Test | Status | Result |
 |---|---|---|
-| Cursed, test build: four perks bought before round 5, and no machine and no sound yet | ⬜ | |
-| Cursed, test build: as round 5 begins, sound, effect and machine come together, and it sells perks | ⬜ | |
+| Cursed, test build: four perks bought before round 5, and no machine and no sound yet | ✅ | 5 perks bought, nothing came (user and log, Astra Malorum, 2026-12-21) |
+| Cursed, test build: as round 5 begins, sound, effect and machine come together, and it sells perks | ✅ | Came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | The option: third row, Off at first, the other two as they were, still On after a restart; mouse and controller | ⬜ | |
-| Standard, option Off: four perks bring the machine at once | ⬜ | |
-| Standard, option On, test build: four perks don't, round 5 does | ⬜ | |
+| Standard, option Off: four perks bring the machine at once | ✅ | User, 2026-12-21; the next match wrote over its log |
+| Standard, option On, test build: four perks don't, round 5 does | ✅ | 5 perks bought, came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | Cursed with the real setting: nothing at round 20, the machine at round 25 | ⬜ | |
 | Resume a Cursed match saved between round 20 and 24: no machine before round 25 | ⬜ | |
 | Rex Infernus, test build: Deadshot stays until the machine takes its place | ⬜ | |

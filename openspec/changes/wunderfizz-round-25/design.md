@@ -2,7 +2,7 @@
 
 ## Context
 
-Read on 2026-12-21 in the public copies of the game scripts and mode data (sources in `docs/NOTES.md`). Nothing of this has been tried in-game yet, and the installed game version may differ.
+Read on 2026-12-21 in the public copies of the game scripts and mode data (sources in `docs/NOTES.md`). The two limits were confirmed in-game the same day, with the round set to 5.
 
 **How the machine comes** (`perk_machines::function_e3d3bfcc06c89350`): in modes with the waiting rule, the machine's place waits in a loop until the round is high enough or the flag "enough perks bought" is set. It looks again after each round and each bought perk. Only after the loop come the sound, the effect, 2 seconds, and the machine itself. The sound is used nowhere else in the scripts.
 
@@ -51,7 +51,7 @@ Read on 2026-12-21 in the public copies of the game scripts and mode data (sourc
 - **At `init()`, not later:** a match resumed in round 20 to 24 looks at the round once, right after loading. With the old limit still there the machine would come at once.
 - **Ask the mode by name, and the waiting rule too:** `zm_rb_r_mod` always, `zm_rb` with the option, and in both only when the game says the machine waits. Any other mode is left alone, also one we do not know. `cvp_mister_peeks_mayhem::is_on()` is not used: it looks at a Pack-a-Punch rule that Vega Menu can turn on in standard matches.
 - **The option** is one more line in `OPTION_ROWS`: entry `cvpwunderfizz`, name "Wunderfizz - CVP rework in Standard", remembered like the other two. Its description says that Cursed always does this and that Survival never does. `init()` reads it with `cvp_option()`, at the host, as it does the armor option.
-- **"Round 25" means the machine is there when round 25 begins.** The game wakes the loop at the end of a round and raises the round number just after, in the same step. The scripts do not show which comes first. The first test logs it. If the machine comes only after round 25, the limit we write becomes one lower, and the setting still says 25.
+- **"Round 25" means the machine is there when round 25 begins.** The game wakes the loop at the end of a round and raises the round number just after, in the same step. The first test showed that the number is raised first: with the limit 5 the machine came as round 5 began, so the limit is the round itself.
 - **Debug log lines:** the mode's old and new limits at the start, and the round and number of bought perks when the machine comes.
 
 ## Risks / Trade-offs
