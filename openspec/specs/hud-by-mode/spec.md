@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines in which Zombies modes the mod's HUD shows. The mod's HUD is three changes to the look: the area name instead of the compass, the self-revive icon on the character portrait, and the ammo count in the weapon circle. The HUD switch also chooses the score feed of standard, Survival and Rogue Run matches.
+Defines in which Zombies modes the mod's HUD shows. The mod's HUD is three changes to the look: the area name instead of the compass, the self-revive icon on the character portrait, and the ammo count in the weapon circle. The HUD switch also chooses the score feed of standard, Survival, Rogue Run and Starting Room matches.
 
 ## Requirements
 
@@ -13,8 +13,8 @@ In Cursed, Cursed Survival and Mister Peeks Mayhem the mod's HUD SHALL show what
 - **WHEN** the HUD switch is OFF and the player plays a Cursed, Cursed Survival or Mister Peeks Mayhem match
 - **THEN** all three HUD changes show, as before
 
-### Requirement: In standard, Survival and Rogue Run by choice
-In standard, Survival and Rogue Run matches the mod's HUD SHALL show only while the HUD switch is ON. With the switch OFF the player SHALL see the game's own compass, self-revive icon, weapon picture and ammo count.
+### Requirement: In standard, Survival, Rogue Run and Starting Room by choice
+In standard, Survival, Rogue Run and Starting Room matches the mod's HUD SHALL show only while the HUD switch is ON. With the switch OFF the player SHALL see the game's own compass, self-revive icon, weapon picture and ammo count.
 
 #### Scenario: Switch ON
 - **WHEN** the HUD switch is ON and the player plays a standard or Survival match
@@ -24,8 +24,8 @@ In standard, Survival and Rogue Run matches the mod's HUD SHALL show only while 
 - **WHEN** the HUD switch is OFF and the player plays a standard or Survival match
 - **THEN** none of the three shows, and empty GobbleGum slots stay on the screen
 
-#### Scenario: Rogue Run
-- **WHEN** the player plays a Rogue Run match
+#### Scenario: Rogue Run and Starting Room
+- **WHEN** the player plays a Rogue Run or Starting Room match
 - **THEN** it has the mod's HUD with the HUD switch ON and the game's own with it OFF, and its own armor whatever the armor switch says
 
 #### Scenario: One match after another
@@ -33,7 +33,7 @@ In standard, Survival and Rogue Run matches the mod's HUD SHALL show only while 
 - **THEN** the Cursed match shows the mod's HUD and the standard match the game's own
 
 ### Requirement: Score feed by choice
-In standard, Survival and Rogue Run matches with the HUD switch OFF a kill SHALL show the game's own score feed in the middle of the screen ("+150 Critical Melee Kill"), and no points beside the player card. With the switch ON it SHALL look as in Cursed: the points beside the player card, no text in the middle. This does not depend on the HUD theme. In Directed matches the game's own score feed SHALL show whatever the switch says. In every other mode the score feed SHALL stay as it is without the mod.
+In standard, Survival, Rogue Run and Starting Room matches with the HUD switch OFF a kill SHALL show the game's own score feed in the middle of the screen ("+150 Critical Melee Kill"), and no points beside the player card. With the switch ON it SHALL look as in Cursed: the points beside the player card, no text in the middle. This does not depend on the HUD theme. In Directed matches the game's own score feed SHALL show whatever the switch says. In every other mode the score feed SHALL stay as it is without the mod.
 
 #### Scenario: Switch OFF
 - **WHEN** the HUD switch is OFF and the player kills a zombie in a standard match
@@ -66,7 +66,7 @@ The mod's HUD SHALL show only with the HUD theme Aetherium, in every mode.
 - **THEN** that theme's own HUD shows
 
 ### Requirement: Three fixes stay everywhere
-The place of the START :: EQUIPPED frame and its text SHALL be right, and the Roman numeral boxes SHALL be equally bright, in every Zombies mode, whatever the HUD switch says. With the Aetherium theme the Pack-a-Punch tier (I, II, III) SHALL sit on the edge of the weapon circle opposite the ammo mod icon. These three are the only HUD changes of the mod that a standard, Survival or Rogue Run match has with the switch OFF.
+The place of the START :: EQUIPPED frame and its text SHALL be right, and the Roman numeral boxes SHALL be equally bright, in every Zombies mode, whatever the HUD switch says. With the Aetherium theme the Pack-a-Punch tier (I, II, III) SHALL sit on the edge of the weapon circle opposite the ammo mod icon. These three are the only HUD changes of the mod that a standard, Survival, Rogue Run or Starting Room match has with the switch OFF.
 
 #### Scenario: Pack-a-Punched weapon with the switch OFF
 - **WHEN** the HUD switch is OFF, the theme is Aetherium and the player holds a Pack-a-Punched weapon with an ammo mod in a standard match

@@ -10,7 +10,7 @@ The normal Cursed modes, with a few improvements:
   With Mister Peeks Mayhem on you also start with your own lethal and tactical.
 - **The Smoke Grenade, in every Zombies mode:** a tactical from loot, the workbench or your loadout. Zombies lose track of you in its smoke.
 - **Start without an armor vest** and buy your way up from level 1.
-- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run.
+- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run and Starting Room.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
 - **GobbleGums drop their power-up in front of you, in every Zombies mode,** as in BO6, instead of starting it at once.
 - **Weapons from the ground get your Zombie Build, in every Zombies mode:** a weapon knocked out of
@@ -23,18 +23,20 @@ The normal Cursed modes, with a few improvements:
 - **The same Mystery Box weapons as in the standard mode:** Cursed adds the Ballistic Knife to its box; we
   take it out again. You can still pick it as your melee weapon.
 - **A tidier HUD in the Cursed modes,** with the Aetherium theme: the area name without the compass, the self-revive icon on your
-  portrait and the ammo count in the weapon circle. In standard, Survival and Rogue Run it is an option.
+  portrait and the ammo count in the weapon circle. In standard, Survival, Rogue Run and Starting Room it is an option.
 - **Two fixes beside the ammo, in every Zombies mode:** the Roman numeral boxes are all as bright, and the Pack-a-Punch tier
   sits opposite the ammo mod icon (Aetherium theme).
-- **The game's own score feed in standard, Survival, Directed and Rogue Run:** kills in the middle of the screen again ("+150 Critical Melee Kill").
+- **The game's own score feed in standard, Survival, Directed, Rogue Run and Starting Room:** kills in the middle of the screen again ("+150 Critical Melee Kill").
 - **Tidier menus, in every Zombies mode:** maps in the right order, no broken or
   duplicate operators, the BO6 camos under their own name, the camo categories in our order (with
   Kronos's BO7 cut content split into BO7 Cut and BO7 PAP), and no level widget or mode box cluttering the menus.
 - **GobbleGum HUD fixes, in every Zombies mode:** the START :: EQUIPPED frame and its text sit on the first three
-  GobbleGums, and used GobbleGums leave no empty circle (in standard, Survival and Rogue Run only with the HUD option).
+  GobbleGums, and used GobbleGums leave no empty circle (in standard, Survival, Rogue Run and Starting Room only with the HUD option).
 - **BO7 and BO6 tabs, in every Zombies mode:** with Kronos's Carry Forward and BO6 Operators on, each weapon
   class and the operator screen get a BO7 and a BO6 tab, switched with the right stick or a click.
 - **Start in the Black Ops 7 menu** instead of Call of Duty HQ.
+
+All changes on one page, by mode: [docs/FEATURES.md](docs/FEATURES.md).
 
 Called "Cursed Starting Loadout" up to v0.3.
 
@@ -83,17 +85,17 @@ You spawn with no armor vest and no plates. The armor wall buy sells one level a
 
 ### CVP OPTIONS
 
-A button above SELECT MATCH in the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
+A button in the menu of the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
 stays as you left it after a restart.
 
 | Option | When On |
 |---|---|
 | Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of the table above |
-| HUD - CVP rework in Standard | Standard, Survival and Rogue Run matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
+| HUD - CVP rework in Standard | Standard, Survival, Rogue Run and Starting Room matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
 
-- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run follows the HUD option, but always keeps its own armor.
+- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor.
   Directed is always as standard with both options Off.
-- **With the HUD option Off** standard, Survival and Rogue Run have the game's own HUD, empty GobbleGum slots and all. That includes its score feed: a kill shows in the
+- **With the HUD option Off** standard, Survival, Rogue Run and Starting Room have the game's own HUD, empty GobbleGum slots and all. That includes its score feed: a kill shows in the
   middle of the screen. Kronos replaces that feed with the Cursed one; we put it back. Only three fixes
   stay: the place of the START :: EQUIPPED frame, the equally bright I / II / III boxes, and with the Aetherium theme the
   Pack-a-Punch tier (I, II, III) on the circle's edge, opposite the ammo mod icon.
@@ -218,7 +220,7 @@ gave you a second gun at the Pack-a-Punch machine.
 
 ### HUD
 
-Always in Cursed, Cursed Survival and Mister Peeks Mayhem; in standard, Survival and Rogue Run with the HUD option of
+Always in Cursed, Cursed Survival and Mister Peeks Mayhem; in standard, Survival, Rogue Run and Starting Room with the HUD option of
 [CVP OPTIONS](#cvp-options); in no other mode. Made for the **Aetherium** HUD theme (the purple lightning), and only on with that theme.
 With any other theme you get the game's normal HUD. To have them with every theme, set
 `ONLY_WITH_AETHERIUM` to `false` (see Settings).
@@ -237,7 +239,7 @@ game drew box III brighter: only box III got the small full-colour piece on its 
 
 **GobbleGums,** in every Zombies mode and with every HUD theme:
 
-- **No empty slots** (standard, Survival and Rogue Run: with the HUD option). A GobbleGum you used leaves no empty circle on the right of the screen. The ones
+- **No empty slots** (standard, Survival, Rogue Run and Starting Room: with the HUD option). A GobbleGum you used leaves no empty circle on the right of the screen. The ones
   you still have stay where they are, and a slot shows again when it gets a GobbleGum back.
   Once every slot is empty, the "Open" prompt under them goes too, and D-pad left no longer opens an
   empty GobbleGum menu: it goes straight to your weapon (select fire, double tap to inspect).
@@ -245,11 +247,21 @@ game drew box III brighter: only box III got the small full-colour piece on its 
   GobbleGums. The game drew it 88 pixels too far left and 5 too low, over two and a half GobbleGums.
   Its "START :: EQUIPPED" text sits centred above the second GobbleGum, clear of the frame (the game
   left it behind, with the tail of the Q inside the frame).
+- **Your GobbleGum pack while you leave a match** sits just below "Saving..." instead of on top of it.
+
+**The Mission Tracker setting,** in every Zombies mode: with "Mission Tracker" Off in the HUD settings, the quest tracker
+and its pop-up on a new quest step stay hidden. The game showed them anyway at the start of a match, until you switched
+the setting On and Off again. In Directed the tracker always stays on, whatever the setting.
 
 ### Menus
 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
 shared with the rest of the game, so you may see those two changes outside Zombies as well.
+
+**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS
+stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby,
+with the button of that page selected. The bumpers do nothing any more, in the lobby and on those pages. The lobby of a match that is
+about to begin has WEAPONS, OPERATORS and CAREER in the same place, and no challenges panel. WEAPONS is grey there, because the game switches it off. With a controller this lobby opens with your own name in the player list selected.
 
 **Maps.** The Map Selection screen lists the maps in this order. Maps that are not named here keep their place.
 
@@ -303,9 +315,27 @@ or click a tab, to switch. The stick icon beside them shows only while you use a
 The files are `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` and `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`;
 the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
+**Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
+maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, and the
+three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `lua/cursed_vanilla_plus_menu_intel_post.lua` and
+`scripts/cursed_vanilla_plus_no_intel.gsc`.
+
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
-menu is gone too. The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin, on the loading screen of every Zombies match and in the pause menu (Multiplayer keeps them).
+The challenges panel of the lobby where a match is about to begin is gone as well (Zombies only).
+The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+
+**Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
+around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
+panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
+
+**Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
+File: `lua/cursed_vanilla_plus_menu_tactical_order_post.lua`.
+
+**Debug Options.** Kronos's Debug Options page in the settings has the icon of PATCH NOTES instead of a white square, and
+the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page.
+File: `lua/cursed_vanilla_plus_menu_debug_options_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
@@ -375,6 +405,7 @@ Each setting is at the top of its file:
 | `level.cvp_box_map_wonder_weapons` in the same file | `1` | `0`: the Mystery Box gives the map's own Wonder Weapon only after its quest, as in Black Ops 7 (and Survival as in Black Ops 7 too) |
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
+| `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
@@ -398,9 +429,14 @@ Each setting is at the top of its file:
 | `NAME_STARTS` in `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | `sat_`, `t10_` | How a weapon's game name tells BO7 from BO6 |
 | `SWITCH_PANEL_EVERY_MS` in the same file | `10000` | How often the STATS / MASTERY panel switches by itself while the tabs are shown, in milliseconds; `0` = never |
 | `LOG_WEAPON_LIST` in the same file | `false` | `true` writes each weapon list to the log, weapon by weapon |
+| `UNLOCK_ALL_INTEL` in `lua/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
+| `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |
+| `SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE` in the same file | `true` | `false` shows your real progress in the challenges of the Survival maps |
 | `BACKGROUND_OPERATORS` in `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |
+| `HIDE_WEEKLY_PAGE` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
+| `FIT_BOX_TO_DAILY_ROWS` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
 | `TILE_ORDER` in `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | see Menus | The order of the camo categories after Unlocked, as you read the screen. Categories not in it come after |
 | `READ_ACROSS_ROWS` in the same file | `true` | `false`: the order goes down each column instead (the screen fills its two rows column by column) |
 | `PAP_CAMO_NAMES` in the same file | `sat_camo_pap_`, `sat_camo_relic_` | Which camos of Kronos's BO7 Cut Content go to BO7 PAP; the rest stays in BO7 Cut |
@@ -409,16 +445,18 @@ Each setting is at the top of its file:
 | `TILE_ORDER_ON_BO6` in the same file | see Menus | The camo category order on a BO6 weapon |
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
-| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby | Menu parts that are hidden. Remove a line to bring one back |
 | `HIDE_EMPTY_SLOTS` in `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |
 | `BLOCK_OPEN_WHEN_ALL_EMPTY` in the same file | `true` | `false` lets D-pad left open the GobbleGum menu with no GobbleGums (then your second press reaches the weapon) |
 | `CENTRE_FRAME_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED frame where the game puts it |
 | `CENTRE_LABEL_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED text where the game puts it |
+| `KEEP_PACK_BELOW_SAVING` in the same file | `true` | `false` leaves the GobbleGum pack over "Saving..." while you leave a match |
+| `GAP_BELOW_SAVING` in the same file | `8` | Pixels between "Saving..." and the pack |
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
-| `BUTTON_PLACE`, `TEXT_SIZE` in the same file | see the file | Where the button sits in the lobby, and the size of its text |
+| `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
 | `DEBUG_LOG` in `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
 
 ## Repository layout
@@ -431,6 +469,7 @@ Each setting is at the top of its file:
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
 | `tools/test_tools/` | Test tools, every Zombies mode, five switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
+| `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/CODE_GUIDE.md` | What every function and variable does, and the rules the code must keep |
 | `docs/DEVLOG.md` | How the mod was built, and the pitfalls on the way |

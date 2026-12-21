@@ -13,6 +13,8 @@
 --
 -- Words used here:
 --   widget   one piece of a menu: a button, a text, an image...
+--   popup    a small screen on top of another one, which stays open below it,
+--            such as the menu to rename a build.
 --   module   a Lua table of game functions, such as CONDITIONS.
 --   hash     the game stores most names as numbers; "#x0fa7..." is such a
 --            name. The comment next to each one says what it is.
@@ -321,6 +323,16 @@ do
   ---------------------------------------------------------------------------
   -- The hook: MenuBuilder.buildMenu builds every screen of the game
   ---------------------------------------------------------------------------
+  local function is_weapon_picker(screen_name)
+    return tostring(screen_name):find(WEAPON_PICKER_SCREEN, 1, true) ~= nil
+  end
+
+  -- The game's own answer to "which full screen is open, below any popups?"
+  local function is_picker_below_popup()
+    local succeeded, screen_info = pcall(function() return LUI.FlowManager.GetFirstNonPopUpMenu() end)
+    return succeeded and is_weapon_picker(get_field(screen_info, "name"))
+  end
+
   local function before_screen_is_built(screen_name, screen_data)
     if is_screen_in_list(screen_name, LOADOUT_SCREENS) then
       wrap_game_function("CONDITIONS", IS_LOADOUT_LOCKED, answer_lock_check)
@@ -332,14 +344,19 @@ do
       state.in_loadout_menus = false
     end
 
+    -- A popup on the picker, such as the one to rename a build, leaves the
+    -- picker open: after it the game makes the class tabs again and asks us
+    -- about every class, so it has to stay "open" for us too.
+    local popup_on_picker = state.picker_open and not is_weapon_picker(screen_name) and is_picker_below_popup()
+    if popup_on_picker then log_line("popup on the weapon picker: still pistols only") end
     state.picker_open = state.in_loadout_menus and state.is_cursed
-      and tostring(screen_name):find(WEAPON_PICKER_SCREEN, 1, true) ~= nil
+      and (popup_on_picker or is_weapon_picker(screen_name))
   end
 
   local function after_screen_is_built(screen_name, screen_data, screen)
     state.screens_built = state.screens_built + 1
     if screen == nil then return end
-    if state.picker_open then
+    if state.picker_open and is_weapon_picker(screen_name) then
       list_the_pistols(screen, screen_data)
     elseif state.is_cursed and is_screen_in_list(screen_name, LOADOUT_SCREENS) then
       if is_mayhem_chosen(get_field(screen_data, "controllerIndex")) then

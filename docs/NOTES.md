@@ -225,6 +225,10 @@ Found with `tools/loadout_menu_diag` (2026-12-11 to 2026-12-13, versions 0.1 to 
     `#x0cb1a77bc71036960_1`, 0.7 s after the picker opens) lists all pistols.
     The mod now does this, confirmed in-game (2026-12-13). Also seen: a tab's `SetAlpha(0, 0)` lasts, but the
     same tab then stays invisible as BUILDS.
+  - **Popups are built with `MenuBuilder.buildMenu` too**, and the screen below stays open without being built again. The menu of a
+    build (rename, duplicate, reset: `0x5de686daa6eaed8c`) is one. Our filter took it for leaving the picker, so the next time
+    the game made the class tabs (circle, out of the builds) every class was there. `LUI.FlowManager.GetFirstNonPopUpMenu()` gives
+    the full screen below the popups. Fix of 2026-12-20, not checked in-game yet.
 - **One mod can hold both GSC and Lua.** Vega Menu does: `"type": "ui"` with a
   `lua` and a `scripts` folder. Kronos's log also lists the `scripts` folder of
   our `"type": "ui"` diagnostic when it loads scripts ("gsc: custom scripts
@@ -589,6 +593,10 @@ From the public dump of the HUD Lua (`ProjectHiNAtyu/CoDs_Lua_Dump_IW8Plus`, `So
 - **In the overview of a match** (Select) the pack is `GobbleGumPack` drawn **870** wide: the row moved, the frame did not.
   It sat 88 too far left and 5 too low, its bottom on the pack's border. Moving it with `SetAnchorsAndPosition` works
   (log: 88 off, then 0).
+- **That pack is Kronos's, not the game's:** `scoreboardInfo` in `kronos/Assets/Lua/ui/LUIFPSCounter.lua` adds it to every
+  `ZMScoreboardMenu` (`0x849e44d7e67e2975`), 290 to 470 from the top. Leaving a match that gets saved shows the same screen with
+  `ZMScoreboardSavingStatus` (field `0x76a642e0e2bbc8f5`); its "Saving..." text (`0xbe5026b5336c8ae0`) is at 264 to 322, so under
+  the pack. The player table grows upwards from 840: it starts at 566 with four players (stock HUD Lua, 2026-12-20).
 - Hiding a slot with `SetAlpha( 0, 0 )` keeps the others where they are (log and user, Cursed and standard).
 - **D-pad left** opens the GobbleGum menu in `LUI.GobbleGumLayer.TrapsInput` (Lua, not GSC): it sets the "menu open" value
   (`0xc79f52deef151ec9`) and tells the server, without asking whether the player has a GobbleGum. The keyboard key
@@ -842,6 +850,31 @@ compass, 9 in the heading) leaves only the area name.
 - Every part keeps its own name in field `0x08B72E07B55C3AC0`. `getFirstChild` and
   `getNextSibling` go through the parts of a widget. `SetAlpha( 0, 0 )` hides one at once.
 
+## The Mission Tracker setting (2026-12-21)
+Bug (user): with "Mission Tracker" Off in the HUD settings the quest tracker still showed in a Zombies match, until the
+setting was switched On and Off again. Read in the public HUD Lua (`SAT_S6_Last`); cause and fix proven in-game (log and user, 2026-12-21).
+
+- **The setting is read correctly.** It is the saved option `questVis` (on this PC only the plain entry exists, no
+  `questVis_zm` or `_mp`). The HUD keeps a copy, `_DataSources.0xee5f6d7b48b44de8.0x38f426acf144eb75.0x1787f05a6939d038`,
+  and the quests turn it into "the tracker is allowed", `_DataSources.zm.0x95ee2f82995715a1.0x1b4410b3fe3102ca.0x9c41304e1a49a6bf.0xef49e4376f2fa46c`
+  (`ZMQUEST.0xe0c630378d998ab5`: the copy is true, or the game type is `zm_guided`; Directed forces the tracker on and greys
+  the option). A logged match had all three false from start to end, and the tracker showed anyway.
+- **Two widgets follow "allowed"**, both built by `LUI.ZMHUD`: the quest tracker `ZMQuestTrackingWidget` (type `0x5985ec6e703283a7`,
+  HUD id `0x7c702b2799dbe78a`) and its splash on a new quest step, `ZMQuestTrackingSplashWidget` (type `0x50d71334f6777714`,
+  HUD id `0xe8a2fb27a6f0ae79`). They hide themselves when the value changes.
+- **The cause: the HUD intro.** At the start of a Zombies match, each widget in the intro list of the HUD wrapper
+  (`HUDUtils.0xc156d9425a4ece68`, `hash_792953082ba642f9.lua`) is made visible again after its delay (2500 ms for these two)
+  and plays its intro sequence `0x9a068edc1373cf0b`, which fades the parts inside it in. It does not ask the setting.
+  "Allowed" stays false, so nothing hides them again; switching the setting is a change, which is why that helped.
+- **Directed always keeps its tracker** (the user, 2026-12-21): the file checks the mode first (condition `0x6522dee3cc14ee84`, else
+  the game type `zm_guided`) and never hides anything there, nor when it cannot tell the mode.
+- **The fix**, `lua/cursed_vanilla_plus_mission_tracker_post.lua`: catch both widgets at build and keep the widget itself at
+  `SetAlpha( 0 )` while "allowed" is false; the intro only animates its parts. The tracker still plays its animations and
+  still tells the game `quest_ui_tracker_showing`, so the quest scripts see no change.
+- Not the cause, ruled out on the way: `WCMissionTracker` (`hash_6882d45bc043ec05.lua`) is the tracker of another mode
+  (`0x08b06407b55677d4`, "ob"). Fifteen other HUD switches have a copy made the same way (`CompassVis`, `squadVis`,
+  `scoreVis` ...); none was reported.
+
 ## HUD themes
 From the same public copies. Reading the number in a match works, also right after the
 player picks another theme during the match (log, 2026-12-14).
@@ -867,6 +900,8 @@ Read 2026-12-18 in Kronos's files and the public game scripts. Our change works 
 - **Directed (`zm_guided`, 2026-12-19):** it had Kronos's numbers too (user). It is now always as
   standard with both options off: `cvp_game_hud` = 1, so the empty GobbleGum slots show too. No option reaches it: tested with both on
   (user, and the log: `SCORE FEED the game's own is back, frames waited=1`, no `ARMOR` line).
+- **Starting Room (`zm_rb_startroom`, 2026-12-20):** runs the standard script plus a few rules of its own; neither it nor the maps' Starting Room scripts use the flag.
+  It follows the HUD option as Rogue Run does. Kronos's numbers are now only left in `zm_training_course` and `zm_rb_daisy`.
 - The flag stops the text and the medals: Essence and score events are given elsewhere.
 
 ## The permanent upgrades of Rogue Run
@@ -881,6 +916,53 @@ Not seen yet: a Pack-a-Punch crystal (the rewards are random), and Rogue Run wit
 - What a player owns: `self.var_e0b80cc615b06c35[ name ]` = 1. Only `zm_rb_echo.gsc` uses these two fields, no quest script.
 - None of the eight is in Kronos's `challenges.tsv`. Adding them there is no way out: the launcher checks that file by its hash, and it is not part of a mod.
 - The best weapon rarity and Pack-a-Punch level follow `level.zm_relic_tier` of the match, not these upgrades.
+
+## The shops in Rogue Run
+From the public copies of `zm_rb_echo.gsc`, the maps' `*_echo.gsc`, `perk_machines.gsc`, `wallbuy.gsc` and the Rogue Run settings
+bundle (`ate47/bo7-source`, `src-2026-10-17/scriptbundle/gametypebundle/hashed/global.json`, the entry with `#namekey` `zm_rb_echo`), read 2026-12-20.
+Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines).
+
+- **Wall buys and armor walls:** never made. The settings bundle has `disablewallbuys` true (weapon walls, checked in `wallbuy.gsc`) and
+  `#hash_c1e5bbace58c9528` true (armor walls, `level.gametypebundle.var_c1e5bbace58c9528` in the same file).
+- **Mystery Box, ammo crate, Arsenal:** `zm_mode_modifiers` `set_no_mystery_box`, `set_no_ammo_cache`, `set_no_arsenal`, called by `zm_rb_echo.gsc`.
+  Their switches: `level.zm_mode_modifiers.var_7d3d84e96a1a43b5`, `var_3177d46e962e42e5`, `var_e07d21157dd37afb`.
+- **Power switches** are made unusable; traps are reset to buyable.
+- **Perk machines:** once, right after the flag `arsenal_ready`, `zm_rb_echo.gsc` turns off every content feature of type `perk_machine`
+  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`). Der Wunderfizz and perk choice
+  machines are another content type and are not turned off.
+- **Why a machine comes back on:** each machine runs its own power loop (`perk_machines::function_8eaa7adaaea867ff`). It switches the machine on when
+  the flag `power_on` is set, or `power_on<script_int>` for a machine of one area. Ashes of the Damned powers its machines at the start
+  (`level.vending_machines_powered_on_at_start`); an area machine then goes off and waits for its area flag (`power_on1` .. `3`, set by the Pack-a-Punch
+  quest steps). The loop never reads `disable_change`, so when such a flag comes later the machine is on again, and buying only checks that the `base`
+  part is not `power_off`. Seen by the user on Ashes: Juggernog open, Deadshot closed (2026-12-20). The loop ends on the notify `<perk>_power_thread_end`
+  on the machine.
+- Mantis has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
+  skips Der Wunderfizz and the content key `perk_machine_choice_spawn`. The other maps have none.
+- Rewards give perks straight to the player (`zombie_perks::grab_and_use_perk`), never through a machine.
+- **Only the map's traps and the trash can (30,000 Essence) may be bought from** (the user, 2026-12-20). Traps cost Essence and can be used again.
+- **First test (Ashes, 2026-12-20, the user and the log):** works. At the start all 12 perk machines off, 24 wall spots with no wall, box, ammo crate
+  and Arsenal off; the power flags `power_on1` .. `3` did not exist yet. A machine was switched off again 9 times (at about 164 s, 504 s and 688 s),
+  and none could be bought. The spots' `script_noteworthy` and `script_int` were empty: the perk name is on the machine (`script_notify`). At the moment of
+  switching off, the `base` part state read undefined, not `power_activate`.
+
+## The power quest of Ashes of the Damned
+From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-12-20). Not checked in-game yet.
+
+- Ashes has the Pack-a-Punch quest (`firefly_pap_quest`) and a power quest (`level.var_759d027eca7a10d1`, `#hash_9deee04807c7b80c`) with three steps:
+  `clear_infestation_setup`, `clear_infestation`, `flip_power_switch`. Rogue Run leaves it in.
+- Three generators in `level.pap_quest.a_generators`: the lake cabin (`power_on1`), the farm (`power_on2`), Ashwood / Sunken (`power_on3`). The private
+  `activate_generator()` sets the flag, the area's light world event (`we_lgt_power_on_cabin` / `_farm` / `_ashwood`), the generator's look, and opens a
+  door (Rogue Run already opened them all on Ashes). The generator's entity flag `activated` is then set.
+- `zm_quest::function_e65609834444650c( step )` completes a step as skipped. The quest runner then calls the step's end function with `b_skipped`.
+  The end of `clear_infestation`, skipped and not from a save, switches all three generators on without waiting. The game itself completes the rest
+  of the power quest this way once `power_on1` and `power_on2` are set.
+- **The power switches are not flipped by a skip** (seen by the user, 2026-12-20): the generators and flags came on, but the three switches still
+  looked off and could be used. The game's flip (private `attempt_flip_power_switch`) ends with: farm and Ashwood handle model
+  (`handle_mdl`) turned -90 on z, its parts `fx` `on` and `base` `hide`, switch part `usable` `unusable`; lake cabin part `electrical_box` `on`;
+  entity flag `on` on the switch (the flip then returns at once). The game's own "power already on" switch setup does the same. We copy that.
+- A skipped power step does not move the Pack-a-Punch quest on (its calls are behind `!b_skipped`), and a forced generator skips the wood barrier progress.
+- The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
+- Hornet and Ruby set power only from their Pack-a-Punch quests; Mantis has no power quest.
 
 ## The ammo count in the weapon circle
 `lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
@@ -962,6 +1044,10 @@ From the same public copies, checked with the log (2026-12-14).
   (`0x6c9c8cfe88a4825e` gives "tiles before", 1 for Unlocked) and then `WEAPON_CAMO[0xcc8ead9ead6e2a32]( controller,
   category )`, which fills `WEAPON_CAMO[0x5e80d963c7f29703]` and sets the grid's count. The `<` `>` arrows use
   `0xe3f525aa32807849` and `0x3b7ace65b86ba5d5` on the game's own categories only.
+- **Equipping a camo fills the open category again** (2026-12-20): opening a tile closes the Camos tab, which empties the
+  tile list (`WEAPON_CAMO_CATEGORY[0x61a00636711f6e88]`). `WEAPON_CAMO[0x57bc3805b5c60779]` (equip) then calls
+  `WEAPON_CAMO[0x6c91dfb8acc7781e]`, which turns the tile's number into its category again. We stopped answering once the
+  list was empty, so the number was read in the game's order and another category opened. Fixed (user, 2026-12-20).
 - `ACTIONS[0x52ba1b6fe5fa3c7b]( widget, controller, look )` gives a widget another look;
   `0x7ad14c6e7156b923` is the normal one.
 - **Watching a value:** `widget:AddDataSourceSubscriber( target, get_value_from_data, on_value )`.
@@ -1026,6 +1112,80 @@ runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; th
 - **Pictures of our own:** `images/<name>.png` of the mod, used by name (`cvp_tab_bo7`). The game keeps them open
   while it runs, so `deploy.ps1` copies only pictures that changed.
 
+## The challenges panel and the XP tokens of the Zombies lobby (2026-12-20)
+
+From the public dump of the menu Lua; in-game 2026-12-20: works (user and log, box 358 instead of 430 with 4 rows).
+
+- Both are fields of `ZMPlayMenu` (`0x7b4082f076a1aac5`), named after their type: `ChallengePlaylistContainer`
+  (`0xee20bb189595aaaf`) and `LobbyTokensButton` (`0x3f5ce2c88a2f6a6d`). The Multiplayer and Warzone menus have their own copies.
+- Once a match is about to begin the screen is another one: `LobbyPlayTab` (`0xfa33f32901703730`) or `PrelobbyMainTab` (`0xe068147fcd4509ae`), shared with
+  Multiplayer, with the same two fields (seen by the user, 2026-12-20). `GameModesUtils[0x589367a5b3c4aa7f]()` says whether the chosen mode is Zombies.
+  `LobbyPlayTab` plays animations on its tokens at every change of state, but only if the field is there. Our change there works (user, 2026-12-20).
+- The panel fills `_orderedChallengeTypes` about 100 ms after it was built, through `WEAPON[0xe63f17cb67ff4bed]`. Weekly goes in
+  when `CONDITIONS[0xf6b62727dc4f49ec]()` is true. The number of small bars at the top right follows the length of that list.
+- Only the open page exists (made new at every change). `panel:UpdateContainerHeight( page )` takes the page's height from
+  `getLocalRect` and moves the box and the button prompts in 150 ms. The daily page gets the 430 of its holder, whatever its rows need.
+- **Pause menu:** it opens the side menu `GlobalPanelBase` (`0x82939243d08c3159`), which builds the same panel as its field
+  `0xa99b06b32753ff62`, only in a match. `CONDITIONS[0x3f4ec3ecb1cadeb4]()` is "in a match", `GameModesUtils[0x589367a5b3c4aa7f]()` "Zombies"
+  (Kronos uses it too). From the public dump; our change there is confirmed in-game (user, 2026-12-20).
+
+## The tabs of the Zombies lobby (2026-12-20)
+
+From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs gone, all pages open, Back goes to the lobby.
+
+- The lobby is `ZMMainMenu` (`0x89e9918304f5ed42`). Its field `0xa4b3acf19c88894f` (`MainMenuTabs`) has the logo, the row of tabs
+  (`0xd92753ef0779b5cd`) and the open page. The PLAY page is `ZMPlayMenu`. The lobby of a match about to begin is another screen (`0x5581b8d8a3324627`).
+- `MAINMENUTABS.Layouts` lists the tabs of every screen: PLAY, WEAPONS `0x422b75235c38fd23`, OPERATORS `0x6f5877a0229c03a2`, CAREER `0x3744606a3e0acbbc`,
+  and event and Battle Pass tabs that are hidden offline.
+- `MainMenuTabs:FocusTabByID( page, focus type )` opens a page, and answers false for a tab that is hidden or switched off.
+- Back on another tab goes to PLAY (`backButtonCallback`), or one tab to the left when `MAINMENUTABS[0x5ece094f00432c2d]()` is true. Our log says which.
+- The game's own `HideTabs` also stops the bumpers, and `ShowTabs` is called by other screens, so we move the row off the screen instead.
+- The bumpers stop with `tabs:DisableAll()` (`_isAllDisabled`) and work again with `EnableAll()`; `FocusTabByID` does not look at it.
+  `ShowTabs` switches them on again, so our timer looks every time. In-game 2026-12-20: works (off in the lobby only then; off on every page since, not checked yet).
+- Every change of page builds the new page again. By then `tabs.previousTabIndex` is the page before (0 is the first), and
+  `_tabsData[ index + 1 ].id` its name. `ZMPlayMenu` selects SELECT MATCH with two functions in `ACTIONS` (`0x64668e5bfbaf4efc`, `0xe421f7cd8120e08d`);
+  we call the same two again for our button. In-game 2026-12-20: works (log).
+- **The match lobby** is `ZMPublicLobby` (`0x5581b8d8a3324627`) with the same `MainMenuTabs`; its page is `LobbyPlayTab` (`0xfa33f32901703730`), shared with
+  Multiplayer. The screen sets a dvar that switches the WEAPONS tab off; `tabs:GetTabElementById( page ):IsEnabled()` says so. Our buttons there: not checked in-game yet.
+- **The game waits 350 ms before a tab changes page** (timing test, 2026-12-20, log): `FocusTabByID` itself takes 2-3 ms, then `MainMenuTabs` sets
+  `_waitingOnTabChange` and `_newTabTimestamp` 350 ms ahead and builds the page only then (a game setting, hash `0xBEC0FD256AD997E1`, read only there; skipped
+  in some modes we don't have). Pages were there 378-443 ms after the press. The bumpers get the same wait, but there the tab highlight moves at once.
+  The function that finishes the change is local to the tab code, not reachable from ours. CVP OPTIONS: its screen is there about 105 ms after the press.
+- In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
+- A button's outline has corners that reach about 9 below it (screenshot).
+- The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
+- **Controller routes** (public copy, `LUI.UIElement.GetNextFocusableElement`): a widget's `navigation.up` etc. may be a widget or a function. When it is empty the
+  game asks the parent widget, and so on upwards: that is how Up from the top button reached the player name. A route to the widget itself keeps the focus there
+  (it loses and gets the focus again). Not checked in-game yet.
+- `ACTIONS[0xe421f7cd8120e08d]( widget, player, sound )` ("select now") only sends the widget the event "got the focus" (`0xb0a3c7cac3e03af5`);
+  `ACTIONS[0x64668e5bfbaf4efc]( page, widget )` removes the page's own handler of that event and makes the widget its default focus.
+  "Got the focus" does not end the focus of another widget: `ACTIONS[0x285d8d671fd56b4e]( widget, player )` ("lost the focus", `0x4d1c5e597aae67d3`) does.
+- **Your name in the match lobby** (2026-12-21, public copy, confirmed in-game): `LobbyPlayerList:GetFocusableContainer()` is the list of rows. When it gets the
+  focus it passes it to your own row (not with direction "left"), if the row exists. `LobbyPlayTab` selects the box of the match or that list itself, but
+  when the page is built, before the rows are there.
+- **CAREER** is `MPBarracksMenu` (`0x3744606a3e0acbbc`). Its row of PROGRESSION, STATS... is the field `0x9bb14b296de16337`, built at scale 0 and
+  grown by an animation of 460 ms. Opened through the tabs it selects nothing; we send the row "got the focus" 500 ms later. Not checked in-game yet.
+  Back on CAREER first sends the page the tab-switch event (probably the page's handler `0x34c16afd32db3d21`, which animates that row), then goes to PLAY like every tab (`backButtonCallback`).
+  In-game (user, 2026-12-20): Back shows only PROGRESSION and STATS for about a second, then the lobby. The same handler also changes the 3D scene; we leave it.
+
+## The player panel of the Zombies lobbies (2026-12-20)
+
+- The panel at the right when a party member is selected is `SocialPlayerInfos` (`0xcb92e10599bc6354`). The Zombies
+  PLAY tab (`ZMPlayMenu`) builds it and only shows or hides it whole. Its parts (fields): header `0x3a506cb501761960`
+  (names), box `0xdf1b346ca03f7d6c` (a plain frame, `GenericPanel`), Presence `0x2e0a485f7ffcf924` ("ONLINE", "Party is closed"),
+  level card (Progression) `0xdffc2cf2d66f1248`, showcase `0xd7f8f87220a5dceb` (calling cards, mastery badges, more details).
+- Kronos gives every player Activision id "0" and a Steam id. The game treats that as a player whose details it can't fetch:
+  - `SOCIAL[0xc3d5eb1c731442cb]` (no Activision id, but a platform id) makes the showcase and the level card see-through;
+  - `SOCIAL[0xb7df1d383652d1c6]` switches on the header's "*No details on this player" text (`0x42b5bc3744982c89`) and hides Presence;
+  - and the showcase and the level card are switched off without their `SetVisible`: by animations from a file
+    (`AnimateSequenceBinary`), every few seconds, when the header refreshes. The panel's own "no details" clip
+    (`ACTIONS.AnimateSequence`) is not what does it: it was never played.
+- The data is all there: 3 calling cards, the badges, level 1000. Shown again (see the code guide), the panel works,
+  NEXT SHOWCASE and EDIT included. Confirmed in-game 2026-12-20, also that the flicker ended once the parts were put
+  right right after each `AnimateSequenceBinary` (a check every 250 ms alone left a blink).
+- Places in the panel (500 x 820): the box from 100 to 464 holds Presence above the level card online. Without Presence
+  we use box 100 to 270, the level card 118 to 252 and 20 to the left, the showcase 286 to 626 (user: "amazing").
+
 ## The CVP OPTIONS button and page (2026-12-18)
 
 - First test box, log of 14:44: a click was remembered (`cvpnoarmor` in `kronos_bo6_zmb39`, written to Kronos's
@@ -1044,6 +1204,22 @@ runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; th
 - Button events: `0xb0a3c7cac3e03af5` is "got the focus" and `0xe7eefe998522ec88` is "pressed".
 - The settings screen brings up the settings drawer when it closes, unless it was opened "by shortcut" (third value
   of the open function). A group of rows without a name is shown as UNAVAILABLE.
+- **The Debug Options page** (2026-12-20) is the game's own hidden page `OPTIONS.TabIds.DEBUG`. Kronos opens it (`OPTIONS[0x48ae2d737a67eea6]`
+  says yes) and puts its rows before the game's five: Debug Keyboard, Print Weapon Attributes, Show Uno ID and twice Combat Roll
+  Camera. The settings drawer and the icon column of the settings screen both draw a page's field `0xdbff4cc56c2092f0` with
+  `RegisterMaterial`, and this page has no working picture there; PATCH NOTES uses `icon_section_patch_notes`. Works (user, 2026-12-20; log: the icon was empty).
+
+## The XP tokens on the loading screen and in the pause menu (2026-12-21)
+
+- **Tokens on the loading screen and in the pause menu (2026-12-21, from the public dump, confirmed in-game):** 16 screens build `LobbyTokensButton`.
+  The loading screen of a match is `LoadingParallax` (`0x1cd72da255210708`, picked by `LUI.LoadingScreenManager`; its other choice, `0x13da6dd365dbae0b`,
+  has no tokens). It builds them only when four conditions are true and uses the field for nothing else. The pause menu's side panel shows
+  `GlobalPanelNavigation` (`0x9b5f10de5ca4516e`) as its NAVIGATION page; it builds the tokens only in a match, animates them with
+  `AnimateSequenceBinary`, and on a change of a data source calls `LAYOUT[0xafc1d4e5471e6e5b]( part, name, tokens, -9.5 )`, which
+  calls `tokens:getCurrentGlobalRect()` without checking for nil: so there the field must stay.
+  In-game 2026-12-21 (user and log): pause menu works. Loading screen: the tokens showed 1-2 seconds, log "hidden (built before the hook)". When a
+  match loads the menu Lua starts again; the fix runner loads before the hidden parts file (alphabetical), so its first try missed them and the
+  next came 1 second later, and the screen search also looked once a second. Now `hook_now` and a search every 100 ms for 10 seconds: confirmed in-game 2026-12-21 (user, and log: hidden by the hook as it was built).
 
 ## A vest level of 0 in the game's own scripts (2026-12-18)
 
@@ -1061,6 +1237,29 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
   **Harmless:** `tools/test_tools` tried it in a standard match (`divide_zm_rb.json`, 2026-12-18): `0 / 0` and `375 / 0` both
   give 0, and the script goes on.
 - `#"is_loading_saved_round"` is the game's function `hash_8b52dcc4e869e5e5` (checked by compiling both names).
+
+## Zombies Intel (2026-12-20)
+
+- Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself
+  (`scripts/mp/zombie_intel.gsc`, `getplayerdata`); Kronos's menu code (`syncIntel`) adds what it recorded.
+- So never write all of it into the save to unlock it: the match would take those pieces for found.
+- **No intel in matches** (`scripts/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
+  before every spawn, button and hand-out. It calls the shared function `#"intel"`, `#"get_intel_collected"`, registered in `zmpostinit` before the first
+  round; ours says yes. Pieces built into a map skip the question, so the list of places (`level.var_d269a296de42db6b`) is emptied too.
+- Quests checked (public scripts, all six maps): 14 quest and Easter egg scripts hand out intel with `collect_intel` as an extra, Kowakujo's
+  `zm_sat_hornet_sq_quest.gsc` puts an audio log on the map at its end, and Rex Infernus spawns two documents. None waits for a piece: only the intel scripts
+  themselves use the "collected" and "played" signals. Small set pieces stay: hay bales, paper stacks, the chalk drawings of Paradox Junction.
+- The menus ask `ZMIntelUtils[0xfca24e6bb4f19e9e]`, which first asks an "all unlocked" function that always says no. Our menu
+  fix answers yes there. Only one other place asks it: an item label in the open-world mode.
+- In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward box follows a challenge.
+- The reward box (`PlaylistChallengeItem`, with `BarracksChallengeItem` inside) gets its values from `ZMIntelUtils`: `0x01b1778e0bc04138` complete (the lock),
+  `0x6057d90710e09899` the bar, `0x840057fcf1394a0f` the percentage. They are used for this box only, and asked for when the Intel screen first opens,
+  so our menu fix changes them there and the challenge stays as it is. Works (user, 2026-12-20).
+- The same box at map selection is page `0x1122c352f5918515` (`PlaylistChallenges`). It asks `PlaylistUtils` instead: `0x2e14f2a942bbbe52` complete,
+  `0x9a265b103329b52d` the bar, `0xb7b3ba969fa8b7bf` the percentage (empty at 0). They are for every challenge of that panel; the third
+  thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Works (user, 2026-12-20).
+- The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
+  Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
 
 ## Finding the real name behind a hash
 The hashes in the screen files (Lua) are plain FNV-1a, 64 bit, of the name in lower case:
