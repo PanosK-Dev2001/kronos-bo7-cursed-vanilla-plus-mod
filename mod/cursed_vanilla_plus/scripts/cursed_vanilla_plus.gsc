@@ -39,6 +39,8 @@
 #using custom_scripts\cursed_vanilla_plus_box_wonder_weapons;    // our ninth file: the map's Wonder Weapon in the Mystery Box from the start
 #using custom_scripts\cursed_vanilla_plus_bo6_build_reticles;    // our tenth file: the reticles of your BO6 Zombie Builds
 #using custom_scripts\cursed_vanilla_plus_rogue_run_unlocks;    // our eleventh file: every permanent upgrade of Rogue Run
+#using custom_scripts\cursed_vanilla_plus_rogue_run_no_shops;    // our fifteenth file: no perk machines to buy from in Rogue Run
+#using custom_scripts\cursed_vanilla_plus_rogue_run_power;    // our sixteenth file: Rogue Run on Ashes starts with the power on
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade;    // our twelfth file: the Smoke Grenade from drops and the workbench
 #using custom_scripts\cursed_vanilla_plus_starting_equipment;    // our thirteenth file: your own lethal and tactical with Mister Peeks Mayhem
 
@@ -65,6 +67,8 @@ function init()
     level.cvp_box_survival_only_ray_guns = 1;    // 1 = in Survival the box keeps the map's own Wonder Weapon out: Ray Gun and Ray Gun Mark II only (not with Mister Peeks Mayhem)
     level.cvp_box_same_weapons_as_standard = 1;    // 1 = in Cursed the box gives the same weapons as in the standard mode (Cursed adds the Ballistic Knife)
     level.cvp_rogue_run_all_upgrades = 1;    // 1 = in Rogue Run you own all eight permanent upgrades from the first match
+    level.cvp_rogue_run_no_perk_machines = 1;    // 1 = in Rogue Run a perk machine that switches itself on again is switched off: perks come from the rewards only
+    level.cvp_rogue_run_power_on_at_start = 1;    // 1 = Rogue Run on Ashes of the Damned starts with all three generators on (needs the line above)
     level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
     level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
 
@@ -156,10 +160,14 @@ function init()
     setdvar( "cvp_bright_weapon_slot_numerals", level.cvp_bright_weapon_slot_numerals ? "1" : "0" );
 
     // Rogue Run: every permanent upgrade (the user, 2026-12-19):
-    // cursed_vanilla_plus_rogue_run_unlocks.gsc.
+    // cursed_vanilla_plus_rogue_run_unlocks.gsc. No perk machines to buy from
+    // (the user, 2026-12-20): cursed_vanilla_plus_rogue_run_no_shops.gsc. The power
+    // on at the start on Ashes (the user, 2026-12-20): cursed_vanilla_plus_rogue_run_power.gsc.
     if ( level.cvp_gametype == level.cvp_mode_rogue_run )
     {
         cvp_rogue_run_unlocks::start();
+        cvp_rogue_run_no_shops::start();
+        cvp_rogue_run_power::start();
     }
 
     if ( !cvp_is_cursed_mode() )

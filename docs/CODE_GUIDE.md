@@ -21,6 +21,8 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_box_wonder_weapons`), started by `init()` |
 | `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_build_reticles`), started by `init()` |
 | `scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_unlocks`), started by `init()` in Rogue Run only |
+| `scripts/cursed_vanilla_plus_rogue_run_no_shops.gsc` | No perk machine to buy from in Rogue Run: one that switches itself on again is switched off; logs every kind of shop once (namespace `cvp_rogue_run_no_shops`), started by `init()` in Rogue Run only |
+| `scripts/cursed_vanilla_plus_rogue_run_power.gsc` | Rogue Run on Ashes of the Damned starts with the power on: completes the map's power quest as skipped (namespace `cvp_rogue_run_power`), started by `init()` in Rogue Run only |
 | `scripts/cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
 | `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
@@ -403,6 +405,35 @@ How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Ro
 | `cvp_count_owned_upgrades()` | How many of the eight are owned, for the log |
 | `cvp_stop_achievement_check()`, `cvp_clear_achievement_numbers()` | Waits for the game's list of upgrades and sets their achievement numbers to 0, so no answer can lock one again |
 | `cvp_on_player_spawned( params )`, `cvp_log_upgrades_later()` | Log only: how many are owned 15 s after a spawn |
+
+## Functions: `cursed_vanilla_plus_rogue_run_no_shops.gsc`
+
+Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_no_perk_machines` is 1. Constants and the thread below |
+| `cvp_keep_perk_machines_off()` | Waits for the game's flag `arsenal_ready` and `level.cvp_seconds_after_game_turns_shops_off` (5 s), logs the shops once, then calls the next function every `level.cvp_seconds_between_perk_machine_checks` (0.5 s) |
+| `cvp_switch_off_perk_machines_that_are_on()` | Every normal machine in `level.a_s_perk_machines` that is on: `cvp_switch_off_perk_machine()` and a log line |
+| `cvp_perk_machine_kind( perk_machine_spot )` | `"normal"`, `"Der Wunderfizz"` or `"choice"`: only normal ones are switched off, as in the game's own Mantis fix |
+| `cvp_is_perk_machine_on( perk_machine_spot )` | The machine's `base` part is not `power_off` (all the game checks before selling) |
+| `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), sets `disable_change`, calls the game's `perk_machines::perk_machine_power_off( undefined, 1 )` and puts the map icon on `idle` |
+| `cvp_part_state( machine, part )` | A scriptable part's state as text, `-` when there is no such part, `none` when its state reads undefined |
+| `cvp_perk_name( perk_machine_spot )` | The perk a machine sells, for the log: the machine's `script_notify`, else the spot's `script_noteworthy` |
+| `cvp_log_shops()`, `cvp_flag_text( flag_name )` | Log only: power flags, the game's no box / ammo crate / Arsenal switches, wall buy spots with a wall, and every perk machine |
+
+`cvp_keep_perk_machines_off()` sets `level.cvp_rogue_run_perk_machine_checks_running` to 1 once the checks start: the power file waits for it.
+
+## Functions: `cursed_vanilla_plus_rogue_run_power.gsc`
+
+How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Damned".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_power_on_at_start` and `level.cvp_rogue_run_no_perk_machines` are 1, and only on Ashes (`level.mapname` `zm_sat_firefly`) |
+| `cvp_turn_power_on()` | Waits up to 60 s for the perk machine checks and the power quest, completes each step not yet done with `zm_quest::function_e65609834444650c( step )`, and logs it; 10 s later flips the switches (`cvp_flip_power_switches()`) and logs again |
+| `cvp_flip_power_switches()` | For each generator that is on: gives its power switch (`power_switch_sbl`) the end state of the game's own flip: farm and Ashwood handle turned down with its light, switch unusable; lake cabin electrical box `on`; entity flag `on` on every switch. Returns how many it flipped |
+| `cvp_power_text()`, `cvp_flag_text( flag_name )` | Log only: the three area power flags and how many generators are on |
 
 ## Functions: `cursed_vanilla_plus_smoke_grenade.gsc`
 
@@ -1006,6 +1037,12 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_mode_cursed` | `"zm_rb_r_mod"` | Cursed |
 | `level.cvp_mode_cursed_survival` | `"zm_rb_r_mod_survival"` | Cursed Survival |
 | `level.cvp_rogue_run_all_upgrades` | `1` | Setting: 1 = every player owns the eight permanent upgrades of Rogue Run |
+| `level.cvp_rogue_run_no_perk_machines` | `1` | Setting: 1 = in Rogue Run a perk machine that switches itself on again is switched off |
+| `level.cvp_seconds_after_game_turns_shops_off` / `level.cvp_seconds_between_perk_machine_checks` | `5` / `0.5` | When the Rogue Run perk machine checks start, and how often they run (set in the Rogue Run shops file) |
+| `level.cvp_perk_machines_switched_off_again` | `0` and up | How many times a perk machine was switched off again, for the log (set in the Rogue Run shops file) |
+| `level.cvp_rogue_run_perk_machine_checks_running` | `1` once running | The perk machine checks have started (set in the Rogue Run shops file, read by the power file) |
+| `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
+| `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
 | `level.cvp_mode_directed` | `"zm_guided"` | Directed: always the game's own HUD |
 | `level.cvp_mode_standard`, `level.cvp_mode_survival` | `"zm_rb"`, `"zm_rb_survival"` | Standard and Survival: the armor part only with the armor option of CVP OPTIONS |
