@@ -44,6 +44,7 @@ So does the map's own Wonder Weapon in the Mystery Box before its quest
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, Cursed Reimagined, weapon names, test results |
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
+| `docs/TESTING.md` | What is tested and what still needs a test in the game, one section per feature. Add a section for each new feature or fix, and write in every result |
 
 ## How we work
 
