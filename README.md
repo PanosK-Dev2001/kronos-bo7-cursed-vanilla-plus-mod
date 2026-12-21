@@ -83,7 +83,7 @@ You spawn with no armor vest and no plates. The armor wall buy sells one level a
 
 ### CVP OPTIONS
 
-A button above SELECT MATCH in the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
+A button in the menu of the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
 stays as you left it after a restart.
 
 | Option | When On |
@@ -255,6 +255,11 @@ the setting On and Off again. In Directed the tracker always stays on, whatever 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
 shared with the rest of the game, so you may see those two changes outside Zombies as well.
 
+**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS
+stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby,
+with the button of that page selected. The bumpers do nothing any more, in the lobby and on those pages. The lobby of a match that is
+about to begin has WEAPONS, OPERATORS and CAREER in the same place, and no challenges panel. WEAPONS is grey there, because the game switches it off. With a controller this lobby opens with your own name in the player list selected.
+
 **Maps.** The Map Selection screen lists the maps in this order. Maps that are not named here keep their place.
 
 | Mode | Order |
@@ -317,6 +322,17 @@ with mouse and keyboard; the other two groups stay. The mode box at the bottom r
 menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin, on the loading screen of every Zombies match and in the pause menu (Multiplayer keeps them).
 The challenges panel of the lobby where a match is about to begin is gone as well (Zombies only).
 The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+
+**Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
+around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
+panel. File: `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
+
+**Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
+File: `lua/cursed_vanilla_plus_menu_tactical_order_post.lua`.
+
+**Debug Options.** Kronos's Debug Options page in the settings has the icon of PATCH NOTES instead of a white square, and
+the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page.
+File: `lua/cursed_vanilla_plus_menu_debug_options_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
@@ -416,6 +432,8 @@ Each setting is at the top of its file:
 | `BACKGROUND_OPERATORS` in `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |
+| `HIDE_WEEKLY_PAGE` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
+| `FIT_BOX_TO_DAILY_ROWS` in `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
 | `TILE_ORDER` in `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | see Menus | The order of the camo categories after Unlocked, as you read the screen. Categories not in it come after |
 | `READ_ACROSS_ROWS` in the same file | `true` | `false`: the order goes down each column instead (the screen fills its two rows column by column) |
 | `PAP_CAMO_NAMES` in the same file | `sat_camo_pap_`, `sat_camo_relic_` | Which camos of Kronos's BO7 Cut Content go to BO7 PAP; the rest stays in BO7 Cut |
@@ -433,7 +451,7 @@ Each setting is at the top of its file:
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
-| `BUTTON_PLACE`, `TEXT_SIZE` in the same file | see the file | Where the button sits in the lobby, and the size of its text |
+| `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
 | `DEBUG_LOG` in `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
 
 ## Repository layout

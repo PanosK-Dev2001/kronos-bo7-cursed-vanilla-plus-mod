@@ -629,3 +629,36 @@ count in the weapon circle.
 | The loadout picker went on showing the game's description | It asks a third function with the item's whole data; our two hooks covered other screens |
 | Medals are gone with the HUD option | That option turns the game's kill text off, medals included. A try to keep them was taken out again (the user's decision) |
 | Resuming a match wrote over the log of its first part | Resumed matches write to `debug_<mode>_resumed.json` |
+
+## 2026-12-20: the Zombies lobby as one list (branch `feature/improved-lobby-menu`)
+
+1. The user's idea: no tabs at the top, but their pages as buttons with CVP OPTIONS and SELECT MATCH, and the challenges down where SELECT MATCH was.
+2. The buttons don't open pages themselves: they tell the game's own tabs to go there, so Back, sounds and the rest stay the game's.
+3. CVP OPTIONS had its own button code. One file builds the whole list now, and other files only hand it a text and a press.
+4. First test: the user likes it. Then SELECT MATCH first, more space between the buttons, and no challenges in the lobby of a match about to begin.
+5. Second test: looks right. The bumpers go on the other pages too, and the lobby of a match about to begin gets the same buttons, with WEAPONS grey: the game has its tab switched off there.
+6. Third test (controller): Back from CVP OPTIONS selected SELECT MATCH, Up from the top button went to the player name, and CAREER opened with nothing selected. Back on CAREER showed only PROGRESSION and STATS for about a second, then the lobby came back (user): the game's own closing of that page, left as it is.
+
+| Pitfall | Fix |
+|---|---|
+| The bumpers still changed the page in the lobby, with no tabs to see | The game's own switch on the row of tabs, first only while the lobby showed, now on every page |
+| Back from WEAPONS selected SELECT MATCH | The game builds the page again and always selects that one. The tabs remember the page before, so we select its button |
+| A hidden challenges panel still listens to its buttons | It is closed, not only made invisible |
+| Up from the top button went to the player name | An empty route makes the game ask the parent page for its route. Up from the top (and down from the bottom in the match lobby) now points at the button itself |
+| Back from CVP OPTIONS selected SELECT MATCH | Its button says which screen it opens; the lobby notices that screen close and selects the button, also when the page is built again |
+| CAREER opened with nothing selected | After its 460 ms animation we send its row the game's own "got the focus" event |
+
+## 2026-12-20: your player card in the lobby's player panel (branch `fix/small-fixes`)
+
+1. The user's ask: the panel says "*No details on this player"; it should show their player card showcase.
+2. The menu scripts: the panel hides the showcase for a player with a Steam id but Activision id "0", which is every Kronos player. Kept it solid: still nothing.
+3. A look inside the panel in-game: the showcase holds all three calling cards. It is switched off, not see-through, and so is the level card.
+4. A swap of the panel's "no details" clip: never played. Then a check that switches both parts on four times a second: everything shows, but it blinks.
+5. Their own `SetVisible` locked, and the "*No details" text locked off: the text is gone, the blink stays. The log says the parts are never told to switch off: an animation from a file does it.
+6. Put right in the same moment after each such animation: no blink. Then a smaller box with the level card centred, and the showcase moved up below it. The user: "amazing".
+
+| Pitfall | Fix |
+|---|---|
+| The panel looked "gone" at once, and the checks stopped | The game builds a part first and places it after: no parent yet. Stop only once it was placed and then lost its parent |
+| A check every 250 ms left a blink | Put the parts right right after each `AnimateSequenceBinary`, before the screen is drawn |
+| Hooking the clip that hides the showcase did nothing | That clip was never played; the parts are hidden by animations from files |
