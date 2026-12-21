@@ -709,7 +709,7 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
     last step (`script_1eeb27472f818925`) waits for `mantis_ww_quest_crafting_table_build_disabled`. Four side Easter eggs
     wait for the quest's own `.completed`: alchemy (`script_169bdade354e8571`), mannequin (`script_470fade07a532cfa`),
     cooking / bunker (`script_6a5d140c45dd59e1`), scarf (`zm_sat_mantis_quest_ee_scarf.gsc`). **Our fix:** holding the
-    weapon finishes the quest, see "Finishing the Paradox Junction quest" below.
+    weapon sets the flag, see "The Paradox Junction upgrade in two stages" below.
   - **Ruby (Astra Malorum):** the main quest's first step: Oscar gives the dial code only after Wonder Weapon quest steps
     2, 3 and 7 (`ruby_mq_platform_value_set`, set in `zm_sat_ruby_quest_mq.gsc`, waited for in `zm_sat_ruby_galileo.gsc`).
     Also the TEDD laser trap task and a Mister Peeks reward (`ruby_wwq_complete`). Left as in the game, the user's decision (2026-12-21):
@@ -761,8 +761,23 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
   quest spawns it itself, the box limit does not stop it), was picked up, and the limit went from 1 to 4 (the quest's +3
   when done). After that, each pickup of a Mantis raised the count: 3/4, 4/4, 5/4. It seems a dropped and picked-up
   weapon counts as a new copy; at or over the limit the box just rolls another weapon. The game's own counting, not ours.
-- **Finishing the Paradox Junction quest** (`cvp_finish_paradox_quest_with_box_weapon`, 2026-12-21, read in the public
-  scripts; confirmed in-game in Cursed with the test tool, second version):
+- **The Paradox Junction upgrade in two stages** (`cvp_watch_paradox_quest`, the user's decision, 2026-12-21; read in the
+  public scripts, confirmed in-game). Three things wait for three different marks:
+  - the flag `mantis_ww_quest_completed`: only the upgrade's first step. **Stage 1:** we set just this one at the pickup, so
+    the parts and building go on as in the game;
+  - the flag `mantis_ww_quest_crafting_table_build_disabled`: only the upgrade's last step, which begins after three special
+    zombies (`crafting_table_charges` 3, kept in the save). **Stage 2:** then we finish the quest as below;
+  - the quest's `.completed`: the four side Easter eggs. They share mannequins and acid with the quest, so they open only when
+    the weapon is built or at stage 2. The box limit also stays 1 until then.
+  - Built first: the game sets the second flag itself and finishes the quest at the pickup, we stop.
+  - A skipped step whose `execute` already runs is only ended, its skipped `execute` never runs. So with every part found, the build
+    step does not switch building off: the upgrade would wait forever. We then do it (`cvp_switch_building_off_if_needed`).
+  - Parts put on the workbench stay there after a skip: the cleanup frees `ww_parts`, which nothing sets. We free `var_6afd41378ae2cf21`.
+  - **Seen (log, standard, 2026-12-21):** stage 1 at 29.8 s; special zombies counted at 226, 635 and 695 s; stage 2 at 695.4 s. Of the 2 top
+    steps 1 was done (every part found), so building stayed on and we switched it off; 3 parts cleared. Quest done, limit 4, upgraded weapon
+    picked up at 726.6 s. Not seen yet: building a second weapon before stage 2, a saved match, co-op.
+- **Finishing the Paradox Junction quest** (stage 2; until the two stages it was done at the pickup, and all "seen" facts here are from
+  that version, 2026-12-21, in Cursed with the test tool):
   - `zm_quest::function_e65609834444650c( step, save_restored, skipped = 1 )` marks a step completed (and its sub-steps)
     and notifies it; the quest's own thread then ends the step's setup thread, runs its `cleanup( skipped, save_restored )`
     and goes on. The next steps are already completed, so each runs its `execute` with skipped = 1 (which returns early)

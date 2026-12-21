@@ -208,10 +208,11 @@ map's own Wonder Weapon from the start.
 - The quests still work and give their reward. Main quests, upgrades and Easter eggs that need the
   Wonder Weapon accept one from the box. Steps that need the Wonder Weapon *quest* done still need it:
   Astra Malorum's main quest (Oscar's code) and Rex Infernus's anvil Easter egg.
-- **Paradox Junction:** its upgrade and four side Easter eggs wait for the Wonder Weapon quest. So there,
-  holding the Wonder Weapon before the quest is done finishes the quest, the way the game does when it resumes
-  a saved match with the quest done. The box copy then is your quest weapon: the weapon can no longer be built
-  at the workbench in that match. Not in Directed, whose guidance follows the quest.
+- **Paradox Junction:** its upgrade waits for the Wonder Weapon quest. So there, holding the Wonder Weapon from
+  the box starts the upgrade two rounds later. You can still find the parts and build a second weapon until the
+  third special zombie of the upgrade is dead. From then on the workbench upgrades instead of builds, and parts left
+  on it are gone. Its four side Easter eggs open when the weapon is built or at that moment. Not in Directed, whose
+  guidance follows the quest.
 - On Ashes of the Damned the quest's reward can't be picked up while you hold a Firefly Wonder Weapon
   (the game's rule): swap the one from the box away first.
 - **Cursed box = standard box:** Cursed has its own box whose weapons are the standard ones plus the
@@ -409,7 +410,7 @@ Each setting is at the top of its file:
 | `level.cvp_picked_up_weapons_use_zombie_build` in the same file | `1` | `0`: weapons picked up from the ground stay as they lie there |
 | `level.cvp_box_map_wonder_weapons` in the same file | `1` | `0`: the Mystery Box gives the map's own Wonder Weapon only after its quest, as in Black Ops 7 (and Survival as in Black Ops 7 too) |
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
-| `level.cvp_box_weapon_finishes_paradox_quest` in the same file | `1` | `0`: on Paradox Junction the Wonder Weapon from the box leaves its quest open, so the upgrade and four side Easter eggs wait until you build the weapon |
+| `level.cvp_box_weapon_starts_paradox_upgrade` in the same file | `1` | `0`: on Paradox Junction the upgrade waits until you build the Wonder Weapon, also with one from the box |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |

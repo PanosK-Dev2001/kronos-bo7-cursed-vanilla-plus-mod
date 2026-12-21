@@ -498,12 +498,15 @@ without breaking the quests.
 3. First idea: set only the flag, and switch building off once the workbench is charged. The Easter eggs check the quest
    itself, so instead the mod completes the quest's steps as skipped, the game's own way (save resume, Kowakujo).
    Building is then off: the user's choice, the box copy is the quest weapon.
+4. It worked, but nobody could build a second weapon any more. The user's idea: the workbench builds until the upgrade needs it. That is the
+   first idea again, now with the quest finished at the third special zombie, so the Easter eggs still open. No undo needed.
 
 | Pitfall | Fix |
 |---|---|
 | A skipped last step puts a free weapon at the workbench when no player holds one | Act only while a player holds it |
 | The first draft kept a changing local in the waiting loop and counters in a `foreach` (rule 5) | Checks in functions of their own, counts in `level.` fields |
 | First test (Cursed, 2026-12-21): the weapon was picked up at 35 s, but the quest was not finished and no `BOX Paradox Junction` line came | Cause not proven: the compiled code and the game's scripts look right. The watch logged only after success. Rewritten to log every stage before it runs, and to read `level.mantis_ww_quest` directly. The second test worked: quest finished 1 s after the pickup, weapon upgraded. What stopped the first version stays unknown |
+| Found while reading for the two stages: with every part already found, skipping the build step left building on, and the upgrade's last step would wait forever | Switch building off ourselves when the game did not |
 
 ## 2026-12-17: The user's own operator order, and a crew background (branch `chore/standard-modes-gums-and-hud`)
 
