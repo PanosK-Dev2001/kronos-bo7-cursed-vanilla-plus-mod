@@ -1117,6 +1117,18 @@ runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; th
 - The settings screen brings up the settings drawer when it closes, unless it was opened "by shortcut" (third value
   of the open function). A group of rows without a name is shown as UNAVAILABLE.
 
+## The XP tokens on the loading screen and in the pause menu (2026-12-21)
+
+- **Tokens on the loading screen and in the pause menu (2026-12-21, from the public dump, confirmed in-game):** 16 screens build `LobbyTokensButton`.
+  The loading screen of a match is `LoadingParallax` (`0x1cd72da255210708`, picked by `LUI.LoadingScreenManager`; its other choice, `0x13da6dd365dbae0b`,
+  has no tokens). It builds them only when four conditions are true and uses the field for nothing else. The pause menu's side panel shows
+  `GlobalPanelNavigation` (`0x9b5f10de5ca4516e`) as its NAVIGATION page; it builds the tokens only in a match, animates them with
+  `AnimateSequenceBinary`, and on a change of a data source calls `LAYOUT[0xafc1d4e5471e6e5b]( part, name, tokens, -9.5 )`, which
+  calls `tokens:getCurrentGlobalRect()` without checking for nil: so there the field must stay.
+  In-game 2026-12-21 (user and log): pause menu works. Loading screen: the tokens showed 1-2 seconds, log "hidden (built before the hook)". When a
+  match loads the menu Lua starts again; the fix runner loads before the hidden parts file (alphabetical), so its first try missed them and the
+  next came 1 second later, and the screen search also looked once a second. Now `hook_now` and a search every 100 ms for 10 seconds: confirmed in-game 2026-12-21 (user, and log: hidden by the hook as it was built).
+
 ## A vest level of 0 in the game's own scripts (2026-12-18)
 
 From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fight.gsc`; only the division was tried in-game:
