@@ -589,6 +589,10 @@ From the public dump of the HUD Lua (`ProjectHiNAtyu/CoDs_Lua_Dump_IW8Plus`, `So
 - **In the overview of a match** (Select) the pack is `GobbleGumPack` drawn **870** wide: the row moved, the frame did not.
   It sat 88 too far left and 5 too low, its bottom on the pack's border. Moving it with `SetAnchorsAndPosition` works
   (log: 88 off, then 0).
+- **That pack is Kronos's, not the game's:** `scoreboardInfo` in `kronos/Assets/Lua/ui/LUIFPSCounter.lua` adds it to every
+  `ZMScoreboardMenu` (`0x849e44d7e67e2975`), 290 to 470 from the top. Leaving a match that gets saved shows the same screen with
+  `ZMScoreboardSavingStatus` (field `0x76a642e0e2bbc8f5`); its "Saving..." text (`0xbe5026b5336c8ae0`) is at 264 to 322, so under
+  the pack. The player table grows upwards from 840: it starts at 566 with four players (stock HUD Lua, 2026-12-20).
 - Hiding a slot with `SetAlpha( 0, 0 )` keeps the others where they are (log and user, Cursed and standard).
 - **D-pad left** opens the GobbleGum menu in `LUI.GobbleGumLayer.TrapsInput` (Lua, not GSC): it sets the "menu open" value
   (`0xc79f52deef151ec9`) and tells the server, without asking whether the player has a GobbleGum. The keyboard key
@@ -867,6 +871,8 @@ Read 2026-12-18 in Kronos's files and the public game scripts. Our change works 
 - **Directed (`zm_guided`, 2026-12-19):** it had Kronos's numbers too (user). It is now always as
   standard with both options off: `cvp_game_hud` = 1, so the empty GobbleGum slots show too. No option reaches it: tested with both on
   (user, and the log: `SCORE FEED the game's own is back, frames waited=1`, no `ARMOR` line).
+- **Starting Room (`zm_rb_startroom`, 2026-12-20):** runs the standard script plus a few rules of its own; neither it nor the maps' Starting Room scripts use the flag.
+  It follows the HUD option as Rogue Run does. Kronos's numbers are now only left in `zm_training_course` and `zm_rb_daisy`.
 - The flag stops the text and the medals: Essence and score events are given elsewhere.
 
 ## The permanent upgrades of Rogue Run

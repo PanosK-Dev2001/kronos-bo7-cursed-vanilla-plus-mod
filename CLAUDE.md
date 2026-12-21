@@ -5,9 +5,9 @@ the normal Cursed modes: the pistol and melee from the player's normal Zombies
 loadout instead of the forced 1911 + knife, a start without an armor vest, and
 HUD improvements. Everything goes into this one mod, and only the Cursed modes change.
 With the option "Armor - CVP rework in Standard" (the CVP OPTIONS page in the Zombies lobby, Off at first, `lua/cursed_vanilla_plus_menu_cvp_options_post.lua`,
-2026-12-18) standard and Survival matches start without a vest too; never Directed or Rogue Run.
+2026-12-18) standard and Survival matches start without a vest too; never Directed, Rogue Run or Starting Room.
 Its second option, "HUD - CVP rework in Standard", does the same for our HUD (area name without the compass, self-revive icon
-on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival and Rogue Run (2026-12-19) only with the option, nowhere
+on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival, Rogue Run (2026-12-19) and Starting Room (2026-12-20) only with the option, nowhere
 else. With it Off the GobbleGum slots below are the game's own too (only the START :: EQUIPPED frame fix, the bright numeral boxes and the Pack-a-Punch tier opposite the ammo mod stay), and they get the game's own score feed back, kills in the middle of the screen
 (`lua/cursed_vanilla_plus_score_feed_post.lua`); with it On Kronos's Cursed-style points stay.
 Directed is always as standard with both options Off, whatever the options say (the user's decision, 2026-12-19).

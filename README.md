@@ -10,7 +10,7 @@ The normal Cursed modes, with a few improvements:
   With Mister Peeks Mayhem on you also start with your own lethal and tactical.
 - **The Smoke Grenade, in every Zombies mode:** a tactical from loot, the workbench or your loadout. Zombies lose track of you in its smoke.
 - **Start without an armor vest** and buy your way up from level 1.
-- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run.
+- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run and Starting Room.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
 - **GobbleGums drop their power-up in front of you, in every Zombies mode,** as in BO6, instead of starting it at once.
 - **Weapons from the ground get your Zombie Build, in every Zombies mode:** a weapon knocked out of
@@ -23,15 +23,15 @@ The normal Cursed modes, with a few improvements:
 - **The same Mystery Box weapons as in the standard mode:** Cursed adds the Ballistic Knife to its box; we
   take it out again. You can still pick it as your melee weapon.
 - **A tidier HUD in the Cursed modes,** with the Aetherium theme: the area name without the compass, the self-revive icon on your
-  portrait and the ammo count in the weapon circle. In standard, Survival and Rogue Run it is an option.
+  portrait and the ammo count in the weapon circle. In standard, Survival, Rogue Run and Starting Room it is an option.
 - **Two fixes beside the ammo, in every Zombies mode:** the Roman numeral boxes are all as bright, and the Pack-a-Punch tier
   sits opposite the ammo mod icon (Aetherium theme).
-- **The game's own score feed in standard, Survival, Directed and Rogue Run:** kills in the middle of the screen again ("+150 Critical Melee Kill").
+- **The game's own score feed in standard, Survival, Directed, Rogue Run and Starting Room:** kills in the middle of the screen again ("+150 Critical Melee Kill").
 - **Tidier menus, in every Zombies mode:** maps in the right order, no broken or
   duplicate operators, the BO6 camos under their own name, the camo categories in our order (with
   Kronos's BO7 cut content split into BO7 Cut and BO7 PAP), and no level widget or mode box cluttering the menus.
 - **GobbleGum HUD fixes, in every Zombies mode:** the START :: EQUIPPED frame and its text sit on the first three
-  GobbleGums, and used GobbleGums leave no empty circle (in standard, Survival and Rogue Run only with the HUD option).
+  GobbleGums, and used GobbleGums leave no empty circle (in standard, Survival, Rogue Run and Starting Room only with the HUD option).
 - **BO7 and BO6 tabs, in every Zombies mode:** with Kronos's Carry Forward and BO6 Operators on, each weapon
   class and the operator screen get a BO7 and a BO6 tab, switched with the right stick or a click.
 - **Start in the Black Ops 7 menu** instead of Call of Duty HQ.
@@ -89,11 +89,11 @@ stays as you left it after a restart.
 | Option | When On |
 |---|---|
 | Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of the table above |
-| HUD - CVP rework in Standard | Standard, Survival and Rogue Run matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
+| HUD - CVP rework in Standard | Standard, Survival, Rogue Run and Starting Room matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
 
-- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run follows the HUD option, but always keeps its own armor.
+- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor.
   Directed is always as standard with both options Off.
-- **With the HUD option Off** standard, Survival and Rogue Run have the game's own HUD, empty GobbleGum slots and all. That includes its score feed: a kill shows in the
+- **With the HUD option Off** standard, Survival, Rogue Run and Starting Room have the game's own HUD, empty GobbleGum slots and all. That includes its score feed: a kill shows in the
   middle of the screen. Kronos replaces that feed with the Cursed one; we put it back. Only three fixes
   stay: the place of the START :: EQUIPPED frame, the equally bright I / II / III boxes, and with the Aetherium theme the
   Pack-a-Punch tier (I, II, III) on the circle's edge, opposite the ammo mod icon.
@@ -218,7 +218,7 @@ gave you a second gun at the Pack-a-Punch machine.
 
 ### HUD
 
-Always in Cursed, Cursed Survival and Mister Peeks Mayhem; in standard, Survival and Rogue Run with the HUD option of
+Always in Cursed, Cursed Survival and Mister Peeks Mayhem; in standard, Survival, Rogue Run and Starting Room with the HUD option of
 [CVP OPTIONS](#cvp-options); in no other mode. Made for the **Aetherium** HUD theme (the purple lightning), and only on with that theme.
 With any other theme you get the game's normal HUD. To have them with every theme, set
 `ONLY_WITH_AETHERIUM` to `false` (see Settings).
@@ -237,7 +237,7 @@ game drew box III brighter: only box III got the small full-colour piece on its 
 
 **GobbleGums,** in every Zombies mode and with every HUD theme:
 
-- **No empty slots** (standard, Survival and Rogue Run: with the HUD option). A GobbleGum you used leaves no empty circle on the right of the screen. The ones
+- **No empty slots** (standard, Survival, Rogue Run and Starting Room: with the HUD option). A GobbleGum you used leaves no empty circle on the right of the screen. The ones
   you still have stay where they are, and a slot shows again when it gets a GobbleGum back.
   Once every slot is empty, the "Open" prompt under them goes too, and D-pad left no longer opens an
   empty GobbleGum menu: it goes straight to your weapon (select fire, double tap to inspect).
@@ -245,6 +245,7 @@ game drew box III brighter: only box III got the small full-colour piece on its 
   GobbleGums. The game drew it 88 pixels too far left and 5 too low, over two and a half GobbleGums.
   Its "START :: EQUIPPED" text sits centred above the second GobbleGum, clear of the frame (the game
   left it behind, with the tail of the Q inside the frame).
+- **Your GobbleGum pack while you leave a match** sits just below "Saving..." instead of on top of it.
 
 ### Menus
 
@@ -415,6 +416,8 @@ Each setting is at the top of its file:
 | `BLOCK_OPEN_WHEN_ALL_EMPTY` in the same file | `true` | `false` lets D-pad left open the GobbleGum menu with no GobbleGums (then your second press reaches the weapon) |
 | `CENTRE_FRAME_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED frame where the game puts it |
 | `CENTRE_LABEL_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED text where the game puts it |
+| `KEEP_PACK_BELOW_SAVING` in the same file | `true` | `false` leaves the GobbleGum pack over "Saving..." while you leave a match |
+| `GAP_BELOW_SAVING` in the same file | `8` | Pixels between "Saving..." and the pack |
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
 | `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
