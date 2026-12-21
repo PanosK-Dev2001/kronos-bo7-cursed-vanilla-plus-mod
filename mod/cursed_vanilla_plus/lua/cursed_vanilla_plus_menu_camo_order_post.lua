@@ -20,7 +20,10 @@
 --     Kronos's too,
 --   - the camos of an opened category (WEAPON_CAMO[0xcc8ead9ead6e2a32]): for
 --     BO7 Cut and BO7 PAP it gets Kronos's 44 camos and keeps the right ones.
--- They answer only while the screen still shows our list.
+-- They answer while the screen shows our list, and while one of its categories is open: the
+-- game empties the list then, but still looks the category up by its number, also each time
+-- you equip a camo. (Until 2026-12-20 we stopped answering there, so equipping a camo
+-- opened the category that has this number in the game's own order.)
 --
 -- Why not with the runner like the other fixes: Kronos wraps the function that
 -- fills the tile list, and wraps it again whenever it sees another function
@@ -136,8 +139,11 @@ do
     kronos_cut_category = nil,  -- the category of Kronos's BO7 Cut Content tile
   }
 
+  -- Empty: the tiles closed because one of them was opened. Any other list is not ours.
   local function shows_our_list()
-    return screen.tiles ~= nil and rawget(_G, "WEAPON_CAMO_CATEGORY")[key(TILE_LIST)] == screen.tiles
+    if screen.tiles == nil then return false end
+    local tiles = rawget(_G, "WEAPON_CAMO_CATEGORY")[key(TILE_LIST)]
+    return tiles == screen.tiles or (type(tiles) == "table" and next(tiles) == nil)
   end
 
   local function matches_any(text, patterns)
@@ -198,7 +204,7 @@ do
   local function put_tiles_in_order(controller, log_line)
     local camos_module = rawget(_G, "WEAPON_CAMO_CATEGORY")
     local tiles = camos_module[key(TILE_LIST)]
-    if type(tiles) ~= "table" or tiles == screen.tiles then return end
+    if type(tiles) ~= "table" or tiles == screen.tiles or next(tiles) == nil then return end
 
     local weapon = LOADOUT[key(WEAPON_IN_SLOT)](controller, LOADOUT[key(SELECTED_SLOT)](controller))
     local on_bo6 = string.sub(tostring(weapon), 1, #BO6_WEAPON_NAME_START) == BO6_WEAPON_NAME_START

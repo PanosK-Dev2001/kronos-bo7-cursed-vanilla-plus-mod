@@ -39,8 +39,11 @@
 #using custom_scripts\cursed_vanilla_plus_box_wonder_weapons;    // our ninth file: the map's Wonder Weapon in the Mystery Box from the start
 #using custom_scripts\cursed_vanilla_plus_bo6_build_reticles;    // our tenth file: the reticles of your BO6 Zombie Builds
 #using custom_scripts\cursed_vanilla_plus_rogue_run_unlocks;    // our eleventh file: every permanent upgrade of Rogue Run
+#using custom_scripts\cursed_vanilla_plus_rogue_run_no_shops;    // our fifteenth file: no perk machines to buy from in Rogue Run
+#using custom_scripts\cursed_vanilla_plus_rogue_run_power;    // our sixteenth file: Rogue Run on Ashes starts with the power on
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade;    // our twelfth file: the Smoke Grenade from drops and the workbench
 #using custom_scripts\cursed_vanilla_plus_starting_equipment;    // our thirteenth file: your own lethal and tactical with Mister Peeks Mayhem
+#using custom_scripts\cursed_vanilla_plus_no_intel;    // our fourteenth file: no Zombies Intel on the maps
 
 #namespace cursed_vanilla_plus;
 
@@ -66,8 +69,11 @@ function init()
     level.cvp_box_survival_only_ray_guns = 1;    // 1 = in Survival the box keeps the map's own Wonder Weapon out: Ray Gun and Ray Gun Mark II only (not with Mister Peeks Mayhem)
     level.cvp_box_same_weapons_as_standard = 1;    // 1 = in Cursed the box gives the same weapons as in the standard mode (Cursed adds the Ballistic Knife)
     level.cvp_rogue_run_all_upgrades = 1;    // 1 = in Rogue Run you own all eight permanent upgrades from the first match
+    level.cvp_rogue_run_no_perk_machines = 1;    // 1 = in Rogue Run a perk machine that switches itself on again is switched off: perks come from the rewards only
+    level.cvp_rogue_run_power_on_at_start = 1;    // 1 = Rogue Run on Ashes of the Damned starts with all three generators on (needs the line above)
     level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
     level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
+    level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
 
     // CONSTANTS (GSC has no const keyword: these are set once here and never changed)
     // Gametypes the mod runs in (internal mode names, confirmed in-game).
@@ -78,6 +84,7 @@ function init()
     level.cvp_mode_survival = "zm_rb_survival";
     level.cvp_mode_directed = "zm_guided";    // always the game's own HUD, whatever the options say
     level.cvp_mode_rogue_run = "zm_rb_echo";    // the HUD option counts here too, the armor option never
+    level.cvp_mode_starting_room = "zm_rb_startroom";    // as Rogue Run: the HUD option counts, the armor option never
     level.cvp_zombies_mode_marker = "zm_";    // every Zombies gametype has it (zm_rb is the standard mode); Multiplayer ones do not
 
     // The weapons the Cursed modes force at spawn.
@@ -138,11 +145,15 @@ function init()
     // cursed_vanilla_plus_smoke_grenade.gsc.
     cvp_smoke_grenade::start();
 
+    // Also in every Zombies mode (the user, 2026-12-20): no Zombies Intel on the maps:
+    // cursed_vanilla_plus_no_intel.gsc.
+    cvp_no_intel::start();
+
     // And the HUD changes: the area name without the compass, the self-revive icon on
     // the portrait, and the ammo in the weapon circle. Not in every mode, see
     // cvp_shows_our_hud(), and only with the Aetherium theme (the screen parts check that).
     setdvar( "cvp_our_hud", cvp_shows_our_hud() ? "1" : "0" );
-    // Directed, and standard, Survival and Rogue Run with the HUD option off: the game's own HUD. This also turns
+    // Directed, and standard, Survival, Rogue Run and Starting Room with the HUD option off: the game's own HUD. This also turns
     // off the hidden empty GobbleGum slots. Only two fixes stay: the place of the
     // START :: EQUIPPED frame and the bright numeral boxes (the user's decision, 2026-12-18).
     if ( cvp_shows_game_hud() )
@@ -157,10 +168,14 @@ function init()
     setdvar( "cvp_bright_weapon_slot_numerals", level.cvp_bright_weapon_slot_numerals ? "1" : "0" );
 
     // Rogue Run: every permanent upgrade (the user, 2026-12-19):
-    // cursed_vanilla_plus_rogue_run_unlocks.gsc.
+    // cursed_vanilla_plus_rogue_run_unlocks.gsc. No perk machines to buy from
+    // (the user, 2026-12-20): cursed_vanilla_plus_rogue_run_no_shops.gsc. The power
+    // on at the start on Ashes (the user, 2026-12-20): cursed_vanilla_plus_rogue_run_power.gsc.
     if ( level.cvp_gametype == level.cvp_mode_rogue_run )
     {
         cvp_rogue_run_unlocks::start();
+        cvp_rogue_run_no_shops::start();
+        cvp_rogue_run_power::start();
     }
 
     if ( !cvp_is_cursed_mode() )
@@ -202,13 +217,15 @@ function private cvp_is_standard_or_survival()
     return level.cvp_gametype == level.cvp_mode_standard || level.cvp_gametype == level.cvp_mode_survival;
 }
 
-// The modes where the HUD option decides: standard, Survival and Rogue Run (the user, 2026-12-19).
+// The modes where the HUD option decides: standard, Survival, Rogue Run and Starting Room (the user, 2026-12-19 and 2026-12-20).
 function private cvp_hud_option_decides()
 {
-    return cvp_is_standard_or_survival() || level.cvp_gametype == level.cvp_mode_rogue_run;
+    return cvp_is_standard_or_survival()
+        || level.cvp_gametype == level.cvp_mode_rogue_run
+        || level.cvp_gametype == level.cvp_mode_starting_room;
 }
 
-// Always in the Cursed modes, in standard, Survival and Rogue Run with the HUD option, nowhere else.
+// Always in the Cursed modes, in standard, Survival, Rogue Run and Starting Room with the HUD option, nowhere else.
 function private cvp_shows_our_hud()
 {
     if ( cvp_is_cursed_mode() )
@@ -219,7 +236,7 @@ function private cvp_shows_our_hud()
 }
 
 // Directed always, whatever the options say (the user, 2026-12-19); standard,
-// Survival and Rogue Run with the HUD option off.
+// Survival, Rogue Run and Starting Room with the HUD option off.
 function private cvp_shows_game_hud()
 {
     if ( level.cvp_gametype == level.cvp_mode_directed )

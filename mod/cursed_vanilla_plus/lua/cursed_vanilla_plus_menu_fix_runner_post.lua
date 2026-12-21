@@ -20,6 +20,9 @@
 --                    number of the player (controller). Optional.
 --   before_call      optional, function( log_line, ... ): runs just before the
 --                    game function, with what the game gave it.
+--   change_inputs    optional, function( inputs, log_line ): changes the list "inputs",
+--                    what the game function is given. The other parts of the fix still
+--                    see what the game gave.
 --   own_answer       optional, function( log_line, ... ): when it returns something,
 --                    the game gets that and its own function is not called.
 --   game_hash        filled in by this file: game_hash( kind, name ) gives the
@@ -106,7 +109,14 @@ do
         local succeeded, error_message = pcall(current_fix.before_call, log_line, ...)
         if not succeeded then log_line("ERROR before the call: " .. tostring(error_message)) end
       end
-      local answers = keep_all_results(original_function(...))
+      local inputs = keep_all_results(...)
+      if state.active and current_fix.change_inputs ~= nil then
+        -- A copy here too: a fix that stops halfway changes nothing.
+        local changed_inputs = keep_all_results(...)
+        local succeeded, error_message = pcall(current_fix.change_inputs, changed_inputs, log_line)
+        if succeeded then inputs = changed_inputs else log_line("ERROR in the inputs: " .. tostring(error_message)) end
+      end
+      local answers = keep_all_results(original_function(unpack(inputs, 1, inputs.count)))
       if not state.active or current_fix.change_answers == nil then return unpack(answers, 1, answers.count) end
       -- The fix gets a copy, so a fix that stops halfway changes nothing.
       local changed_answers = keep_all_results(unpack(answers, 1, answers.count))
@@ -132,9 +142,8 @@ do
   -- The game's modules may not exist yet when this file loads. The timer is an
   -- empty widget of our own.
   local hook_tries, hook_timer, logs = 0, nil, {}
-  local function keep_trying_to_hook()
-    if not state.active then return end
-    hook_tries = hook_tries + 1
+  -- Hooks every fix that is not hooked yet; true when all are.
+  local function hook_waiting_fixes()
     local all_hooked = true
     for fix_name, fix in pairs(fixes) do
       if state.hooks[fix_name] == nil then
@@ -148,6 +157,19 @@ do
         end
       end
     end
+    return all_hooked
+  end
+  -- A fix file that loads after this one can call this at once, instead of waiting up
+  -- to HOOK_RETRY_MS for the next try (2026-12-21: the loading screen of a match is
+  -- built in that second). It only hooks; the tries below go on as before.
+  function state.hook_now()
+    if state.active then pcall(hook_waiting_fixes) end
+  end
+
+  local function keep_trying_to_hook()
+    if not state.active then return end
+    hook_tries = hook_tries + 1
+    local all_hooked = hook_waiting_fixes()
     if hook_tries >= MAX_HOOK_TRIES or (all_hooked and hook_tries >= MIN_HOOK_TRIES) then return end
     if hook_timer == nil then
       hook_timer = LUI.UIElement.new()

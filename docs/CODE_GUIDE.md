@@ -4,7 +4,7 @@ A walk through the scripts: what happens during a match, what each function
 and variable does, and the rules any rewrite must keep.
 The scripts behave as in v0.1; v0.2 adds the menu part, v0.3 the start without an armor vest, v0.4 the HUD changes and the new name.
 After v0.4 came the menu fixes and the GobbleGum HUD fixes. Parts that also work outside the Cursed modes, in every Zombies mode: the menu fixes (the BO7 and BO6 tabs among them), the GobbleGum HUD fixes, the numeral boxes, the place of the Pack-a-Punch tier, the power-up GobbleGums, picked-up weapons and the box Wonder Weapons. The start in the Black Ops 7 menu is for the whole game.
-The area name, self-revive icon and ammo count in the weapon circle show in the Cursed modes, and in standard, Survival and Rogue Run with the HUD option of CVP OPTIONS; the armor part follows the armor option there.
+The area name, self-revive icon and ammo count in the weapon circle show in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option of CVP OPTIONS; the armor part follows the armor option there.
 
 ## Files
 
@@ -21,31 +21,41 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_box_wonder_weapons`), started by `init()` |
 | `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_build_reticles`), started by `init()` |
 | `scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_unlocks`), started by `init()` in Rogue Run only |
+| `scripts/cursed_vanilla_plus_rogue_run_no_shops.gsc` | No perk machine to buy from in Rogue Run: one that switches itself on again is switched off; logs every kind of shop once (namespace `cvp_rogue_run_no_shops`), started by `init()` in Rogue Run only |
+| `scripts/cursed_vanilla_plus_rogue_run_power.gsc` | Rogue Run on Ashes of the Damned starts with the power on: completes the map's power quest as skipped (namespace `cvp_rogue_run_power`), started by `init()` in Rogue Run only |
 | `scripts/cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
 | `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
+| `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 | `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
 | `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
+| `lua/cursed_vanilla_plus_menu_intel_post.lua` | All Zombies Intel open in the menus |
 | `lua/cursed_vanilla_plus_smoke_workbench_post.lua` | The Smoke Grenade's tile at the workbench |
 | `lua/cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_operators_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
 | `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | Gives chosen operators the crew's purple background on the operator select screen |
+| `lua/cursed_vanilla_plus_menu_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
+| `lua/cursed_vanilla_plus_menu_debug_options_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
+| `lua/cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `lua/cursed_vanilla_plus_menu_fix_runner_post.lua` | What all menu fixes share: hooks the game function of each fix |
 | `lua/cursed_vanilla_plus_menu_camo_categories_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
 | `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
-| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar and the mode box of the Black Ops 7 main menu |
+| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
-| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
+| `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
+| `lua/cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", in a smaller box |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
 | `lua/cursed_vanilla_plus_armor_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
 | `lua/cursed_vanilla_plus_self_revive_icon_post.lua` | Puts the self-revive icon on the character portrait |
 | `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
-| `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival and Rogue Run with the HUD option off |
+| `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
+| `lua/cursed_vanilla_plus_mission_tracker_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
 | `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
 | `lua/cursed_vanilla_plus_area_name_post.lua` | Hides the compass, but keeps the name of the area |
 | `lua/cursed_vanilla_plus_hud_theme_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
@@ -114,13 +124,13 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 | Function | Line | Does |
 |---|---|---|
 | `__init__system__()` | 44 | `autoexec`: registers the system so `init()` runs during level load |
-| `init()` | 49 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival and Rogue Run with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
+| `init()` | 49 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival, Rogue Run and Starting Room with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
 | `cvp_is_zombies_mode()` | 176 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
 | `cvp_is_standard_or_survival()` | 181 | True in the two modes the CVP OPTIONS page is about |
-| `cvp_hud_option_decides()` | 197 | True in standard, Survival and Rogue Run: the modes where the HUD option counts |
-| `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival and Rogue Run with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
-| `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival and Rogue Run with the HUD option off |
-| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival and Rogue Run with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_hud_option_decides()` | 197 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
+| `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
+| `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
 | `cvp_option( name )` | 249 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
 | `cvp_start_armor_in_standard_modes()` | 232 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
 | `cvp_is_cursed_mode()` | 266 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
@@ -413,6 +423,35 @@ How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Ro
 | `cvp_stop_achievement_check()`, `cvp_clear_achievement_numbers()` | Waits for the game's list of upgrades and sets their achievement numbers to 0, so no answer can lock one again |
 | `cvp_on_player_spawned( params )`, `cvp_log_upgrades_later()` | Log only: how many are owned 15 s after a spawn |
 
+## Functions: `cursed_vanilla_plus_rogue_run_no_shops.gsc`
+
+Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_no_perk_machines` is 1. Constants and the thread below |
+| `cvp_keep_perk_machines_off()` | Waits for the game's flag `arsenal_ready` and `level.cvp_seconds_after_game_turns_shops_off` (5 s), logs the shops once, then calls the next function every `level.cvp_seconds_between_perk_machine_checks` (0.5 s) |
+| `cvp_switch_off_perk_machines_that_are_on()` | Every normal machine in `level.a_s_perk_machines` that is on: `cvp_switch_off_perk_machine()` and a log line |
+| `cvp_perk_machine_kind( perk_machine_spot )` | `"normal"`, `"Der Wunderfizz"` or `"choice"`: only normal ones are switched off, as in the game's own Mantis fix |
+| `cvp_is_perk_machine_on( perk_machine_spot )` | The machine's `base` part is not `power_off` (all the game checks before selling) |
+| `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), sets `disable_change`, calls the game's `perk_machines::perk_machine_power_off( undefined, 1 )` and puts the map icon on `idle` |
+| `cvp_part_state( machine, part )` | A scriptable part's state as text, `-` when there is no such part, `none` when its state reads undefined |
+| `cvp_perk_name( perk_machine_spot )` | The perk a machine sells, for the log: the machine's `script_notify`, else the spot's `script_noteworthy` |
+| `cvp_log_shops()`, `cvp_flag_text( flag_name )` | Log only: power flags, the game's no box / ammo crate / Arsenal switches, wall buy spots with a wall, and every perk machine |
+
+`cvp_keep_perk_machines_off()` sets `level.cvp_rogue_run_perk_machine_checks_running` to 1 once the checks start: the power file waits for it.
+
+## Functions: `cursed_vanilla_plus_rogue_run_power.gsc`
+
+How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Damned".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_power_on_at_start` and `level.cvp_rogue_run_no_perk_machines` are 1, and only on Ashes (`level.mapname` `zm_sat_firefly`) |
+| `cvp_turn_power_on()` | Waits up to 60 s for the perk machine checks and the power quest, completes each step not yet done with `zm_quest::function_e65609834444650c( step )`, and logs it; 10 s later flips the switches (`cvp_flip_power_switches()`) and logs again |
+| `cvp_flip_power_switches()` | For each generator that is on: gives its power switch (`power_switch_sbl`) the end state of the game's own flip: farm and Ashwood handle turned down with its light, switch unusable; lake cabin electrical box `on`; entity flag `on` on every switch. Returns how many it flipped |
+| `cvp_power_text()`, `cvp_flag_text( flag_name )` | Log only: the three area power flags and how many generators are on |
+
 ## Functions: `cursed_vanilla_plus_smoke_grenade.gsc`
 
 | Function | Does |
@@ -424,6 +463,16 @@ How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Ro
 | `cvp_bring_back_smoked_out_medal()` | Waits for the game's medal list and adds "Smoked Out", which standard and Cursed leave out |
 
 Its three Lua files use the fix runner; the comment at the top of each says which game functions it hooks and why.
+
+## Functions: `cursed_vanilla_plus_no_intel.gsc`
+
+How the game places intel: `docs/NOTES.md`, "Zombies Intel".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in every Zombies mode; acts if `level.cvp_no_intel_on_maps` is 1 |
+| `cvp_take_over_question()` | Waits until the game registered its shared function `get_intel_collected`, puts `cvp_has_intel` in its place and empties the game's list of places for intel |
+| `cvp_has_intel( intel_name )` | "Does this player have this piece?": always yes |
 
 ## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
 
@@ -472,7 +521,7 @@ only used inside this file.
 
 Runs in the menus, before the match. Independent of the scripts: it only lets
 the player edit the normal Zombies loadout, which the scripts read later.
-Offline test: `test_menu_loadout.lua` (12 checks).
+Offline test: `test_menu_loadout.lua` (21 checks).
 
 | Function | Does |
 |---|---|
@@ -490,6 +539,7 @@ Offline test: `test_menu_loadout.lua` (12 checks).
 | `answer_class_check`, `answer_weapon_check` | While the picker is open: restrict everything but pistols and melee. |
 | `equipped_primary_class( controller )` | Class of the equipped primary, such as `weapon_assault` |
 | `list_the_pistols( picker, picker_data )` | With a non-pistol equipped: gives the PISTOLS tab focus once, so the game lists the pistols. Never touch the tab after that: the game reuses it for BUILDS |
+| `is_weapon_picker( screen_name )`, `is_picker_below_popup()` | Is this the weapon picker? Is it the full screen below the popups now? Then the picker still counts as open, and stays pistols only |
 | `before_screen_is_built`, `after_screen_is_built`, `hook_build_menu`, `keep_trying_to_hook` | The hook on `MenuBuilder.buildMenu`; tries again until `MenuBuilder` exists |
 | `state.stop()` | Undoes everything when the file is loaded again |
 
@@ -557,6 +607,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `only_for` | Optional hash. Calls with another first argument are left alone; needed for functions the game uses everywhere |
 | `change_answers( answers, log_line, ... )` | Optional. Changes the list `answers`, which holds all the function returned. `...` is what the game gave the function |
 | `before_call( log_line, ... )` | Optional. Runs just before the game function, with what the game gave it |
+| `change_inputs( inputs, log_line )` | Optional. Changes the list of what the game function is given; `before_call` and `change_answers` still see what the game gave |
 | `own_answer( log_line, ... )` | Optional. When it returns something, the game gets that and its own function is not called |
 | `game_hash` | Filled in by the runner, see below |
 
@@ -566,6 +617,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `new_log( fix_name )` | A log function that writes each message once; the game asks for its lists many times |
 | `hook_fix( fix_name, fix, log_line )` | Wraps the game function. The fix changes a copy of the answers, so a failing fix changes nothing |
 | `keep_trying_to_hook()` | Tries again until the game's modules exist. Always looks twice: a fix may load after this file |
+| `hook_waiting_fixes()`, `state.hook_now()` | Hooks every fix not hooked yet. `hook_now` is public: a fix file that loads after this one calls it so its fixes are hooked at once, not a second later (2026-12-21, the hidden parts) |
 | `state.stop()` | Undoes everything when the file is loaded again |
 
 Rules to keep:
@@ -593,8 +645,37 @@ while our page is open we answer with ours. A new option is one line in `OPTION_
 | `new_page()`, `page_groups()`, `row_data( option )` | The page, its one group of rows, and one row with its name, description, and how to read and change it |
 | `open_page( player )` | Keeps what the settings screen remembers, then opens it at our page |
 | `check_page()` | Timer: notices that the page was closed, and calls `put_back_memory` |
-| `build_button( player )` | The CVP OPTIONS button: the game's own button of LOADOUT and AUGMENTS, at our size and with our text |
-| `link_button()` | Controller: up from SELECT MATCH goes to our button, down goes back |
+
+Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLobbyButtons`; the next file builds and places it.
+
+## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
+
+Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
+has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
+(`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (65 checks).
+
+| Function | Does |
+|---|---|
+| `find_tab_part( lobby )` | The part of the screen that has the tabs, searched upwards from the lobby's page |
+| `hide_tabs( lobby, tab_part )` | Moves the row of tabs above the screen and switches the bumpers off, with the game's own switch on that row |
+| `show_tabs( lobby )` | Both back, when our buttons can't be built |
+| `select_career_row_later( lobby, tab_part, player )` | CAREER selects nothing when it opens: after its animation, its row gets the focus (PROGRESSION) |
+| `open_page( lobby, page_button, player )` | Tells the game's own tabs to go to a page, as a click on the tab did |
+| `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
+| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, since the rows come later. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
+| `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
+| `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
+| `move_challenges( page )` | The challenges panel to the bottom left, only in the Zombies lobby |
+| `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
+| `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
+| `link_player_list( lobby, player_list )` | Match lobby: left from the players goes to our first button when the game has nothing there |
+| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Up from the top button stays on it (and down from the bottom one in the match lobby). Again whenever the game writes its routes anew |
+| `check_button_screen( lobby )` | Timer: notices that a button's own screen opened and closed; on the same page it selects that button |
+| `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
+
+Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
 ## Functions: `cursed_vanilla_plus_menu_operators_post.lua`
 
@@ -658,7 +739,8 @@ then its categories), Kronos adds MWII, MWIII, BO6 and BO7 Cut Content at the en
 change that list in place just before the tab shows: two runner fixes call the same step, `camo order` before the tab
 `0x362dd8d6deed5589` is built, and `camo order (open tab)` before `TAB[0xe48c3b2eb6514028]`, which keeps the open tab
 when you come back from a category (the game fills the list again then). Then four game functions that turn a
-tile's number into its category answer from our note, while the screen shows our list. Kronos wraps the
+tile's number into its category answer from our note, while the screen shows our list or an opened category of it
+(the game empties the list then, and looks the category up again after every camo you equip). Kronos wraps the
 tile-number function too, so each time the tab shows we put ours back on top if needed (`keep_on_top`), outside
 the runner.
 
@@ -670,7 +752,7 @@ the runner.
 | `LOG_CAMO_TILES` | Setting. `true` logs the split and the finished list |
 | `PAP_CATEGORY` | BO7 PAP's category: a table of our own (global, so a reloaded file keeps the same one) |
 | `screen` | What the screen shows now: our list, the tiles before category number 1, number -> category, the reading order, positions, Kronos's BO7 Cut Content category |
-| `shows_our_list()` | True while the game's tile list is still the one we put in order |
+| `shows_our_list()` | True while the game's tile list is the one we put in order, or is empty: a category of ours is open |
 | `split_camos( camos, get_camo )` | Kronos's camos as BO7 Cut and BO7 PAP, the last ones moved to the end |
 | `count_text( kronos_text, owned, total )` | Kronos's coloured "44/44" with our numbers |
 | `make_tile( kronos_tile, name, category, camos, controller )` | A tile like Kronos's: preview of 5, counts, its command |
@@ -731,11 +813,12 @@ and `CROSS_OVERHANG` (how much of the cross sticks out of the corner).
 
 ## Functions: `cursed_vanilla_plus_gobblegum_hud_post.lua`
 
-Two GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival and Rogue Run with the HUD option off
-(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
+Three GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival, Rogue Run and Starting Room with the HUD option off
+(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame and the pack, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
 game builds them (`MenuBuilder.BuildRegisteredType`): the slot list on the match HUD (`ZMGobbleGumModalList`)
 and the START :: EQUIPPED frame (`GobbleGumStartEquipped`). Every 100 ms it hides empty slots and centres
 each frame on the first three GobbleGums of its row, and its START :: EQUIPPED text (`0x00c5df7b7eff8b6a`, a sibling of the frame) above them.
+A third fix, also with the option off: while you leave a match it keeps the pack around the frame below "Saving..." (2026-12-20).
 
 | Function | Does |
 |---|---|
@@ -746,6 +829,7 @@ each frame on the first three GobbleGums of its row, and its START :: EQUIPPED t
 | `place_label( entry, parent, first_three, frame_rectangle )` | Centres the START :: EQUIPPED text on the first three GobbleGums (so above the second) with its bottom `LABEL_GAP_ABOVE_FRAME` above the frame. The game centres it on the frame's first place, so it stayed behind and the tail of the Q reached inside the frame. Gives up after 20 moves in a row |
 | `children_of( widget )`, `keep( list, entry )` | A widget's children in order; keep at most 6 caught widgets of a kind |
 | `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to catch the slot list (with its player) and the frames |
+| `keep_pack_below_saving( entry, pack )` | Called by `centre_frame` with the frame's parent. Only on a scoreboard screen with the "Saving..." text (`0x76a642e0e2bbc8f5`, in it `0xbe5026b5336c8ae0`): moves the pack down until it is `GAP_BELOW_SAVING` below that text. Never up. Gives up after 20 moves in a row |
 | `slot_has_gobblegum( slot, player )` | true / false / nil (can't tell). Asks the game's own check (`GOBBLEGUM`, `0xc1dbbf2e5176f527`), else compares the slot's GobbleGum with the game's "no GobbleGum" value |
 | `hide( widget )`, `show( widget )` | Make a slot or prompt see-through (its own alpha kept first, also 0, set again every check); give that alpha back |
 | `hide_empty_slots()` | Every check: hides each empty slot and shows a slot that has a GobbleGum again; slots are never moved. When every slot is empty, also hides the "Open" prompt (`0x5f77d88236631736`). The D-pad up / down hint beside the slots (`0xbd508949ec3104f9`) is never touched: the game shows it only while the menu is open |
@@ -811,6 +895,18 @@ with the name, smaller and behind it: `THEME_EFFECT_SIZE` (0 = none),
 | `update_compasses()` | Every 50 ms: the above for each compass on the screen; forgets closed ones |
 | `state.stop()` | Takes our wrapper out again when the file is loaded a second time |
 
+## Functions: `cursed_vanilla_plus_menu_intel_post.lua`
+
+One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc]()`, "is all intel unlocked?", always says
+no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
+that question. Nothing is written.
+
+`show_as_complete( place_name, place, full_values_for )` makes the three fixes of the reward box in one place: no lock, a full
+bar, 100 percent (`MAP_REWARD`) or "1/1" (`SURVIVAL_CHALLENGE`). Each game function gives back the function the box calls for its value; we put ours around that one.
+There are two places: `INTEL_SCREEN` (no map chosen yet: the game's own value) and `CHALLENGES_PANEL`, the panel at map selection
+and in the lobby. In Zombies that panel also has the challenges of the Survival maps; every other kind, and Multiplayer, keeps the
+game's values. Offline test: `test_intel.lua` (14 checks).
+
 ## Functions: `cursed_vanilla_plus_menu_operator_tabs_post.lua`
 
 Splits the operator grid in two tabs, BO7 and BO6, when Kronos's BO6 Operators setting adds BO6 operators.
@@ -873,21 +969,89 @@ plus `NAME_STARTS`, `LOG_WEAPON_LIST` and `SWITCH_PANEL_EVERY_MS`. The RS prompt
 | `on_click( picker, tab )`, `on_stick( picker, event )` | A click or a right stick push switches tabs |
 | `check_again()` | Every 150 ms: stick back in the middle, stick icon shown or hidden |
 
+## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
+
+One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controller )`: the game builds the tactical or lethal list
+there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. The
+Smoke Grenade is added in the same function's answer; the order of the two fixes makes no difference. Offline test:
+`test_tactical_order.lua` (7 checks).
+
+## Functions: `cursed_vanilla_plus_menu_debug_options_post.lua`
+
+One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
+page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
+wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
+adds its own rows to what our function gives. Offline test: `test_debug_options.lua` (13 checks).
+
+| Name | Meaning |
+|---|---|
+| `PAGE_ICON`, `HIDE_DOUBLE_ROWS` | Settings |
+| `for_each_row( list, use_row )` | Goes through the rows of all sections and groups |
+| `row_name( row_id, player )` | The name on the screen, or nil when the game does not know it yet |
+| `find_double_rows( sections, player )` | The rows whose name another row of the game's own page has too |
+| `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
+| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
+
+## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
+
+Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
+Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything else while the chosen mode is a Zombies one (the lobby of a match that is about to begin, the pause menu).
+Offline test: `test_challenges_panel.lua` (29 checks).
+
+| Function | Does |
+|---|---|
+| `without_weekly_page( add_pages, log_line )` | Wraps the function that puts the pages in the panel: while it runs, the game's condition "weekly challenges are on" (`CONDITIONS`, `0xf6b62727dc4f49ec`) says no; then the game's own is back, also after an error |
+| `pages_fix.change_inputs( inputs, log_line )` | On "run later" (`WEAPON`, `0xe63f17cb67ff4bed`: widget, function, ms): starts `watch_box` and swaps that function, only for our panels. Before the pages go in, because once the weapon data is loaded the game seems to run the function at once, during the build |
+| `height_for_rows( panel, page )` | Measures the box and the rows on the screen: the height that leaves the same space under the last row as above the first |
+| `fit_box( panel, log_line )`, called once per panel by `watch_box` | Wraps the panel's own `UpdateContainerHeight`, which the game calls with the new page at every change of page. Daily page: sets the height found last at once (`FIRST_HEIGHT`, 358, the first time), then measures every 100 ms (after 3 s every second) and gives the game's function a stand-in page with our height whenever the box, standing still, really has another one. Never higher than the game has it, at most 20 changes. Other pages: the game's height |
+| `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
+| `panel_fix` | The same for the panel itself, wherever it is built while `is_zombies()` says yes: the match lobby and the side menu behind the pause menu |
+
+## Functions: `cursed_vanilla_plus_menu_player_showcase_post.lua`
+
+The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb92e10599bc6354`; also the restricted one,
+`0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".
+Hooks `MenuBuilder.BuildRegisteredType` for the two panel types, only while the chosen mode is a Zombies one.
+Offline test: `test_player_showcase.lua` (22 checks).
+
+| Function | Does |
+|---|---|
+| `fix_panel( panel, player, log_line )` | On each new panel: the showcase's own `SetAlpha` always passes 1, `lock_part` on every part of `LOCKED_PARTS`, logs the parts and how many showcase pages there are, then `put_right_after_animations` and `keep_checking` |
+| `lock_part( widget, part, counts, log_line )` | Replaces the part's own `SetVisible`: whatever it is told, the game gets `part.shown`. Logs a few "was told" lines |
+| `put_parts_right( panel, counts, log_line, cause )` | `move_parts`, then every locked part that is on or off the wrong way is put right, with its cause in the log |
+| `move_parts( panel )` | The new places of `PLACES` (box, level card, showcase), only in the player panel |
+| `put_right_after_animations( panel, counts, log_line )` | Wraps `AnimateSequenceBinary` (animations from a file) of the panel, the showcase and the level card: right after each, `put_parts_right`. This is what ended the flicker: those animations switched the parts off without `SetVisible` |
+| `keep_checking( panel, counts, log_line )` | Every 250 ms while the panel is on the screen: `put_parts_right`. Stops once the panel, after being placed, has no parent any more |
+| `find_part( panel, path )` | The widget at a path of fields from the panel, or nil |
+| `log_a_few( counts, key, log_line, text )` | At most 3 log lines per part and kind |
+| `page_count( player )` | How many showcase pages the game has for the player; for the log |
+
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
-Hides two parts of the menus, in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One fix runner fix per part,
+Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
+(`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
+(`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
+mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has.
+The fourth is the challenges panel (`0xee20bb189595aaaf`) of that LOBBY tab. It has `close`, so it is also closed (`closeTree`): hidden only, it
+would still listen to its buttons NEXT and ALL CHALLENGES.
+Since 2026-12-21 also the XP tokens of the loading screen of a match (`LoadingParallax`, `0x1cd72da255210708`) and of the NAVIGATION page of the
+pause menu's side panel (`GlobalPanelNavigation`, `0x9b5f10de5ca4516e`), both only in Zombies. That page measures the tokens again when a
+setting changes (it would stop with an error without them), so it has `keep_field`: `keep_hidden( widget )` keeps the field and locks the
+tokens hidden instead. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
-for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (8 checks).
+for 3 minutes after start the screen is also searched for these parts (every 100 ms for the first 10 seconds, then once a second), by their id and their
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the fix runner to hook its fixes at once (`hook_now`).
 
 | Function | Does |
 |---|---|
 | `call_method( object, name, ... )` | Calls a widget method if it has it, errors caught |
 | `hide( widget )` | Hides a part: not visible, see-through, no mouse |
+| `keep_hidden( widget )` | Replaces the part's own `SetVisible` and `SetAlpha` by ones that always hide it, and hides it again right after each `AnimateSequenceBinary` |
+| `hide_field( owner, part )` | Hides the part in its owner, and makes the owner forget it (or, with `keep_field`, locks it hidden) |
 | `fix.change_answers( answers, log_line )` | Hides the part the game just built |
 | `to_hash( name )`, `id_of( widget )` | A name as the game's hash; a widget's id |
-| `look_through_screen()`, `look_again()` | Searches the screen for parts built before the hook; again every second until all are found or 3 minutes passed |
+| `look_through_screen()`, `look_again()` | Searches the screen for parts built before the hook; again every 100 ms for 10 seconds, then every second, until all are found or 3 minutes passed. The log gives the time it took |
 
 ## Functions: `cursed_vanilla_plus_ammo_in_circle_post.lua`
 
@@ -967,7 +1131,7 @@ back what it changed (`put_back`). Log lines: `[cvp] HUD theme: ...`.
 
 ## Functions: `cursed_vanilla_plus_score_feed_post.lua`
 
-The game's own score feed in Directed, and in standard, Survival and Rogue Run with the HUD option off. Kronos replaces it in two halves
+The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off. Kronos replaces it in two halves
 (`docs/NOTES.md`, "The score feed"). The script undoes the first (`cvp_bring_back_game_score_feed()`) and sets the
 dvar `cvp_game_hud` to 1; this file switches off the second, the points beside the player card.
 Log lines: `[cvp] score feed: ...`.
@@ -977,6 +1141,21 @@ Log lines: `[cvp] score feed: ...`.
 | `wants_game_feed()` | True when the dvar is 1 |
 | `check()` | Calls `Disable()` of Kronos's `LumenCursedPointsP2` when it should be off, and switches it on again in a later match, only if we switched it off |
 | `check_again()` | Runs `check()` four times a second; stops when a newer copy of this file runs |
+
+## Functions: `cursed_vanilla_plus_mission_tracker_post.lua`
+
+With "Mission Tracker" Off, the HUD intro at the start of a Zombies match shows the quest tracker and its splash anyway, and
+nothing hides them again (`docs/NOTES.md`, "The Mission Tracker setting"). This file keeps both see-through while the game's
+"tracker allowed" value is false, in every Zombies mode except Directed, where the tracker always stays on (the user, 2026-12-21). Log lines: `[cvp] mission tracker: ...` (at most 40; lines written
+before the log file is ready wait for it). Offline test: `test_mission_tracker.lua` (23 checks).
+
+| Function | Does |
+|---|---|
+| `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` and keeps the tracker (`0x5985ec6e703283a7`) and splash (`0x50d71334f6777714`) of each player; a newer HUD replaces the older ones |
+| `is_directed()` | The game's own Directed check (condition `0x6522dee3cc14ee84`), else the game type `zm_guided`. True, false, or nil when it cannot tell |
+| `tracker_allowed( player )` | The game's "tracker allowed": setting On, or Directed. True, false, or nil when it cannot be read |
+| `follow_setting( tracker )` | In Directed, or when the mode cannot be told: leaves the widget to the game (and gives back an alpha we took). Otherwise, false: keeps the widget at alpha 0, remembering its own alpha. True: gives that alpha back. Nil: leaves it alone |
+| `check_again()` | Every 100 ms: hooks the builder if not yet, runs `follow_setting()` for each widget, writes waiting log lines; stops when a newer copy of this file runs (`stop()` undoes the hook) |
 
 ## Functions: `cursed_vanilla_plus_menu_debug_log_post.lua`
 
@@ -1018,7 +1197,14 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_mode_cursed` | `"zm_rb_r_mod"` | Cursed |
 | `level.cvp_mode_cursed_survival` | `"zm_rb_r_mod_survival"` | Cursed Survival |
 | `level.cvp_rogue_run_all_upgrades` | `1` | Setting: 1 = every player owns the eight permanent upgrades of Rogue Run |
+| `level.cvp_rogue_run_no_perk_machines` | `1` | Setting: 1 = in Rogue Run a perk machine that switches itself on again is switched off |
+| `level.cvp_seconds_after_game_turns_shops_off` / `level.cvp_seconds_between_perk_machine_checks` | `5` / `0.5` | When the Rogue Run perk machine checks start, and how often they run (set in the Rogue Run shops file) |
+| `level.cvp_perk_machines_switched_off_again` | `0` and up | How many times a perk machine was switched off again, for the log (set in the Rogue Run shops file) |
+| `level.cvp_rogue_run_perk_machine_checks_running` | `1` once running | The perk machine checks have started (set in the Rogue Run shops file, read by the power file) |
+| `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
+| `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
+| `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD option, never the armor option |
 | `level.cvp_mode_directed` | `"zm_guided"` | Directed: always the game's own HUD |
 | `level.cvp_mode_standard`, `level.cvp_mode_survival` | `"zm_rb"`, `"zm_rb_survival"` | Standard and Survival: the armor part only with the armor option of CVP OPTIONS |
 | `level.cvp_mode_mister_peeks_mayhem` | `"zm_rb_rh_mod"` | Mister Peeks Mayhem |

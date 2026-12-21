@@ -5,9 +5,9 @@ the normal Cursed modes: the pistol and melee from the player's normal Zombies
 loadout instead of the forced 1911 + knife, a start without an armor vest, and
 HUD improvements. Everything goes into this one mod, and only the Cursed modes change.
 With the option "Armor - CVP rework in Standard" (the CVP OPTIONS page in the Zombies lobby, Off at first, `lua/cursed_vanilla_plus_menu_cvp_options_post.lua`,
-2026-12-18) standard and Survival matches start without a vest too; never Directed or Rogue Run.
+2026-12-18) standard and Survival matches start without a vest too; never Directed, Rogue Run or Starting Room.
 Its second option, "HUD - CVP rework in Standard", does the same for our HUD (area name without the compass, self-revive icon
-on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival and Rogue Run (2026-12-19) only with the option, nowhere
+on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival, Rogue Run (2026-12-19) and Starting Room (2026-12-20) only with the option, nowhere
 else. With it Off the GobbleGum slots below are the game's own too (only the START :: EQUIPPED frame fix, the bright numeral boxes and the Pack-a-Punch tier opposite the ammo mod stay), and they get the game's own score feed back, kills in the middle of the screen
 (`lua/cursed_vanilla_plus_score_feed_post.lua`); with it On Kronos's Cursed-style points stay.
 Directed is always as standard with both options Off, whatever the options say (the user's decision, 2026-12-19).
@@ -20,12 +20,21 @@ So do the power-up GobbleGums that drop in front of you (the user's decision, 20
 So do the equally bright Roman numeral boxes beside the ammo
 (`lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua`, with every HUD theme, 2026-12-17).
 So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua`,
-`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`).
+`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`, 2026-12-17) and the hidden menu parts (`lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`),
+and the challenges panel of the Zombies lobbies and pause menu without the weekly page (`lua/cursed_vanilla_plus_menu_challenges_panel_post.lua`, 2026-12-20).
+So does the Zombies lobby menu (`lua/cursed_vanilla_plus_menu_lobby_menu_post.lua`, 2026-12-20, an experiment; the user likes it): no tabs at the top, but SELECT MATCH, WEAPONS,
+OPERATORS, CAREER and CVP OPTIONS in one list at the top left, the challenges panel at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there, and no challenges panel (hidden menu parts). No bumpers on any of these pages.
+So does your level card and calling card showcase in the player panel of the Zombies lobbies, instead of "*No details on this player" (`lua/cursed_vanilla_plus_menu_player_showcase_post.lua`, 2026-12-20).
+So does the LT53 Kazimir last in the tactical list (`lua/cursed_vanilla_plus_menu_tactical_order_post.lua`, 2026-12-20).
+So does the tidied Debug Options page of the settings (`lua/cursed_vanilla_plus_menu_debug_options_post.lua`, 2026-12-20): icon, no double Combat Roll Camera. It works for the whole game.
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
+So does the Mission Tracker setting of the HUD settings: with it Off the quest tracker stays hidden, also after the match-start intro; never in Directed, where it always stays on (the user, 2026-12-21) (`lua/cursed_vanilla_plus_mission_tracker_post.lua`, 2026-12-21).
 The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): `scripts/cursed_vanilla_plus_smoke_grenade.gsc`,
 `lua/cursed_vanilla_plus_smoke_workbench_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua`.
+So does all Zombies Intel open in the menus (`lua/cursed_vanilla_plus_menu_intel_post.lua`, 2026-12-20): menu only, never write it into the save.
+In matches no intel lies on the maps, in every Zombies mode (`scripts/cursed_vanilla_plus_no_intel.gsc`, the user's decision, 2026-12-20).
 The start with your own lethal and tactical is only for Mister Peeks Mayhem, in Cursed and Cursed Survival
 (`scripts/cursed_vanilla_plus_starting_equipment.gsc`, the user's decision, 2026-12-20); the other Cursed matches keep two Frags and locked cards.
 Weapons picked up from the ground get the player's full Zombie Build in every Zombies mode too
@@ -33,6 +42,8 @@ Weapons picked up from the ground get the player's full Zombie Build in every Zo
 So do the camos and reticles of BO6 Zombie Builds (`lua/cursed_vanilla_plus_bo6_build_camos_post.lua`, 2026-12-18): it adds what Kronos leaves out of its own
 saved BO6 builds. The reticle also needs `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc`, since Kronos's match script reads no reticle (written into the builds; the starting weapon is swapped some seconds into the match. A version that rebuilt it during loading and test-built every build made matches drop, see `docs/NOTES.md`).
 Rogue Run: every player owns its eight permanent upgrades from the first match (`scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc`, the user's decision, 2026-12-19); nothing is saved.
+Rogue Run sells nothing but the trash can: a perk machine that switches itself on again is switched off (`scripts/cursed_vanilla_plus_rogue_run_no_shops.gsc`, the user's request, 2026-12-20). Only the map's traps and the trash can may be bought from.
+Rogue Run on Ashes of the Damned starts with the power on, its power quest done (`scripts/cursed_vanilla_plus_rogue_run_power.gsc`, the user's request, 2026-12-20).
 So does the map's own Wonder Weapon in the Mystery Box before its quest
 (`scripts/cursed_vanilla_plus_box_wonder_weapons.gsc`, the user's decision, 2026-12-16); in Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem.
 On Paradox Junction, holding its Wonder Weapon before the quest is done finishes that quest, so its upgrade and side Easter eggs start (same file, the user's decision, 2026-12-21; not in Directed).
@@ -44,6 +55,7 @@ On Paradox Junction, holding its Wonder Weapon before the quest is done finishes
 | `docs/CODE_GUIDE.md` | What every function and variable in the mod does, and the rules the code must keep |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, Cursed Reimagined, weapon names, test results |
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
+| `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
 
 ## How we work
