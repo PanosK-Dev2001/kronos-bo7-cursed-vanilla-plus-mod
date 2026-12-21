@@ -43,6 +43,7 @@
 #using custom_scripts\cursed_vanilla_plus_rogue_run_power;    // our sixteenth file: Rogue Run on Ashes starts with the power on
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade;    // our twelfth file: the Smoke Grenade from drops and the workbench
 #using custom_scripts\cursed_vanilla_plus_starting_equipment;    // our thirteenth file: your own lethal and tactical with Mister Peeks Mayhem
+#using custom_scripts\cursed_vanilla_plus_no_intel;    // our fourteenth file: no Zombies Intel on the maps
 
 #namespace cursed_vanilla_plus;
 
@@ -71,6 +72,7 @@ function init()
     level.cvp_rogue_run_power_on_at_start = 1;    // 1 = Rogue Run on Ashes of the Damned starts with all three generators on (needs the line above)
     level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
     level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
+    level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
 
     // CONSTANTS (GSC has no const keyword: these are set once here and never changed)
     // Gametypes the mod runs in (internal mode names, confirmed in-game).
@@ -140,6 +142,10 @@ function init()
     // Also in every Zombies mode (the user's decision, 2026-12-20): the Smoke Grenade:
     // cursed_vanilla_plus_smoke_grenade.gsc.
     cvp_smoke_grenade::start();
+
+    // Also in every Zombies mode (the user, 2026-12-20): no Zombies Intel on the maps:
+    // cursed_vanilla_plus_no_intel.gsc.
+    cvp_no_intel::start();
 
     // And the HUD changes: the area name without the compass, the self-revive icon on
     // the portrait, and the ammo in the weapon circle. Not in every mode, see

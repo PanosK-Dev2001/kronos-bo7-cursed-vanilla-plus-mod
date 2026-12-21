@@ -1146,6 +1146,29 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
   give 0, and the script goes on.
 - `#"is_loading_saved_round"` is the game's function `hash_8b52dcc4e869e5e5` (checked by compiling both names).
 
+## Zombies Intel (2026-12-20)
+
+- Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself
+  (`scripts/mp/zombie_intel.gsc`, `getplayerdata`); Kronos's menu code (`syncIntel`) adds what it recorded.
+- So never write all of it into the save to unlock it: the match would take those pieces for found.
+- **No intel in matches** (`scripts/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
+  before every spawn, button and hand-out. It calls the shared function `#"intel"`, `#"get_intel_collected"`, registered in `zmpostinit` before the first
+  round; ours says yes. Pieces built into a map skip the question, so the list of places (`level.var_d269a296de42db6b`) is emptied too.
+- Quests checked (public scripts, all six maps): 14 quest and Easter egg scripts hand out intel with `collect_intel` as an extra, Kowakujo's
+  `zm_sat_hornet_sq_quest.gsc` puts an audio log on the map at its end, and Rex Infernus spawns two documents. None waits for a piece: only the intel scripts
+  themselves use the "collected" and "played" signals. Small set pieces stay: hay bales, paper stacks, the chalk drawings of Paradox Junction.
+- The menus ask `ZMIntelUtils[0xfca24e6bb4f19e9e]`, which first asks an "all unlocked" function that always says no. Our menu
+  fix answers yes there. Only one other place asks it: an item label in the open-world mode.
+- In-game 2026-12-20 (user): all counts full, and the big percentage of a map follows them (100%). Only the reward box follows a challenge.
+- The reward box (`PlaylistChallengeItem`, with `BarracksChallengeItem` inside) gets its values from `ZMIntelUtils`: `0x01b1778e0bc04138` complete (the lock),
+  `0x6057d90710e09899` the bar, `0x840057fcf1394a0f` the percentage. They are used for this box only, and asked for when the Intel screen first opens,
+  so our menu fix changes them there and the challenge stays as it is. Works (user, 2026-12-20).
+- The same box at map selection is page `0x1122c352f5918515` (`PlaylistChallenges`). It asks `PlaylistUtils` instead: `0x2e14f2a942bbbe52` complete,
+  `0x9a265b103329b52d` the bar, `0xb7b3ba969fa8b7bf` the percentage (empty at 0). They are for every challenge of that panel; the third
+  thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Works (user, 2026-12-20).
+- The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
+  Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
+
 ## Finding the real name behind a hash
 The hashes in the screen files (Lua) are plain FNV-1a, 64 bit, of the name in lower case:
 start at `0xCBF29CE484222325`; for each character, xor, then multiply by `0x100000001B3`.

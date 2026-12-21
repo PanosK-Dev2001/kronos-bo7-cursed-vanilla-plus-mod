@@ -25,10 +25,12 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_rogue_run_power.gsc` | Rogue Run on Ashes of the Damned starts with the power on: completes the map's power quest as skipped (namespace `cvp_rogue_run_power`), started by `init()` in Rogue Run only |
 | `scripts/cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
 | `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
+| `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 | `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
 | `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
+| `lua/cursed_vanilla_plus_menu_intel_post.lua` | All Zombies Intel open in the menus |
 | `lua/cursed_vanilla_plus_smoke_workbench_post.lua` | The Smoke Grenade's tile at the workbench |
 | `lua/cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_operators_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
@@ -448,6 +450,16 @@ How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Dam
 
 Its three Lua files use the fix runner; the comment at the top of each says which game functions it hooks and why.
 
+## Functions: `cursed_vanilla_plus_no_intel.gsc`
+
+How the game places intel: `docs/NOTES.md`, "Zombies Intel".
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in every Zombies mode; acts if `level.cvp_no_intel_on_maps` is 1 |
+| `cvp_take_over_question()` | Waits until the game registered its shared function `get_intel_collected`, puts `cvp_has_intel` in its place and empties the game's list of places for intel |
+| `cvp_has_intel( intel_name )` | "Does this player have this piece?": always yes |
+
 ## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
 
 | Function | Does |
@@ -834,6 +846,18 @@ with the name, smaller and behind it: `THEME_EFFECT_SIZE` (0 = none),
 | `show_only_area_name( compass )` | Hides the rest of the compass and the heading, then all of the above |
 | `update_compasses()` | Every 50 ms: the above for each compass on the screen; forgets closed ones |
 | `state.stop()` | Takes our wrapper out again when the file is loaded a second time |
+
+## Functions: `cursed_vanilla_plus_menu_intel_post.lua`
+
+One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc]()`, "is all intel unlocked?", always says
+no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with
+that question. Nothing is written.
+
+`show_as_complete( place_name, place, full_values_for )` makes the three fixes of the reward box in one place: no lock, a full
+bar, 100 percent (`MAP_REWARD`) or "1/1" (`SURVIVAL_CHALLENGE`). Each game function gives back the function the box calls for its value; we put ours around that one.
+There are two places: `INTEL_SCREEN` (no map chosen yet: the game's own value) and `CHALLENGES_PANEL`, the panel at map selection
+and in the lobby. In Zombies that panel also has the challenges of the Survival maps; every other kind, and Multiplayer, keeps the
+game's values. Offline test: `test_intel.lua` (14 checks).
 
 ## Functions: `cursed_vanilla_plus_menu_operator_tabs_post.lua`
 
