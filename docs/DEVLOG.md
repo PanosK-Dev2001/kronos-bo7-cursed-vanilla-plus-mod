@@ -430,13 +430,13 @@ have a Zombie Build for it. Give the player their build instead.
 
 ### How it went
 1. Read the weapon pickup in the public copy: it asks an empty shared function slot (`"favorite_builds"`) before it gives the
-   weapon. Checked every script that looks at picked-up weapons (Hornet Easter egg charms, Cursed quest and carousel marks).
+   weapon. Checked every script that looks at picked-up weapons (Kowakujo Easter egg charms, Cursed quest and carousel marks).
 2. Log only first. The first log looked like the box already used the build: every weapon had a full attachment list.
    The user saw no camo and other attachments. With the camo in the log it was clear: box weapons have `camo_none`.
 3. Gave the build back in the slot. Box weapons got the build and camo; a wall weapon without a build and a
    Pack-a-Punched weapon stayed as they were (log).
 4. The user's decisions: every Zombies mode, and always the full build, also with Cursed Reimagined's "Zombie Builds = PaP".
-   The quest check for every mode found Ruby's relic challenge; now only dropped weapons change. Standard mode: works (log).
+   The quest check for every mode found Astra Malorum's relic challenge; now only dropped weapons change. Standard mode: works (log).
 
 ### Pitfalls and their fixes
 
@@ -444,7 +444,7 @@ have a Zombie Build for it. Give the player their build instead.
 |---|---|
 | A full attachment list in the log looked like the build, so we nearly closed the spec as "nothing to do" | Compare with the build, not with "has attachments". The camo told them apart; the user's eyes were right |
 | Rebuilding a Pack-a-Punched weapon would lose its Pack-a-Punch parts (the 1911's explosive rounds live in the weapon) | Pack-a-Punched weapons and those from the machine stay as they are |
-| Ruby's relic challenge puts a pistol on the ground without a quest mark and remembers that exact weapon | Only dropped weapons (with the game's dropped-weapon info) change; the relic weapon is also left alone by name |
+| Astra Malorum's relic challenge puts a pistol on the ground without a quest mark and remembers that exact weapon | Only dropped weapons (with the game's dropped-weapon info) change; the relic weapon is also left alone by name |
 | Testing a weapon without a build seemed to need hours at the box | A wall weapon goes through the same check: buy it, drop it, pick it up |
 
 ## 2026-12-16: The map's Wonder Weapon in the Mystery Box before its quest (branch `feature/wonder-weapons-in-box-without-quest`)
@@ -455,16 +455,16 @@ without breaking the quests.
 
 ### How it went
 1. Read `magicbox.gsc`: one switch hides the map's weapon, and a limit per weapon. Searched every script that sets the
-   switch or raises a limit: the six quests, Directed mode, Locust survival, a Firefly event.
-2. Log only first (Mantis, Cursed): the quest turns the switch on 1 s in; the Mantis limit is 1 before the quest.
-3. Turned the switch off every second with the game's own function. The Mantis Wonder Weapon came out of the box before
+   switch or raises a limit: the six quests, Directed mode, Totenreich survival, an Ashes of the Damned event.
+2. Log only first (Paradox Junction, Cursed): the quest turns the switch on 1 s in; the Paradox Junction limit is 1 before the quest.
+3. Turned the switch off every second with the game's own function. The Paradox Junction Wonder Weapon came out of the box before
    the quest, without help. The user's decision: every Zombies mode, as with weapons from the ground.
 4. The user asked whether a quest needs the weapon to come from its quest. Read every main quest, upgrade and Easter egg
-   of the six maps: they check the weapon by name, or wait for the quest itself. One catch: Firefly's reward can't be
-   taken while holding a Firefly Wonder Weapon (the game's rule).
+   of the six maps: they check the weapon by name, or wait for the quest itself. One catch: Ashes of the Damned's reward can't be
+   taken while holding an Ashes of the Damned Wonder Weapon (the game's rule).
 5. A test tool for luck: first it made every spin a Wonder Weapon roll, which gave Ray Guns and legendary weapons. Then it
    forced the map's own weapon with the box's own field. With the names of all six limits in the log: none blocks a
-   map's own weapon. Scarab (Cursed) and Firefly (standard) came out too.
+   map's own weapon. Rex Infernus (Cursed) and Ashes of the Damned (standard) came out too.
 6. The user's decision: Survival keeps the map's Wonder Weapon out, Ray Guns only. There the switch is never on without
    the mod (no quest runs), so we turn it on instead. The test tool makes every spin a Wonder Weapon roll there.
    Standard Survival and Cursed Survival: Ray Guns only (log). Then, the user's decision: not with Mister Peeks Mayhem.
@@ -482,7 +482,7 @@ without breaking the quests.
 | Pitfall | Fix |
 |---|---|
 | The first test tool made every spin a Wonder Weapon roll, but it gave mostly Ray Guns and legendary weapons | Inside that roll the box picks by weight, and a pick at its limit or already held rolls again from the normal weapons. The tool now forces the map's own weapon (`level.var_a28a6b70b096f4e5`, as the training course does) |
-| The log could name only 4 of the 9 limits (the names are hashed), so two `0/0` looked like Scarab and Ruby blocked | Guessed the names (`zm_sat_item_weapon_ww_<map>`), compiled them and compared the hashes: all matched. Ruby's limit is 2, Scarab has none |
+| The log could name only 4 of the 9 limits (the names are hashed), so two `0/0` looked like Rex Infernus and Astra Malorum blocked | Guessed the names (`zm_sat_item_weapon_ww_<map>`), compiled them and compared the hashes: all matched. Astra Malorum's limit is 2, Rex Infernus has none |
 | Each mode keeps only its last log, so a day of maps left one match to read | Test one map per mode, or read the log after each match |
 | `perl s/(...)\d+/$1$m{$1}/`: inside the replacement `$1` is already the new match's, so the line numbers came out empty | Save the name in a variable before the substitution |
 | A Perl replacement wrote `$N7` meaning "line break, then 7.": Perl read it as a variable `$N7` and the step ran into the one before | Write `${N}7`, and read the result back |
@@ -601,7 +601,7 @@ count in the weapon circle.
    the same option brings back the game's own score feed, which Kronos had replaced with the Cursed one.
 4. The user's look at it in a match: the empty GobbleGum slots follow the option too; the START :: EQUIPPED frame and the bright
    numeral boxes stay on everywhere; and the Pack-a-Punch tier moved opposite the ammo mod icon (two tries, on screenshots).
-5. Does the Scarab boss attack break without a vest? It divides by vest level 0: the test tool showed the game gives 0 and goes on.
+5. Does the Rex Infernus boss attack break without a vest? It divides by vest level 0: the test tool showed the game gives 0 and goes on.
 
 | Pitfall | Fix |
 |---|---|

@@ -467,7 +467,7 @@ instead of their rarity color. Quick look, cause not found:
 
 ## Smoke Grenade in Zombies
 
-From the public copy of the game's data (2026-10-17). Tested 2026-12-20 on Mantis, in Cursed and in standard (`zm_rb`): the grenade,
+From the public copy of the game's data (2026-10-17). Tested 2026-12-20 on Paradox Junction, in Cursed and in standard (`zm_rb`): the grenade,
 its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in every smoke and 0 outside, 2 is the most you can carry.
 
 - The Zombies equipment list (`level.equipment.table`) has `equip_smoke`: tactical, weapon `sat_smoke_grenade_mp`, radius 330, 13 s.
@@ -641,7 +641,7 @@ From the public dump of the HUD Lua (`ProjectHiNAtyu/CoDs_Lua_Dump_IW8Plus`, `So
   **Cursed (2026-12-19, user and log):** the Grekhova kept the normal reticle, without a `RETICLE start` line. The script only looked at the
   weapon in hand when the builds came; with the melee weapon out it found no reticle and stopped. Now it looks through all weapons carried. Confirmed by the user
   in Cursed, also after Pack-a-Punch (log: swapped at 8.5 s, with the Grekhova in hand; with the melee weapon in hand has no log of its own).
-- **"Disconnected due to transmission error" while a map loads (2026-12-19):** Cursed with 2 relics, on Firefly and Locust, also after a restart. No
+- **"Disconnected due to transmission error" while a map loads (2026-12-19):** Cursed with 2 relics, on Ashes of the Damned and Totenreich, also after a restart. No
   match script had been linked yet (no `frontend=0` line in `poi_reg.log`, no debug log). Cursed loaded on both maps later that day with the
   same mod files. Cause not found. Searched the public scripts: no quest remembers the starting weapon; `primaryweaponobj` is only
   used for statistics and by a killstreak.
@@ -671,11 +671,11 @@ From the public copy of the game's scripts (`common_item_weapon.gsc`) and our `P
   `sat_rec_pi_alcor_pap`; the Heron: `sat_zm_ar_heron_pack`) and a Pack-a-Punch camo; the item holds only the level.
 - `getweaponcamoname( weapon )` gives the camo; the build's is `favoriteweapons[...].camoref`.
 - Wonder Weapons have no build (Ray Gun: `build=0`).
-- **Game scripts that look at picked-up weapons:** the Hornet Easter egg "roll" (four charms: `cos_sat_327_beckcat`,
+- **Game scripts that look at picked-up weapons:** the Kowakujo Easter egg "roll" (four charms: `cos_sat_327_beckcat`,
   `cos_sat_328_puffer`, `cos_sat_330_puppet`, `cos_sat_329_ninjakite`), the Cursed script (`item.from_quest`, carousel
-  `item.var_b9ee5f4f2da11ed6`), Ruby's relic challenge (a random Atlas, Orion or Timir without a quest mark, remembered
-  in `level.weapon_relic`), the relic knife (`from_quest`), Pack-a-Punch (`item.pap_owner`), Ruby's Wonder Weapon, the
-  Hornet sword, the Locust crossbow, Z-Tron (own weapons) and Mule Kick (reads the weapon given).
+  `item.var_b9ee5f4f2da11ed6`), Astra Malorum's relic challenge (a random Atlas, Orion or Timir without a quest mark, remembered
+  in `level.weapon_relic`), the relic knife (`from_quest`), Pack-a-Punch (`item.pap_owner`), Astra Malorum's Wonder Weapon, the
+  Kowakujo sword, the Totenreich crossbow, Z-Tron (own weapons) and Mule Kick (reads the weapon given).
 - **Seen with the mod (log):** Otter, Vulture, Puma, Heron, Shepherd (Cursed) and Timir, Shepherd, Kara (standard) got
   the build and its camo; the Orion without a build and a Pack-a-Punched Heron stayed as they were.
 
@@ -688,50 +688,50 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
   (`wonderweaponitemspawnlist`: Ray Gun, Ray Gun Mark II) instead of the map's (`level.var_8b6bf63f61fe01f9`), and the
   spin leaves the map's weapon out. Only `magicbox.gsc` reads it.
 - **Who sets it:** every map's Wonder Weapon quest turns it on about 1 s into the match (log, every mode) and off when
-  done. Directed mode turns it on for the whole match. Locust survival and a Firefly start-room event turn it off.
+  done. Directed mode turns it on for the whole match. Totenreich survival and an Ashes of the Damned start-room event turn it off.
 - **How a spin picks:** a roll of 0 to 100 against `level.s_magicbox_scaling.var_e706c54ff9d8cadc` (per range of
   rounds: `supportchance`, `equipmentchance`, `ultrachance` = Wonder Weapons ...). Inside the Wonder Weapon roll, one
   item from the list by weight; the map's own is the rarest. When that item is at its limit or the player already
   holds it, the box rolls again from the normal weapons (`level.var_54989577c4e434aa`), up to 10 times.
 - **Limits:** `level.var_8d848b3dc37f33a9[ item ]` with `itemmax` and `spawneditems`; players holding one count too.
-  The same 9 on every map: Mantis, Locust, Hornet 1, Ruby 2, three others 1, two others 0 (log). Firefly and Scarab
-  have none. `magicbox::function_6c4ffb8218367c4b( item, n )` raises one: the Hornet and Firefly quests by 4, Locust
-  and Mantis by 3, Ruby and Scarab not at all.
+  The same 9 on every map: Paradox Junction, Totenreich, Kowakujo 1, Astra Malorum 2, three others 1, two others 0 (log). Ashes of the Damned and Rex Infernus
+  have none. `magicbox::function_6c4ffb8218367c4b( item, n )` raises one: the Kowakujo and Ashes of the Damned quests by 4, Totenreich
+  and Paradox Junction by 3, Astra Malorum and Rex Infernus not at all.
 - **Box item names:** `itemspawnentry:zm_sat_item_weapon_ww_<map>`. Compiled, they give the hashes the map scripts
-  use: Mantis `hash_415cacfc80d21aab`, Firefly `hash_e5db3b642aea010`, Locust `hash_4e5e12b8328b46fd`, Scarab
+  use: Paradox Junction `hash_415cacfc80d21aab`, Ashes of the Damned `hash_e5db3b642aea010`, Totenreich `hash_4e5e12b8328b46fd`, Rex Infernus
   `hash_4844829b9d56a021` (a way to name a hashed item: guess, compile, compare).
 - **A forced box result:** `level.var_a28a6b70b096f4e5` = an item name (without `itemspawnentry:`) replaces the roll;
   the limit still applies. The game's training course uses it; our test tool `tools/test_tools` too (Wonder Weapons switch; `tools/test_box` until 2026-12-17).
 - **Quests that need the Wonder Weapon** check it by name (`weapon.basename == "sat_ww_mantis_zm"` ...), so a box copy
-  counts: main quest kills and shots (Firefly, Hornet, Mantis, Ruby), Scarab's Pack-a-Punch step (once the copy is
-  Pack-a-Punched), Kowakujo's lanterns, the Locust Wonder Weapon kill Easter eggs and challenges.
+  counts: main quest kills and shots (Ashes of the Damned, Kowakujo, Paradox Junction, Astra Malorum), Rex Infernus's Pack-a-Punch step (once the copy is
+  Pack-a-Punched), Kowakujo's lanterns, the Totenreich Wonder Weapon kill Easter eggs and challenges.
 - **What waits for the Wonder Weapon quest itself** (all six maps checked again 2026-12-21, public scripts, hashed ones
-  too; corrects the list of 2026-12-16, which missed the first wait of the Mantis upgrade and counted guidance as blocks):
-  - **Mantis (Paradox Junction):** the upgrade: `script_6f175ab567ad9495` `execute()` waits for the flag
+  too; corrects the list of 2026-12-16, which missed the first wait of the Paradox Junction upgrade and counted guidance as blocks):
+  - **Paradox Junction:** the upgrade: `script_6f175ab567ad9495` `execute()` waits for the flag
     `mantis_ww_quest_completed`, then 2 rounds, and only then checks the weapon by name (a box copy counts there). Its
     last step (`script_1eeb27472f818925`) waits for `mantis_ww_quest_crafting_table_build_disabled`. Four side Easter eggs
     wait for the quest's own `.completed`: alchemy (`script_169bdade354e8571`), mannequin (`script_470fade07a532cfa`),
     cooking / bunker (`script_6a5d140c45dd59e1`), scarf (`zm_sat_mantis_quest_ee_scarf.gsc`). **Our fix:** holding the
     weapon sets the flag, see "The Paradox Junction upgrade in two stages" below.
-  - **Ruby (Astra Malorum):** the main quest's first step: Oscar gives the dial code only after Wonder Weapon quest steps
+  - **Astra Malorum:** the main quest's first step: Oscar gives the dial code only after Wonder Weapon quest steps
     2, 3 and 7 (`ruby_mq_platform_value_set`, set in `zm_sat_ruby_quest_mq.gsc`, waited for in `zm_sat_ruby_galileo.gsc`).
     Also the TEDD laser trap task and a Mister Peeks reward (`ruby_wwq_complete`). Left as in the game, the user's decision (2026-12-21):
     setting that one flag would open the main quest, but it would cheapen the map.
-  - **Scarab (Rex Infernus):** the anvil Easter egg (`zm_sat_scarab_ee_anvil.gsc`) waits for the quest's
+  - **Rex Infernus:** the anvil Easter egg (`zm_sat_scarab_ee_anvil.gsc`) waits for the quest's
     `zm_quest_completed`; it reuses the quest's anvil. The main quest does not (`WW_STEP_6_COMPLETE` is one of four ways
     into the first hidden room, the rest is guidance).
-  - **Locust (Totenreich):** only extra sources of the weapon wait for `ww_step_08` (the Glocke drop, a Mister Peeks reward)
+  - **Totenreich:** only extra sources of the weapon wait for `ww_step_08` (the Glocke drop, a Mister Peeks reward)
     and one fishing roll for the quest. No quest is blocked.
-  - **Hornet (Kowakujo), Firefly (Ashes of the Damned):** nothing. Hornet's `completed_ww_step_6` and Firefly's
-    `is_ww_quest_complete` only steer the Directed guidance (Firefly's check sits in a function no one calls).
+  - **Kowakujo, Ashes of the Damned:** nothing. Kowakujo's `completed_ww_step_6` and Ashes of the Damned's
+    `is_ww_quest_complete` only steer the Directed guidance (Ashes of the Damned's check sits in a function no one calls).
   - Code that returns early when `zm_quest::function_b0a5181ebe7bb905()` is false is Directed guidance only, not a block.
-- **A quest's reward is that exact item** (Mantis, Scarab, Firefly), so a box copy never finishes a quest. Ruby ends on
-  any Ruby Wonder Weapon not from the box (`loot_source != "magicbox"`), only once its reward lies there.
-- **Firefly's reward** can't be picked up by a player who holds a Firefly Wonder Weapon (`hasweapon`), and the quest
+- **A quest's reward is that exact item** (Paradox Junction, Rex Infernus, Ashes of the Damned), so a box copy never finishes a quest. Astra Malorum ends on
+  any Astra Malorum Wonder Weapon not from the box (`loot_source != "magicbox"`), only once its reward lies there.
+- **Ashes of the Damned's reward** can't be picked up by a player who holds an Ashes of the Damned Wonder Weapon (`hasweapon`), and the quest
   waits for that pickup.
 - **Survival** (`zm_rb_survival`, `zm_rb_r_mod_survival`): the Wonder Weapon quests don't run there (Kronos turns them
   on only outside Survival), so without the mod the switch is never on and the map's own weapon can come out. The
-  Locust lighthouse raises its limit by 3 and turns the switch off at `magicbox_ready`. Our mod keeps it on there
+  Totenreich lighthouse raises its limit by 3 and turns the switch off at `magicbox_ready`. Our mod keeps it on there
   (the user's decision): Ray Guns only. Not with Mister Peeks Mayhem on (the rule `var_2a42ba6a1a4e260d`): there
   the map's own weapon can come out, as in the other modes.
 - **Ballistic Knife (public game data, scriptbundle `itemspawnlist/hashed/ingame_zm.json`):** Cursed has its own box,
@@ -757,12 +757,11 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
   `0x100000001B3`, lowercase, 63 bits) of `itemspawnlist:<name>`, and items of `itemspawnentry:<name>`.
 - **Seen in Survival (log):** standard Survival on Astra Malorum and Cursed Survival on Paradox Junction: `Ray Guns only`
   from 0 s, and the box gave a Ray Gun and a Ray Gun Mark II.
-- **Seen with the mod (log):** Mantis (Cursed, no test tool), Scarab (Rex Infernus, Cursed) and Firefly (Ashes of the
-  Damned, standard, with the test tool): the switch was off from 1 s and the map's own weapon came out of the box.
-- **A quest finished with a box copy in hand (log, Cursed, Mantis, with the test tool, 2026-12-17):** the first spin gave
+- **Seen with the mod (log):** Paradox Junction (Cursed, no test tool), Rex Infernus (Cursed) and Ashes of the Damned (standard, with the test tool): the switch was off from 1 s and the map's own weapon came out of the box.
+- **A quest finished with a box copy in hand (log, Cursed, Paradox Junction, with the test tool, 2026-12-17):** the first spin gave
   `sat_ww_mantis_zm` (27 s, limit 1/1). The user kept it through the quest; the reward appeared at 8.6 min (2/1: the
   quest spawns it itself, the box limit does not stop it), was picked up, and the limit went from 1 to 4 (the quest's +3
-  when done). After that, each pickup of a Mantis raised the count: 3/4, 4/4, 5/4. It seems a dropped and picked-up
+  when done). After that, each pickup of a Paradox Junction raised the count: 3/4, 4/4, 5/4. It seems a dropped and picked-up
   weapon counts as a new copy; at or over the limit the box just rolls another weapon. The game's own counting, not ours.
 - **The Paradox Junction upgrade in two stages** (`cvp_watch_paradox_quest`, the user's decision, 2026-12-21; read in the
   public scripts, confirmed in-game). Three things wait for three different marks:
@@ -786,7 +785,7 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
     and goes on. The next steps are already completed, so each runs its `execute` with skipped = 1 (which returns early)
     and its `cleanup`. The save system uses it on resume, Kowakujo's main quest to skip its Wonder Weapon quest (while
     that quest runs), and we already use it for the Ashes power in Rogue Run.
-  - The Mantis quest is `level.mantis_ww_quest`, made only when the rules have Wonder Weapon quests
+  - The Paradox Junction quest is `level.mantis_ww_quest`, made only when the rules have Wonder Weapon quests
     (`getmatchrulesdata( "zmData", "wwQuest" )`, so not in Survival). Seven steps, the last `build_the_weapon`
     (`script_5d7ec2b299be2712`): skipped, its `execute` switches building at the workbench off and sets
     `mantis_ww_quest_crafting_table_build_disabled`; its `cleanup` turns the box switch off, raises the limit by 3 and sets
@@ -994,7 +993,7 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   quest steps). The loop never reads `disable_change`, so when such a flag comes later the machine is on again, and buying only checks that the `base`
   part is not `power_off`. Seen by the user on Ashes: Juggernog open, Deadshot closed (2026-12-20). The loop ends on the notify `<perk>_power_thread_end`
   on the machine.
-- Mantis has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
+- Paradox Junction has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
   skips Der Wunderfizz and the content key `perk_machine_choice_spawn`. The other maps have none.
 - Rewards give perks straight to the player (`zombie_perks::grab_and_use_perk`), never through a machine.
 - **Only the map's traps and the trash can (30,000 Essence) may be bought from** (the user, 2026-12-20). Traps cost Essence and can be used again.
@@ -1041,7 +1040,7 @@ From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-
   entity flag `on` on the switch (the flip then returns at once). The game's own "power already on" switch setup does the same. We copy that.
 - A skipped power step does not move the Pack-a-Punch quest on (its calls are behind `!b_skipped`), and a forced generator skips the wood barrier progress.
 - The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
-- Hornet and Ruby set power only from their Pack-a-Punch quests; Mantis has no power quest.
+- Kowakujo and Astra Malorum set power only from their Pack-a-Punch quests; Paradox Junction has no power quest.
 
 ## The ammo count in the weapon circle
 `lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
@@ -1335,7 +1334,7 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
   The other way round, saved with level II and loaded with the option on: level 2, 300 of 300 points (log, 2026-12-19).
 - A saved match keeps level 0 and gives it back, but the room for armor points may then be that of level 1 (375). The
   armor part sets it to 0, or a plate would be divided over 0 levels.
-- One Scarab boss attack takes `maxarmorhealth / platecarrierlevel`: 0 / 0 without a vest, in the Cursed modes too.
+- One Rex Infernus boss attack takes `maxarmorhealth / platecarrierlevel`: 0 / 0 without a vest, in the Cursed modes too.
   **Harmless:** `tools/test_tools` tried it in a standard match (`divide_zm_rb.json`, 2026-12-18): `0 / 0` and `375 / 0` both
   give 0, and the script goes on.
 - `#"is_loading_saved_round"` is the game's function `hash_8b52dcc4e869e5e5` (checked by compiling both names).

@@ -116,6 +116,9 @@ later       cvp_on_weapon_pickup()              a weapon picked up from the grou
 t ≈ 1.3 s   cvp_starting_equipment: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
 t = 0       cvp_smoke_grenade::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
 later       cvp_on_item_drop()                  random loot gives a common tactical -> one in four becomes a Smoke Grenade
+t = 0       cvp_ultra_box_weapons::start()      the first three maps, with Carry Forward on: waits up to 10 s for the BO6 gun, then hooks the box, items, pickup, swaps and damage
+later       cvp_on_spin()                       a box spin -> our roll; on a hit the box gives the map's ultra gun
+later       cvp_damage_of_a_hit()               a bullet of the ultra gun hits a zombie -> times level.cvp_ultra_damage
 later       cvp_debug_log::on_pack_a_punch()    Pack-a-Punch -> log only
 every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything changed
 ```
@@ -126,47 +129,47 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 
 | Function | Line | Does |
 |---|---|---|
-| `__init__system__()` | 44 | `autoexec`: registers the system so `init()` runs during level load |
-| `init()` | 49 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival, Rogue Run and Starting Room with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
-| `cvp_is_zombies_mode()` | 176 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
-| `cvp_is_standard_or_survival()` | 181 | True in the two modes the CVP OPTIONS page is about |
-| `cvp_hud_option_decides()` | 197 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
-| `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
-| `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
-| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
-| `cvp_wunderfizz_waits_for_our_round()` | 293 | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
-| `cvp_option( name )` | 249 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
-| `cvp_start_armor_in_standard_modes()` | 232 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
-| `cvp_is_cursed_mode()` | 266 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
-| `cvp_is_pistol( weapon_name )` | 274 | Name contains `sat_pi_` or `t10_pi_`, and not `raygun` |
-| `cvp_is_melee( weapon_name )` | 283 | Name contains `sat_me_` or `t10_me_`, and not `fists` |
-| `cvp_mp_name( weapon_name )` | 294 | Adds `_mp` (built weapons and Zombie Build lookups use it) |
+| `__init__system__()` | 52 | `autoexec`: registers the system so `init()` runs during level load |
+| `init()` | 57 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival, Rogue Run and Starting Room with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
+| `cvp_is_zombies_mode()` | 229 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
+| `cvp_is_standard_or_survival()` | 234 | True in the two modes the CVP OPTIONS page is about |
+| `cvp_hud_option_decides()` | 240 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
+| `cvp_shows_our_hud()` | 248 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
+| `cvp_shows_game_hud()` | 259 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `cvp_bring_back_game_score_feed()` | 273 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_wunderfizz_waits_for_our_round()` | 309 | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
+| `cvp_option( name )` | 321 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
+| `cvp_start_armor_in_standard_modes()` | 293 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
+| `cvp_is_cursed_mode()` | 338 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
+| `cvp_is_pistol( weapon_name )` | 346 | Name contains `sat_pi_` or `t10_pi_`, and not `raygun` |
+| `cvp_is_melee( weapon_name )` | 355 | Name contains `sat_me_` or `t10_me_`, and not `fists` |
+| `cvp_mp_name( weapon_name )` | 366 | Adds `_mp` (built weapons and Zombie Build lookups use it) |
 
 ### 1. Remember the loadout picks
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_hook_loadout_built_callback()` | 307 | Waits 2 frames (Kronos sets the callback in an autoexec), saves the old callback in `level.cvp_previous_loadout_built_callback`, installs `cvp_on_loadout_built` |
-| `cvp_on_loadout_built( loadout_struct )` | 321 | Calls the previous callback **first** (Kronos may rewrite BO6 slots), then stores the pick on the player. Pistol: `loadoutPrimary` if it is a pistol, else the 1911 (with its Zombie Build). Melee: `loadoutTertiary` if it is a melee, else the knife. Also keeps the loadout's built weapons as a fallback |
+| `cvp_hook_loadout_built_callback()` | 379 | Waits 2 frames (Kronos sets the callback in an autoexec), saves the old callback in `level.cvp_previous_loadout_built_callback`, installs `cvp_on_loadout_built` |
+| `cvp_on_loadout_built( loadout_struct )` | 393 | Calls the previous callback **first** (Kronos may rewrite BO6 slots), then stores the pick on the player. Pistol: `loadoutPrimary` if it is a pistol, else the 1911 (with its Zombie Build). Melee: `loadoutTertiary` if it is a melee, else the knife. Also keeps the loadout's built weapons as a fallback |
 
 ### 2. Arm the swap at spawn
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_on_player_spawned( params )` | 364 | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
-| `cvp_mode_forces_starting_weapons()` | 396 | Reads the game's hashed "forced starting weapons" flag |
-| `cvp_is_loading_saved_round()` | 403 | Asks the game whether a saved round is loading |
-| `cvp_cancel_swap_after_window()` | 410 | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wall-buy) is ever swapped |
+| `cvp_on_player_spawned( params )` | 436 | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
+| `cvp_mode_forces_starting_weapons()` | 470 | Reads the game's hashed "forced starting weapons" flag |
+| `cvp_is_loading_saved_round()` | 477 | Asks the game whether a saved round is loading |
+| `cvp_cancel_swap_after_window()` | 484 | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wall-buy) is ever swapped |
 
 ### 3. Swap the 1911 / knife
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_hook_add_base_attachments()` | 432 | Waits for `level.addbaseattachments` (max 600 frames), then up to 10 frames for Cursed Reimagined's wrapper (`level.cursed_1911_build_hooked`), then wraps it so ours is the **outermost** |
-| `cvp_on_add_base_attachments( requested_weapon )` | 457 | The hook. If a flag is armed and the weapon is the 1911 / knife: **cancel the flag first**, then return `cvp_swap_weapon(...)`. Otherwise, or if the swap failed: pass to the previous hook |
-| `cvp_swap_weapon( slot, weapon_name, loadout_weapon )` | 493 | Turns off Cursed Reimagined's matching flag while building; tries the Zombie Build, then the loadout's built weapon (must have the same name); on failure restores Cursed's flags and returns `undefined` |
-| `cvp_build_with_zombie_build( weapon_mp_name )` | 545 | Calls the game's Zombie Build function. If Cursed Reimagined moved the build's attachments to `builds_pap_att`, puts them back **for this one call only** and restores them right after. Also used by the picked-up weapons file, through `level.cvp_build_with_zombie_build_function` |
-| `cvp_is_usable_weapon( candidate_weapon )` | 578 | Defined, a weapon, and not the "no weapon" placeholder |
+| `cvp_hook_add_base_attachments()` | 506 | Waits for `level.addbaseattachments` (max 600 frames), then up to 10 frames for Cursed Reimagined's wrapper (`level.cursed_1911_build_hooked`), then wraps it so ours is the **outermost** |
+| `cvp_on_add_base_attachments( requested_weapon )` | 531 | The hook. If a flag is armed and the weapon is the 1911 / knife: **cancel the flag first**, then return `cvp_swap_weapon(...)`. Otherwise, or if the swap failed: pass to the previous hook |
+| `cvp_swap_weapon( slot, weapon_name, loadout_weapon )` | 571 | Turns off Cursed Reimagined's matching flag while building; tries the Zombie Build, then the loadout's built weapon (must have the same name); on failure restores Cursed's flags and returns `undefined` |
+| `cvp_build_with_zombie_build( weapon_mp_name )` | 623 | Calls the game's Zombie Build function. If Cursed Reimagined moved the build's attachments to `builds_pap_att`, puts them back **for this one call only** and restores them right after. Also used by the picked-up weapons file, through `level.cvp_build_with_zombie_build_function` |
+| `cvp_is_usable_weapon( candidate_weapon )` | 656 | Defined, a weapon, and not the "no weapon" placeholder |
 
 ## Functions: `cursed_vanilla_plus_armor.gsc`
 
@@ -177,38 +180,38 @@ and, in a standard or Survival match with the option off, `cvp_armor::start_if_s
 |---|---|---|
 | `start()` | 39 | Called once. Constants, then the thread below |
 | `start_if_saved_without_vest()`, `cvp_watch_for_saved_player_without_vest()` | With the armor option off: looks for a living player at vest level 0 in the first two minutes of round play, and then starts this part so the wall sells level I | Option off: looks for 30 s after a saved match is loaded, and calls `start()` when a player has no vest |
-| `cvp_is_anyone_without_vest()` | 84 | True when a player has vest level 0 and no gold |
-| `cvp_start_unless_cursed_reimagined_is_on()` | 100 | Gives Cursed Reimagined 10 frames to show up. If it is on: does nothing at all. Else registers the spawn and purchase callbacks and starts the threads |
-| `cvp_is_cursed_reimagined_on()` | 131 | Looks for two values only that mod sets |
-| `cvp_on_player_spawned( params )` | 141 | Starts the player's two match-long threads once, and takes the vest away (when a saved round loads: only checks it) |
-| `cvp_is_loading_saved_round()` | 163 | Asks the game whether a saved round is loading |
-| `cvp_check_saved_vest()` | 170 | Saved match: logs the vest that came back; at level 0 removes the room for armor points |
-| `cvp_take_unearned_vest()` | 186 | Takes the vest every 0.1 s until round 1 starts, and once more 1 s later |
-| `cvp_take_vest_if_unearned()` | 205 | Takes vest, armor points and plates, unless the player owns a vest that is not the starting one |
-| `cvp_remove_armor_points()` | 228 | 0 points out of 0, which the game sees as full |
-| `cvp_on_armor_purchased( params )` | 235 | Remembers that the player bought a vest |
-| `cvp_choose_vest_prices()` | 249 | Settings: the prices with and without Mister Peeks Mayhem |
-| `cvp_set_vest_prices()` | 272 | Waits for the game's price list, then sets our prices of level 1, 2 and 3 |
-| `cvp_set_vest_price( vest_level, price )` | 292 | Puts our own entry in the price list. The repair price is the game's, but never more than buying |
-| `cvp_give_new_walls_our_text()` | 318 | Puts our text function in the one place where the game gets it for every new armor wall. Once, before any wall exists |
-| `cvp_on_wall_created( params )` | 337 | The game's callback for each new wall: remembers it |
-| `cvp_is_armor_wall( interactable )` | 345 | True for an armor wall |
-| `cvp_remember_walls_in_game_list()` | 352 | Second way to find walls: the game's list `level.interacts` |
-| `cvp_remember_wall( armor_wall, found_by )` | 368 | Adds a wall to `level.cvp_armor_walls`, once. Gives it our text function if it has another one |
-| `cvp_position_to_text( position )` | 388 | "x y" for the log |
-| `cvp_wall_text( armor_wall, player )` | 394 | Calls the game's function first; without a vest, changes only the title |
-| `cvp_send_vest_number_for_wall()` | 447 | Per player, every 0.25 s: the vest number for the chalk near a wall, the real one elsewhere |
-| `cvp_vest_number_near_wall()` | 468 | The level the wall sells next; 3 for gold |
-| `cvp_real_vest_number()` | 483 | What the game itself would send |
-| `cvp_is_near_a_wall()` | 492 | Within 1000 units of an armor wall |
-| `cvp_keep_wall_look_right()` | 505 | Every 0.25 s: looks for walls we don't know yet, then the look all walls should have |
-| `cvp_is_orange_needed()` | 520 | True while level 3 is for sale, or after level 3 in a match without gold |
-| `cvp_set_wall_look( look )` | 532 | Changes only walls that show something else now |
-| `cvp_everybody_has_vest_level( vest_level )` | 552 | True when every player has at least this level |
-| `cvp_has_gold_vest()` | 565 | Reads the game's gold flag of the player |
-| `cvp_is_gold_only_relic_on()` | 572 | Reads the game's flag of the relic that removes all armor except gold |
-| `cvp_hide_hud_armor_without_vest()` | 588 | Per player: shows the HUD plates only with a vest. Leaves it to the gold-only relic while that is on |
-| `cvp_show_hud_armor( is_shown )` | 614 | The two steps that switch the plates on the player card |
+| `cvp_is_anyone_without_vest()` | 128 | True when a player has vest level 0 and no gold |
+| `cvp_start_unless_cursed_reimagined_is_on()` | 150 | Gives Cursed Reimagined 10 frames to show up. If it is on: does nothing at all. Else registers the spawn and purchase callbacks and starts the threads |
+| `cvp_is_cursed_reimagined_on()` | 181 | Looks for two values only that mod sets |
+| `cvp_on_player_spawned( params )` | 191 | Starts the player's two match-long threads once, and takes the vest away (when a saved round loads: only checks it) |
+| `cvp_is_loading_saved_round()` | 213 | Asks the game whether a saved round is loading |
+| `cvp_check_saved_vest()` | 220 | Saved match: logs the vest that came back; at level 0 removes the room for armor points |
+| `cvp_take_unearned_vest()` | 237 | Takes the vest every 0.1 s until round 1 starts, and once more 1 s later |
+| `cvp_take_vest_if_unearned()` | 256 | Takes vest, armor points and plates, unless the player owns a vest that is not the starting one |
+| `cvp_remove_armor_points()` | 279 | 0 points out of 0, which the game sees as full |
+| `cvp_on_armor_purchased( params )` | 286 | Remembers that the player bought a vest |
+| `cvp_choose_vest_prices()` | 300 | Settings: the prices with and without Mister Peeks Mayhem |
+| `cvp_set_vest_prices()` | 323 | Waits for the game's price list, then sets our prices of level 1, 2 and 3 |
+| `cvp_set_vest_price( vest_level, price )` | 343 | Puts our own entry in the price list. The repair price is the game's, but never more than buying |
+| `cvp_give_new_walls_our_text()` | 369 | Puts our text function in the one place where the game gets it for every new armor wall. Once, before any wall exists |
+| `cvp_on_wall_created( params )` | 388 | The game's callback for each new wall: remembers it |
+| `cvp_is_armor_wall( interactable )` | 396 | True for an armor wall |
+| `cvp_remember_walls_in_game_list()` | 403 | Second way to find walls: the game's list `level.interacts` |
+| `cvp_remember_wall( armor_wall, found_by )` | 419 | Adds a wall to `level.cvp_armor_walls`, once. Gives it our text function if it has another one |
+| `cvp_position_to_text( position )` | 439 | "x y" for the log |
+| `cvp_wall_text( armor_wall, player )` | 445 | Calls the game's function first; without a vest, changes only the title |
+| `cvp_send_vest_number_for_wall()` | 498 | Per player, every 0.25 s: the vest number for the chalk near a wall, the real one elsewhere |
+| `cvp_vest_number_near_wall()` | 519 | The level the wall sells next; 3 for gold |
+| `cvp_real_vest_number()` | 534 | What the game itself would send |
+| `cvp_is_near_a_wall()` | 543 | Within 1000 units of an armor wall |
+| `cvp_keep_wall_look_right()` | 556 | Every 0.25 s: looks for walls we don't know yet, then the look all walls should have |
+| `cvp_is_orange_needed()` | 571 | True while level 3 is for sale, or after level 3 in a match without gold |
+| `cvp_set_wall_look( look )` | 583 | Changes only walls that show something else now |
+| `cvp_everybody_has_vest_level( vest_level )` | 603 | True when every player has at least this level |
+| `cvp_has_gold_vest()` | 616 | Reads the game's gold flag of the player |
+| `cvp_is_gold_only_relic_on()` | 623 | Reads the game's flag of the relic that removes all armor except gold |
+| `cvp_hide_hud_armor_without_vest()` | 639 | Per player: shows the HUD plates only with a vest. Leaves it to the gold-only relic while that is on |
+| `cvp_show_hud_armor( is_shown )` | 665 | The two steps that switch the plates on the player card |
 
 | Setting / constant | Value | Meaning |
 |---|---|---|
@@ -361,7 +364,7 @@ are there (about 4 seconds in). Settings: `level.cvp_bo6_build_reticles`, `level
 | `cvp_put_reticle_on_build( weapon_mp_name )` | Writes the reticle into the build, nothing more |
 | `cvp_check_starting_weapon()` | At every check, per player: waits for the builds, then swaps the starting weapon once per match |
 | `cvp_find_starting_weapon()` | The first weapon you carry that has a saved reticle, in hand or not |
-| `cvp_swap_starting_weapon()` | Takes the weapon and gives the build, with its ammo and rarity, as the game does in Hornet's Easter egg "roll" |
+| `cvp_swap_starting_weapon()` | Takes the weapon and gives the build, with its ammo and rarity, as the game does in Kowakujo's Easter egg "roll" |
 | `cvp_reason_not_to_swap( old_weapon, new_weapon )` | Leaves it alone when more than the reticle would change: charm, stickers, fewer attachments, akimbo, Pack-a-Punched |
 | `cvp_is_usable_weapon( candidate_weapon )` | Helper |
 
@@ -377,8 +380,8 @@ that, from the item. A weapon knocked out of the Mystery Box lies there with no 
 |---|---|---|
 | `start()` | 45 | Called once by `init()` in every Zombies mode, if `level.cvp_picked_up_weapons_use_zombie_build` is 1. Keeps a function another mod put in the slot (we call it first), puts ours in, logs it |
 | `cvp_on_weapon_pickup( item, weapon )` | 63 | The slot function (`self` = player). Logs the pickup, asks `cvp_reason_to_leave_alone()`, builds the full build with `level.cvp_build_with_zombie_build_function` (the game's own build call if that is missing), and gives it back unless it could not be made, is already the weapon, or has an Easter egg charm. Always returns `[ item, weapon ]`: the game uses both |
-| `cvp_reason_to_leave_alone( item, weapon )` | 136 | Why a weapon stays as it is: no build (Wonder Weapons have none), quest weapon, Ruby relic weapon, not a dropped weapon (a quest's or a wall-buy's), from the Pack-a-Punch machine, Pack-a-Punched, carousel weapon, Easter egg charm. `undefined` = it may get the build |
-| `cvp_has_easter_egg_charm( weapon )` | 180 | The weapon has one of the four charms the Hornet Easter egg "roll" counts |
+| `cvp_reason_to_leave_alone( item, weapon )` | 136 | Why a weapon stays as it is: no build (Wonder Weapons have none), quest weapon, Astra Malorum relic weapon, not a dropped weapon (a quest's or a wall-buy's), from the Pack-a-Punch machine, Pack-a-Punched, carousel weapon, Easter egg charm. `undefined` = it may get the build |
+| `cvp_has_easter_egg_charm( weapon )` | 180 | The weapon has one of the four charms the Kowakujo Easter egg "roll" counts |
 | `cvp_log_pickup( item, weapon )` | 198 | Log only: one line with what the weapon on the ground carries |
 | `cvp_value_text( value )` | 240 | Text for the log: only text and numbers are written out, never a hashed name |
 
@@ -442,7 +445,7 @@ Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run"
 | `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_no_perk_machines` is 1. Constants and the thread below |
 | `cvp_keep_perk_machines_off()` | Waits for the game's flag `arsenal_ready` and `level.cvp_seconds_after_game_turns_shops_off` (5 s), logs the shops once, then calls the next function every `level.cvp_seconds_between_perk_machine_checks` (0.5 s) |
 | `cvp_switch_off_perk_machines_that_are_on()` | Every normal machine in `level.a_s_perk_machines` that is on: `cvp_switch_off_perk_machine()` and a log line |
-| `cvp_perk_machine_kind( perk_machine_spot )` | `"normal"`, `"Der Wunderfizz"` or `"choice"`: only normal ones are switched off, as in the game's own Mantis fix |
+| `cvp_perk_machine_kind( perk_machine_spot )` | `"normal"`, `"Der Wunderfizz"` or `"choice"`: only normal ones are switched off, as in the game's own Paradox Junction fix |
 | `cvp_is_perk_machine_on( perk_machine_spot )` | The machine's `base` part is not `power_off` (all the game checks before selling) |
 | `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), sets `disable_change`, calls the game's `perk_machines::perk_machine_power_off( undefined, 1 )` and puts the map icon on `idle` |
 | `cvp_part_state( machine, part )` | A scriptable part's state as text, `-` when there is no such part, `none` when its state reads undefined |
@@ -554,15 +557,15 @@ only used inside this file.
 
 | Function | Line | Does |
 |---|---|---|
-| `start_if_enabled()` | 15 | Called once by `init()`. Sets the log constants and an empty log; if `level.cvp_debug` is on, registers the Pack-a-Punch callback and starts the saving thread |
-| `add_line( message )` | 33 | Adds `"t<ms> <message>"` to `level.cvp_log_lines` (max 200 lines) |
-| `on_pack_a_punch( params )` | 46 | private. Logs the weapon, PaP level and its attachment list |
-| `log_pack_a_punch_after_callbacks( params )` | 57 | private. One frame later logs the list again, after every PaP callback ran |
-| `save_every_second()` | 69 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `level.cvp_log_file` |
+| `start_if_enabled()` | 17 | Called once by `init()`. Sets the log constants and an empty log; if `level.cvp_debug` is on, registers the Pack-a-Punch callback and starts the saving thread |
+| `add_line( message )` | 51 | Adds `"t<ms> <message>"` to `level.cvp_log_lines` (max 200 lines) |
+| `on_pack_a_punch( params )` | 64 | private. Logs the weapon, PaP level and its attachment list |
+| `log_pack_a_punch_after_callbacks( params )` | 75 | private. One frame later logs the list again, after every PaP callback ran |
+| `save_every_second()` | 87 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `level.cvp_log_file` |
 | `notice_saved_match()` | 37 | private. In the first second: a saved match gets the file `debug_<gametype>_resumed`, so it does not write over the first part's log |
-| `pad_to_three_digits( number )` | 90 | private. `7` → `"007"` (keys sort in order) |
-| `to_text( value )` | 108 | Any value → text (`undefined`, `[array n]`) |
-| `list_to_text( list )` | 122 | Array → `"a,b,c,"`, skipping `"none"` |
+| `pad_to_three_digits( number )` | 108 | private. `7` → `"007"` (keys sort in order) |
+| `to_text( value )` | 126 | Any value → text (`undefined`, `[array n]`) |
+| `list_to_text( list )` | 140 | Array → `"a,b,c,"`, skipping `"none"` |
 
 ## Functions: `cursed_vanilla_plus_menu_loadout_post.lua`
 
@@ -1342,7 +1345,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `item.var_6828becb300b1c44` | What the game keeps of a dropped weapon (box knock-outs too); missing on a weapon a script put down |
 | `item.var_951c89546ec50477`, `item.pap_owner` | The item's Pack-a-Punch level; set on a weapon from the Pack-a-Punch machine |
 | `item.from_quest`, `item.var_b9ee5f4f2da11ed6` | Quest weapon; Cursed carousel weapon (set by the Cursed script) |
-| `level.weapon_relic` | Ruby's relic challenge weapon (the item, then its weapon) |
+| `level.weapon_relic` | Astra Malorum's relic challenge weapon (the item, then its weapon) |
 | `weapon.charmscriptbundle.charmref` | The weapon's charm (`cos_sat_327_beckcat` ...) |
 | `getweaponcamoname( weapon )`, `favoriteweapons[...].camoref` | A weapon's camo; the build's camo |
 | `level.var_20cf5eda0c956d52` | The Mystery Box switch: 1 = the map's own Wonder Weapon is left out (the Wonder Weapon roll uses the general list) |
@@ -1350,7 +1353,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist` | The standard box weapon list (from the game's weapon data) |
 | `magicbox::function_2e49cd8681e36211( value )` | Sets that switch; the quests use it too |
 | `level.var_8d848b3dc37f33a9[ item ].itemmax`, `.spawneditems` | The box's limit per item, and the copies it put out; at the limit (players holding one count too) the box rolls again from the normal weapons |
-| `itemspawnentry:zm_sat_item_weapon_ww_<map>` | A map's own Wonder Weapon as a box item (Firefly, Hornet, Locust, Mantis, Ruby, Scarab) |
+| `itemspawnentry:zm_sat_item_weapon_ww_<map>` | A map's own Wonder Weapon as a box item (Ashes of the Damned, Kowakujo, Totenreich, Paradox Junction, Astra Malorum, Rex Infernus) |
 | `level.gametypebundle.var_c0e626638c3cdd4c` | Rule of the mode: Der Wunderfizz waits. Without it, it stands from the start |
 | `level.gametypebundle.var_7910192e66e7774c` | Rule of the mode: the round it comes in (20) |
 | `level.gametypebundle.var_d2a7b8fafa40d741` | Rule of the mode: bought perks that bring it earlier, plus one per player (3) |
@@ -1399,7 +1402,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
     holds the game's own one: the Z-Tron arcade game gives GobbleGums its own functions.
 12. **Only dropped weapons get the build, and the pickup always gets an item and a weapon back.** A weapon
     a script put on the ground (a quest, a challenge, a wall-buy) may be remembered as that exact weapon:
-    Ruby's relic challenge does. On any doubt, give back what came in.
+    Astra Malorum's relic challenge does. On any doubt, give back what came in.
 13. **Only the box switch changes, never a quest** (off, or on in Survival). Turn it off with the game's own function, and set no
     quest flag and no limit: every quest still turns the switch on and off, raises its limit and gives its
     reward. Main quests, upgrades and Easter eggs check the Wonder Weapon by name, so a box copy counts.

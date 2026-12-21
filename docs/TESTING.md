@@ -13,7 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Maelstrom and the Krig C, Carry Forward off, saved match | not open yet |
+| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground | 39 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
@@ -75,9 +75,9 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | Commando with x2: critical hits about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks) | ⬜ | Build 11, 2026-12-22 |
 | Commando with x2.5: critical hits about 1680, 3510, 7020, 14040 (Pack-a-Punch 0 to 3, all perks) | ✅ | 2026-12-21, build 9 (the user and log): 1678 and 14036, 3.0 times the legendary XM4 |
 | Astra Malorum: the box gives the Maelstrom, red, no attachments, called Unbalanced, Pack-a-Punched Patch Pending | ✅ | 2026-12-21, build 9 (the user) |
-| Astra Malorum: it does about 3 times a legendary Maelstrom, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 378 and 6292 per pellet at Pack-a-Punch 0 and 3; the same numbers as the XM4, so 3 times by calculation. Kept as it is (the user, 2026-12-21) |
+| Astra Malorum, with x2.5: it does about 3 times a legendary Maelstrom, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 378 and 6292 per pellet at Pack-a-Punch 0 and 3; the same numbers as the XM4, so 3 times by calculation. Kept as it is (the user, 2026-12-21) |
 | Paradox Junction: the box gives the Krig C, red, no attachments, called Galil's Wrath, Pack-a-Punched Lamentation II | ✅ | 2026-12-21, build 9 (log): attachments taken off, both names |
-| Paradox Junction: it does about 3 times a legendary Krig C, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 2162 and 18513 at Pack-a-Punch 0 and 3; 3 times by calculation |
+| Paradox Junction, with x2.5: it does about 3 times a legendary Krig C, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 2162 and 18513 at Pack-a-Punch 0 and 3; 3 times by calculation |
 | Paradox Junction: still there and still ultra after travelling to the other time | ✅ | 2026-12-21, build 9 (the user) |
 | Both: swapped for another gun it lies on the ground, picked up again still ultra | ✅ | Paradox Junction: three times, still Lamentation II (log, 2026-12-21); Astra Malorum (the user, 2026-12-21) |
 
