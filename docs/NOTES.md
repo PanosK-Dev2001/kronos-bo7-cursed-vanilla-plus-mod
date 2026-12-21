@@ -1005,6 +1005,7 @@ From the public copies of `perk_machines.gsc`, the map scripts and the mode rule
 **Confirmed in-game the same day** (user and log, solo on Astra Malorum, Cursed and standard, with the round set to 5): the game takes changed limits.
 `WUNDERFIZZ limits, game's own: waits=1 round=20 perks=3`, then `ours: waits=1 round=5 perks=100`, still so at the start of the match, and
 `WUNDERFIZZ is there: round=5 perks bought=5 game's mark for enough perks=undefined`. So the machine comes in the break before its round, not a round late.
+With the real setting it came in round 25 (standard, option On, Totenreich, the same day).
 
 - **How it comes** (`perk_machines::function_e3d3bfcc06c89350`): its place waits in a loop while the round is below
   `level.gametypebundle.var_7910192e66e7774c` (20) and `level.var_865fa84b8f7cc220` is not set. It looks again at each `on_round_end` and `perk_purchased`.
