@@ -35,10 +35,10 @@ do
   local ROWS_HEADING = "Cursed Vanilla Plus Options"   -- above the rows; without one the game writes UNAVAILABLE
   -- id: any number no setting of the game has. entry: the name it is remembered under.
   local OPTION_ROWS = {
-    { id = "0x6376700000000001", entry = "cvpnoarmor", name = "Armor - CVP rework in Standard",
-      description = "Standard and Survival matches start without an armor vest, and the armor wall sells level I, II and III, as in the Cursed modes. The Cursed modes always do this." },
-    { id = "0x6376700000000002", entry = "cvphud", name = "HUD - CVP rework in Standard",
+    { id = "0x6376700000000001", entry = "cvphud", name = "HUD - CVP rework in Standard",
       description = "Standard, Survival, Rogue Run and Starting Room matches show the mod's HUD: the area name instead of the compass, the self-revive icon on the portrait, the ammo count in the weapon circle, no empty GobbleGum slots, and points beside your player card as in Cursed. Off: the game's own HUD, with kills in the middle of the screen. The Cursed modes always show the mod's HUD. The first three need the Aetherium HUD theme." },
+    { id = "0x6376700000000002", entry = "cvpnoarmor", name = "Armor - CVP rework in Standard",
+      description = "Standard and Survival matches start without an armor vest, and the armor wall sells level I, II and III, as in the Cursed modes. The Cursed modes always do this." },
     { id = "0x6376700000000003", entry = "cvpwunderfizz", name = "Wunderfizz - CVP rework in Standard",
       description = "In standard matches Der Wunderfizz comes at round 25, however many perks you buy, as in Black Ops 6. Off: at round 20, or as soon as enough perks were bought. Cursed always does this. Survival, Directed and Mister Peeks Mayhem have the machine from the start and keep it." },
   }

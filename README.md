@@ -100,8 +100,8 @@ stays as you left it after a restart.
 
 | Option | When On |
 |---|---|
-| Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of the table above |
 | HUD - CVP rework in Standard | Standard, Survival, Rogue Run and Starting Room matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
+| Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of [Start without armor](#start-without-armor) |
 | Wunderfizz - CVP rework in Standard | In standard matches [Der Wunderfizz comes at round 25](#der-wunderfizz-at-round-25), as in Cursed. Survival never changes |
 
 - The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor.
