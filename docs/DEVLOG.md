@@ -601,6 +601,20 @@ count in the weapon circle.
 2. Kronos's `challenges.tsv` was the first idea (the user): the launcher checks it by its hash, so a script it is.
 3. The HUD option counts in Rogue Run too, the armor option does not: two separate questions in `init()` now.
 
+## 2026-12-20: Rogue Run without perk machines (branch `fix/rogue-run-no-shops`)
+
+1. The user: Rogue Run should sell nothing but the 30,000 Essence trash can; everything comes from the rewards. On Ashes of the Damned Juggernog could be bought, Deadshot not.
+2. The public game files: wall buys, armor walls, the box, the ammo crate and the Arsenal are turned off by the game for good. Perk machines are turned off once, at the start.
+3. Each machine's own power loop switches it on again when its area's power comes on, without asking whether Rogue Run turned it off. That fits Juggernog on and Deadshot off.
+4. Our script switches such a machine off again the game's own way and stops its loop. It also logs every shop once, to check the rest in-game.
+5. First test on Ashes: everything works (user and log). Only the power quest could still be done. The user: start with the power on, perks still off.
+6. The game can finish a quest step as "skipped"; the skipped end of "clear the infestation" switches all three generators on at once. We do that at the start, once the perk checks run.
+
+| Pitfall | Fix |
+|---|---|
+| `sed -i` in Git Bash took the Windows line endings off a file and did not add the lines | File restored from git, the lines added with the editor |
+| The log named every perk machine "undefined" and called them all not scriptable | The name is on the machine (`script_notify`), not the spot. `isdefined( a ) && a isscriptableinstance()` gave 0: two ifs now |
+
 ## 2026-12-20: the Smoke Grenade, and your own equipment with Mister Peeks Mayhem (branch `feature/smoke-grenade-in-zombies`)
 
 1. A test tool first: the Zombies equipment list has a finished Smoke Grenade, only no way to get it. Zombies already lose you in its smoke.

@@ -33,6 +33,8 @@ Weapons picked up from the ground get the player's full Zombie Build in every Zo
 So do the camos and reticles of BO6 Zombie Builds (`lua/cursed_vanilla_plus_bo6_build_camos_post.lua`, 2026-12-18): it adds what Kronos leaves out of its own
 saved BO6 builds. The reticle also needs `scripts/cursed_vanilla_plus_bo6_build_reticles.gsc`, since Kronos's match script reads no reticle (written into the builds; the starting weapon is swapped some seconds into the match. A version that rebuilt it during loading and test-built every build made matches drop, see `docs/NOTES.md`).
 Rogue Run: every player owns its eight permanent upgrades from the first match (`scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc`, the user's decision, 2026-12-19); nothing is saved.
+Rogue Run sells nothing but the trash can: a perk machine that switches itself on again is switched off (`scripts/cursed_vanilla_plus_rogue_run_no_shops.gsc`, the user's request, 2026-12-20). Only the map's traps and the trash can may be bought from.
+Rogue Run on Ashes of the Damned starts with the power on, its power quest done (`scripts/cursed_vanilla_plus_rogue_run_power.gsc`, the user's request, 2026-12-20).
 So does the map's own Wonder Weapon in the Mystery Box before its quest
 (`scripts/cursed_vanilla_plus_box_wonder_weapons.gsc`, the user's decision, 2026-12-16); in Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem.
 

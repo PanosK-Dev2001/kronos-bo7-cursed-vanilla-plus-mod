@@ -882,6 +882,53 @@ Not seen yet: a Pack-a-Punch crystal (the rewards are random), and Rogue Run wit
 - None of the eight is in Kronos's `challenges.tsv`. Adding them there is no way out: the launcher checks that file by its hash, and it is not part of a mod.
 - The best weapon rarity and Pack-a-Punch level follow `level.zm_relic_tier` of the match, not these upgrades.
 
+## The shops in Rogue Run
+From the public copies of `zm_rb_echo.gsc`, the maps' `*_echo.gsc`, `perk_machines.gsc`, `wallbuy.gsc` and the Rogue Run settings
+bundle (`ate47/bo7-source`, `src-2026-10-17/scriptbundle/gametypebundle/hashed/global.json`, the entry with `#namekey` `zm_rb_echo`), read 2026-12-20.
+Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines).
+
+- **Wall buys and armor walls:** never made. The settings bundle has `disablewallbuys` true (weapon walls, checked in `wallbuy.gsc`) and
+  `#hash_c1e5bbace58c9528` true (armor walls, `level.gametypebundle.var_c1e5bbace58c9528` in the same file).
+- **Mystery Box, ammo crate, Arsenal:** `zm_mode_modifiers` `set_no_mystery_box`, `set_no_ammo_cache`, `set_no_arsenal`, called by `zm_rb_echo.gsc`.
+  Their switches: `level.zm_mode_modifiers.var_7d3d84e96a1a43b5`, `var_3177d46e962e42e5`, `var_e07d21157dd37afb`.
+- **Power switches** are made unusable; traps are reset to buyable.
+- **Perk machines:** once, right after the flag `arsenal_ready`, `zm_rb_echo.gsc` turns off every content feature of type `perk_machine`
+  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`). Der Wunderfizz and perk choice
+  machines are another content type and are not turned off.
+- **Why a machine comes back on:** each machine runs its own power loop (`perk_machines::function_8eaa7adaaea867ff`). It switches the machine on when
+  the flag `power_on` is set, or `power_on<script_int>` for a machine of one area. Ashes of the Damned powers its machines at the start
+  (`level.vending_machines_powered_on_at_start`); an area machine then goes off and waits for its area flag (`power_on1` .. `3`, set by the Pack-a-Punch
+  quest steps). The loop never reads `disable_change`, so when such a flag comes later the machine is on again, and buying only checks that the `base`
+  part is not `power_off`. Seen by the user on Ashes: Juggernog open, Deadshot closed (2026-12-20). The loop ends on the notify `<perk>_power_thread_end`
+  on the machine.
+- Mantis has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
+  skips Der Wunderfizz and the content key `perk_machine_choice_spawn`. The other maps have none.
+- Rewards give perks straight to the player (`zombie_perks::grab_and_use_perk`), never through a machine.
+- **Only the map's traps and the trash can (30,000 Essence) may be bought from** (the user, 2026-12-20). Traps cost Essence and can be used again.
+- **First test (Ashes, 2026-12-20, the user and the log):** works. At the start all 12 perk machines off, 24 wall spots with no wall, box, ammo crate
+  and Arsenal off; the power flags `power_on1` .. `3` did not exist yet. A machine was switched off again 9 times (at about 164 s, 504 s and 688 s),
+  and none could be bought. The spots' `script_noteworthy` and `script_int` were empty: the perk name is on the machine (`script_notify`). At the moment of
+  switching off, the `base` part state read undefined, not `power_activate`.
+
+## The power quest of Ashes of the Damned
+From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-12-20). Not checked in-game yet.
+
+- Ashes has the Pack-a-Punch quest (`firefly_pap_quest`) and a power quest (`level.var_759d027eca7a10d1`, `#hash_9deee04807c7b80c`) with three steps:
+  `clear_infestation_setup`, `clear_infestation`, `flip_power_switch`. Rogue Run leaves it in.
+- Three generators in `level.pap_quest.a_generators`: the lake cabin (`power_on1`), the farm (`power_on2`), Ashwood / Sunken (`power_on3`). The private
+  `activate_generator()` sets the flag, the area's light world event (`we_lgt_power_on_cabin` / `_farm` / `_ashwood`), the generator's look, and opens a
+  door (Rogue Run already opened them all on Ashes). The generator's entity flag `activated` is then set.
+- `zm_quest::function_e65609834444650c( step )` completes a step as skipped. The quest runner then calls the step's end function with `b_skipped`.
+  The end of `clear_infestation`, skipped and not from a save, switches all three generators on without waiting. The game itself completes the rest
+  of the power quest this way once `power_on1` and `power_on2` are set.
+- **The power switches are not flipped by a skip** (seen by the user, 2026-12-20): the generators and flags came on, but the three switches still
+  looked off and could be used. The game's flip (private `attempt_flip_power_switch`) ends with: farm and Ashwood handle model
+  (`handle_mdl`) turned -90 on z, its parts `fx` `on` and `base` `hide`, switch part `usable` `unusable`; lake cabin part `electrical_box` `on`;
+  entity flag `on` on the switch (the flip then returns at once). The game's own "power already on" switch setup does the same. We copy that.
+- A skipped power step does not move the Pack-a-Punch quest on (its calls are behind `!b_skipped`), and a forced generator skips the wood barrier progress.
+- The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
+- Hornet and Ruby set power only from their Pack-a-Punch quests; Mantis has no power quest.
+
 ## The ammo count in the weapon circle
 `lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on
