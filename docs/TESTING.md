@@ -13,7 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Three Easter eggs, standard, Directed, co-op | 29 |
+| [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
 | [Mission Tracker setting](#mission-tracker-setting) | Directed | 30 |
@@ -35,22 +35,28 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 started. The upgrade waits until the game marks the weapon quest as done, and that only happened when
 you built the weapon yourself.
 
-**The fix:** as soon as a player holds the Wonder Weapon, the mod finishes the weapon quest, in the same way
-the game skips quest steps itself. The box weapon becomes your quest weapon, so the weapon can no longer be
-built at the workbench in that match. Directed is left as it is.
+**The fix, first version:** as soon as a player held the Wonder Weapon, the mod finished the whole weapon quest. That
+worked, but nobody could build a second weapon at the workbench any more.
+
+**The fix now:** holding the Wonder Weapon only starts the upgrade. The parts and the workbench keep working, so you
+or a friend can still build one. When the third special zombie of the upgrade dies, the workbench switches from building
+to upgrading, and parts left on it are gone. Directed is left as it is.
 
 | Test | Status | Result |
 |---|---|---|
-| The box weapon finishes the quest (Cursed) | ✅ | Done 1 second after the pickup (log, 2026-12-21) |
-| Building at the workbench is switched off | ✅ | Off 5 seconds later (log, 2026-12-21) |
-| The weapon can be upgraded | ✅ | Upgraded weapon picked up at 13.4 minutes, then Pack-a-Punched (log, 2026-12-21) |
-| Mannequin head Easter egg (past Nuketown, soul box) | ✅ | Worked to its reward, crystals (user, 2026-12-21) |
-| Alchemy Easter egg | ⬜ | |
-| Cooking / bunker Easter egg | ⬜ | |
-| Scarf Easter egg | ⬜ | |
-| Standard mode: quest finishes, weapon can be upgraded | ⬜ | |
-| Directed: the box weapon does not finish the quest | ⬜ | |
-| Co-op: a friend can get a second one from the box | ⬜ | The box limit goes from 1 to 4 (log), so it should |
+| Box weapon in hand: the workbench still takes parts | ✅ | 3 parts lay on it at the switch (log, standard, 2026-12-21) |
+| The special zombies come two rounds later, one per round (future Nuketown) | ✅ | All three came and charged the workbench (log, standard, 2026-12-21) |
+| Build a second weapon before the third special zombie dies, then upgrade | ⬜ | |
+| Don't build: after the third special zombie the workbench stops building and parts on it are gone | ✅ | Switched within a second of the third one, building off, 3 parts cleared (log, standard, 2026-12-21) |
+| The weapon can be upgraded after that | ✅ | Upgraded weapon picked up 31 seconds later, then Pack-a-Punched (log, standard, 2026-12-21) |
+| Collect all four parts, don't build, kill the third special zombie: the upgrade still works | ✅ | The same match: all parts were found, the mod switched building off itself (log, 2026-12-21) |
+| Mannequin head Easter egg (past Nuketown, soul box): opens after building or the third special zombie | ⬜ | Worked in the first version, up to its reward (user, 2026-12-21) |
+| Alchemy, cooking / bunker and scarf Easter eggs, the same | ⬜ | |
+| Save and continue the match between the special zombies | ⬜ | |
+| Standard mode | ✅ | "The perfect implementation" (user, 2026-12-21) |
+| Cursed modes, this version | ⬜ | The first version worked in Cursed |
+| Directed: the box weapon does not start the upgrade | ⬜ | |
+| Co-op: a friend builds one while you kill the special zombies | ⬜ | |
 | Co-op: both players can upgrade theirs | ⬜ | |
 
 ## Rogue Run without shops
