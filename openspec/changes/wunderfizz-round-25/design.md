@@ -27,10 +27,10 @@ Read on 2026-12-21 in the public copies of the game scripts and mode data (sourc
 |---|---|---|
 | Rex Infernus boss rush (`zm_sat_scarab_br`) | Sets the flag itself, so the machine comes; turns the machines on and off between the fights | Works as before: we leave the flag alone |
 | Rex Infernus (`zm_sat_scarab`) | Names Deadshot as the machine that is replaced. It is removed after the wait | Deadshot stays longer, as wanted |
-| Mantis boss fight | Packs away the perk machines and puts them back. Skips one that has not come yet; one put back looks at the round again | No second machine, and after round 25 it comes back |
-| Mantis main quest | Uses the place of the machine as a spot for its hints, not the machine | No change |
-| Hornet assault rounds | Adds the machines to its list once Der Wunderfizz is there; looks again each round | Happens later |
-| Locust blizzard, zombie webs (`zombie_loom_web_content`) | Freeze or web a machine; both allow for one that is not there yet | Happens later |
+| Paradox Junction boss fight (`zm_sat_mantis_boss_fight`) | Packs away the perk machines and puts them back. Skips one that has not come yet; one put back looks at the round again | No second machine, and after round 25 it comes back |
+| Paradox Junction main quest (`zm_sat_mantis_quest_mq`) | Uses the place of the machine as a spot for its hints, not the machine | No change |
+| Kowakujo assault rounds (`zm_sat_hornet_assault_rounds`) | Adds the machines to its list once Der Wunderfizz is there; looks again each round | Happens later |
+| Totenreich blizzard (`zm_sat_locust_blizzard`), zombie webs (`zombie_loom_web_content`) | Freeze or web a machine; both allow for one that is not there yet | Happens later |
 | Saved matches (`zm_save`) | Save the number of bought perks and the flag; a resumed match looks at the round after loading | See the decision below |
 | Survival (`zm_rb_survival`) | Places no normal perk machines, and places Der Wunderfizz without a thread of its own, so a wait would hold up its setup | We never touch Survival |
 

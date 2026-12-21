@@ -82,6 +82,17 @@ So does the map's own Wonder Weapon in the Mystery Box before its quest
   their rewards working. Name what you checked in the change's design and test steps, and
   test one such case in-game. Why: our melee Essence change first wrote over the Ashes of
   the Damned bear quest reward (double melee Essence) without anyone noticing until a test.
+- **Use the real map names, never the codenames** (the user asked for this, 2026-12-21), in every message, test
+  step, spec and doc. A codename may only stand in the name of a file, script or field, with the real name beside it.
+
+  | Codename (`zm_sat_...`) | Map |
+  |---|---|
+  | `firefly` | Ashes of the Damned |
+  | `ruby` | Astra Malorum |
+  | `mantis` | Paradox Junction |
+  | `locust` | Totenreich |
+  | `hornet` | Kowakujo |
+  | `scarab` | Rex Infernus |
 - **Ask before** changing behaviour or settings, and before every push
   (the repo is public).
 
