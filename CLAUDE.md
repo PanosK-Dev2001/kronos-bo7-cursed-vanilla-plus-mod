@@ -58,7 +58,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 | Doc | Read it for |
 |---|---|
 | `docs/CODE_GUIDE.md` | What every function and variable in the mod does, and the rules the code must keep |
-| `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, Cursed Reimagined, weapon names, test results |
+| `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
 | `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |

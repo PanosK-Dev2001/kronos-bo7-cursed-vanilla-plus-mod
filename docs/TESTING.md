@@ -13,6 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground | 39 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
@@ -28,7 +29,6 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Start without an armor vest](#start-without-an-armor-vest) | Respawn, saved match, Cursed Survival, co-op | merged |
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
-| [Together with Cursed Reimagined](#together-with-cursed-reimagined) | Non-pistol start, armor and HUD | merged |
 
 **Finished:** nothing moved here yet.
 
@@ -281,15 +281,16 @@ reaches the other players' screens.
 | Armor option On at the host: every player starts without a vest | ⬜ | |
 | HUD option On at the host: the other players see our HUD too | ⬜ | May fail |
 
-## Together with Cursed Reimagined
+## Without the Cursed Reimagined code
 
-**How it should work:** both mods can be on. Our armor part stays off then, because that mod has its own start without armor.
+**What changed (2026-12-22):** the mod no longer waits for or works around Cursed Reimagined (the user's decision: it was only a
+reference). Our weapon hook and our start without armor now go in 10 frames earlier.
 
 | Test | Status | Result |
 |---|---|---|
-| Your own pistol and melee at the start (Cursed Survival) | ✅ | Full build at spawn |
-| A loadout whose first weapon is not a pistol | ⬜ | |
-| Armor works their way, and our HUD still shows | ⬜ | |
+| Cursed: your own pistol and melee at the start, with their Zombie Builds | ⬜ | |
+| Cursed: no vest at the start; the wall sells level I | ⬜ | |
+| A weapon picked up from the ground gets your Zombie Build | ⬜ | |
 
 ## Template for a new section
 

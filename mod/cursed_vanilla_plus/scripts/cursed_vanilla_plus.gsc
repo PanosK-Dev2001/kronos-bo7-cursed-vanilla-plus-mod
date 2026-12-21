@@ -1,8 +1,7 @@
 // Cursed Vanilla Plus (up to v0.3: Cursed Starting Loadout)
 // In Cursed, Cursed Survival and Mister Peeks Mayhem the game forces the 1911
 // and the knife. This mod hands out the pistol and melee picked in the pregame
-// Zombies loadout instead, with the player's full Zombie Build (all
-// attachments, even when Cursed Reimagined's "Zombie Builds = PaP" option is on).
+// Zombies loadout instead, with the player's full Zombie Build (all attachments).
 // You also start without an armor vest (a file of its own, see init()).
 // In every Zombies mode (see init()): weapons picked up from the ground use your
 // Zombie Build, the map's Wonder Weapon is in the Mystery Box, GobbleGums drop
@@ -13,8 +12,8 @@
 //     loadout (starting weapon + melee). We remember the pistol / melee pick.
 //  2. ~1 s after spawn the game builds the 1911 and the knife to hand them
 //     out. Every weapon build goes through the game's "add base attachments"
-//     hook. Ours sits on top of Cursed Reimagined's, sees those two requests
-//     first and returns the picked weapon (with its Zombie Build) instead.
+//     hook. Ours wraps it, sees those two requests first and returns the
+//     picked weapon (with its Zombie Build) instead.
 //  3. Nothing found / anything fails: the request continues down the chain
 //     unchanged, so the worst case is the normal 1911 / knife.
 // Debug log: cod25/kronos/cursed_vanilla_plus/debug_<mode>.json, written
@@ -22,7 +21,7 @@
 //
 // Naming: everything this mod adds starts with cvp_ (Cursed Vanilla Plus)
 // so it never clashes with the game or other mods. Names without cvp_ belong
-// to the game, Kronos or Cursed Reimagined and are explained where used.
+// to the game or Kronos and are explained where used.
 
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -112,7 +111,6 @@ function init()
     // Timings.
     level.cvp_swap_window_seconds = 5;                       // only the first 1911 / knife within 5 s of spawning is swapped
     level.cvp_max_frames_waiting_for_game_hook = 600;        // how long to wait for the game's add base attachments hook to exist
-    level.cvp_max_frames_waiting_for_cursed_reimagined = 10; // short, so without Cursed Reimagined we're still in before the hand-out (~1 s)
 
     level.cvp_gametype = game_utility::getgametype();
     // The screen parts read these values (dvars: values scripts and screen share).
@@ -501,8 +499,7 @@ function private cvp_cancel_swap_after_window()
 
 // level.addbaseattachments: the game's "add base attachments" hook. Called
 // every time a weapon is built (self = whoever it is for), it returns the
-// weapon to use. Cursed Reimagined wraps it to give the 1911 / knife their
-// Zombie Builds; we wrap it on top of that so we see those requests first.
+// weapon to use. We wrap it so we see the 1911 / knife requests first.
 function private cvp_hook_add_base_attachments()
 {
     level endon( #"game_ended" );
@@ -515,15 +512,9 @@ function private cvp_hook_add_base_attachments()
         cvp_debug_log::add_line( "HOOK addbaseattachments never defined, mod inactive" );
         return;
     }
-    // level.cursed_1911_build_hooked: set by Cursed Reimagined once its own
-    // wrapper is in. It wraps within a couple of frames; then we go on top.
-    for ( frame = 0; frame < level.cvp_max_frames_waiting_for_cursed_reimagined && !istrue( level.cursed_1911_build_hooked ); frame++ )
-    {
-        waitframe();
-    }
     level.cvp_previous_add_base_attachments = level.addbaseattachments;
     level.addbaseattachments = &cvp_on_add_base_attachments;
-    cvp_debug_log::add_line( "HOOK installed, on top of Cursed Reimagined=" + istrue( level.cursed_1911_build_hooked ) );
+    cvp_debug_log::add_line( "HOOK installed" );
 }
 
 // Our add base attachments hook. Same calling convention as the game's:
@@ -572,21 +563,6 @@ function private cvp_swap_weapon( slot, weapon_name, loadout_weapon )
 {
     weapon_mp_name = cvp_mp_name( weapon_name );
 
-    // Cursed Reimagined's one-time "give the 1911 / knife its Zombie Build"
-    // flags. Turned off while we build, so a nested call for the same weapon
-    // (e.g. the 1911 picked as the pistol) takes the plain path. Put back only
-    // if we fail, so Cursed Reimagined can still do its own 1911 / knife.
-    cursed_1911_build_pending_before = self.cursed_1911_build_pending;
-    cursed_knife_build_pending_before = self.cursed_knife_build_pending;
-    if ( slot == "pistol" )
-    {
-        self.cursed_1911_build_pending = undefined;
-    }
-    else
-    {
-        self.cursed_knife_build_pending = undefined;
-    }
-
     // First choice: the player's Zombie Build. Second: the weapon the loadout
     // already built (BO6 builds arrive too late, and some weapons have no build).
     swapped_weapon = self cvp_build_with_zombie_build( weapon_mp_name );
@@ -603,8 +579,6 @@ function private cvp_swap_weapon( slot, weapon_name, loadout_weapon )
 
     if ( !isdefined( swapped_weapon ) )
     {
-        self.cursed_1911_build_pending = cursed_1911_build_pending_before;
-        self.cursed_knife_build_pending = cursed_knife_build_pending_before;
         cvp_debug_log::add_line( "SWAP " + slot + " " + weapon_mp_name + " failed, keeping the default" );
         return undefined;
     }
@@ -616,40 +590,9 @@ function private cvp_swap_weapon( slot, weapon_name, loadout_weapon )
 //   self.favoriteweapons[ "<weapon>_mp" ]: the player's saved Zombie Builds.
 //   weaponmetadata::function_c68204eff69ed046( name ) (hashed name): the
 //     game's "build this weapon from my Zombie Build" call; undefined if none.
-// Cursed Reimagined's "Zombie Builds = PaP" option moves a build's attachments
-// into builds_pap_att / builds_pap_ids until Pack-a-Punch. We put them back
-// for this one build call only and restore them right after (no wait in
-// between), so the Mystery Box, wall-buys and PaP keep Cursed's behaviour.
 function private cvp_build_with_zombie_build( weapon_mp_name )
 {
-    zombie_build = undefined;
-    if ( isdefined( self.favoriteweapons ) && isarray( self.favoriteweapons ) )
-    {
-        zombie_build = self.favoriteweapons[ weapon_mp_name ];
-    }
-    attachments_put_back = 0;
-    attachments_before = undefined;
-    variant_ids_before = undefined;
-    if ( isdefined( zombie_build ) && isarray( zombie_build.builds_pap_att ) )
-    {
-        attachments_before = zombie_build.attachments;
-        variant_ids_before = zombie_build.attachmentvariantids;
-        zombie_build.attachments = zombie_build.builds_pap_att;
-        if ( isarray( zombie_build.builds_pap_ids ) )
-        {
-            zombie_build.attachmentvariantids = zombie_build.builds_pap_ids;
-        }
-        attachments_put_back = 1;
-    }
-
-    built_weapon = self weaponmetadata::function_c68204eff69ed046( weapon_mp_name );
-
-    if ( attachments_put_back )
-    {
-        zombie_build.attachments = attachments_before;
-        zombie_build.attachmentvariantids = variant_ids_before;
-    }
-    return built_weapon;
+    return self weaponmetadata::function_c68204eff69ed046( weapon_mp_name );
 }
 
 // Defined, really a weapon, and not the game's "no weapon" placeholder.

@@ -53,31 +53,13 @@ mod's own debug log, unless marked as a guess.
   knocked out of the box lies there with `camo_none` and the box's attachments (log, 2026-12-15 and 16). See
   "Weapons picked up from the ground".
 
-## Cursed Reimagined interaction
-
-- It wraps `level.addbaseattachments` within a couple of frames of it being
-  defined (`level.cursed_1911_build_hooked = 1`) and swaps the 1911 / knife
-  for their Zombie Builds using one-shot flags
-  `self.cursed_1911_build_pending` / `self.cursed_knife_build_pending`.
-  Its wrapper does **not** call the previous hook for those two weapons, so our
-  wrapper must be the outermost one: we wait (max 10 frames) for its flag.
-- Optional "Zombie Builds = PaP" (`level.cursed_opt_builds_pap = 1`, on by
-  default): moves every non-blueprint build's attachments to
-  `.builds_pap_att` / `.builds_pap_ids` and adds them back in the
-  `"on_add_pap_attachments"` callback, only those not already on the gun.
-  The mod puts them back for its one build call, then restores the entry: for the starting pistol and melee,
-  and for weapons picked up from the ground (the user wants the full build there).
-- Its classic knife (Mocha Maul) code works with any melee; the classic
-  hits-to-kill damage only applies to `sat_me_knife_mp`. The BO1-style 1911
-  damage only applies to `sat_pi_alcor_mp`.
-
 ## Pack-a-Punch
 
 - PaP rebuilds from the gun's own attachments and adds pack parts
   (`sat_zm_<weapon>_pack`, receivers).
 - **Stock rule, 1911 only:** PaP adds `sat_stock_akimbo_pi_alcor` and
   `sat_rec_pi_alcor_pap`, so the 1911 becomes akimbo even with no akimbo in the
-  build (tested with Cursed Reimagined off). Other pistols keep exactly their
+  build. Other pistols keep exactly their
   attachments (a non-akimbo Jäger 45 stayed single). Kept on purpose: it is
   the classic feel and akimbo can be toggled in BO7.
 
@@ -343,8 +325,6 @@ facts only, never copy code. The files here are `mp/wallbuy.gsc`,
   points as "armor full".
 - The game's "no armor" mode (`zmmodenoarmor`) also changes what the wall buy
   does, so it is not the way to start without a vest.
-- **Cursed Reimagined** already starts without armor and sells level 1 for 2500,
-  then 4000, 10000 and golden for 25000. Ours must step aside when it is on.
 - **In-game (0.1):** the player spawns with level 1, 50 of 50 points and 3 plates;
   later the mode's own points are 125 / 300 / 669. Taken away before round 1, the
   vest stays away. After adding a price entry for level 1, the wall offers it and
@@ -803,17 +783,16 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
 
 ## Test results (v0.1)
 
-| Mode | Cursed Reimagined | Picks | Result |
-|---|---|---|---|
-| Cursed Survival | on | Jäger 45 akimbo + ballistic knife | Full build at spawn, PaP I keeps akimbo |
-| Cursed | off | Jäger 45 akimbo + ballistic knife | Full build, PaP III on both |
-| Mister Peeks Mayhem | off | 1911 akimbo + Maru | 1911 build, Maru via loadout weapon, PaP III |
-| Cursed Survival | off | BO6 usugar9 + BO6 pickaxe | Both via loadout weapon, PaP III keeps akimbo |
-| Mister Peeks Mayhem | off | AR + shock baton | 1911 kept, melee swapped |
-| Cursed Survival | off | Jäger 45 single | Stays single after PaP I |
-| any | off | 1911 without akimbo | Single at spawn, akimbo after PaP (stock) |
-| any | off | AR (default 1911 build) | 1911 with Zombie Build |
-| any | off | Going down | Keeps the swapped pistol and melee |
+| Mode | Picks | Result |
+|---|---|---|
+| Cursed | Jäger 45 akimbo + ballistic knife | Full build, PaP III on both |
+| Mister Peeks Mayhem | 1911 akimbo + Maru | 1911 build, Maru via loadout weapon, PaP III |
+| Cursed Survival | BO6 usugar9 + BO6 pickaxe | Both via loadout weapon, PaP III keeps akimbo |
+| Mister Peeks Mayhem | AR + shock baton | 1911 kept, melee swapped |
+| Cursed Survival | Jäger 45 single | Stays single after PaP I |
+| any | 1911 without akimbo | Single at spawn, akimbo after PaP (stock) |
+| any | AR (default 1911 build) | 1911 with Zombie Build |
+| any | Going down | Keeps the swapped pistol and melee |
 
 Still untested: see "Test results (armor and HUD)" below.
 
@@ -847,8 +826,7 @@ on; Mister Peeks Mayhem with both off (still our HUD and no vest). Plain Cursed 
 so the host's option counts. The HUD option is read there too, but reaches the screen through `setdvar( "cvp_our_hud" )` at the host: another
 player's screen may not get it.
 
-**Still untested:** co-op (2+ players); Cursed Reimagined on with a non-pistol starting
-weapon, and with the armor and HUD parts; respawning without a vest; saved rounds; armor
+**Still untested:** co-op (2+ players); respawning without a vest; saved rounds; armor
 purchases in Cursed Survival; buying a second self-revive (the icon should come back); the menu
 fixes after a match, and the operator and camo screens outside Zombies.
 

@@ -527,6 +527,4 @@ keep the copyright notice so the credit stays with the code.
 
 ## Credits
 
-- Hook approach (wrapping `level.addbaseattachments` and the stock Zombie Build
-  call) learned from MeowRaK's Cursed Reimagined. No code copied.
 - Kronos and its built-in scripts for the loadout callback and the storage API.
