@@ -36,6 +36,8 @@ The normal Cursed modes, with a few improvements:
   class and the operator screen get a BO7 and a BO6 tab, switched with the right stick or a click.
 - **Start in the Black Ops 7 menu** instead of Call of Duty HQ.
 
+All changes on one page, by mode: [docs/FEATURES.md](docs/FEATURES.md).
+
 Called "Cursed Starting Loadout" up to v0.3.
 
 ## What it does
@@ -431,6 +433,7 @@ Each setting is at the top of its file:
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
 | `tools/test_tools/` | Test tools, every Zombies mode, five switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
+| `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/CODE_GUIDE.md` | What every function and variable does, and the rules the code must keep |
 | `docs/DEVLOG.md` | How the mod was built, and the pitfalls on the way |
