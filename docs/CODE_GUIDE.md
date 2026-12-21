@@ -1256,7 +1256,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_wunderfizz_round` | `25` | Setting: the round Der Wunderfizz comes in; 0 = the game's own rule |
 | `level.cvp_wunderfizz_perks_out_of_reach` | `100` | Bought perks (plus one per player) that would bring it early. Never 0: the game then stops counting them for the saved match |
 | `level.cvp_ultra_box_weapons` | `1` | Setting: 1 = an ultra BO6 gun in the box on the first three maps, with Carry Forward on |
-| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` | `2.5` | Setting: times the game's own damage of each ultra gun; 2.5 = about 3 times legendary |
+| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` | `2` | Setting: times the game's own damage of each ultra gun; 2 = about 2.5 times legendary |
 | `level.cvp_ultra_weapon`, `_item_name`, `_gun_name`, `_gun_name_packed`, `_damage` | per map | The map's ultra gun, set by `cvp_choose_gun_for_this_map` |
 | `level.cvp_ultra_roll_function` | function | Our roll, for the test tool |
 | `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |

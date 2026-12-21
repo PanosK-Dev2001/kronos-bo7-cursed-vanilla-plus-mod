@@ -55,7 +55,7 @@ Directed never follows them.
 | [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build |
 | [BO6 camos and reticles](../README.md#camos-and-reticles-of-bo6-zombie-builds) | BO6 weapons keep the camo and reticle of your Zombie Build |
 | [Wonder Weapons in the Mystery Box](../README.md#wonder-weapons-in-the-mystery-box) | The map's own Wonder Weapon can come out before its quest. In Survival only the Ray Guns, except with Mister Peeks Mayhem |
-| [Ultra guns in the Mystery Box](../README.md#ultra-guns-in-the-mystery-box) | With Carry Forward on: Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum, Galil's Wrath (Krig C) on Paradox Junction. Rare, about 3 times legendary damage. Not in Survival, Cursed Survival or Rogue Run |
+| [Ultra guns in the Mystery Box](../README.md#ultra-guns-in-the-mystery-box) | With Carry Forward on: Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum, Galil's Wrath (Krig C) on Paradox Junction. Rare, about 2.5 times legendary damage. Not in Survival, Cursed Survival or Rogue Run |
 | [Paradox Junction upgrade](../README.md#wonder-weapons-in-the-mystery-box) | Holding its Wonder Weapon from the box starts its upgrade. You can still build a second one until the upgrade's last special zombie dies. Not in Directed |
 
 ### HUD

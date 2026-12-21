@@ -117,11 +117,11 @@ The ultra gun SHALL come out of the box as the plain gun, without the attachment
 - **THEN** it comes as it does without this change
 
 ### Requirement: The gun is as strong as the other ultra guns
-At the same Pack-a-Punch level, the ultra gun SHALL do about 3 times the damage per hit of its own legendary version (the user's decision, 2026-12-21, after comparing it in-game with an ultra gun of a later map).
+At the same Pack-a-Punch level, the ultra gun SHALL do about 2.5 times the damage per hit of its own legendary version (the user's decision, 2026-12-22: stronger than legendary, not better than the map's Wonder Weapon; 3 times from 2026-12-21 until then).
 
 #### Scenario: Against its legendary version
 - **WHEN** both versions hit the same kind of zombie in the same round at the same Pack-a-Punch level
-- **THEN** the ultra gun does about 3 times the damage per hit
+- **THEN** the ultra gun does about 2.5 times the damage per hit
 
 #### Scenario: A normal BO6 gun
 - **WHEN** a player shoots with the same gun at legendary rarity or lower

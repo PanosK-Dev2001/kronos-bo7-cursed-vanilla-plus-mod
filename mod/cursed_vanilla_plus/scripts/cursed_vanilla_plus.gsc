@@ -78,11 +78,12 @@ function init()
     level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
     level.cvp_wunderfizz_round = 25;    // Der Wunderfizz comes at this round, however many perks you buy, in Cursed (standard: only with the option), 0 = as the game has it: round 20 or enough bought perks
     level.cvp_ultra_box_weapons = 1;    // 1 = with Carry Forward on, the Mystery Box can give an ultra rarity BO6 gun on Ashes of the Damned, Astra Malorum and Paradox Junction
-    // Damage of these guns, times what the game gives them by itself: 2.5 is about 3 times the
-    // legendary version (the user's decision, 2026-12-21), 1 is about 1.2 times.
-    level.cvp_ultra_damage_commando = 2.5;    // XM4 on Ashes of the Damned: Commando, Pack-a-Punched Predator
-    level.cvp_ultra_damage_unbalanced = 2.5;    // Maelstrom on Astra Malorum: Unbalanced, Pack-a-Punched Patch Pending
-    level.cvp_ultra_damage_galils_wrath = 2.5;    // Krig C on Paradox Junction: Galil's Wrath, Pack-a-Punched Lamentation II
+    // Damage of these guns, times what the game gives them by itself: 2 is about 2.5 times the
+    // legendary version (the user's decision, 2026-12-22: stronger than legendary, not better than
+    // the Wonder Weapon), 2.5 about 3 times, 1 about 1.2 times.
+    level.cvp_ultra_damage_commando = 2;    // XM4 on Ashes of the Damned: Commando, Pack-a-Punched Predator
+    level.cvp_ultra_damage_unbalanced = 2;    // Maelstrom on Astra Malorum: Unbalanced, Pack-a-Punched Patch Pending
+    level.cvp_ultra_damage_galils_wrath = 2;    // Krig C on Paradox Junction: Galil's Wrath, Pack-a-Punched Lamentation II
 
     // CONSTANTS (GSC has no const keyword: these are set once here and never changed)
     // Gametypes the mod runs in (internal mode names, confirmed in-game).

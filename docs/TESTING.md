@@ -39,7 +39,7 @@ each from Black Ops 6: XM4 on Ashes of the Damned (Commando, Pack-a-Punched Pred
 Krig C on Paradox Junction (Galil's Wrath, Lamentation II). Only with Kronos's Carry Forward on.
 
 **So far:** all three guns tested (build 9); left are the side cases below. The game multiplies a legendary gun's damage by 4 and an
-ultra one's by 5; we multiply ours once more, by 2.5 (`level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath`), for about 3 times legendary (the user's wish). In the log: lines with `ULTRA`; names in `poi_reg.log`, lines `[cvp] ultra gun names:`.
+ultra one's by 5; we multiply ours once more, by 2 (`level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath`), for about 2.5 times legendary (the user's decision, 2026-12-22; it was 2.5 for about 3 times until then). In the log: lines with `ULTRA`; names in `poi_reg.log`, lines `[cvp] ultra gun names:`.
 The test tool writes the odds of our roll in `test_tools/odds_<map>.json` (3000 rolls per round).
 The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 
@@ -72,6 +72,7 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | Damage per hit: legendary XM4, Commando, Predator on Ashes of the Damned | ✅ | 2026-12-21, build 7 with x6 (the user and log): about 7.2 times a legendary one, too strong. Numbers in `docs/NOTES.md` |
 | Damage per hit of an ultra gun of a later map, to compare | ✅ | 2026-12-21, build 7: the ultra MP40 of Totenreich, about 1.9 times a legendary MP40 |
 | A normal XM4 does the damage it always did | ✅ | 2026-12-21, build 7 (log): exactly the game's x4 on a body hit |
+| Commando with x2: critical hits about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks) | ⬜ | Build 11, 2026-12-22 |
 | Commando with x2.5: critical hits about 1680, 3510, 7020, 14040 (Pack-a-Punch 0 to 3, all perks) | ✅ | 2026-12-21, build 9 (the user and log): 1678 and 14036, 3.0 times the legendary XM4 |
 | Astra Malorum: the box gives the Maelstrom, red, no attachments, called Unbalanced, Pack-a-Punched Patch Pending | ✅ | 2026-12-21, build 9 (the user) |
 | Astra Malorum: it does about 3 times a legendary Maelstrom, which keeps its own damage | ✅ | Build 9 (the user and log): critical hits 378 and 6292 per pellet at Pack-a-Punch 0 and 3; the same numbers as the XM4, so 3 times by calculation. Kept as it is (the user, 2026-12-21) |

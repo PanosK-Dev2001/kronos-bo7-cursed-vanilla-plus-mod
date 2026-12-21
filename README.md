@@ -21,7 +21,7 @@ The normal Cursed modes, with a few improvements:
   except with Mister Peeks Mayhem.
 - **An ultra gun in the Mystery Box on the first three maps,** with Kronos's Carry Forward on: the
   Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum and Galil's Wrath (Krig C)
-  on Paradox Junction. Rare, about 3 times the damage of the legendary gun.
+  on Paradox Junction. Rare, about 2.5 times the damage of the legendary gun.
 - **Every permanent upgrade in Rogue Run from the first match:** the rare starting pistol, both extra portals, and Pack-a-Punch
   crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved to your progress.
 - **The same Mystery Box weapons as in the standard mode:** Cursed adds the Ballistic Knife to its box; we
@@ -253,8 +253,8 @@ With this mod the first three maps get one too, a Black Ops 6 gun:
 - **The gun:** red (ultra), with no attachments and no camo, not your Zombie Build. Its own name on the HUD and the
   prompt. It stays ultra through Pack-a-Punch, a swap (it lies on the ground) and being picked up again.
 - **A normal one in your hands:** the box can still give the ultra one, and the normal one goes on the ground.
-- **Damage:** about 3 times the legendary gun at the same Pack-a-Punch level. The game gives legendary guns 4 times
-  and ultra guns 5 times their damage; we multiply the ultra one by 2.5 more. Hits with the gun butt are unchanged.
+- **Damage:** about 2.5 times the legendary gun at the same Pack-a-Punch level, stronger than legendary but not better than the map's Wonder Weapon. The game gives legendary guns 4 times
+  and ultra guns 5 times their damage; we multiply the ultra one by 2 more. Hits with the gun butt are unchanged.
 
 ### Pack-a-Punch
 
@@ -452,7 +452,7 @@ Each setting is at the top of its file:
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
 | `level.cvp_ultra_box_weapons` in `scripts/cursed_vanilla_plus.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
-| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2.5` | Times the game's own damage of each ultra gun; `1` = about 1.2 times its legendary version |
+| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2` | Times the game's own damage of each ultra gun; `2` = about 2.5 times its legendary version, `2.5` about 3 times, `1` about 1.2 times |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
