@@ -44,6 +44,7 @@
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade;    // our twelfth file: the Smoke Grenade from drops and the workbench
 #using custom_scripts\cursed_vanilla_plus_starting_equipment;    // our thirteenth file: your own lethal and tactical with Mister Peeks Mayhem
 #using custom_scripts\cursed_vanilla_plus_no_intel;    // our fourteenth file: no Zombies Intel on the maps
+#using custom_scripts\cursed_vanilla_plus_wunderfizz_round;    // our seventeenth file: Der Wunderfizz at round 25
 
 #namespace cursed_vanilla_plus;
 
@@ -74,6 +75,7 @@ function init()
     level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
     level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
     level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
+    level.cvp_wunderfizz_round = 25;    // Der Wunderfizz comes at this round, however many perks you buy, in Cursed (standard: only with the option), 0 = as the game has it: round 20 or enough bought perks
 
     // CONSTANTS (GSC has no const keyword: these are set once here and never changed)
     // Gametypes the mod runs in (internal mode names, confirmed in-game).
@@ -120,7 +122,7 @@ function init()
     cvp_debug_log::start_if_enabled();
     cvp_debug_log::add_line( "INIT mode=" + level.cvp_gametype );
     // What the player chose on the lobby's CVP OPTIONS page.
-    cvp_debug_log::add_line( "CVP OPTIONS: armor=" + cvp_option( "cvpnoarmor" ) + " hud=" + cvp_option( "cvphud" ) );
+    cvp_debug_log::add_line( "CVP OPTIONS: armor=" + cvp_option( "cvpnoarmor" ) + " hud=" + cvp_option( "cvphud" ) + " wunderfizz=" + cvp_option( "cvpwunderfizz" ) );
 
     // In every Zombies mode (the user's decision, 2026-12-15): weapons picked up
     // from the ground use your full Zombie Build:
@@ -148,6 +150,10 @@ function init()
     // Also in every Zombies mode (the user, 2026-12-20): no Zombies Intel on the maps:
     // cursed_vanilla_plus_no_intel.gsc.
     cvp_no_intel::start();
+
+    // Der Wunderfizz at round 25 in Cursed, and in standard with its option (the user,
+    // 2026-12-21): cursed_vanilla_plus_wunderfizz_round.gsc. In every other mode it only writes the log.
+    cvp_wunderfizz_round::start( cvp_wunderfizz_waits_for_our_round() );
 
     // And the HUD changes: the area name without the compass, the self-revive icon on
     // the portrait, and the ammo in the weapon circle. Not in every mode, see
@@ -283,6 +289,17 @@ function private cvp_start_armor_in_standard_modes()
         return;
     }
     cvp_armor::start_if_saved_without_vest();
+}
+
+// Cursed always, standard with the option on. By name, not cvp_is_cursed_mode(): Cursed Survival
+// and Mister Peeks Mayhem have Der Wunderfizz from the start and keep it (the user, 2026-12-21).
+function private cvp_wunderfizz_waits_for_our_round()
+{
+    if ( level.cvp_gametype == level.cvp_mode_cursed )
+    {
+        return 1;
+    }
+    return level.cvp_gametype == level.cvp_mode_standard && cvp_option( "cvpwunderfizz" ) == "1";
 }
 
 // An option of the lobby's CVP OPTIONS page: "1", "0", or "none" when it was never used.

@@ -2,22 +2,21 @@
 
 ## 1. Prove the two limits (Cursed only)
 
-- [ ] 1.1 Add `cursed_vanilla_plus_wunderfizz_round.gsc` with the two settings and the debug log lines, started for Cursed. Verify that the scripts compile with `acts.exe gscc`
-- [ ] 1.2 Test build with the round set to 3: a solo Cursed match on one map, buying nothing. Verify in `debug_zm_rb_r_mod.json` and with the user that nothing is heard before, and that the sound, effect and machine come together as round 3 begins; if they come a round late, correct the limit as the design says
-- [ ] 1.3 Test build with the round set to 8: buy four perks before round 8. Verify that the machine does not come before round 8, and that perks can be bought from it afterwards
-- [ ] 1.4 Write the results and the hashed names in `docs/NOTES.md`; verify that they name the log lines
+- [x] 1.1 Add `cursed_vanilla_plus_wunderfizz_round.gsc` with the two settings and the debug log lines, started for Cursed. Verify that the scripts compile with `acts.exe gscc`
+- [ ] 1.2 Test build with the round set to 5 (one match instead of two): solo Cursed, four perks bought before round 5. Verify in `debug_zm_rb_r_mod.json` and with the user that no sound or machine comes before, that sound, effect and machine come together as round 5 begins, and that the machine sells perks; if they come a round late, correct the limit as the design says
+- [ ] 1.3 Write the results and the hashed names in `docs/NOTES.md`; verify that they name the log lines
 
 ## 2. The option for standard matches
 
-- [ ] 2.1 Add the row to `OPTION_ROWS` and extend the offline Lua test. Verify that the test passes and that the entries of the other options stay untouched
-- [ ] 2.2 Let `init()` start the part in standard with the option On. Verify that the scripts compile
+- [x] 2.1 Add the row to `OPTION_ROWS` and extend the offline Lua test. Verify that the test passes and that the entries of the other options stay untouched
+- [x] 2.2 Let `init()` start the part in standard with the option On. Verify that the scripts compile
 - [ ] 2.3 Verify in-game: three rows on the page with mouse and controller, the new one Off at first, the other two as they were, and still On after closing and starting the game
 - [ ] 2.4 Verify in-game in standard, with the test round: option Off and four perks brings the machine at once; option On and four perks does not
 
 ## 3. Documentation
 
-- [ ] 3.1 Update README, `docs/FEATURES.md`, `docs/CODE_GUIDE.md`, `docs/DEVLOG.md` and the scope lines of `CLAUDE.md`; verify that each names Cursed always, standard with the option, and Survival never
-- [ ] 3.2 Add a section to `docs/TESTING.md` (from the testing list pull request, not in `main` on 2026-12-21) with the tests and results of this change; verify that every untested scenario is listed
+- [x] 3.1 Update README, `docs/FEATURES.md`, `docs/CODE_GUIDE.md`, `docs/DEVLOG.md` and the scope lines of `CLAUDE.md`; verify that each names Cursed always, standard with the option, and Survival never
+- [x] 3.2 Add a section to `docs/TESTING.md` with the tests and results of this change; verify that every untested scenario is listed
 
 ## 4. Whole check with round 25
 

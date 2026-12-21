@@ -38,7 +38,7 @@ Read on 2026-12-21 in the public copies of the game scripts and mode data (sourc
 
 **Goals:**
 - Let the game do the waiting, sound, effect and machine; change only its two limits.
-- One number for the round, so a test can use round 3.
+- One number for the round, so a test can use round 5.
 
 **Non-Goals:**
 - What the machine sells, its prices, its place, or its power.
@@ -46,7 +46,7 @@ Read on 2026-12-21 in the public copies of the game scripts and mode data (sourc
 
 ## Decisions
 
-- **Change the two limits in the mode's rules, once, in `init()`:** the round to 25 and the extra perks to 100, so buying perks can't reach it. Both sit in the settings as `level.cvp_wunderfizz_round` (0 = the game's own rule) and `level.cvp_wunderfizz_extra_perks`. Other mods on this PC (Vega Menu, Boss Battle) already write to these rules, but not to these two fields. Rejected: a loop of ours that clears the flag, because it would also undo the boss rush; hiding a machine that already came, because its sound would have played at round 20.
+- **Change the two limits in the mode's rules, once, in `init()`:** the round to 25 and the extra perks to 100, so buying perks can't reach it. The round is a setting, `level.cvp_wunderfizz_round` (0 = the game's own rule); the perk limit is a constant of the new script. Other mods on this PC (Vega Menu, Boss Battle) already write to these rules, but not to these two fields. Rejected: a loop of ours that clears the flag, because it would also undo the boss rush; hiding a machine that already came, because its sound would have played at round 20.
 - **Do not set the extra perks to 0.** The game then stops counting bought perks, which are saved with the match.
 - **At `init()`, not later:** a match resumed in round 20 to 24 looks at the round once, right after loading. With the old limit still there the machine would come at once.
 - **Ask the mode by name, and the waiting rule too:** `zm_rb_r_mod` always, `zm_rb` with the option, and in both only when the game says the machine waits. Any other mode is left alone, also one we do not know. `cvp_mister_peeks_mayhem::is_on()` is not used: it looks at a Pack-a-Punch rule that Vega Menu can turn on in standard matches.
@@ -56,7 +56,7 @@ Read on 2026-12-21 in the public copies of the game scripts and mode data (sourc
 
 ## Risks / Trade-offs
 
-- [The game may not take a changed limit, or read the data somewhere else] → Task 1.2 proves it with round 3 before anything else is built.
+- [The game may not take a changed limit, or read the data somewhere else] → Task 1.2 proves it with round 5. The option is built already, but tested after that.
 - [A standard match saved with the option Off and four bought perks keeps the flag] → With the option turned On later, the machine still comes. Accepted.
 - [The option turned Off for a resumed match] → The game's own limits count again from the next bought perk or round. Accepted.
 - [Vega Menu has its own handling of Der Wunderfizz in one of its modes] → It only touches machines that already came. Tested with Vega Menu off, as usual.
