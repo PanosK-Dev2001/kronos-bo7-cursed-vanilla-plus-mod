@@ -694,3 +694,10 @@ count in the weapon circle.
 | Pitfall | Fix |
 |---|---|
 | Places tuned in one lobby were used in every lobby | Check a shared panel in each screen that builds it |
+
+## 2026-12-21: Der Wunderfizz at round 25 (branch `feature/wunderfizz-round-25`)
+
+1. The user's idea: as in BO6, round 25 and nothing else. BO7 brings it at round 20 or after a few bought perks.
+2. The scripts: one waiting loop with two limits, both in the rules of the mode. We change the two numbers and leave the waiting, sound and machine to the game.
+3. Survival was part of the first idea. The scripts showed that Der Wunderfizz is the only perk machine there and stands from the start, so the user left it out.
+4. Clearing the game's "enough perks" mark was the other way. The boss rush on Rex Infernus uses that mark to bring the machine, so we leave it alone.

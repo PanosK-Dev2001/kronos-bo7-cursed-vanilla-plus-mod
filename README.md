@@ -10,7 +10,8 @@ The normal Cursed modes, with a few improvements:
   With Mister Peeks Mayhem on you also start with your own lethal and tactical.
 - **The Smoke Grenade, in every Zombies mode:** a tactical from loot, the workbench or your loadout. Zombies lose track of you in its smoke.
 - **Start without an armor vest** and buy your way up from level 1.
-- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, and the HUD for Rogue Run and Starting Room.
+- **Der Wunderfizz at round 25,** as in BO6, however many perks you buy. In standard matches it is an option.
+- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, the HUD for Rogue Run and Starting Room, and Der Wunderfizz at round 25 for standard.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
 - **GobbleGums drop their power-up in front of you, in every Zombies mode,** as in BO6, instead of starting it at once.
 - **Weapons from the ground get your Zombie Build, in every Zombies mode:** a weapon knocked out of
@@ -83,6 +84,15 @@ You spawn with no armor vest and no plates. The armor wall buy sells one level a
 - The armor plates on the HUD are hidden until you own a vest. Plates can still drop and be crafted.
 - **With Cursed Reimagined on, this part stays off:** that mod has its own start without armor.
 
+### Der Wunderfizz at round 25
+
+Der Wunderfizz is the machine that sells every perk. Black Ops 7 brings it at round 20, or as soon as the team has bought 3 perks
+plus one for each player (4 alone, 5 with two players). Here it comes at round 25, as in Black Ops 6, and bought perks don't matter.
+
+- Always in **Cursed**; in **standard** with its option (see [CVP OPTIONS](#cvp-options)). In co-op the host's option counts.
+- Not in Survival, Cursed Survival, Mister Peeks Mayhem and Directed: there the machine stands from the start, and stays.
+- On Rex Infernus it takes the place of Deadshot Daiquiri, so Deadshot stays until round 25. The boss rush of the super Easter egg still brings the machine at once.
+
 ### CVP OPTIONS
 
 A button in the menu of the Zombies lobby, for mouse and controller. Everything there is Off until you turn it on, and
@@ -90,8 +100,9 @@ stays as you left it after a restart.
 
 | Option | When On |
 |---|---|
-| Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of the table above |
 | HUD - CVP rework in Standard | Standard, Survival, Rogue Run and Starting Room matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
+| Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of [Start without armor](#start-without-armor) |
+| Wunderfizz - CVP rework in Standard | In standard matches [Der Wunderfizz comes at round 25](#der-wunderfizz-at-round-25), as in Cursed. Survival never changes |
 
 - The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor.
   Directed is always as standard with both options Off.
@@ -413,6 +424,7 @@ Each setting is at the top of its file:
 | `level.cvp_box_weapon_starts_paradox_upgrade` in the same file | `1` | `0`: on Paradox Junction the upgrade waits until you build the Wonder Weapon, also with one from the box |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
+| `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
@@ -461,7 +473,7 @@ Each setting is at the top of its file:
 | `KEEP_PACK_BELOW_SAVING` in the same file | `true` | `false` leaves the GobbleGum pack over "Saving..." while you leave a match |
 | `GAP_BELOW_SAVING` in the same file | `8` | Pixels between "Saving..." and the pack |
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
-| `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 2 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
+| `OPTION_ROWS` in `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | 3 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
 | `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
 | `DEBUG_LOG` in `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |

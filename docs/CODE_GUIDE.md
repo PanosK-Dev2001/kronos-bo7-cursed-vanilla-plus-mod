@@ -26,6 +26,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
 | `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
 | `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
+| `scripts/cursed_vanilla_plus_wunderfizz_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 | `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
@@ -131,6 +132,7 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 | `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
 | `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_wunderfizz_waits_for_our_round()` | 293 | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
 | `cvp_option( name )` | 249 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
 | `cvp_start_armor_in_standard_modes()` | 232 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
 | `cvp_is_cursed_mode()` | 266 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
@@ -479,6 +481,18 @@ How the game places intel: `docs/NOTES.md`, "Zombies Intel".
 | `start()` | Called once by `init()` in every Zombies mode; acts if `level.cvp_no_intel_on_maps` is 1 |
 | `cvp_take_over_question()` | Waits until the game registered its shared function `get_intel_collected`, puts `cvp_has_intel` in its place and empties the game's list of places for intel |
 | `cvp_has_intel( intel_name )` | "Does this player have this piece?": always yes |
+
+## Functions: `cursed_vanilla_plus_wunderfizz_round.gsc`
+
+How the game brings the machine: `docs/NOTES.md`, "Der Wunderfizz".
+
+| Function | Does |
+|---|---|
+| `start( use_our_round )` | Called once by `init()` in every Zombies mode. Logs the game's own limits; with 1 it changes them, unless `level.cvp_wunderfizz_round` is 0 |
+| `cvp_set_our_limits()` | Puts our round and a number of perks nobody reaches into the rules of the mode. Does nothing in a mode where the machine does not wait |
+| `cvp_log_limits( whose )` | Log only: the limits as the match has them now |
+| `cvp_log_when_it_comes()`, `cvp_log_new_machines()` | Log only: the round, the bought perks and the place of each Der Wunderfizz that comes |
+| `cvp_round_text()` | Log only: the round |
 
 ## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
 
@@ -1211,6 +1225,8 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_perk_machines_switched_off_again` | `0` and up | How many times a perk machine was switched off again, for the log (set in the Rogue Run shops file) |
 | `level.cvp_rogue_run_perk_machine_checks_running` | `1` once running | The perk machine checks have started (set in the Rogue Run shops file, read by the power file) |
 | `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
+| `level.cvp_wunderfizz_round` | `25` | Setting: the round Der Wunderfizz comes in; 0 = the game's own rule |
+| `level.cvp_wunderfizz_perks_out_of_reach` | `100` | Bought perks (plus one per player) that would bring it early. Never 0: the game then stops counting them for the saved match |
 | `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
 | `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD option, never the armor option |
@@ -1302,6 +1318,10 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `magicbox::function_2e49cd8681e36211( value )` | Sets that switch; the quests use it too |
 | `level.var_8d848b3dc37f33a9[ item ].itemmax`, `.spawneditems` | The box's limit per item, and the copies it put out; at the limit (players holding one count too) the box rolls again from the normal weapons |
 | `itemspawnentry:zm_sat_item_weapon_ww_<map>` | A map's own Wonder Weapon as a box item (Firefly, Hornet, Locust, Mantis, Ruby, Scarab) |
+| `level.gametypebundle.var_c0e626638c3cdd4c` | Rule of the mode: Der Wunderfizz waits. Without it, it stands from the start |
+| `level.gametypebundle.var_7910192e66e7774c` | Rule of the mode: the round it comes in (20) |
+| `level.gametypebundle.var_d2a7b8fafa40d741` | Rule of the mode: bought perks that bring it earlier, plus one per player (3) |
+| `level.var_865fa84b8f7cc220`, `level.var_af8e5ce115d7696f` | Enough perks were bought (the Rex Infernus boss rush sets it too); how many the team bought. Both are saved with the match |
 | `level.mapname` | The map, such as `zm_sat_mantis` |
 | `nengine_store_set` / `nengine_store_save` | Kronos's storage functions (our log channel) |
 
@@ -1360,6 +1380,7 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 | Prefix | Written by | Example |
 |---|---|---|
 | `INIT` | `init` | `INIT mode=zm_rb_r_mod` (every Zombies mode) |
+| `WUNDERFIZZ` | the Wunderfizz file | `WUNDERFIZZ limits, ours: waits=1 round=25 perks=100`, `WUNDERFIZZ is there: round=25 perks bought=6 ...` |
 | `HOOK` | `cvp_hook_add_base_attachments` | `HOOK installed, on top of Cursed Reimagined=0` |
 | `LOADOUT` | `cvp_on_loadout_built` | `... -> pistol=sat_pi_timir melee=sat_me_ballisticknife` |
 | `SPAWN` | `cvp_on_player_spawned` | `SPAWN <name> armed pistol=1 melee=1` |

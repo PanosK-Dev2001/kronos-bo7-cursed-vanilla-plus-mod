@@ -1000,6 +1000,27 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   and none could be bought. The spots' `script_noteworthy` and `script_int` were empty: the perk name is on the machine (`script_notify`). At the moment of
   switching off, the `base` part state read undefined, not `power_activate`.
 
+## Der Wunderfizz
+From the public copies of `perk_machines.gsc`, the map scripts and the mode rules (`gametypebundle`), read 2026-12-21.
+**Confirmed in-game the same day** (user and log, solo on Astra Malorum, Cursed and standard, with the round set to 5): the game takes changed limits.
+`WUNDERFIZZ limits, game's own: waits=1 round=20 perks=3`, then `ours: waits=1 round=5 perks=100`, still so at the start of the match, and
+`WUNDERFIZZ is there: round=5 perks bought=5 game's mark for enough perks=undefined`. So the machine comes in the break before its round, not a round late.
+With the real setting it came in round 25 (standard, option On, Totenreich, the same day).
+
+- **How it comes** (`perk_machines::function_e3d3bfcc06c89350`): its place waits in a loop while the round is below
+  `level.gametypebundle.var_7910192e66e7774c` (20) and `level.var_865fa84b8f7cc220` is not set. It looks again at each `on_round_end` and `perk_purchased`.
+  After the loop: 4 seconds, the sound and effect, 2 seconds, the machine. That sound is used nowhere else.
+- **Bought perks:** each one counts in `level.var_af8e5ce115d7696f`. From `level.gametypebundle.var_d2a7b8fafa40d741` (3) plus the number of players on,
+  the game sets `level.var_865fa84b8f7cc220`. With 0 there it does not count at all.
+- **Which modes wait** (`level.gametypebundle.var_c0e626638c3cdd4c`): standard, Cursed, Rogue Run, Starting Room. Not Survival, Cursed Survival,
+  Mister Peeks Mayhem and Directed: there it stands from the start.
+- **Survival has no normal perk machines** (`zm_rb_survival.gsc`), and it places Der Wunderfizz without a thread of its own, so a wait there would hold up its setup.
+- **Rex Infernus:** the boss rush (`zm_sat_scarab_br.gsc`) sets `level.var_865fa84b8f7cc220` itself, so the machine comes at once.
+  The machine takes the place of Deadshot, which is removed only when it comes. Confirmed in-game 2026-12-21 (user and log): in Cursed both machines of the map,
+  the normal one and the one of the boss rush, came in the set round; in standard the boss rush brought both in round 1 (`game's mark for enough perks=1`).
+- **Paradox Junction:** the boss fight (`zm_sat_mantis_boss_fight.gsc`) packs the perk machines away and puts them back, but skips one that has not come yet.
+- **Saved matches** (`zm_save.gsc`) keep the count and the mark. A resumed match looks at the round once, right after loading.
+
 ## The power quest of Ashes of the Damned
 From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-12-20). Not checked in-game yet.
 

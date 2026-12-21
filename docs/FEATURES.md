@@ -19,7 +19,7 @@ The details, prices and settings are in the [README](../README.md).
 
 ## In the Cursed modes, and elsewhere with a CVP option
 
-The options are on the [CVP OPTIONS](../README.md#cvp-options) page in the Zombies lobby, both Off at first.
+The options are on the [CVP OPTIONS](../README.md#cvp-options) page in the Zombies lobby, all Off at first.
 Directed never follows them.
 
 **Option "Armor - CVP rework in Standard"**: adds standard and Survival.
@@ -37,6 +37,12 @@ Directed never follows them.
 | [Ammo in the weapon circle](../README.md#hud) | The ammo count instead of the gun's picture. Aetherium theme only |
 | [No empty GobbleGum slots](../README.md#hud) | Used GobbleGums leave no empty circle. Every theme |
 | [Kill points](../README.md#cvp-options) | Beside your player card, as in Cursed. With the option Off, and always in Directed, the game's own score feed is back in the middle of the screen |
+
+**Option "Wunderfizz - CVP rework in Standard"**: adds standard.
+
+| Feature | What changes |
+|---|---|
+| [Der Wunderfizz at round 25](../README.md#der-wunderfizz-at-round-25) | It comes at round 25 as in BO6, however many perks you buy. In Cursed always; not in Cursed Survival and Mister Peeks Mayhem, where it stands from the start |
 
 ## In every Zombies mode
 

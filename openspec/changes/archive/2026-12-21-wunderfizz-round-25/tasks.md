@@ -1,0 +1,31 @@
+# Tasks
+
+## 1. Prove the two limits (Cursed only)
+
+- [x] 1.1 Add `cursed_vanilla_plus_wunderfizz_round.gsc` with the two settings and the debug log lines, started for Cursed. Verify that the scripts compile with `acts.exe gscc`
+- [x] 1.2 Test build with the round set to 5 (one match instead of two): solo Cursed, four perks bought before round 5. Verify in `debug_zm_rb_r_mod.json` and with the user that no sound or machine comes before, that sound, effect and machine come together as round 5 begins, and that the machine sells perks; if they come a round late, correct the limit as the design says
+- [x] 1.3 Write the results and the hashed names in `docs/NOTES.md`; verify that they name the log lines
+
+## 2. The option for standard matches
+
+- [x] 2.1 Add the row to `OPTION_ROWS` and extend the offline Lua test. Verify that the test passes and that the entries of the other options stay untouched
+- [x] 2.2 Let `init()` start the part in standard with the option On. Verify that the scripts compile
+- [ ] 2.3 Verify in-game: three rows on the page with mouse and controller, the new one Off at first, the other two as they were, and still On after closing and starting the game
+- [x] 2.4 Verify in-game in standard, with the test round: option Off and four perks brings the machine at once; option On and four perks does not
+
+## 3. Documentation
+
+- [x] 3.1 Update README, `docs/FEATURES.md`, `docs/CODE_GUIDE.md`, `docs/DEVLOG.md` and the scope lines of `CLAUDE.md`; verify that each names Cursed always, standard with the option, and Survival never
+- [x] 3.2 Add a section to `docs/TESTING.md` with the tests and results of this change; verify that every untested scenario is listed
+
+## 4. Whole check with round 25
+
+- [ ] 4.1 A Cursed match with the real setting to round 25. Verify that nothing is heard at round 20 and that the machine comes at round 25
+- [ ] 4.2 Resume a match saved between round 20 and 24. Verify that the machine is not there before round 25
+- [x] 4.3 Rex Infernus with a test round: Deadshot stays until the machine takes its place. Verify with the user
+- [ ] 4.4 Nothing changes with the option On in Survival, Cursed Survival, Mister Peeks Mayhem and Directed. Verify that the machine is there from the start in each, and that Rogue Run and Starting Room have the game's own limits in the debug log
+- [x] 4.5 Quest case: the Rex Infernus boss rush before round 25, if the user can reach it. Verify that the machine is there; if it can't be reached, write it in the untested list
+
+## Workflow follow-up
+
+- Archive the change once the user has confirmed it in-game and it is merged.

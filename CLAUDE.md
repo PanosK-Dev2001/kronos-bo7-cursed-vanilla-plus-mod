@@ -10,7 +10,9 @@ Its second option, "HUD - CVP rework in Standard", does the same for our HUD (ar
 on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival, Rogue Run (2026-12-19) and Starting Room (2026-12-20) only with the option, nowhere
 else. With it Off the GobbleGum slots below are the game's own too (only the START :: EQUIPPED frame fix, the bright numeral boxes and the Pack-a-Punch tier opposite the ammo mod stay), and they get the game's own score feed back, kills in the middle of the screen
 (`lua/cursed_vanilla_plus_score_feed_post.lua`); with it On Kronos's Cursed-style points stay.
-Directed is always as standard with both options Off, whatever the options say (the user's decision, 2026-12-19).
+Its third option, "Wunderfizz - CVP rework in Standard" (2026-12-21), brings Der Wunderfizz at round 25 in standard, as in BO6, however many perks were bought
+(`scripts/cursed_vanilla_plus_wunderfizz_round.gsc`). Cursed always does this. Never Survival, Cursed Survival, Mister Peeks Mayhem or Directed: the machine stands there from the start.
+Directed is always as standard with all options Off, whatever the options say (the user's decision, 2026-12-19).
 The exception, at the user's request: menu fixes (`lua/cursed_vanilla_plus_menu_<what>_post.lua`,
 one file per fix) may apply to every Zombies mode. They share their hook code:
 `lua/cursed_vanilla_plus_menu_fix_runner_post.lua`, see "fix_runner" in `docs/CODE_GUIDE.md`.
@@ -84,6 +86,17 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
   their rewards working. Name what you checked in the change's design and test steps, and
   test one such case in-game. Why: our melee Essence change first wrote over the Ashes of
   the Damned bear quest reward (double melee Essence) without anyone noticing until a test.
+- **Use the real map names, never the codenames** (the user asked for this, 2026-12-21), in every message, test
+  step, spec and doc. A codename may only stand in the name of a file, script or field, with the real name beside it.
+
+  | Codename (`zm_sat_...`) | Map |
+  |---|---|
+  | `firefly` | Ashes of the Damned |
+  | `ruby` | Astra Malorum |
+  | `mantis` | Paradox Junction |
+  | `locust` | Totenreich |
+  | `hornet` | Kowakujo |
+  | `scarab` | Rex Infernus |
 - **Ask before** changing behaviour or settings, and before every push
   (the repo is public).
 
