@@ -13,7 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | The real round 25, saved match, modes that keep their machine, co-op | not opened yet |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | The real round 25, saved match, modes that keep their machine, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
