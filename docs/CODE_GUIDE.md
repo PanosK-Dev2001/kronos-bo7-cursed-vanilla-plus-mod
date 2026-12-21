@@ -34,7 +34,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_fix_runner_post.lua` | What all menu fixes share: hooks the game function of each fix |
 | `lua/cursed_vanilla_plus_menu_camo_categories_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
 | `lua/cursed_vanilla_plus_menu_camo_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
-| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar and the mode box of the Black Ops 7 main menu |
+| `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 | `lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
 | `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS button in the Zombies lobby and the page it opens |
@@ -557,6 +557,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `new_log( fix_name )` | A log function that writes each message once; the game asks for its lists many times |
 | `hook_fix( fix_name, fix, log_line )` | Wraps the game function. The fix changes a copy of the answers, so a failing fix changes nothing |
 | `keep_trying_to_hook()` | Tries again until the game's modules exist. Always looks twice: a fix may load after this file |
+| `hook_waiting_fixes()`, `state.hook_now()` | Hooks every fix not hooked yet. `hook_now` is public: a fix file that loads after this one calls it so its fixes are hooked at once, not a second later (2026-12-21, the hidden parts) |
 | `state.stop()` | Undoes everything when the file is loaded again |
 
 Rules to keep:
@@ -866,19 +867,30 @@ plus `NAME_STARTS`, `LOG_WEAPON_LIST` and `SWITCH_PANEL_EVERY_MS`. The RS prompt
 
 ## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
 
-Hides two parts of the menus, in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
-mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). One fix runner fix per part,
+Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
+(`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
+(`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
+mode. `hide_field( owner, part )` also takes the field off the tab: the tab plays animations on the parts it has.
+The fourth is the challenges panel (`0xee20bb189595aaaf`) of that LOBBY tab. It has `close`, so it is also closed (`closeTree`): hidden only, it
+would still listen to its buttons NEXT and ALL CHALLENGES.
+Since 2026-12-21 also the XP tokens of the loading screen of a match (`LoadingParallax`, `0x1cd72da255210708`) and of the NAVIGATION page of the
+pause menu's side panel (`GlobalPanelNavigation`, `0x9b5f10de5ca4516e`), both only in Zombies. That page measures the tokens again when a
+setting changes (it would stop with an error without them), so it has `keep_field`: `keep_hidden( widget )` keeps the field and locks the
+tokens hidden instead. One fix runner fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
-for 3 minutes after start the screen is also searched once a second for these parts, by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (8 checks).
+for 3 minutes after start the screen is also searched for these parts (every 100 ms for the first 10 seconds, then once a second), by their id and their
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the fix runner to hook its fixes at once (`hook_now`).
 
 | Function | Does |
 |---|---|
 | `call_method( object, name, ... )` | Calls a widget method if it has it, errors caught |
 | `hide( widget )` | Hides a part: not visible, see-through, no mouse |
+| `keep_hidden( widget )` | Replaces the part's own `SetVisible` and `SetAlpha` by ones that always hide it, and hides it again right after each `AnimateSequenceBinary` |
+| `hide_field( owner, part )` | Hides the part in its owner, and makes the owner forget it (or, with `keep_field`, locks it hidden) |
 | `fix.change_answers( answers, log_line )` | Hides the part the game just built |
 | `to_hash( name )`, `id_of( widget )` | A name as the game's hash; a widget's id |
-| `look_through_screen()`, `look_again()` | Searches the screen for parts built before the hook; again every second until all are found or 3 minutes passed |
+| `look_through_screen()`, `look_again()` | Searches the screen for parts built before the hook; again every 100 ms for 10 seconds, then every second, until all are found or 3 minutes passed. The log gives the time it took |
 
 ## Functions: `cursed_vanilla_plus_ammo_in_circle_post.lua`
 

@@ -305,7 +305,9 @@ the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
-menu is gone too. The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin, on the loading screen of every Zombies match and in the pause menu (Multiplayer keeps them).
+The challenges panel of the lobby where a match is about to begin is gone as well (Zombies only).
+The list is `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
@@ -409,7 +411,7 @@ Each setting is at the top of its file:
 | `TILE_ORDER_ON_BO6` in the same file | see Menus | The camo category order on a BO6 weapon |
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
-| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDDEN_PARTS` in `lua/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby | Menu parts that are hidden. Remove a line to bring one back |
 | `HIDE_EMPTY_SLOTS` in `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |
 | `BLOCK_OPEN_WHEN_ALL_EMPTY` in the same file | `true` | `false` lets D-pad left open the GobbleGum menu with no GobbleGums (then your second press reaches the weapon) |
