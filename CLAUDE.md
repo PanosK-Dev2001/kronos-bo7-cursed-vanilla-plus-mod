@@ -35,6 +35,7 @@ saved BO6 builds. The reticle also needs `scripts/cursed_vanilla_plus_bo6_build_
 Rogue Run: every player owns its eight permanent upgrades from the first match (`scripts/cursed_vanilla_plus_rogue_run_unlocks.gsc`, the user's decision, 2026-12-19); nothing is saved.
 So does the map's own Wonder Weapon in the Mystery Box before its quest
 (`scripts/cursed_vanilla_plus_box_wonder_weapons.gsc`, the user's decision, 2026-12-16); in Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem.
+On Paradox Junction, holding its Wonder Weapon before the quest is done finishes that quest, so its upgrade and side Easter eggs start (same file, the user's decision, 2026-12-21; not in Directed).
 
 ## Read first
 

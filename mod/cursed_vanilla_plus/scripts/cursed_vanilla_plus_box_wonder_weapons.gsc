@@ -35,9 +35,30 @@
 // Mayhem keeps the Survival gametype and only its rules change, so we ask
 // cvp_mister_peeks_mayhem::is_on() every second (the rules may be read late).
 //
+// Paradox Junction (the user's decision, 2026-12-21): there the box copy also finishes
+// the map's Wonder Weapon quest. Without that, the weapon's upgrade quest never starts
+// (it waits for the flag mantis_ww_quest_completed) and four side Easter eggs neither
+// (alchemy, scarf, mannequin, cooking: they wait for the quest itself). Other maps need
+// nothing (checked 2026-12-21, see docs/NOTES.md).
+// How (public copy of zm_quest.gsc and the Paradox quest scripts):
+//  - Once a player holds sat_ww_mantis_zm while the quest runs, every step not done yet
+//    is completed as "skipped" (zm_quest::function_e65609834444650c), the call the
+//    game's save system uses when a match is resumed with the quest done, and the one
+//    Kowakujo's main quest uses to skip that map's Wonder Weapon quest.
+//  - The steps' own ends then do the rest: the parts count as found, building at the
+//    workbench is switched off (which the upgrade's last step waits for), the flag
+//    mantis_ww_quest_completed is set and the box's limit for the weapon goes from 1 to 4.
+//  - So the weapon can no longer be built in that match: the box copy is the quest weapon.
+//  - Only while a player holds the weapon: when no one does, the game puts a free one at
+//    the workbench's respawn spot.
+//  - Not in Directed: its guidance follows the quest's steps. Not in Survival either,
+//    where the quest does not run (level.mantis_ww_quest is never made).
+//
 // Started by the main file, cursed_vanilla_plus.gsc.
 
+#using scripts\common\utility;
 #using scripts\mp\magicbox;
+#using scripts\mp\zm\systems\zm_quest;
 #using custom_scripts\cursed_vanilla_plus_debug_log;
 #using custom_scripts\cursed_vanilla_plus_mister_peeks_mayhem;
 
@@ -115,6 +136,14 @@ function start()
     level.cvp_box_switch_turned_off = 0;    // how often we turned it off (log)
     level.cvp_box_switch_turned_on = 0;     // how often we turned it on, in Survival (log)
     level thread cvp_watch_the_box();
+
+    // CONSTANTS for Paradox Junction (set once here and never changed)
+    level.cvp_paradox_map = "zm_sat_mantis";    // Paradox Junction
+    level.cvp_paradox_wonder_weapon = "sat_ww_mantis_zm";    // its Wonder Weapon, upgraded or not
+    if ( istrue( level.cvp_box_weapon_finishes_paradox_quest ) && level.mapname == level.cvp_paradox_map && level.cvp_gametype != level.cvp_mode_directed )
+    {
+        level thread cvp_finish_paradox_quest_with_box_weapon();
+    }
 }
 
 // Every second, the whole match: turns the switch off when a map script turned it
@@ -166,6 +195,141 @@ function private cvp_watch_the_box()
         }
         wait level.cvp_seconds_between_box_checks;
     }
+}
+
+// Every second until the Paradox Junction Wonder Weapon quest is done, or until we
+// finished it. Every stage writes its log line before the next one runs, so the log
+// shows where it stopped (the first version, 2026-12-21, stopped without a line).
+// level.mantis_ww_quest: the quest, made by the map's quest script (only when the match
+// rules have Wonder Weapon quests); .started / .completed / .steps are zm_quest's fields.
+function private cvp_finish_paradox_quest_with_box_weapon()
+{
+    level endon( #"game_ended" );
+    level.cvp_paradox_quest_handled = 0;    // 1 = nothing more to watch
+    level.cvp_paradox_quest_seen = "";      // the quest as last logged
+    level.cvp_paradox_weapons_seen = "";    // the players' weapons as last logged
+    level.cvp_paradox_weapon_held = 0;      // 1 = a player holds the Wonder Weapon
+    cvp_debug_log::add_line( "BOX Paradox Junction: watch started" );
+    while ( !level.cvp_paradox_quest_handled )
+    {
+        cvp_look_at_paradox_quest();
+        cvp_look_at_players_weapons();
+        cvp_finish_paradox_quest_if_ready();
+        wait level.cvp_seconds_between_box_checks;
+    }
+}
+
+// Logs the quest when it changed: is it there, started, done, and how many steps.
+function private cvp_look_at_paradox_quest()
+{
+    quest_text = "not there";
+    if ( isdefined( level.mantis_ww_quest ) )
+    {
+        quest_text = "started=" + istrue( level.mantis_ww_quest.started ) + " done=" + istrue( level.mantis_ww_quest.completed ) + " has steps=" + isdefined( level.mantis_ww_quest.steps );
+    }
+    if ( quest_text != level.cvp_paradox_quest_seen )
+    {
+        level.cvp_paradox_quest_seen = quest_text;
+        cvp_debug_log::add_line( "BOX Paradox Junction: quest " + quest_text );
+    }
+}
+
+// Sets level.cvp_paradox_weapon_held, and logs the players' weapons when they changed.
+function private cvp_look_at_players_weapons()
+{
+    level.cvp_paradox_weapon_held = 0;
+    level.cvp_paradox_weapons_now = "players=" + level.players.size + ":";
+    foreach ( player in level.players )
+    {
+        if ( isdefined( player ) )
+        {
+            player cvp_look_at_own_weapons();
+        }
+    }
+    if ( level.cvp_paradox_weapons_now != level.cvp_paradox_weapons_seen )
+    {
+        level.cvp_paradox_weapons_seen = level.cvp_paradox_weapons_now;
+        cvp_debug_log::add_line( "BOX Paradox Junction: " + level.cvp_paradox_weapons_now + " Wonder Weapon held=" + level.cvp_paradox_weapon_held );
+    }
+}
+
+// self = a player. The same check as the game's own upgrade quest (weapon.basename).
+function private cvp_look_at_own_weapons()
+{
+    foreach ( weapon in self getweaponslistprimaries() )
+    {
+        level.cvp_paradox_weapons_now = level.cvp_paradox_weapons_now + " " + cvp_value_text( weapon.basename );
+        if ( weapon.basename == level.cvp_paradox_wonder_weapon )
+        {
+            level.cvp_paradox_weapon_held = 1;
+        }
+    }
+}
+
+// Finishes the quest when it runs and a player holds the weapon. Nothing to do when the
+// player built the weapon: the quest is done then.
+function private cvp_finish_paradox_quest_if_ready()
+{
+    if ( !isdefined( level.mantis_ww_quest ) || !istrue( level.mantis_ww_quest.started ) || !isdefined( level.mantis_ww_quest.steps ) )
+    {
+        return;
+    }
+    if ( istrue( level.mantis_ww_quest.completed ) )
+    {
+        level.cvp_paradox_quest_handled = 1;
+        cvp_debug_log::add_line( "BOX Paradox Junction: Wonder Weapon quest done by the game itself" );
+        return;
+    }
+    if ( !level.cvp_paradox_weapon_held )
+    {
+        return;
+    }
+    level.cvp_paradox_quest_handled = 1;
+    cvp_debug_log::add_line( "BOX Paradox Junction: a player holds the Wonder Weapon, finishing the quest; steps=" + level.mantis_ww_quest.steps.size );
+    level thread cvp_skip_paradox_quest_steps();
+}
+
+// Completes every step of the quest not done yet as skipped, as the game does, then logs
+// what the steps' own ends did a few seconds later.
+function private cvp_skip_paradox_quest_steps()
+{
+    level endon( #"game_ended" );
+    level.cvp_seconds_until_paradox_check = 5;    // CONSTANT
+    level.cvp_paradox_steps_done_before = 0;
+    level.cvp_paradox_steps_skipped = 0;
+    foreach ( step in level.mantis_ww_quest.steps )
+    {
+        cvp_skip_paradox_quest_step( step );
+    }
+    cvp_debug_log::add_line( "BOX Paradox Junction: steps done before=" + level.cvp_paradox_steps_done_before + ", completed now=" + level.cvp_paradox_steps_skipped );
+    wait level.cvp_seconds_until_paradox_check;
+    cvp_debug_log::add_line( "BOX Paradox Junction " + level.cvp_seconds_until_paradox_check + " s later: quest done=" + istrue( level.mantis_ww_quest.completed )
+        + ", quest flag=" + cvp_flag_text( "mantis_ww_quest_completed" )
+        + ", building off=" + cvp_flag_text( "mantis_ww_quest_crafting_table_build_disabled" )
+        + ", limits " + cvp_limits_text() );
+}
+
+// One step: completed as skipped unless it is done already. The quest's own thread then
+// runs the step's end ("cleanup") with skipped = 1 and goes on to the next step.
+function private cvp_skip_paradox_quest_step( step )
+{
+    if ( istrue( step.completed ) )
+    {
+        level.cvp_paradox_steps_done_before++;
+        return;
+    }
+    zm_quest::function_e65609834444650c( step );    // complete it as skipped, as the game does
+    level.cvp_paradox_steps_skipped++;
+}
+
+// A level flag for the log: "1", "0", or "-" when the map has no such flag.
+function private cvp_flag_text( flag_name )
+{
+    if ( !utility::flag_exist( flag_name ) )
+    {
+        return "-";
+    }
+    return level utility::flag( flag_name ) ? "1" : "0";
 }
 
 // The box's limits as text: "<weapon>=<in use>/<limit> ...". The names are hashed,

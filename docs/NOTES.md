@@ -692,10 +692,28 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
 - **A forced box result:** `level.var_a28a6b70b096f4e5` = an item name (without `itemspawnentry:`) replaces the roll;
   the limit still applies. The game's training course uses it; our test tool `tools/test_tools` too (Wonder Weapons switch; `tools/test_box` until 2026-12-17).
 - **Quests that need the Wonder Weapon** check it by name (`weapon.basename == "sat_ww_mantis_zm"` ...), so a box copy
-  counts: main quest kills and shots (Firefly, Hornet, Mantis, Ruby), Scarab's Pack-a-Punch step, the Mantis
-  upgrade (`charge_the_weapon`), Scarab's anvil Easter egg and challenges. Others wait for the quest itself:
-  Firefly's Pluto upgrade, Hornet (`completed_ww_step_6`) and Ruby (`ruby_wwq_complete`) main quests, Locust
-  (`ww_step_07`, `ww_step_08`), Scarab (`WW_STEP_6_COMPLETE`, one of four ways in).
+  counts: main quest kills and shots (Firefly, Hornet, Mantis, Ruby), Scarab's Pack-a-Punch step (once the copy is
+  Pack-a-Punched), Kowakujo's lanterns, the Locust Wonder Weapon kill Easter eggs and challenges.
+- **What waits for the Wonder Weapon quest itself** (all six maps checked again 2026-12-21, public scripts, hashed ones
+  too; corrects the list of 2026-12-16, which missed the first wait of the Mantis upgrade and counted guidance as blocks):
+  - **Mantis (Paradox Junction):** the upgrade: `script_6f175ab567ad9495` `execute()` waits for the flag
+    `mantis_ww_quest_completed`, then 2 rounds, and only then checks the weapon by name (a box copy counts there). Its
+    last step (`script_1eeb27472f818925`) waits for `mantis_ww_quest_crafting_table_build_disabled`. Four side Easter eggs
+    wait for the quest's own `.completed`: alchemy (`script_169bdade354e8571`), mannequin (`script_470fade07a532cfa`),
+    cooking / bunker (`script_6a5d140c45dd59e1`), scarf (`zm_sat_mantis_quest_ee_scarf.gsc`). **Our fix:** holding the
+    weapon finishes the quest, see "Finishing the Paradox Junction quest" below.
+  - **Ruby (Astra Malorum):** the main quest's first step: Oscar gives the dial code only after Wonder Weapon quest steps
+    2, 3 and 7 (`ruby_mq_platform_value_set`, set in `zm_sat_ruby_quest_mq.gsc`, waited for in `zm_sat_ruby_galileo.gsc`).
+    Also the TEDD laser trap task and a Mister Peeks reward (`ruby_wwq_complete`). Left as in the game, the user's decision (2026-12-21):
+    setting that one flag would open the main quest, but it would cheapen the map.
+  - **Scarab (Rex Infernus):** the anvil Easter egg (`zm_sat_scarab_ee_anvil.gsc`) waits for the quest's
+    `zm_quest_completed`; it reuses the quest's anvil. The main quest does not (`WW_STEP_6_COMPLETE` is one of four ways
+    into the first hidden room, the rest is guidance).
+  - **Locust (Totenreich):** only extra sources of the weapon wait for `ww_step_08` (the Glocke drop, a Mister Peeks reward)
+    and one fishing roll for the quest. No quest is blocked.
+  - **Hornet (Kowakujo), Firefly (Ashes of the Damned):** nothing. Hornet's `completed_ww_step_6` and Firefly's
+    `is_ww_quest_complete` only steer the Directed guidance (Firefly's check sits in a function no one calls).
+  - Code that returns early when `zm_quest::function_b0a5181ebe7bb905()` is false is Directed guidance only, not a block.
 - **A quest's reward is that exact item** (Mantis, Scarab, Firefly), so a box copy never finishes a quest. Ruby ends on
   any Ruby Wonder Weapon not from the box (`loot_source != "magicbox"`), only once its reward lies there.
 - **Firefly's reward** can't be picked up by a player who holds a Firefly Wonder Weapon (`hasweapon`), and the quest
@@ -735,6 +753,28 @@ From the public copy of the game's scripts (`magicbox.gsc`, the six maps' quest 
   quest spawns it itself, the box limit does not stop it), was picked up, and the limit went from 1 to 4 (the quest's +3
   when done). After that, each pickup of a Mantis raised the count: 3/4, 4/4, 5/4. It seems a dropped and picked-up
   weapon counts as a new copy; at or over the limit the box just rolls another weapon. The game's own counting, not ours.
+- **Finishing the Paradox Junction quest** (`cvp_finish_paradox_quest_with_box_weapon`, 2026-12-21, read in the public
+  scripts; confirmed in-game in Cursed with the test tool, second version):
+  - `zm_quest::function_e65609834444650c( step, save_restored, skipped = 1 )` marks a step completed (and its sub-steps)
+    and notifies it; the quest's own thread then ends the step's setup thread, runs its `cleanup( skipped, save_restored )`
+    and goes on. The next steps are already completed, so each runs its `execute` with skipped = 1 (which returns early)
+    and its `cleanup`. The save system uses it on resume, Kowakujo's main quest to skip its Wonder Weapon quest (while
+    that quest runs), and we already use it for the Ashes power in Rogue Run.
+  - The Mantis quest is `level.mantis_ww_quest`, made only when the rules have Wonder Weapon quests
+    (`getmatchrulesdata( "zmData", "wwQuest" )`, so not in Survival). Seven steps, the last `build_the_weapon`
+    (`script_5d7ec2b299be2712`): skipped, its `execute` switches building at the workbench off and sets
+    `mantis_ww_quest_crafting_table_build_disabled`; its `cleanup` turns the box switch off, raises the limit by 3 and sets
+    `mantis_ww_quest_completed`. When skipped it also puts a free weapon at `ww_respawn_node_weapon`, but only when no
+    player holds `sat_ww_mantis_zm` once the loading screen is over: that is why we act only while one does.
+  - The other steps' ends, skipped: the parts go into the quest inventory, the chemistry set shows "used", the acid pool
+    plays its explosion. A step half done keeps what it already put on the map (a cyst, a part on the ground).
+  - The quest weapon's own tracking (`var_d8b9fb9a067d1a56`, respawn at the workbench after a death) is set only by
+    picking up the built weapon, so it never follows the box copy.
+  - **Seen (log, Cursed, 2026-12-21):** box copy picked up at 39.7 s, quest finished at 40.7 s; 5 s later quest done=1, quest flag=1,
+    building off=1, box limit 1 -> 4. The upgraded weapon (`sat_bar_ww_mantis`) was picked up at 13.4 min and Pack-a-Punched. `level.mantis_ww_quest.steps`
+    had 2 entries, not 7: probably the parts are sub-steps of the first one. The mannequin head Easter egg (past Nuketown, soul box, crystals)
+    worked to its reward (user, 2026-12-21). The other three (alchemy, cooking / bunker, scarf), other modes and co-op are not tested.
+  - The main quest has a step that needs the *upgraded* weapon (`zm_sat_mantis_quest_mq.gsc`), so it needs this too.
 
 ## Test results (v0.1)
 

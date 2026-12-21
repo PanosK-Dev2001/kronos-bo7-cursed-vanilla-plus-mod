@@ -487,6 +487,24 @@ without breaking the quests.
 | `perl s/(...)\d+/$1$m{$1}/`: inside the replacement `$1` is already the new match's, so the line numbers came out empty | Save the name in a variable before the substitution |
 | A Perl replacement wrote `$N7` meaning "line break, then 7.": Perl read it as a variable `$N7` and the step ran into the one before | Write `${N}7`, and read the result back |
 
+## 2026-12-21: The Paradox Junction Wonder Weapon from the box finishes its quest (branch `fix/mantis-box-ww-quest`)
+
+1. The user got the Paradox Junction Wonder Weapon from the box, but its upgrade quest never started. The public scripts
+   show why: the upgrade first waits for the flag `mantis_ww_quest_completed`, which only the quest sets. Our notes of
+   2026-12-16 had seen only its later weapon check, which a box copy passes.
+2. All six maps checked for the same thing. Only Paradox Junction has an upgrade stuck this way, plus four side Easter eggs.
+   Astra Malorum's main quest and Rex Infernus's anvil Easter egg also follow the quest, as without the mod. Two entries of
+   the old list were Directed guidance only (Kowakujo, Ashes).
+3. First idea: set only the flag, and switch building off once the workbench is charged. The Easter eggs check the quest
+   itself, so instead the mod completes the quest's steps as skipped, the game's own way (save resume, Kowakujo).
+   Building is then off: the user's choice, the box copy is the quest weapon.
+
+| Pitfall | Fix |
+|---|---|
+| A skipped last step puts a free weapon at the workbench when no player holds one | Act only while a player holds it |
+| The first draft kept a changing local in the waiting loop and counters in a `foreach` (rule 5) | Checks in functions of their own, counts in `level.` fields |
+| First test (Cursed, 2026-12-21): the weapon was picked up at 35 s, but the quest was not finished and no `BOX Paradox Junction` line came | Cause not proven: the compiled code and the game's scripts look right. The watch logged only after success. Rewritten to log every stage before it runs, and to read `level.mantis_ww_quest` directly. The second test worked: quest finished 1 s after the pickup, weapon upgraded. What stopped the first version stays unknown |
+
 ## 2026-12-17: The user's own operator order, and a crew background (branch `chore/standard-modes-gums-and-hud`)
 
 ### The goal
