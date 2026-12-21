@@ -7,11 +7,11 @@ Defines the ultra rarity Black Ops 6 guns that the Mystery Box gives on Ashes of
 ## ADDED Requirements
 
 ### Requirement: One ultra gun per map
-With Carry Forward on, the Mystery Box SHALL be able to give one ultra gun on each of the first three maps: the XM4 on Ashes of the Damned, the Krig C on Astra Malorum and the Maelstrom on Paradox Junction.
+With Carry Forward on, the Mystery Box SHALL be able to give one ultra gun on each of the first three maps: the XM4 on Ashes of the Damned, the Maelstrom on Astra Malorum and the Krig C on Paradox Junction.
 
 #### Scenario: The map's own gun
 - **WHEN** the box gives an ultra gun on Astra Malorum
-- **THEN** it is the Krig C, never the XM4 or the Maelstrom
+- **THEN** it is the Maelstrom, never the XM4 or the Krig C
 
 #### Scenario: A later map
 - **WHEN** a match is on Totenreich, Kowakujo or Rex Infernus
@@ -72,6 +72,39 @@ The gun from the box SHALL be ultra rarity for the player who takes it, on the H
 - **WHEN** a player Pack-a-Punches the ultra gun
 - **THEN** it gets the next Pack-a-Punch level and is still ultra rarity
 
+### Requirement: Swapped for another gun it lies on the ground
+When a player takes another gun in place of the ultra gun, the ultra gun SHALL lie on the ground where the player stands, with its rarity and Pack-a-Punch level.
+
+#### Scenario: Wall buy
+- **WHEN** a player with full weapon slots and the ultra gun in hand buys a gun from a wall
+- **THEN** the ultra gun lies on the ground and can be picked up again
+
+### Requirement: A normal gun of the same type does not block it
+The Mystery Box SHALL give the ultra gun with the same chance to a player who holds a normal gun of that type. When the player takes it, the normal gun SHALL lie on the ground. A player who already has the ultra gun SHALL NOT get it again from the box.
+
+#### Scenario: Normal XM4 held
+- **WHEN** a player who holds a normal XM4 rolls the ultra gun and takes it
+- **THEN** the player has the ultra gun and the normal XM4 lies on the ground
+
+#### Scenario: Ultra gun held
+- **WHEN** a player who has the ultra gun uses the box
+- **THEN** the box gives something else
+
+### Requirement: The gun has its own name
+The ultra XM4 SHALL be called Commando on the screen, and Predator once it is Pack-a-Punched. A normal XM4 SHALL keep its name.
+
+#### Scenario: Ultra gun in hand
+- **WHEN** a player holds the ultra XM4
+- **THEN** the HUD calls it Commando
+
+#### Scenario: Pack-a-Punched
+- **WHEN** the player Pack-a-Punches it
+- **THEN** the HUD calls it Predator
+
+#### Scenario: Own XM4
+- **WHEN** a player holds an XM4 of legendary rarity or lower
+- **THEN** the HUD calls it as the game does
+
 ### Requirement: The gun has no attachments
 The ultra gun SHALL come out of the box as the plain gun, without the attachments, camo or reticle of the player's Zombie Build.
 
@@ -84,11 +117,11 @@ The ultra gun SHALL come out of the box as the plain gun, without the attachment
 - **THEN** it comes as it does without this change
 
 ### Requirement: The gun is as strong as the other ultra guns
-At the same Pack-a-Punch level, the ultra gun SHALL be stronger than its own legendary version, and its strength SHALL be set by comparing it in-game with an ultra gun of a later map.
+At the same Pack-a-Punch level, the ultra gun SHALL do about 3 times the damage per hit of its own legendary version (the user's decision, 2026-12-21, after comparing it in-game with an ultra gun of a later map).
 
 #### Scenario: Against its legendary version
 - **WHEN** both versions hit the same kind of zombie in the same round at the same Pack-a-Punch level
-- **THEN** the ultra gun does more damage per hit
+- **THEN** the ultra gun does about 3 times the damage per hit
 
 #### Scenario: A normal BO6 gun
 - **WHEN** a player shoots with the same gun at legendary rarity or lower

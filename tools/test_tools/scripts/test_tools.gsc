@@ -2,12 +2,21 @@
 // Deploy with: .\deploy.ps1 -TestTools
 // (Before 2026-12-17 two tools: test_box and test_essence.)
 //
-// Six tests, each with its switch below (1 = on, 0 = off). They don't get in each
+// Nine tests, each with its switch below (1 = on, 0 = off). They don't get in each
 // other's way, but turn on only what you are testing:
 // - Wonder Weapons: every spin of the Mystery Box asks for the map's own Wonder
 //   Weapon, so a test does not wait for luck.
+// - Ultra gun: every spin gives the ultra BO6 gun of our mod, until you hold it. Not
+//   together with Wonder Weapons: a forced item wins over it.
 // - Ballistic Knife: counts the Ballistic Knives in 3000 rolls of each box weapon
 //   list, without spinning the box. Writes kronos/test_tools/rolls_<mode>.json.
+// - Damage: what every gun you shoot zombies with does per hit and per second, and the
+//   game's own numbers for it. Writes kronos/test_tools/damage_<map>.json. With it on, the
+//   box also gives a Ray Gun once you hold an ultra gun, to compare.
+// - Ultra gun odds: counts how often our mod's roll gives its ultra gun in 3000 rolls for
+//   rounds 1, 10, 15, 16, 20, 35, 36 and 40, with the mod's own roll function, without
+//   spinning the box. Needs Carry Forward on and one of the three maps that have the gun.
+//   Writes kronos/test_tools/odds_<map>.json.
 // - Essence: every player gets a lot of Essence once, when round 1 starts, to
 //   check prices without playing for it.
 // - Salvage: the same for salvage (the game's currency #"salvage"), to craft
@@ -86,6 +95,7 @@
 #using scripts\mp\currency;
 #using scripts\mp\equipment;
 #using scripts\mp\loot\common_item;
+#using scripts\mp\loot\common_item_weapon;
 #using scripts\mp\magicbox;
 #using scripts\mp\rank;
 #using scripts\mp\zm\points;
@@ -101,6 +111,9 @@ function init()
 {
     // SWITCHES: 1 = on, 0 = off
     level.tt_test_wonder_weapons = 0;     // every box spin asks for the map's own Wonder Weapon
+    level.tt_test_ultra_gun = 1;          // every box spin gives the map's ultra gun from BO6 (needs Carry Forward on)
+    level.tt_test_ultra_odds = 1;         // count the hits of the ultra gun's roll in 3000 rolls per round
+    level.tt_test_damage = 1;             // write what every gun does to zombies; then a Ray Gun from the box to compare
     level.tt_test_ballistic_knife = 0;    // count Ballistic Knives in 3000 rolls of each box list
     level.tt_give_essence = 1;            // every player gets level.tt_essence when round 1 starts
     level.tt_give_salvage = 1;            // every player gets level.tt_salvage then
@@ -120,6 +133,12 @@ function init()
     level.tt_smoke = "equip_smoke";       // the game's name for the Smoke Grenade
     level.tt_smoke_count = 2;
     level.tt_max_smoke_lines = 300;
+    level.tt_rarity_ultra = 5;
+    level.tt_ray_gun_item = "zm_t10_item_weapon_pi_raygun";
+    level.tt_odds_rounds = [ 1, 10, 15, 16, 20, 35, 36, 40 ];
+    level.tt_odds_wait_for_roll = 60;    // seconds: our mod sets its roll once the gun is loaded
+    level.tt_first_hits = 6;              // this many hits of each kind are written one by one
+    level.tt_longest_pause = 1000;        // milliseconds without a hit that still count as shooting
 
     mode = game_utility::getgametype();
     if ( !isstring( mode ) || !issubstr( mode, "zm_" ) )
@@ -129,6 +148,22 @@ function init()
     if ( level.tt_test_wonder_weapons )
     {
         level thread tt_set_the_box( mode );
+    }
+    if ( level.tt_test_ultra_gun )
+    {
+        level.cvp_ultra_test_every_spin = 1;    // our mod reads it at every spin
+    }
+    if ( level.tt_test_ultra_odds )
+    {
+        level thread tt_count_ultra_odds();
+    }
+    if ( level.tt_test_damage )
+    {
+        level.tt_guns = [];
+        level.tt_hits = [];
+        level.tt_damage_changed = 0;
+        level callback::add( "on_zombie_ai_damaged", &tt_on_zombie_damaged );
+        level thread tt_damage_log();
     }
     if ( level.tt_test_ballistic_knife )
     {
@@ -325,6 +360,233 @@ function private tt_save( mode )
         nengine_store_set( level.tt_log_store, key, level.tt_lines[ line_number ] );
     }
     nengine_store_save( level.tt_log_store, "rolls_" + mode );
+}
+
+// ---------------------------------------------------------------------
+// Damage
+// ---------------------------------------------------------------------
+
+// self = the zombie. hit.idamage is what the game takes off, also when it had less health.
+function private tt_on_zombie_damaged( hit )
+{
+    if ( !isdefined( hit ) || !isplayer( hit.eattacker ) || !isweapon( hit.objweapon ) || isnullweapon( hit.objweapon ) )
+    {
+        return;
+    }
+    player = hit.eattacker;
+    weapon = hit.objweapon;
+    rarity = tt_text( player item_weapon::function_fb81bd2fe070faa6( weapon ) );
+    pap_level = "none";
+    if ( utility::issharedfuncdefined( #"pack_a_punch", #"get_pap_level" ) )
+    {
+        pap_level = tt_text( player utility::callsharedfunc( #"pack_a_punch", #"get_pap_level", weapon ) );
+    }
+    gun = weapon.basename + " rarity=" + rarity + " pap=" + pap_level;
+    if ( !isdefined( level.tt_guns[ gun ] ) )
+    {
+        level.tt_guns[ gun ] = spawnstruct();
+        level.tt_guns[ gun ].text = gun + tt_own_numbers( weapon );
+        level.tt_guns[ gun ].total = 0;
+        level.tt_guns[ gun ].time = 0;
+        level.tt_guns[ gun ].last_hit = gettime();
+    }
+    row = level.tt_guns[ gun ];
+    pause = gettime() - row.last_hit;
+    if ( pause <= level.tt_longest_pause )
+    {
+        row.time += pause;
+    }
+    row.last_hit = gettime();
+    row.total += hit.idamage;
+
+    kind = gun + " " + tt_text( hit.smeansofdeath ) + " on " + tt_text( self.aicategory ) + " critical=" + istrue( hit.biscritical )
+        + " armor=" + ( istrue( hit.var_4f9d5587bf9a2b1e ) || istrue( hit.bshielded ) );
+    if ( !isdefined( level.tt_hits[ kind ] ) )
+    {
+        level.tt_hits[ kind ] = spawnstruct();
+        level.tt_hits[ kind ].text = kind;
+        level.tt_hits[ kind ].count = 0;
+        level.tt_hits[ kind ].total = 0;
+        level.tt_hits[ kind ].least = hit.idamage;
+        level.tt_hits[ kind ].most = hit.idamage;
+        level.tt_hits[ kind ].first = "";
+    }
+    row = level.tt_hits[ kind ];
+    row.count++;
+    row.total += hit.idamage;
+    row.least = min( row.least, hit.idamage );
+    row.most = max( row.most, hit.idamage );
+    if ( row.count <= level.tt_first_hits )
+    {
+        row.first += " " + int( hit.idamage );
+    }
+    level.tt_damage_changed = 1;
+}
+
+// The game's own numbers on a gun: times what for legendary and ultra, and for each
+// Pack-a-Punch level (all hashed names; "undefined" = the general table counts).
+function private tt_own_numbers( weapon )
+{
+    return " own legendary=" + tt_text( weapon.var_192285613ae5c1d3.var_624115c7e1aa4478 )
+        + " own ultra=" + tt_text( weapon.var_192285613ae5c1d3.var_7d9779d9e7b4db6b )
+        + " own pap=" + tt_text( weapon.var_9bcd339f8886ba09.var_4a86dfc10defb0eb ) + "/" + tt_text( weapon.var_9bcd339f8886ba09.var_7de2bfbb7e8a0508 )
+        + "/" + tt_text( weapon.var_9bcd339f8886ba09.var_89325e970f236b5 ) + " clip=" + weaponclipsize( weapon );
+}
+
+function private tt_damage_log()
+{
+    level endon( #"game_ended" );
+    level utility::flag_wait( "begin_round_logic" );
+    wait 2;
+    // The box asks our function for a list at every spin, as it asks the GobbleGums.
+    magicbox::function_1b154b89e87377fa( &tt_on_spin );
+    level.tt_health = "HEALTH of a normal zombie:";
+    if ( utility::issharedfuncdefined( #"zombie", #"health_scaling_get_subclass_health" ) )
+    {
+        for ( round = 10; round <= 60; round += 10 )
+        {
+            level.tt_round_health = utility::callsharedfunc( #"zombie", #"health_scaling_get_subclass_health", "zombie_base", round );
+            level.tt_health += " round " + round + "=" + tt_text( level.tt_round_health );
+        }
+    }
+    level.tt_damage_changed = 1;
+    while ( true )
+    {
+        tt_ray_gun_after_the_ultra_gun();
+        if ( level.tt_damage_changed )
+        {
+            level.tt_damage_changed = 0;
+            tt_save_damage();
+        }
+        wait 2;
+    }
+}
+
+// On the maps with ultra guns of their own: their list, so that every spin gives one.
+// Not on the first three maps, which have no such list.
+function private tt_on_spin( player, forced_rarity, is_respin )
+{
+    if ( !isplayer( player ) || !isdefined( level.var_85de712d04e11e60 ) || player tt_holds_an_ultra_gun() )
+    {
+        return undefined;
+    }
+    return level.var_85de712d04e11e60;
+}
+
+function private tt_holds_an_ultra_gun()
+{
+    foreach ( weapon in self getweaponslistall() )
+    {
+        if ( isweapon( weapon ) && self item_weapon::function_fb81bd2fe070faa6( weapon ) === level.tt_rarity_ultra )
+        {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+function private tt_ray_gun_after_the_ultra_gun()
+{
+    if ( level.tt_test_wonder_weapons || !isdefined( level.players ) || !isdefined( level.players[ 0 ] ) )
+    {
+        return;
+    }
+    has_ray_gun = 0;
+    foreach ( weapon in level.players[ 0 ] getweaponslistall() )
+    {
+        if ( isweapon( weapon ) && issubstr( weapon.basename, "raygun" ) )
+        {
+            has_ray_gun = 1;
+        }
+    }
+    level.var_a28a6b70b096f4e5 = undefined;
+    if ( !has_ray_gun && level.players[ 0 ] tt_holds_an_ultra_gun() )
+    {
+        level.var_a28a6b70b096f4e5 = level.tt_ray_gun_item;
+    }
+}
+
+function private tt_save_damage()
+{
+    lines = [];
+    lines[ 0 ] = level.tt_health;
+    foreach ( row in level.tt_guns )
+    {
+        per_second = "?";
+        if ( row.time > 0 )
+        {
+            per_second = int( row.total * 1000 / row.time );
+        }
+        lines[ lines.size ] = "GUN " + row.text + " per second=" + per_second + " (" + row.time + " ms of shooting)";
+    }
+    foreach ( row in level.tt_hits )
+    {
+        lines[ lines.size ] = "HIT " + row.text + " hits=" + row.count + " average=" + int( row.total / row.count ) + " least=" + int( row.least )
+            + " most=" + int( row.most ) + " first=" + row.first;
+    }
+    tt_save_lines( lines, "damage_" + level.mapname );
+}
+
+// Writes kronos/test_tools/<file_name>.json, keys l000, l001, ...
+function private tt_save_lines( lines, file_name )
+{
+    nengine_store_set( level.tt_log_store, "count", lines.size );
+    for ( line_number = 0; line_number < lines.size; line_number++ )
+    {
+        key = "l" + line_number;
+        if ( line_number < 10 )
+        {
+            key = "l00" + line_number;
+        }
+        else if ( line_number < 100 )
+        {
+            key = "l0" + line_number;
+        }
+        nengine_store_set( level.tt_log_store, key, lines[ line_number ] );
+    }
+    nengine_store_save( level.tt_log_store, file_name );
+}
+
+// ---------------------------------------------------------------------
+// Ultra gun odds
+// ---------------------------------------------------------------------
+
+// Uses our mod's own roll (level.cvp_ultra_roll_function), so it counts what the box gets.
+function private tt_count_ultra_odds()
+{
+    level endon( #"game_ended" );
+    lines = [];
+    waited = 0;
+    while ( !isfunction( level.cvp_ultra_roll_function ) && waited < level.tt_odds_wait_for_roll )
+    {
+        wait 1;
+        waited++;
+    }
+    if ( !isfunction( level.cvp_ultra_roll_function ) )
+    {
+        lines[ 0 ] = "ODDS no roll: no ultra gun on this map, Carry Forward off, or Cursed Vanilla Plus off";
+        tt_save_lines( lines, "odds_" + level.mapname );
+        return;
+    }
+    foreach ( round in level.tt_odds_rounds )
+    {
+        hits = 0;
+        for ( roll = 1; roll <= level.tt_rolls_per_list; roll++ )
+        {
+            if ( [[ level.cvp_ultra_roll_function ]]( round ) )
+            {
+                hits++;
+            }
+            if ( roll % level.tt_rolls_between_waits == 0 )
+            {
+                waitframe();
+            }
+        }
+        lines[ lines.size ] = "ODDS round " + round + ": " + hits + " hits in " + level.tt_rolls_per_list + " rolls";
+        tt_save_lines( lines, "odds_" + level.mapname );
+    }
+    lines[ lines.size ] = "ODDS expected: about 30 up to round 15, 60 for rounds 16 to 35, 90 from round 36";
+    tt_save_lines( lines, "odds_" + level.mapname );
 }
 
 // ---------------------------------------------------------------------

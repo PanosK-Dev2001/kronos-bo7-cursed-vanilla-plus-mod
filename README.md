@@ -19,6 +19,9 @@ The normal Cursed modes, with a few improvements:
 - **The map's own Wonder Weapon in the Mystery Box from the start, in every Zombies mode,** without
   doing its quest first. In Survival the box gives only the Ray Guns,
   except with Mister Peeks Mayhem.
+- **An ultra gun in the Mystery Box on the first three maps,** with Kronos's Carry Forward on: the
+  Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum and Galil's Wrath (Krig C)
+  on Paradox Junction. Rare, about 3 times the damage of the legendary gun.
 - **Every permanent upgrade in Rogue Run from the first match:** the rare starting pistol, both extra portals, and Pack-a-Punch
   crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved to your progress.
 - **The same Mystery Box weapons as in the standard mode:** Cursed adds the Ballistic Knife to its box; we
@@ -230,6 +233,29 @@ map's own Wonder Weapon from the start.
   Ballistic Knife. In the Cursed modes the box uses the standard list, so the Ballistic Knife is not in it.
   No quest needs it from the box.
 
+### Ultra guns in the Mystery Box
+
+Totenreich, Kowakujo and Rex Infernus each have an ultra rarity gun that only comes from the Mystery Box.
+With this mod the first three maps get one too, a Black Ops 6 gun:
+
+| Map | Gun | Name | Pack-a-Punched |
+|---|---|---|---|
+| Ashes of the Damned | XM4 | Commando | Predator |
+| Astra Malorum | Maelstrom | Unbalanced | Patch Pending |
+| Paradox Junction | Krig C | Galil's Wrath | Lamentation II |
+
+- **Only with Kronos's Carry Forward on**, which loads the Black Ops 6 guns. Without it these maps have no ultra gun
+  and the box is as in Black Ops 7. Kronos plays Carry Forward matches alone.
+- **Modes:** standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room. Not Survival or Cursed Survival, and
+  Rogue Run has no box.
+- **Odds,** per spin: 1% up to round 15, 2% up to round 35, 3% from round 36, about as rare as the map's own Wonder
+  Weapon. No roll while you carry it, or when a GobbleGum (Wonderbar, Respin Cycle) or a quest decides the spin.
+- **The gun:** red (ultra), with no attachments and no camo, not your Zombie Build. Its own name on the HUD and the
+  prompt. It stays ultra through Pack-a-Punch, a swap (it lies on the ground) and being picked up again.
+- **A normal one in your hands:** the box can still give the ultra one, and the normal one goes on the ground.
+- **Damage:** about 3 times the legendary gun at the same Pack-a-Punch level. The game gives legendary guns 4 times
+  and ultra guns 5 times their damage; we multiply the ultra one by 2.5 more. Hits with the gun butt are unchanged.
+
 ### Pack-a-Punch
 
 Fixes a bug of the game: in Mister Peeks Mayhem, akimbo pistols that you held as one pistol (select fire)
@@ -425,6 +451,8 @@ Each setting is at the top of its file:
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
+| `level.cvp_ultra_box_weapons` in `scripts/cursed_vanilla_plus.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
+| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2.5` | Times the game's own damage of each ultra gun; `1` = about 1.2 times its legendary version |
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
@@ -486,7 +514,7 @@ Each setting is at the top of its file:
 | `tools/starting_loadout_diag/` | Diagnostic mod used during development. Changes nothing in-game; logs the loadout, the starting-weapon hand-out and Zombie Builds. Deploy with `.\deploy.ps1 -Diag` |
 | `tools/loadout_menu_diag/` | Diagnostic used to find how the loadout menus work. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -MenuDiag` |
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
-| `tools/test_tools/` | Test tools, every Zombies mode, five switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. Deploy with `.\deploy.ps1 -TestTools` |
+| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |

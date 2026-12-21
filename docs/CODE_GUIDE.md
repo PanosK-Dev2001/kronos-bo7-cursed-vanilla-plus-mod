@@ -27,6 +27,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
 | `scripts/cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
 | `scripts/cursed_vanilla_plus_wunderfizz_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
+| `scripts/cursed_vanilla_plus_ultra_box_weapons.gsc` | An ultra rarity BO6 gun in the Mystery Box on the first three maps, with Carry Forward on (namespace `cvp_ultra_box_weapons`), started by `init()` in every Zombies mode; it picks its modes itself |
 | `scripts/cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
 | `lua/cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 | `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
@@ -60,6 +61,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
 | `lua/cursed_vanilla_plus_area_name_post.lua` | Hides the compass, but keeps the name of the area |
 | `lua/cursed_vanilla_plus_hud_theme_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
+| `lua/cursed_vanilla_plus_ultra_gun_names_post.lua` | The names of the ultra box guns on the HUD and on their prompt, and the red prompt; reads the dvars `cvp_ultra_gun_names` and `cvp_ultra_gun_carried` |
 | `lua/cursed_vanilla_plus_menu_debug_log_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
 
 The main file loads the second with
@@ -494,6 +496,31 @@ How the game brings the machine: `docs/NOTES.md`, "Der Wunderfizz".
 | `cvp_log_when_it_comes()`, `cvp_log_new_machines()` | Log only: the round, the bought perks and the place of each Der Wunderfizz that comes |
 | `cvp_round_text()` | Log only: the round |
 
+## Functions: `cursed_vanilla_plus_ultra_box_weapons.gsc`
+
+How the box, the item notes and the damage work: `docs/NOTES.md`, "Ultra guns in the Mystery Box". The XM4 below
+stands for each of the three guns.
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in every Zombies mode. Stops unless `level.cvp_ultra_box_weapons` is 1, the mode has ultra guns and the map has one; then starts `cvp_add_the_gun_to_the_box` |
+| `cvp_mode_has_ultra_guns()` | True in standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room |
+| `cvp_choose_gun_for_this_map()` | Sets the gun, its box item, its two names and its damage number for this map; false on other maps |
+| `cvp_add_the_gun_to_the_box()` | Waits up to 10 s for the gun to load (Carry Forward) and checks its box item exists, then registers the spin, item, pickup, swap and drop hooks, the carried-gun watch and the damage function |
+| `cvp_gun_is_in_the_game()` | False when the gun comes back as "none", so Carry Forward is off |
+| `cvp_on_spin( player, forced_rarity, is_respin )` | The box asks it before it chooses: no roll if you carry the gun or something else decides the spin; on a hit it forces our item, and with a normal XM4 held answers with the box's own list |
+| `cvp_box_has_forced_item()` | True when a quest, event or test already decides the spin |
+| `cvp_roll_hits( round )` | One roll against the chance of the round. Also given to the test tool as `level.cvp_ultra_roll_function` |
+| `cvp_round_now()`, `cvp_chance_for_round( round )` | The round, and the chance in percent: 1, 2 or 3 |
+| `cvp_follow_the_spin( player )`, `cvp_gun_lies_in_the_box()` | Clears the forced item a frame later and logs whether the gun lay in the box |
+| `cvp_on_item_announced( params )` | Before the game makes an item of the gun: the plain gun instead of the Zombie Build, and rarity 5 for the prompt |
+| `cvp_is_box_with_the_gun()` | True for the box, a gun knocked out of it, or our own drop |
+| `cvp_make_item_ultra( item, player, where )` | Writes rarity 5 and no attachments into the item's notes |
+| `cvp_on_weapon_pickup( item, weapon )` | Wraps the game's pickup function; keeps the gun ultra |
+| `cvp_set_the_damage()`, `cvp_damage_of_a_hit( hit )` | Puts our function in the game's per-gun damage list; multiplies bullet hits of the ultra one by `level.cvp_ultra_damage`, after any earlier function |
+| `cvp_watch_the_swap( new_weapon )`, `cvp_drop_the_gun_if_it_is_gone(...)`, `cvp_make_the_dropped_gun(...)`, `cvp_on_gun_dropped( params )` | A swapped-away gun the game made no item for is put on the ground by us, Pack-a-Punch kept |
+| `cvp_follow_the_carried_gun()`, `cvp_tell_the_screen()` | Writes the name of the carried ultra gun to the dvar `cvp_ultra_gun_carried` |
+
 ## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
 
 | Function | Does |
@@ -673,7 +700,7 @@ Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLo
 Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
 has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
 (`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
-Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (65 checks).
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (69 checks).
 
 | Function | Does |
 |---|---|
@@ -683,7 +710,8 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 | `select_career_row_later( lobby, tab_part, player )` | CAREER selects nothing when it opens: after its animation, its row gets the focus (PROGRESSION) |
 | `open_page( lobby, page_button, player )` | Tells the game's own tabs to go to a page, as a click on the tab did |
 | `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
-| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, since the rows come later. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
+| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, for your row (the rows come later), then selects it once: every selection plays the select sound. Not when your row has the focus already. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
+| `is_your_row( row, player )`, `find_your_row( rows, player )` | The game list's own test of "this row is you": the row's player data (`0x4580fab03b7eb9c0`), field `0x38e8102d8fd96b98` |
 | `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
 | `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
 | `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
@@ -1227,6 +1255,10 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
 | `level.cvp_wunderfizz_round` | `25` | Setting: the round Der Wunderfizz comes in; 0 = the game's own rule |
 | `level.cvp_wunderfizz_perks_out_of_reach` | `100` | Bought perks (plus one per player) that would bring it early. Never 0: the game then stops counting them for the saved match |
+| `level.cvp_ultra_box_weapons` | `1` | Setting: 1 = an ultra BO6 gun in the box on the first three maps, with Carry Forward on |
+| `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` | `2.5` | Setting: times the game's own damage of each ultra gun; 2.5 = about 3 times legendary |
+| `level.cvp_ultra_weapon`, `_item_name`, `_gun_name`, `_gun_name_packed`, `_damage` | per map | The map's ultra gun, set by `cvp_choose_gun_for_this_map` |
+| `level.cvp_ultra_roll_function` | function | Our roll, for the test tool |
 | `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
 | `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD option, never the armor option |
@@ -1287,6 +1319,9 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | Name | What it is |
 |---|---|
 | `level.addbaseattachments` | The "add base attachments" hook: called for every weapon build, returns the weapon to use |
+| `level.var_f7d8c385fccc43b4` | Gun name -> function that changes its damage to zombies (the Ray Gun uses it too); our ultra gun's goes in |
+| `self.var_3c704de0975a27cf` | The box's own field for a map-only gun; we write our item into it for one frame |
+| `item.var_6828becb300b1c44` | An item's notes about its gun (rarity, attachments, camo); we write rarity 5 |
 | `level.var_1f72e89d9af3c430` | "Loadout built" callback (`self` = player, arg = loadout struct) |
 | `loadoutPrimary`, `loadoutTertiary` | Loadout struct: starting weapon and melee names |
 | `loadout_struct.var_94d0f8ea18599de3` | Loadout's built primary weapon |

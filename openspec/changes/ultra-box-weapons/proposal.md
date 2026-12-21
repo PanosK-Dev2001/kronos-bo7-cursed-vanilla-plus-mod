@@ -11,8 +11,8 @@ Totenreich, Kowakujo and Rex Infernus have ultra rarity guns that come from the 
   | Map | Gun |
   |---|---|
   | Ashes of the Damned | XM4 |
-  | Astra Malorum | Krig C |
-  | Paradox Junction | Maelstrom |
+  | Astra Malorum | Maelstrom |
+  | Paradox Junction | Krig C |
 
 - **Only with Kronos's Carry Forward on.** The BO6 guns are not in the game without it. With it off, these maps stay exactly as they are: no other gun takes the place (the user's decision).
 - **The gun:** ultra rarity, no attachments, can be Pack-a-Punched, and as strong as the ultra guns of the other maps.
