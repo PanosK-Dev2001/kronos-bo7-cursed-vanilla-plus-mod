@@ -1254,6 +1254,13 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - **Your name in the match lobby** (2026-12-21, public copy, confirmed in-game): `LobbyPlayerList:GetFocusableContainer()` is the list of rows. When it gets the
   focus it passes it to your own row (not with direction "left"), if the row exists. `LobbyPlayTab` selects the box of the match or that list itself, but
   when the page is built, before the rows are there.
+  The list finds your row by the row's data: `row:GetDataSource()[0x4580fab03b7eb9c0][0x38e8102d8fd96b98]:GetValue( player )` ("this is you").
+  **Every selection plays the select sound.** `#rows:getAllFocusedChildren()` stayed 0 after your row was selected (log, every match lobby,
+  2026-12-21): a loop that selected until that check saw the focus played the sound 20 times (user: "for like 3 secs"). The game's own
+  list checks with `getFirstInFocus()`; `your_row:isInFocus()` did say true (log, 2026-12-21).
+  **The match lobby is built twice** (screenshots and log, 2026-12-21): first a party version (INVITE PLAYER at the top right), then the
+  real match lobby screen, which drops the focus our script gave your row. The user chose to remove the feature (2026-12-21):
+  the match lobby opens with nothing selected, as the game has it.
 - **CAREER** is `MPBarracksMenu` (`0x3744606a3e0acbbc`). Its row of PROGRESSION, STATS... is the field `0x9bb14b296de16337`, built at scale 0 and
   grown by an animation of 460 ms. Opened through the tabs it selects nothing; we send the row "got the focus" 500 ms later. Not checked in-game yet.
   Back on CAREER first sends the page the tab-switch event (probably the page's handler `0x34c16afd32db3d21`, which animates that row), then goes to PLAY like every tab (`backButtonCallback`).

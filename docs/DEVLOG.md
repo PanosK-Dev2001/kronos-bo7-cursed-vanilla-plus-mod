@@ -668,6 +668,7 @@ count in the weapon circle.
 | Up from the top button went to the player name | An empty route makes the game ask the parent page for its route. Up from the top (and down from the bottom in the match lobby) now points at the button itself |
 | Back from CVP OPTIONS selected SELECT MATCH | Its button says which screen it opens; the lobby notices that screen close and selects the button, also when the page is built again |
 | CAREER opened with nothing selected | After its 460 ms animation we send its row the game's own "got the focus" event |
+| The select sound repeated for about 3 seconds when the match lobby opened with a controller (2026-12-21) | We selected your name again every 100 ms until `getAllFocusedChildren` saw it, which it never did (the log ended in "could not be selected" every time): 20 selections, 20 sounds. A fix selected it once, but the log then showed the lobby is built twice: first the party version (INVITE PLAYER), then the real match lobby, which drops the focus again. The user chose to remove the feature: the game selects nothing, the first stick press does |
 
 ## 2026-12-20: your player card in the lobby's player panel (branch `fix/small-fixes`)
 

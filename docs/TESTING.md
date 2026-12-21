@@ -197,7 +197,6 @@ WEAPONS (grey), OPERATORS and CAREER in the same place.
 | Test | Status | Result |
 |---|---|---|
 | The list in the Zombies lobby; Back selects the button you came from | ✅ | Confirmed (user, 2026-12-20) |
-| Match lobby: opens with your own name selected (controller) | ✅ | Confirmed (user, 2026-12-21) |
 | Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | |
 | The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | |
 | Controller: Up on the top button stays there | ⬜ | It went to the player name before |

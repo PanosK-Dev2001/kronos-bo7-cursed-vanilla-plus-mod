@@ -15,8 +15,7 @@
 -- THE MATCH LOBBY, where a match is about to begin, is another screen of the game. The same
 -- there, with WEAPONS, OPERATORS and CAREER only. The game switches the tab WEAPONS off in
 -- that lobby: a button whose tab is off is grey and does nothing. (Its challenges panel goes
--- in cursed_vanilla_plus_menu_hidden_parts_post.lua.) With a controller it opens with your own
--- name in the list of players selected (2026-12-21).
+-- in cursed_vanilla_plus_menu_hidden_parts_post.lua.)
 --
 -- Multiplayer has the same match lobby page and keeps it. Its other screens are its own.
 --
@@ -57,10 +56,6 @@ do
   -- The CAREER page builds its row of PROGRESSION, STATS... with an animation of 460 ms, and
   -- selects none of them. After this wait we select the row: the first of them is selected.
   local CAREER_ROW_SELECT_AFTER_MS = 500
-  -- The match lobby starts on your own name (controller only). Its list of players fills a moment
-  -- after the page is built, so we look a few times.
-  local START_ON_PLAYER_NAME = true
-  local PLAYER_NAME_EVERY_MS, PLAYER_NAME_TRIES = 100, 20
   local MAX_LOG_LINES = 60
 
   ---------------------------------------------------------------------------
@@ -92,8 +87,6 @@ do
   -- In ACTIONS, both used by the game on SELECT MATCH when it builds the page:
   local SELECT_FIRST = "0x64668e5bfbaf4efc"        -- ( page, button ): the button selected when the page opens
   local SELECT_NOW = "0xe421f7cd8120e08d"          -- ( button, player, with sound )
-  local SELECT_NO_MORE = "0x285d8d671fd56b4e"      -- ( widget, player ): takes the focus away from it
-  local USING_MOUSE_AND_KEYBOARD = "0x63f8d1201ea0ad95"    -- in LUI: ( player )
   local DOES_BACK_GO_ONE_TAB_LEFT = "0x5ece094f00432c2d"   -- in MAINMENUTABS; no: back goes to the lobby
   -- The row of tabs: centred, 8 to 88 from the top in the game.
   local TABS_LEFT, TABS_RIGHT = -449.5, 450.5
@@ -114,7 +107,6 @@ do
   --   linked_to         what the controller routes were made for
   --   is_being_built    the game is building the whole screen anew
   --   failed            our buttons could not be built
-  --   name_timer        for the waits of start_on_player_name
   --   come_back_to      a button that opened a screen of its own: { button, text, screen, player, checks, seen }
   shared.lobbies = shared.lobbies or { {}, {} }
   local LOBBY, MATCH_LOBBY = shared.lobbies[1], shared.lobbies[2]
@@ -231,47 +223,6 @@ do
   local function select_now(lobby, page, button, player)
     select_first(lobby, page, button)
     rawget(_G, "ACTIONS")[name_hash(SELECT_NOW)](button, player, "false")    -- "false" as text, as the game does
-  end
-
-  -- The match lobby opens with your own name selected. The game's list of players passes the
-  -- focus on to your own row, but only once that row is there. A new focus does not end the
-  -- old one, so we end that first, as the game does when the stick moves.
-  local function start_on_player_name(lobby, page, player)
-    local _, on_mouse = pcall(LUI[name_hash(USING_MOUSE_AND_KEYBOARD)], player)
-    if on_mouse == true then return end
-    local rows = page[name_hash(PLAYER_LIST)]:GetFocusableContainer()
-    select_first(lobby, page, rows)
-    local tries = 0
-    local wait_and_look
-    local function look()
-      if lobby.page ~= page or page:getParent() == nil then return end    -- built anew or closed in the meantime
-      tries = tries + 1
-      if #rows:getAllFocusedChildren() > 0 then
-        log_line(lobby.log_name .. "your name selected")
-        return
-      end
-      if rows:getFirstChild() ~= nil then
-        local actions = rawget(_G, "ACTIONS")
-        for _, widget in ipairs(page:getAllFocusedChildren()) do actions[name_hash(SELECT_NO_MORE)](widget, player) end
-        actions[name_hash(SELECT_NOW)](rows, player, "false")
-      end
-      if tries >= PLAYER_NAME_TRIES then
-        log_line("ERROR: " .. lobby.log_name .. "your name could not be selected")
-        return
-      end
-      wait_and_look()
-    end
-    function wait_and_look()
-      lobby.name_timer:Wait(PLAYER_NAME_EVERY_MS).onComplete = function()
-        local succeeded, error_message = pcall(look)
-        if not succeeded then log_line("ERROR: " .. lobby.log_name .. "your name: " .. tostring(error_message)) end
-      end
-    end
-    if lobby.name_timer == nil then
-      lobby.name_timer = LUI.UIElement.new()
-      LUI.GetRoot():addElement(lobby.name_timer)
-    end
-    wait_and_look()    -- not at once: the page is not on the screen yet
   end
 
   -- A button that opens a screen of its own (CVP OPTIONS): back from that screen the game
@@ -489,9 +440,6 @@ do
       end
     elseif tab_part ~= nil and SELECT_BUTTON_OF_LAST_PAGE and select_button_of_last_page(lobby, player) then
       return
-    elseif lobby == MATCH_LOBBY and START_ON_PLAYER_NAME then
-      local succeeded, error_message = pcall(start_on_player_name, lobby, page, player)
-      if not succeeded then log_line("ERROR: " .. lobby.log_name .. "your name: " .. tostring(error_message)) end
     end
   end
 
