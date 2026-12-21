@@ -24,6 +24,7 @@ So do the BO7 and BO6 tabs on the weapon lists and the operator screen (`lua/cur
 The places of the ammo count in the weapon circle (`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`lua/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
+So does the Mission Tracker setting of the HUD settings: with it Off the quest tracker stays hidden, also after the match-start intro; never in Directed, where it always stays on (the user, 2026-12-21) (`lua/cursed_vanilla_plus_mission_tracker_post.lua`, 2026-12-21).
 The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): `scripts/cursed_vanilla_plus_smoke_grenade.gsc`,
 `lua/cursed_vanilla_plus_smoke_workbench_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua`, `lua/cursed_vanilla_plus_menu_smoke_medal_post.lua`.
 The start with your own lethal and tactical is only for Mister Peeks Mayhem, in Cursed and Cursed Survival

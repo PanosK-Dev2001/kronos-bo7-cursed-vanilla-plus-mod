@@ -246,6 +246,10 @@ game drew box III brighter: only box III got the small full-colour piece on its 
   Its "START :: EQUIPPED" text sits centred above the second GobbleGum, clear of the frame (the game
   left it behind, with the tail of the Q inside the frame).
 
+**The Mission Tracker setting,** in every Zombies mode: with "Mission Tracker" Off in the HUD settings, the quest tracker
+and its pop-up on a new quest step stay hidden. The game showed them anyway at the start of a match, until you switched
+the setting On and Off again. In Directed the tracker always stays on, whatever the setting.
+
 ### Menus
 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
