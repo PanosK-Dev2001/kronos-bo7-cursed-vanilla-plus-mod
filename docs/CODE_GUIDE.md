@@ -46,7 +46,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
 | `lua/cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
 | `lua/cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
-| `lua/cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", in a smaller box |
+| `lua/cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
 | `lua/cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 | `lua/cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `images/cvp_tab_bo7.png`, `images/cvp_tab_bo6.png` | The user's own pictures of the two tabs, used by both tab files |
@@ -1018,16 +1018,18 @@ Offline test: `test_challenges_panel.lua` (29 checks).
 The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb92e10599bc6354`; also the restricted one,
 `0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".
 Hooks `MenuBuilder.BuildRegisteredType` for the two panel types, only while the chosen mode is a Zombies one.
-Offline test: `test_player_showcase.lua` (22 checks).
+Since 2026-12-21 the emblem, calling card and online lines stay on too, so the main lobby looks like the lobby of a match about to begin.
+Offline test: `test_player_showcase.lua` (29 checks).
 
 | Function | Does |
 |---|---|
-| `fix_panel( panel, player, log_line )` | On each new panel: the showcase's own `SetAlpha` always passes 1, `lock_part` on every part of `LOCKED_PARTS`, logs the parts and how many showcase pages there are, then `put_right_after_animations` and `keep_checking` |
-| `lock_part( widget, part, counts, log_line )` | Replaces the part's own `SetVisible`: whatever it is told, the game gets `part.shown`. Logs a few "was told" lines |
+| `fix_panel( panel, player, log_line )` | On each new panel: `lock_part` on every part of `LOCKED_PARTS`, logs the parts and how many showcase pages there are, then `put_right_after_animations` and `keep_checking` |
+| `lock_part( widget, part, counts, log_line )` | Replaces the part's own `SetVisible`: whatever it is told, the game gets `part.shown`. For a `solid` part the same with `SetAlpha`: always 1. Logs a few "was told" lines |
 | `put_parts_right( panel, counts, log_line, cause )` | `move_parts`, then every locked part that is on or off the wrong way is put right, with its cause in the log |
-| `move_parts( panel )` | The new places of `PLACES` (box, level card, showcase), only in the player panel |
+| `move_parts( panel )` | The places of `PLACES` (box, level card, showcase), only in the player panel |
 | `put_right_after_animations( panel, counts, log_line )` | Wraps `AnimateSequenceBinary` (animations from a file) of the panel, the showcase and the level card: right after each, `put_parts_right`. This is what ended the flicker: those animations switched the parts off without `SetVisible` |
 | `keep_checking( panel, counts, log_line )` | Every 250 ms while the panel is on the screen: `put_parts_right`. Stops once the panel, after being placed, has no parent any more |
+| `find_locked_part( panel, part )` | The widget of a locked part; nil for an `only_player_panel` part in the restricted panel |
 | `find_part( panel, path )` | The widget at a path of fields from the panel, or nil |
 | `log_a_few( counts, key, log_line, text )` | At most 3 log lines per part and kind |
 | `page_count( player )` | How many showcase pages the game has for the player; for the log |

@@ -1238,8 +1238,12 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - The data is all there: 3 calling cards, the badges, level 1000. Shown again (see the code guide), the panel works,
   NEXT SHOWCASE and EDIT included. Confirmed in-game 2026-12-20, also that the flicker ended once the parts were put
   right right after each `AnimateSequenceBinary` (a check every 250 ms alone left a blink).
-- Places in the panel (500 x 820): the box from 100 to 464 holds Presence above the level card online. Without Presence
-  we use box 100 to 270, the level card 118 to 252 and 20 to the left, the showcase 286 to 626 (user: "amazing").
+- Places in the panel (500 x 820), the game's own: box 100 to 464, in it the emblem and calling card of the header (113 to 206),
+  Presence (206 to 300) and the level card (310 to 444, ours 20 to the left); showcase 480 to 820.
+- The lobby of a match about to begin (`LobbyPlayTab`) builds the same panel. There `SOCIAL[0xb7df1d383652d1c6]` says no, since
+  it also passes for a member of the current lobby, so the game shows the header's emblem `0x99ab8a015671d37b` and calling card
+  `0xe5a59957285a94b1` and Presence. In the main lobby it makes them see-through. Until 2026-12-21 we used a smaller box in both
+  (box 100 to 270), and in the match lobby the emblem and card lay on the level card. Now they stay on in the main lobby too.
 
 ## The CVP OPTIONS button and page (2026-12-18)
 

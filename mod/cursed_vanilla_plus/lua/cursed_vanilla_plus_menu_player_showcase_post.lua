@@ -24,6 +24,13 @@
 -- panel or the parts, and also checked a few times a second while the panel is on the screen. The SOCIAL checks stay as they are: they also decide the name
 -- lines of the panel's header and the store's gift button.
 --
+-- THE FULL CARD IN BOTH LOBBIES (2026-12-21): the box also has room for your emblem and calling
+-- card (in the panel's header) and the lines "ONLINE" and "Party is closed" (Presence). The game
+-- shows them in the lobby of a match about to begin, but hides them in the main Zombies lobby:
+-- its "no details" check (3.) only passes for a member of a real lobby. The pictures come from the
+-- player id, which is there in both. So they stay on too, and both lobbies show the same panel at its full height.
+-- (Before, the box was made smaller; in the match lobby the card then lay on the level card.)
+--
 -- Zombies only: Multiplayer has the same panel. The log says how many pages the showcase has,
 -- how often a part was told to switch off, and when the check found one off
 -- ("[cvp] player showcase: ..." in cod25\poi_reg.log).
@@ -43,25 +50,27 @@ do
   -- _DataSources[...][...][...]: the list of showcase pages; its field COUNT is how many.
   local SHOWCASE_PAGES = { "0x023986b8399c4f32", "0xce56e0959ab8ffd0", "0x714989bb0ae42fb9" }
   local COUNT = "0xb1e5e28e4479a274"
+  local HEADER = "0x3a506cb501761960"        -- SocialPlayerProfileHeader
   -- The panel's parts, by their path of fields from the panel, and whether they stay on or off.
+  -- solid: also never see-through. only_player_panel: left alone in the restricted panel.
   local LOCKED_PARTS = {
-    { path = { SHOWCASE }, name = "showcase", shown = true },
+    { path = { SHOWCASE }, name = "showcase", shown = true, solid = true },
     { path = { "0xdffc2cf2d66f1248" }, name = "level card", shown = true },        -- Progression
-    -- Header (SocialPlayerProfileHeader), its "*No details on this player" text.
-    { path = { "0x3a506cb501761960", "0x42b5bc3744982c89" }, name = "no details text", shown = false },
+    { path = { HEADER, "0x42b5bc3744982c89" }, name = "no details text", shown = false },   -- "*No details on this player"
+    { path = { HEADER, "0x99ab8a015671d37b" }, name = "emblem", shown = true, solid = true, only_player_panel = true },
+    { path = { HEADER, "0xe5a59957285a94b1" }, name = "calling card", shown = true, solid = true, only_player_panel = true },
+    { path = { "0x2e0a485f7ffcf924" }, name = "online lines", shown = true, solid = true, only_player_panel = true },   -- Presence
   }
   local CHECK_EVERY_MS = 250
-  -- New places in the player panel (500 wide, 820 high; SetAnchorsAndPosition, as the game
-  -- writes them: four anchors, then left, right, top, bottom). Online the box also holds an
-  -- "ONLINE" line above the level card, which is hidden here: the box is made smaller, the
-  -- level card centred in it, the showcase moved up below it (the game's gap of 16).
-  -- The game's own places: box 0, 500, 100, 464; level card around the middle of the panel,
-  -- 500 wide, 134 high (from 310 to 444); showcase full width, 480 to 820.
+  -- Places in the player panel (500 wide, 820 high; SetAnchorsAndPosition, as the game
+  -- writes them: four anchors, then left, right, top, bottom). These are the game's own, only the
+  -- level card is moved a little. Above it in the box: emblem and calling card (113 to 206) and
+  -- the online lines (206 to 300).
   local PLACES = {
-    { path = { "0xdf1b346ca03f7d6c" }, name = "box", place = { 0, 1, 0, 1, 0, 500, 100, 270 } },
+    { path = { "0xdf1b346ca03f7d6c" }, name = "box", place = { 0, 1, 0, 1, 0, 500, 100, 464 } },
     -- 20 to the left: the big "LEVEL 1000" reaches further right than its own part.
-    { path = { "0xdffc2cf2d66f1248" }, name = "level card", place = { 0, 1, 0, 1, -20, 480, 118, 252 } },
-    { path = { SHOWCASE }, name = "showcase", place = { 0, 0, 0, 1, 0, 0, 286, 626 } },
+    { path = { "0xdffc2cf2d66f1248" }, name = "level card", place = { 0, 1, 0, 1, -20, 480, 310, 444 } },
+    { path = { SHOWCASE }, name = "showcase", place = { 0, 0, 0, 1, 0, 0, 480, 820 } },
   }
   local MAX_LOG_LINES_PER_PART = 3
 
@@ -87,13 +96,19 @@ do
     return widget
   end
 
+  local function find_locked_part(panel, part)
+    if part.only_player_panel and panel.id ~= name_hash(PANELS[1].type) then return nil end
+    return find_part(panel, part.path)
+  end
+
   -- Logs a few times per part and panel, then stays quiet.
   local function log_a_few(counts, key, log_line, text)
     counts[key] = (counts[key] or 0) + 1
     if counts[key] <= MAX_LOG_LINES_PER_PART then log_line(text .. " (time " .. counts[key] .. ")") end
   end
 
-  -- The part's own SetVisible is replaced: whatever it is told, the game gets our value.
+  -- The part's own SetVisible is replaced (and SetAlpha of a solid part): whatever it is told,
+  -- the game gets our value.
   local function lock_part(widget, part, counts, log_line)
     local game_set_visible = widget.SetVisible
     widget.SetVisible = function(self, visible, ...)
@@ -101,12 +116,20 @@ do
       return game_set_visible(self, part.shown, ...)
     end
     game_set_visible(widget, part.shown)
+    if part.solid then
+      local game_set_alpha = widget.SetAlpha
+      widget.SetAlpha = function(self, alpha, ...)
+        if alpha ~= 1 then log_a_few(counts, part.name .. " see-through", log_line, part.name .. " was told to be see-through (" .. tostring(alpha) .. "): kept solid") end
+        return game_set_alpha(self, 1, ...)
+      end
+      game_set_alpha(widget, 1, 0)
+    end
   end
 
   local timer_holder = LUI.UIElement.new()
   LUI.GetRoot():addElement(timer_holder)
 
-  -- The new places; only the player panel (the restricted one has another layout).
+  -- The places above; only the player panel (the restricted one has another layout).
   local function move_parts(panel)
     if panel.id ~= name_hash(PANELS[1].type) then return end
     for _, part in ipairs(PLACES) do
@@ -119,7 +142,7 @@ do
   local function put_parts_right(panel, counts, log_line, cause)
     move_parts(panel)
     for _, part in ipairs(LOCKED_PARTS) do
-      local widget = find_part(panel, part.path)
+      local widget = find_locked_part(panel, part)
       if widget ~= nil and widget:IsVisible() ~= part.shown then
         widget:SetVisible(part.shown)
         log_a_few(counts, part.name .. " " .. cause, log_line, part.name .. " switched " .. (part.shown and "off" or "on") .. " by " .. cause .. ": put right")
@@ -134,7 +157,7 @@ do
   local function put_right_after_animations(panel, counts, log_line)
     local widgets = { { widget = panel, name = "the panel" } }
     for _, part in ipairs(LOCKED_PARTS) do
-      if #part.path == 1 then widgets[#widgets + 1] = { widget = find_part(panel, part.path), name = part.name } end
+      if #part.path == 1 then widgets[#widgets + 1] = { widget = find_locked_part(panel, part), name = part.name } end
     end
     for _, entry in ipairs(widgets) do
       local widget = entry.widget
@@ -177,15 +200,9 @@ do
   end
 
   local function fix_panel(panel, player, log_line)
-    local showcase = panel[name_hash(SHOWCASE)]
-    if showcase ~= nil then
-      local game_set_alpha = showcase.SetAlpha
-      showcase.SetAlpha = function(self, _, ...) return game_set_alpha(self, 1, ...) end
-      game_set_alpha(showcase, 1, 0)
-    end
     local counts, found = {}, {}
     for _, part in ipairs(LOCKED_PARTS) do
-      local widget = find_part(panel, part.path)
+      local widget = find_locked_part(panel, part)
       if widget ~= nil then
         lock_part(widget, part, counts, log_line)
         found[#found + 1] = part.name

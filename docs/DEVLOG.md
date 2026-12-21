@@ -683,3 +683,14 @@ count in the weapon circle.
 | The panel looked "gone" at once, and the checks stopped | The game builds a part first and places it after: no parent yet. Stop only once it was placed and then lost its parent |
 | A check every 250 ms left a blink | Put the parts right right after each `AnimateSequenceBinary`, before the screen is drawn |
 | Hooking the clip that hides the showcase did nothing | That clip was never played; the parts are hidden by animations from files |
+
+## 2026-12-21: the full player card in both lobbies (branch `fix/player-panel-match-lobby`)
+
+1. The user's screenshot: in the lobby with the countdown, the emblem and calling card lie on top of the level card.
+2. The menu scripts: both lobbies use the same panel. The game hides the emblem, calling card and online lines with its "no details" check, which passes for a member of a real lobby. Our smaller box was tuned in the main lobby, where they are hidden.
+3. First version: the panel asked that check and took the small or the full height. It worked.
+4. The user's wish: the main lobby should look the same. So those parts stay on there too, and the two heights are gone again.
+
+| Pitfall | Fix |
+|---|---|
+| Places tuned in one lobby were used in every lobby | Check a shared panel in each screen that builds it |
