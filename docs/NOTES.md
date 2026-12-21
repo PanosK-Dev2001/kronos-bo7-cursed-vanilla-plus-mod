@@ -842,6 +842,31 @@ compass, 9 in the heading) leaves only the area name.
 - Every part keeps its own name in field `0x08B72E07B55C3AC0`. `getFirstChild` and
   `getNextSibling` go through the parts of a widget. `SetAlpha( 0, 0 )` hides one at once.
 
+## The Mission Tracker setting (2026-12-21)
+Bug (user): with "Mission Tracker" Off in the HUD settings the quest tracker still showed in a Zombies match, until the
+setting was switched On and Off again. Read in the public HUD Lua (`SAT_S6_Last`); cause and fix proven in-game (log and user, 2026-12-21).
+
+- **The setting is read correctly.** It is the saved option `questVis` (on this PC only the plain entry exists, no
+  `questVis_zm` or `_mp`). The HUD keeps a copy, `_DataSources.0xee5f6d7b48b44de8.0x38f426acf144eb75.0x1787f05a6939d038`,
+  and the quests turn it into "the tracker is allowed", `_DataSources.zm.0x95ee2f82995715a1.0x1b4410b3fe3102ca.0x9c41304e1a49a6bf.0xef49e4376f2fa46c`
+  (`ZMQUEST.0xe0c630378d998ab5`: the copy is true, or the game type is `zm_guided`; Directed forces the tracker on and greys
+  the option). A logged match had all three false from start to end, and the tracker showed anyway.
+- **Two widgets follow "allowed"**, both built by `LUI.ZMHUD`: the quest tracker `ZMQuestTrackingWidget` (type `0x5985ec6e703283a7`,
+  HUD id `0x7c702b2799dbe78a`) and its splash on a new quest step, `ZMQuestTrackingSplashWidget` (type `0x50d71334f6777714`,
+  HUD id `0xe8a2fb27a6f0ae79`). They hide themselves when the value changes.
+- **The cause: the HUD intro.** At the start of a Zombies match, each widget in the intro list of the HUD wrapper
+  (`HUDUtils.0xc156d9425a4ece68`, `hash_792953082ba642f9.lua`) is made visible again after its delay (2500 ms for these two)
+  and plays its intro sequence `0x9a068edc1373cf0b`, which fades the parts inside it in. It does not ask the setting.
+  "Allowed" stays false, so nothing hides them again; switching the setting is a change, which is why that helped.
+- **Directed always keeps its tracker** (the user, 2026-12-21): the file checks the mode first (condition `0x6522dee3cc14ee84`, else
+  the game type `zm_guided`) and never hides anything there, nor when it cannot tell the mode.
+- **The fix**, `lua/cursed_vanilla_plus_mission_tracker_post.lua`: catch both widgets at build and keep the widget itself at
+  `SetAlpha( 0 )` while "allowed" is false; the intro only animates its parts. The tracker still plays its animations and
+  still tells the game `quest_ui_tracker_showing`, so the quest scripts see no change.
+- Not the cause, ruled out on the way: `WCMissionTracker` (`hash_6882d45bc043ec05.lua`) is the tracker of another mode
+  (`0x08b06407b55677d4`, "ob"). Fifteen other HUD switches have a copy made the same way (`CompassVis`, `squadVis`,
+  `scoreVis` ...); none was reported.
+
 ## HUD themes
 From the same public copies. Reading the number in a match works, also right after the
 player picks another theme during the match (log, 2026-12-14).

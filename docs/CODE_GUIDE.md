@@ -46,6 +46,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
 | `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival and Rogue Run with the HUD option off |
 | `lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
+| `lua/cursed_vanilla_plus_mission_tracker_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
 | `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
 | `lua/cursed_vanilla_plus_area_name_post.lua` | Hides the compass, but keeps the name of the area |
 | `lua/cursed_vanilla_plus_hud_theme_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
@@ -968,6 +969,21 @@ Log lines: `[cvp] score feed: ...`.
 | `wants_game_feed()` | True when the dvar is 1 |
 | `check()` | Calls `Disable()` of Kronos's `LumenCursedPointsP2` when it should be off, and switches it on again in a later match, only if we switched it off |
 | `check_again()` | Runs `check()` four times a second; stops when a newer copy of this file runs |
+
+## Functions: `cursed_vanilla_plus_mission_tracker_post.lua`
+
+With "Mission Tracker" Off, the HUD intro at the start of a Zombies match shows the quest tracker and its splash anyway, and
+nothing hides them again (`docs/NOTES.md`, "The Mission Tracker setting"). This file keeps both see-through while the game's
+"tracker allowed" value is false, in every Zombies mode except Directed, where the tracker always stays on (the user, 2026-12-21). Log lines: `[cvp] mission tracker: ...` (at most 40; lines written
+before the log file is ready wait for it). Offline test: `test_mission_tracker.lua` (23 checks).
+
+| Function | Does |
+|---|---|
+| `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` and keeps the tracker (`0x5985ec6e703283a7`) and splash (`0x50d71334f6777714`) of each player; a newer HUD replaces the older ones |
+| `is_directed()` | The game's own Directed check (condition `0x6522dee3cc14ee84`), else the game type `zm_guided`. True, false, or nil when it cannot tell |
+| `tracker_allowed( player )` | The game's "tracker allowed": setting On, or Directed. True, false, or nil when it cannot be read |
+| `follow_setting( tracker )` | In Directed, or when the mode cannot be told: leaves the widget to the game (and gives back an alpha we took). Otherwise, false: keeps the widget at alpha 0, remembering its own alpha. True: gives that alpha back. Nil: leaves it alone |
+| `check_again()` | Every 100 ms: hooks the builder if not yet, runs `follow_setting()` for each widget, writes waiting log lines; stops when a newer copy of this file runs (`stop()` undoes the hook) |
 
 ## Functions: `cursed_vanilla_plus_menu_debug_log_post.lua`
 
