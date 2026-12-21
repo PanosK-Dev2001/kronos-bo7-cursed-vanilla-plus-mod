@@ -65,6 +65,7 @@ function init()
     level.cvp_bo6_build_reticles = 1;    // 1 = BO6 weapons from the box, walls and ground get the reticle of your Zombie Build, 0 = the optic's normal one
     level.cvp_bo6_starting_weapon_reticle = 1;    // 1 = also the BO6 weapon you start with, some seconds into the match (needs the line above), 0 = only after you drop it and pick it up
     level.cvp_box_map_wonder_weapons = 1;    // 1 = the Mystery Box can give the map's own Wonder Weapon before its quest is done
+    level.cvp_box_weapon_starts_paradox_upgrade = 1;    // 1 = on Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; you can build a second one until the upgrade needs the workbench (needs the line above)
     level.cvp_box_survival_only_ray_guns = 1;    // 1 = in Survival the box keeps the map's own Wonder Weapon out: Ray Gun and Ray Gun Mark II only (not with Mister Peeks Mayhem)
     level.cvp_box_same_weapons_as_standard = 1;    // 1 = in Cursed the box gives the same weapons as in the standard mode (Cursed adds the Ballistic Knife)
     level.cvp_rogue_run_all_upgrades = 1;    // 1 = in Rogue Run you own all eight permanent upgrades from the first match

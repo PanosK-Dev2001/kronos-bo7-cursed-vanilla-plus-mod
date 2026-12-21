@@ -93,6 +93,7 @@ t = 0       init()                              constants; Zombies check: debug 
 t = 0       cvp_weapon_pickup_builds::start()   every Zombies mode: our function goes into the game's empty pickup slot
 t = 0       cvp_box_wonder_weapons::start()     every Zombies mode: starts the box watch below
 t ≈ 1 s     cvp_watch_the_box()                 the map's quest has turned the box switch on -> we turn it off (then every 1 s)
+later       cvp_do_next_paradox_stage()         Paradox Junction: a player holds its Wonder Weapon -> its upgrade can start; third special zombie dead -> the workbench upgrades instead of builds
 t ≈ 0.1 s   cvp_hook_loadout_built_callback()   wraps the game's "loadout built" callback
 t ≈ 0.1 s   cvp_hook_add_base_attachments()     wraps level.addbaseattachments (on top of Cursed Reimagined)
 t ≈ 0.2 s   cvp_on_loadout_built()              game builds the loadout -> remember pistol + melee
@@ -393,13 +394,27 @@ whose weapon list is the standard one plus the Ballistic Knife. The box reads it
 
 | Function | Line | Does |
 |---|---|---|
-| `use_standard_weapon_list()` | 55 | Called once by `init()` in the Cursed modes. Sets its constant and, if `level.cvp_box_same_weapons_as_standard` is 1, starts the list watch |
-| `cvp_keep_standard_weapon_list()` | 67 | Every second, the whole match: once the box's list and the standard one are there, logs whether they are the same (once), and puts the standard one in whenever the box's is another |
-| `start()` | 95 | Called once by `init()` in every Zombies mode, if `level.cvp_box_map_wonder_weapons` is 1. Sets the constants, notes whether this is Survival (with `level.cvp_box_survival_only_ray_guns` on) and starts the watch |
-| `cvp_watch_the_box()` | 122 | Every second, the whole match: Ray Guns only = Survival and not Mister Peeks Mayhem (logged when it changes); turns the switch off when it is on (with Ray Guns only: on when it is off), logs each time, and logs the switch and the limits when they change |
-| `cvp_limits_text()` | 173 | Log only: every box limit as `<weapon>=<in use>/<limit>` |
-| `cvp_weapon_label( item_entry )` | 194 | Log only: the name of a map's own Wonder Weapon entry (`zm_sat_item_weapon_ww_<map>`), else `other` |
-| `cvp_value_text( value )` | 224 | Text for the log: only text and numbers are written out, never a hashed name |
+| `use_standard_weapon_list()` | 80 | Called once by `init()` in the Cursed modes. Sets its constant and, if `level.cvp_box_same_weapons_as_standard` is 1, starts the list watch |
+| `cvp_keep_standard_weapon_list()` | 92 | Every second, the whole match: once the box's list and the standard one are there, logs whether they are the same (once), and puts the standard one in whenever the box's is another |
+| `start()` | 120 | Called once by `init()` in every Zombies mode, if `level.cvp_box_map_wonder_weapons` is 1. Sets the constants, notes whether this is Survival (with `level.cvp_box_survival_only_ray_guns` on) and starts the watch; on Paradox Junction (not Directed, with `level.cvp_box_weapon_starts_paradox_upgrade` on) also the quest watch below |
+| `cvp_watch_the_box()` | 155 | Every second, the whole match: Ray Guns only = Survival and not Mister Peeks Mayhem (logged when it changes); turns the switch off when it is on (with Ray Guns only: on when it is off), logs each time, and logs the switch and the limits when they change |
+| `cvp_watch_paradox_quest()` | 209 | Paradox Junction, not Directed, if `level.cvp_box_weapon_starts_paradox_upgrade` is 1: every second the three checks below, until `level.cvp_paradox_quest_handled` is 1. Every stage writes its log line before the next one runs |
+| `cvp_look_at_paradox_quest()` | 234 | Logs the quest when it changed: there, started, done, special zombies, weapon built, building off |
+| `cvp_paradox_charges()` | 252 | How many special zombies charged the workbench, 0 to 3 |
+| `cvp_look_at_players_weapons()` | 262 | Sets `level.cvp_paradox_weapon_held`; logs the players' weapons when they changed while one holds the Wonder Weapon |
+| `cvp_look_at_own_weapons()` | 281 | self = a player: adds their primary weapons to the log text, and notes a `sat_ww_mantis_zm`, upgraded or not |
+| `cvp_do_next_paradox_stage()` | 295 | Quest done by the game -> stop. Weapon held -> stage 1, sets the flag the upgrade waits for. Three special zombies dead and nobody building -> stage 2 |
+| `cvp_paradox_weapon_is_being_built()` | 330 | 1 while stage 2 must wait: the weapon is being built or lies ready, or a player is at the workbench (10 s at most) |
+| `cvp_paradox_workbench()` | 347 | The workbench in the future Nuketown, or undefined |
+| `cvp_switch_workbench_to_upgrading()` | 358 | Stage 2: completes every step not done yet as skipped (`zm_quest::function_e65609834444650c`, as the game does), then the three functions below, and logs the result |
+| `cvp_switch_building_off_if_needed()` | 384 | When every part was found already the game leaves building on: takes the prompt and the opening away and sets the flag the upgrade's last step waits for |
+| `cvp_close_paradox_workbench()` | 401 | Closes the workbench when it was left open |
+| `cvp_remove_parts_on_workbench()` | 412 | Takes away the parts that lie on it |
+| `cvp_skip_paradox_quest_step( step )` | 431 | One step: counts it as done before, or completes it as skipped |
+| `cvp_flag_text( flag_name )` | 443 | A level flag as `1`, `0`, or `-` when the map has no such flag |
+| `cvp_limits_text()` | 454 | Log only: every box limit as `<weapon>=<in use>/<limit>` |
+| `cvp_weapon_label( item_entry )` | 475 | Log only: the name of a map's own Wonder Weapon entry (`zm_sat_item_weapon_ww_<map>`), else `other` |
+| `cvp_value_text( value )` | 505 | Text for the log: only text and numbers are written out, never a hashed name |
 
 ## Functions: `cursed_vanilla_plus_rogue_run_unlocks.gsc`
 
@@ -1172,6 +1187,10 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_box_map_wonder_weapons` | `1` | Setting: 1 = the Mystery Box can give the map's own Wonder Weapon before its quest is done (every Zombies mode) |
 | `level.cvp_box_survival_only_ray_guns` | `1` | Setting: 1 = in Survival the box keeps the map's own Wonder Weapon out (Ray Guns only), not with Mister Peeks Mayhem |
 | `level.cvp_box_same_weapons_as_standard` | `1` | Setting: 1 = in Cursed the box gives the same weapons as in the standard mode (no Ballistic Knife) |
+| `level.cvp_box_weapon_starts_paradox_upgrade` | `1` | Setting: 1 = on Paradox Junction, a player holding its Wonder Weapon (from the box) starts its upgrade, and the workbench builds until the third special zombie is dead (not in Directed) |
+| `level.cvp_paradox_charges_needed`, `level.cvp_paradox_max_seconds_bench_in_use` | `3`, `10` | Special zombies until stage 2, and how long stage 2 waits for a player at the workbench (set in the box file) |
+| `level.cvp_paradox_map`, `level.cvp_paradox_wonder_weapon` | `"zm_sat_mantis"`, `"sat_ww_mantis_zm"` | Paradox Junction and its Wonder Weapon (set in the box file) |
+| `level.cvp_seconds_until_paradox_check` | `5` | Seconds between finishing the Paradox quest and the log line that checks it (set in the box file) |
 | `level.cvp_seconds_between_list_checks` | `1` | How often we look at the box's weapon list (set in the box file) |
 | `level.cvp_seconds_between_box_checks` | `1` | How often we look at the box switch (set in the box file) |
 | `level.cvp_survival_mode_marker` | `"survival"` | In the name of the Survival gametypes (`zm_rb_survival`, `zm_rb_r_mod_survival`) (set in the box file) |
@@ -1232,6 +1251,10 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_box_is_survival` | `cvp_box_wonder_weapons::start` | 1 in Survival when the setting is on |
 | `level.cvp_box_keep_map_weapon_out` | `cvp_watch_the_box` | 1 = keep the switch on (Survival, not Mister Peeks Mayhem), 0 = keep it off |
 | `level.cvp_box_switch_turned_off`, `level.cvp_box_switch_turned_on` | `cvp_watch_the_box` | How often we turned the switch off, or on in Survival (log) |
+| `level.cvp_paradox_steps_done_before`, `level.cvp_paradox_steps_skipped` | `cvp_skip_paradox_quest_step` | Paradox quest steps already done, and completed by us (log) |
+| `level.cvp_paradox_quest_handled`, `level.cvp_paradox_weapon_held` | the Paradox watch | 1 = nothing more to watch; 1 = a player holds the Wonder Weapon |
+| `level.cvp_paradox_quest_seen`, `level.cvp_paradox_weapons_seen`, `level.cvp_paradox_weapons_now` | the Paradox watch | The quest and the weapons as last logged, and the weapons of this check (log) |
+| `level.cvp_paradox_upgrade_started`, `level.cvp_paradox_seconds_bench_in_use` | the Paradox watch | 1 = stage 1 is done; how long a player has been at the workbench |
 
 ### Player (`self.`, one set per player)
 

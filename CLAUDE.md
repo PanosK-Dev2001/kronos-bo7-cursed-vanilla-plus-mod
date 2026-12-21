@@ -46,6 +46,7 @@ Rogue Run sells nothing but the trash can: a perk machine that switches itself o
 Rogue Run on Ashes of the Damned starts with the power on, its power quest done (`scripts/cursed_vanilla_plus_rogue_run_power.gsc`, the user's request, 2026-12-20).
 So does the map's own Wonder Weapon in the Mystery Box before its quest
 (`scripts/cursed_vanilla_plus_box_wonder_weapons.gsc`, the user's decision, 2026-12-16); in Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem.
+On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; a second one can still be built until the upgrade's third special zombie dies, then the workbench only upgrades (same file, the user's decision, 2026-12-21; not in Directed).
 
 ## Read first
 
@@ -56,6 +57,7 @@ So does the map's own Wonder Weapon in the Mystery Box before its quest
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
 | `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
+| `docs/TESTING.md` | What is tested and what still needs a test in the game, one section per feature. Add a section for each new feature or fix, and write in every result |
 
 ## How we work
 
