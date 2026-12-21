@@ -30,8 +30,7 @@
 // player's build. Left alone: weapons without a build (Wonder Weapons too),
 // quest and carousel weapons, Pack-a-Punched weapons, Easter egg charms, and
 // any weapon that was not dropped (a map script's weapon, a wall-buy).
-// Every Zombies mode, always the full build, also when Cursed Reimagined's
-// "Zombie Builds = PaP" is on (the user's decisions, 2026-12-15).
+// Every Zombies mode, always the full build (the user's decisions, 2026-12-15).
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -92,9 +91,8 @@ function private cvp_on_weapon_pickup( item, weapon )
         return [ item, weapon ];
     }
 
-    // The full build: the main file's cvp_build_with_zombie_build, which puts back
-    // the attachments Cursed Reimagined's "Zombie Builds = PaP" holds back. If it
-    // is missing, the game's own call that the wall-buys use.
+    // The full build: the main file's cvp_build_with_zombie_build. If it is missing,
+    // the game's own call that the wall-buys use.
     if ( isfunction( level.cvp_build_with_zombie_build_function ) )
     {
         built_weapon = self [[ level.cvp_build_with_zombie_build_function ]]( weapon.basename );

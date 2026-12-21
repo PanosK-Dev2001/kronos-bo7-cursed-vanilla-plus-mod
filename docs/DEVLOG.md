@@ -20,9 +20,8 @@ before loading in.
    - Kronos's storage API (`nengine_store_*`), which became our logging channel
      because the game writes no log files;
    - Kronos's loadout callback in `mp_bo6_loadout.gsc`.
-2. **Read Cursed Reimagined's hook** (`addbaseattachments` wrapper, one-shot
-   flags). Its comments say it was verified against a BO7 script dump we don't
-   have.
+2. **Read how another Cursed mod hooks the weapon build** (`addbaseattachments`
+   wrapper), as a reference for our own.
 3. **Changed the plan: no new menu.** Instead of building a pregame UI, read
    the pick from the normal Zombies loadout. This removed the hardest part of
    the original plan (Lua UI).
@@ -35,16 +34,14 @@ before loading in.
    The Cursed run's report was overwritten by the standard run (one file for
    every mode) → reports became one file per mode.
 5. **The single-1911 mystery.** The player got a single 1911 although their
-   build is akimbo. Cause: Cursed Reimagined's optional "Zombie Builds = PaP",
-   on by default, which moves build attachments aside until Pack-a-Punch. Not
-   our bug.
+   build is akimbo. Cause: another mod that was on during that test moved build
+   attachments aside until Pack-a-Punch. Not our bug.
 6. **Diagnostic run 2 (Cursed).** Proved:
    - the loadout pick is still there in Cursed;
-   - our hook sees the 1911 / knife request before Cursed Reimagined does
-     (the log shows the nested re-entry clearly);
-   - Cursed Reimagined had stripped the attachments into `builds_pap_att`.
+   - our hook sees the 1911 / knife request first (the log shows the nested
+     re-entry clearly).
 7. **Mod v0.1 written.** Choice: full build at spawn. Tested in all three
-   Cursed modes, with and without Cursed Reimagined, BO6 weapons, PaP up to III,
+   Cursed modes, BO6 weapons, PaP up to III,
    rarity upgrades and going down: all as expected. BO6 picks and weapons with
    no saved build work through the "loadout weapon" fallback.
 8. **The 1911 PaP akimbo is a stock rule.** A 1911 with no akimbo becomes
@@ -65,7 +62,7 @@ before loading in.
   true game behaviour.
 - **One log file per mode** and clean numbered test steps made each test fast
   to run and easy to read.
-- **Reading other mods' source** (Cursed Reimagined, Vega, Kronos) as a map of
+- **Reading other mods' source** (Vega, Kronos and others) as a map of
   which builtins compile and which engine names mean what.
 
 ### Pitfalls and their fixes
@@ -79,8 +76,6 @@ before loading in.
 | One report file for every mode → overwritten | File name includes the gametype |
 | Store keeps old keys after a shorter run | Read only up to `count` |
 | `addbaseattachments` is called for ~60 non-player weapons at map load | Filter on `isplayer( self )`; cap log lines |
-| Cursed Reimagined doesn't pass the 1911 / knife on to the previous hook | Install our wrapper after it (outermost) |
-| Without Cursed Reimagined, waiting for it would delay our hook past the hand-out | Wait max 10 frames |
 | BO6 Zombie Builds load ~3.5 s after spawn, the hand-out is at ~1.2 s | Fall back to the loadout's already-built weapon |
 | A newly created mod folder isn't enabled automatically | Enable it in the launcher (stored in `mods.json`) |
 
@@ -245,7 +240,6 @@ gold-only relic. The mod got the same code in files of its own, without the test
 Essence. In normal Cursed it worked on its own (log: 2500, 5000, 10000). Different from
 the diagnostic, and not checked in-game yet:
 
-- Steps aside when Cursed Reimagined is on.
 - Also takes the armor points and plates the game gives when a player respawns
   without a vest. Gold is never taken.
 - Wraps the text function each wall has (the diagnostic asked the game for it).
@@ -435,7 +429,7 @@ have a Zombie Build for it. Give the player their build instead.
    The user saw no camo and other attachments. With the camo in the log it was clear: box weapons have `camo_none`.
 3. Gave the build back in the slot. Box weapons got the build and camo; a wall weapon without a build and a
    Pack-a-Punched weapon stayed as they were (log).
-4. The user's decisions: every Zombies mode, and always the full build, also with Cursed Reimagined's "Zombie Builds = PaP".
+4. The user's decisions: every Zombies mode, and always the full build.
    The quest check for every mode found Astra Malorum's relic challenge; now only dropped weapons change. Standard mode: works (log).
 
 ### Pitfalls and their fixes
@@ -712,3 +706,7 @@ count in the weapon circle.
 5. The name in the hand stayed "XM4": the corner name is a plain text written from a data source, so the Lua part rewrites it.
 6. Damage: the public data says ultra x1, so we first added x6. Measured, the installed game gives ultra x5 already, and the Commando did about 7 times a legendary XM4. Then x2.5, about 3 times, the user's rule; on 2026-12-22 x2, about 2.5 times: stronger than legendary, not better than the Wonder Weapon. The Maelstrom's per-pellet numbers look low only because a Maelstrom pellet is weak.
 7. The box refused our gun while a normal XM4 was held. On a hit we answer with the box's own list, which skips that check.
+
+## 2026-12-22: no more Cursed Reimagined support
+
+The user's decision: Cursed Reimagined was only a reference to answer questions while building this mod, never meant to run together with it. So the mod no longer waits for that mod's hook, no longer steps its armor part aside for it, and no longer puts back the attachments its "Zombie Builds = PaP" option holds back. Without that mod nothing changes, except that our weapon hook and our start without armor no longer wait 10 frames for it. The docs no longer mention it.

@@ -26,7 +26,7 @@ Directed never follows them.
 
 | Feature | What changes |
 |---|---|
-| [Start without armor](../README.md#start-without-armor) | No vest at the start; the armor wall sells level I, II and III one at a time. Off when Cursed Reimagined is on |
+| [Start without armor](../README.md#start-without-armor) | No vest at the start; the armor wall sells level I, II and III one at a time |
 
 **Option "HUD - CVP rework in Standard"**: adds standard, Survival, Rogue Run and Starting Room.
 

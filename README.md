@@ -59,10 +59,6 @@ Called "Cursed Starting Loadout" up to v0.3.
 - Active in **Cursed**, **Cursed Survival** and **Mister Peeks Mayhem** only. In every other mode
   matches are untouched, unless you turn an option on (see CVP OPTIONS); only the menus, the HUD, the power-up GobbleGums, the Smoke Grenade, weapons picked up from the ground and the
   Mystery Box's Wonder Weapons change (see Menus, HUD, GobbleGums, Smoke Grenade, Weapons from the ground and Wonder Weapons in the Mystery Box).
-- Works **with or without** [Cursed Reimagined](https://github.com/MeowRaK/bo7-cursed-reimagined).
-  With it, your starting pistol keeps its full build at spawn even when Cursed
-  Reimagined's "Zombie Builds = PaP" option is on. So does a weapon you pick up from the ground. Everything else (Mystery Box,
-  wall-buys, Pack-a-Punch) keeps Cursed Reimagined's behaviour.
 - Pack-a-Punch, rarity upgrades and going down all work normally. The stock
   game still makes the 1911 akimbo when you Pack-a-Punch it.
 - **Pick right before the match:** on the Confirm Loadout screen of a Cursed
@@ -85,7 +81,6 @@ You spawn with no armor vest and no plates. The armor wall buy sells one level a
 | Level III, when the match sells gold | Gold | 45000 | 45000 | Gold |
 
 - The armor plates on the HUD are hidden until you own a vest. Plates can still drop and be crafted.
-- **With Cursed Reimagined on, this part stays off:** that mod has its own start without armor.
 
 ### Der Wunderfizz at round 25
 
@@ -199,7 +194,6 @@ has random attachments and no camo, even when you have a Zombie Build for it. Wi
 up gives you your Zombie Build of that weapon: its attachments, camo and everything else.
 
 - In **every Zombies mode**, the standard one too. Multiplayer is untouched.
-- Always the full build, also when Cursed Reimagined's "Zombie Builds = PaP" option is on.
 - Rarity and ammo stay as they were on the ground.
 - Left as they are: weapons you have no Zombie Build for (Wonder Weapons too), Pack-a-Punched weapons
   (they keep their Pack-a-Punch parts, such as the 1911's explosive rounds), weapons from the
@@ -533,6 +527,4 @@ keep the copyright notice so the credit stays with the code.
 
 ## Credits
 
-- Hook approach (wrapping `level.addbaseattachments` and the stock Zombie Build
-  call) learned from MeowRaK's Cursed Reimagined. No code copied.
 - Kronos and its built-in scripts for the loadout callback and the storage API.

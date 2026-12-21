@@ -5,8 +5,7 @@
 // has it). The game's own purchase code does the selling; we only add what it
 // misses: a price, a title, the right chalk color and a HUD without armor.
 //
-// Started by the main file, cursed_vanilla_plus.gsc. Steps aside when Cursed
-// Reimagined is on: it has its own start without armor.
+// Started by the main file, cursed_vanilla_plus.gsc.
 //
 // How (all confirmed in-game with the armor_wallbuy_diag test build):
 //  1. Vest:   the starting one is taken away. A vest you buy, get from a quest or had in
@@ -43,9 +42,8 @@ function start()
     level.cvp_max_frames_waiting_for_wall_text = 600;    // how long to wait for the game's own text function
     level.cvp_max_seconds_waiting_for_prices = 60;
     level.cvp_max_looks_per_wall = 30;                   // stop changing a wall's look after this many times
-    level.cvp_max_frames_waiting_to_step_aside = 10;     // how long Cursed Reimagined gets to show up
 
-    level.cvp_is_start_without_vest_on = 0;    // 1 once we know Cursed Reimagined is off
+    level.cvp_is_start_without_vest_on = 0;    // 1 once the start without a vest runs
     level.cvp_armor_walls = [];                // every armor wall of the map, see part 3
 
     // Right now, before the game makes the walls.
@@ -53,7 +51,7 @@ function start()
     level callback::add( "on_variant_wallbuy_spawn", &cvp_on_wall_created );
     level thread cvp_give_new_walls_our_text();
 
-    level thread cvp_start_unless_cursed_reimagined_is_on();
+    level thread cvp_start_without_vest();
 }
 
 // Called by the main file when the armor option is off: a match saved without a vest must
@@ -147,17 +145,8 @@ function private cvp_has_no_vest()
     return isdefined( self.platecarrierlevel ) && int( self.platecarrierlevel ) == 0 && !self cvp_has_gold_vest();
 }
 
-function private cvp_start_unless_cursed_reimagined_is_on()
+function private cvp_start_without_vest()
 {
-    for ( frame = 0; frame < level.cvp_max_frames_waiting_to_step_aside && !cvp_is_cursed_reimagined_on(); frame++ )
-    {
-        waitframe();
-    }
-    if ( cvp_is_cursed_reimagined_on() )
-    {
-        cvp_debug_log::add_line( "ARMOR Cursed Reimagined is on, it has its own start without armor" );
-        return;
-    }
     level.cvp_is_start_without_vest_on = 1;
     cvp_debug_log::add_line( "ARMOR start without a vest" );
 
@@ -166,7 +155,7 @@ function private cvp_start_unless_cursed_reimagined_is_on()
     level thread cvp_set_vest_prices();
     level thread cvp_keep_wall_look_right();
 
-    // Players who spawned while we waited.
+    // Players who spawned already.
     foreach ( player in level.players )
     {
         if ( isdefined( player ) )
@@ -174,13 +163,6 @@ function private cvp_start_unless_cursed_reimagined_is_on()
             player cvp_on_player_spawned();
         }
     }
-}
-
-// level.cursed_revive: set by Cursed Reimagined when the match loads.
-// level.cursed_1911_build_hooked: set a little later, also in older versions.
-function private cvp_is_cursed_reimagined_on()
-{
-    return isdefined( level.cursed_revive ) || istrue( level.cursed_1911_build_hooked );
 }
 
 // ---------------------------------------------------------------------
