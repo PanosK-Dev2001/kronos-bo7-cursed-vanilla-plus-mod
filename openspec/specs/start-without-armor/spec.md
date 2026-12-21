@@ -36,7 +36,7 @@ With the armor switch OFF, standard and Survival matches SHALL have the game's o
 - **THEN** the player has a level I vest, and the armor wall sells level II for the game's own price
 
 ### Requirement: Only the armor, only these modes
-The armor switch SHALL change only the armor. It SHALL NOT change anything in Directed, Rogue Run or other modes, and the Cursed modes SHALL start without a vest whether it is ON or OFF.
+The armor switch SHALL change only the armor. It SHALL NOT change anything in Directed, Rogue Run, Starting Room or other modes, and the Cursed modes SHALL start without a vest whether it is ON or OFF.
 
 #### Scenario: Directed
 - **WHEN** the armor switch is ON and the player starts a Directed match

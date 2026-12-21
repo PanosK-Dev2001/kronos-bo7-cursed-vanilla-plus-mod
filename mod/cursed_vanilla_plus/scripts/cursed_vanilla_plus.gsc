@@ -83,6 +83,7 @@ function init()
     level.cvp_mode_survival = "zm_rb_survival";
     level.cvp_mode_directed = "zm_guided";    // always the game's own HUD, whatever the options say
     level.cvp_mode_rogue_run = "zm_rb_echo";    // the HUD option counts here too, the armor option never
+    level.cvp_mode_starting_room = "zm_rb_startroom";    // as Rogue Run: the HUD option counts, the armor option never
     level.cvp_zombies_mode_marker = "zm_";    // every Zombies gametype has it (zm_rb is the standard mode); Multiplayer ones do not
 
     // The weapons the Cursed modes force at spawn.
@@ -151,7 +152,7 @@ function init()
     // the portrait, and the ammo in the weapon circle. Not in every mode, see
     // cvp_shows_our_hud(), and only with the Aetherium theme (the screen parts check that).
     setdvar( "cvp_our_hud", cvp_shows_our_hud() ? "1" : "0" );
-    // Directed, and standard, Survival and Rogue Run with the HUD option off: the game's own HUD. This also turns
+    // Directed, and standard, Survival, Rogue Run and Starting Room with the HUD option off: the game's own HUD. This also turns
     // off the hidden empty GobbleGum slots. Only two fixes stay: the place of the
     // START :: EQUIPPED frame and the bright numeral boxes (the user's decision, 2026-12-18).
     if ( cvp_shows_game_hud() )
@@ -215,13 +216,15 @@ function private cvp_is_standard_or_survival()
     return level.cvp_gametype == level.cvp_mode_standard || level.cvp_gametype == level.cvp_mode_survival;
 }
 
-// The modes where the HUD option decides: standard, Survival and Rogue Run (the user, 2026-12-19).
+// The modes where the HUD option decides: standard, Survival, Rogue Run and Starting Room (the user, 2026-12-19 and 2026-12-20).
 function private cvp_hud_option_decides()
 {
-    return cvp_is_standard_or_survival() || level.cvp_gametype == level.cvp_mode_rogue_run;
+    return cvp_is_standard_or_survival()
+        || level.cvp_gametype == level.cvp_mode_rogue_run
+        || level.cvp_gametype == level.cvp_mode_starting_room;
 }
 
-// Always in the Cursed modes, in standard, Survival and Rogue Run with the HUD option, nowhere else.
+// Always in the Cursed modes, in standard, Survival, Rogue Run and Starting Room with the HUD option, nowhere else.
 function private cvp_shows_our_hud()
 {
     if ( cvp_is_cursed_mode() )
@@ -232,7 +235,7 @@ function private cvp_shows_our_hud()
 }
 
 // Directed always, whatever the options say (the user, 2026-12-19); standard,
-// Survival and Rogue Run with the HUD option off.
+// Survival, Rogue Run and Starting Room with the HUD option off.
 function private cvp_shows_game_hud()
 {
     if ( level.cvp_gametype == level.cvp_mode_directed )

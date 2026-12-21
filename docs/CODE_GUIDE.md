@@ -4,7 +4,7 @@ A walk through the scripts: what happens during a match, what each function
 and variable does, and the rules any rewrite must keep.
 The scripts behave as in v0.1; v0.2 adds the menu part, v0.3 the start without an armor vest, v0.4 the HUD changes and the new name.
 After v0.4 came the menu fixes and the GobbleGum HUD fixes. Parts that also work outside the Cursed modes, in every Zombies mode: the menu fixes (the BO7 and BO6 tabs among them), the GobbleGum HUD fixes, the numeral boxes, the place of the Pack-a-Punch tier, the power-up GobbleGums, picked-up weapons and the box Wonder Weapons. The start in the Black Ops 7 menu is for the whole game.
-The area name, self-revive icon and ammo count in the weapon circle show in the Cursed modes, and in standard, Survival and Rogue Run with the HUD option of CVP OPTIONS; the armor part follows the armor option there.
+The area name, self-revive icon and ammo count in the weapon circle show in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option of CVP OPTIONS; the armor part follows the armor option there.
 
 ## Files
 
@@ -53,7 +53,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_armor_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
 | `lua/cursed_vanilla_plus_self_revive_icon_post.lua` | Puts the self-revive icon on the character portrait |
 | `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
-| `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival and Rogue Run with the HUD option off |
+| `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
 | `lua/cursed_vanilla_plus_mission_tracker_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
 | `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
@@ -123,13 +123,13 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 | Function | Line | Does |
 |---|---|---|
 | `__init__system__()` | 44 | `autoexec`: registers the system so `init()` runs during level load |
-| `init()` | 49 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival and Rogue Run with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
+| `init()` | 49 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival, Rogue Run and Starting Room with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
 | `cvp_is_zombies_mode()` | 176 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
 | `cvp_is_standard_or_survival()` | 181 | True in the two modes the CVP OPTIONS page is about |
-| `cvp_hud_option_decides()` | 197 | True in standard, Survival and Rogue Run: the modes where the HUD option counts |
-| `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival and Rogue Run with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
-| `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival and Rogue Run with the HUD option off |
-| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival and Rogue Run with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_hud_option_decides()` | 197 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
+| `cvp_shows_our_hud()` | 187 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
+| `cvp_shows_game_hud()` | 198 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `cvp_bring_back_game_score_feed()` | 212 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
 | `cvp_option( name )` | 249 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
 | `cvp_start_armor_in_standard_modes()` | 232 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
 | `cvp_is_cursed_mode()` | 266 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
@@ -804,11 +804,12 @@ and `CROSS_OVERHANG` (how much of the cross sticks out of the corner).
 
 ## Functions: `cursed_vanilla_plus_gobblegum_hud_post.lua`
 
-Two GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival and Rogue Run with the HUD option off
-(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
+Three GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival, Rogue Run and Starting Room with the HUD option off
+(dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame and the pack, and `show_all_again()` gives hidden slots back. The file catches two widgets when the
 game builds them (`MenuBuilder.BuildRegisteredType`): the slot list on the match HUD (`ZMGobbleGumModalList`)
 and the START :: EQUIPPED frame (`GobbleGumStartEquipped`). Every 100 ms it hides empty slots and centres
 each frame on the first three GobbleGums of its row, and its START :: EQUIPPED text (`0x00c5df7b7eff8b6a`, a sibling of the frame) above them.
+A third fix, also with the option off: while you leave a match it keeps the pack around the frame below "Saving..." (2026-12-20).
 
 | Function | Does |
 |---|---|
@@ -819,6 +820,7 @@ each frame on the first three GobbleGums of its row, and its START :: EQUIPPED t
 | `place_label( entry, parent, first_three, frame_rectangle )` | Centres the START :: EQUIPPED text on the first three GobbleGums (so above the second) with its bottom `LABEL_GAP_ABOVE_FRAME` above the frame. The game centres it on the frame's first place, so it stayed behind and the tail of the Q reached inside the frame. Gives up after 20 moves in a row |
 | `children_of( widget )`, `keep( list, entry )` | A widget's children in order; keep at most 6 caught widgets of a kind |
 | `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to catch the slot list (with its player) and the frames |
+| `keep_pack_below_saving( entry, pack )` | Called by `centre_frame` with the frame's parent. Only on a scoreboard screen with the "Saving..." text (`0x76a642e0e2bbc8f5`, in it `0xbe5026b5336c8ae0`): moves the pack down until it is `GAP_BELOW_SAVING` below that text. Never up. Gives up after 20 moves in a row |
 | `slot_has_gobblegum( slot, player )` | true / false / nil (can't tell). Asks the game's own check (`GOBBLEGUM`, `0xc1dbbf2e5176f527`), else compares the slot's GobbleGum with the game's "no GobbleGum" value |
 | `hide( widget )`, `show( widget )` | Make a slot or prompt see-through (its own alpha kept first, also 0, set again every check); give that alpha back |
 | `hide_empty_slots()` | Every check: hides each empty slot and shows a slot that has a GobbleGum again; slots are never moved. When every slot is empty, also hides the "Open" prompt (`0x5f77d88236631736`). The D-pad up / down hint beside the slots (`0xbd508949ec3104f9`) is never touched: the game shows it only while the menu is open |
@@ -1120,7 +1122,7 @@ back what it changed (`put_back`). Log lines: `[cvp] HUD theme: ...`.
 
 ## Functions: `cursed_vanilla_plus_score_feed_post.lua`
 
-The game's own score feed in Directed, and in standard, Survival and Rogue Run with the HUD option off. Kronos replaces it in two halves
+The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off. Kronos replaces it in two halves
 (`docs/NOTES.md`, "The score feed"). The script undoes the first (`cvp_bring_back_game_score_feed()`) and sets the
 dvar `cvp_game_hud` to 1; this file switches off the second, the points beside the player card.
 Log lines: `[cvp] score feed: ...`.
@@ -1190,6 +1192,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
 | `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
 | `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
+| `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD option, never the armor option |
 | `level.cvp_mode_directed` | `"zm_guided"` | Directed: always the game's own HUD |
 | `level.cvp_mode_standard`, `level.cvp_mode_survival` | `"zm_rb"`, `"zm_rb_survival"` | Standard and Survival: the armor part only with the armor option of CVP OPTIONS |
 | `level.cvp_mode_mister_peeks_mayhem` | `"zm_rb_rh_mod"` | Mister Peeks Mayhem |
