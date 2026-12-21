@@ -198,7 +198,6 @@ WEAPONS (grey), OPERATORS and CAREER in the same place.
 |---|---|---|
 | The list in the Zombies lobby; Back selects the button you came from | ✅ | Confirmed (user, 2026-12-20) |
 | Match lobby: opens with your own name selected (controller) | ✅ | Confirmed (user, 2026-12-21) |
-| Match lobby: the select sound plays once when your name is selected, not for seconds | ⬜ | It repeated for about 3 seconds (user, 2026-12-21): fixed, selected once; log line "your name selected (after ...)" |
 | Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | |
 | The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | |
 | Controller: Up on the top button stays there | ⬜ | It went to the player name before |

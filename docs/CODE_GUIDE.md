@@ -700,7 +700,7 @@ Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLo
 Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
 has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
 (`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
-Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (69 checks).
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (65 checks).
 
 | Function | Does |
 |---|---|
@@ -710,8 +710,7 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 | `select_career_row_later( lobby, tab_part, player )` | CAREER selects nothing when it opens: after its animation, its row gets the focus (PROGRESSION) |
 | `open_page( lobby, page_button, player )` | Tells the game's own tabs to go to a page, as a click on the tab did |
 | `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
-| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, for your row (the rows come later), then selects it once: every selection plays the select sound. Not when your row has the focus already. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
-| `is_your_row( row, player )`, `find_your_row( rows, player )` | The game list's own test of "this row is you": the row's player data (`0x4580fab03b7eb9c0`), field `0x38e8102d8fd96b98` |
+| `start_on_player_name( lobby, page, player )` | Match lobby, controller only: your own row in the player list is selected when the page opens. Looks every 100 ms, up to 20 times, since the rows come later. Not on the way back from OPERATORS or CAREER: then their button is. Switch: `START_ON_PLAYER_NAME` |
 | `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
 | `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
 | `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
