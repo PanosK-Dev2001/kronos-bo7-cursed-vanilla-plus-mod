@@ -13,7 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Rex Infernus, the real round 25, saved match, modes that keep their machine, co-op | not opened yet |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | The real round 25, saved match, modes that keep their machine, co-op | not opened yet |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
@@ -49,8 +49,8 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 | Standard, option On, test build: four perks don't, round 5 does | ✅ | 5 perks bought, came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | Cursed with the real setting: nothing at round 20, the machine at round 25 | ⬜ | |
 | Resume a Cursed match saved between round 20 and 24: no machine before round 25 | ⬜ | |
-| Rex Infernus, test build: Deadshot stays until the machine takes its place | ⬜ | |
-| Rex Infernus: the boss rush before round 25 has its machine | ⬜ | |
+| Rex Infernus, test build: Deadshot stays until the machine takes its place | ✅ | Cursed: 6 perks bought, came in round 5 (user and log, 2026-12-21) |
+| Rex Infernus: the boss rush before round 25 has its machine | ✅ | Standard, option On: the boss rush brought it in round 1 (user and log, 2026-12-21) |
 | Survival, Cursed Survival, Mister Peeks Mayhem, Directed with the option On: the machine stands from the start | ⬜ | |
 | Co-op: the host's option counts | ⬜ | |
 

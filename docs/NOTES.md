@@ -1015,7 +1015,8 @@ From the public copies of `perk_machines.gsc`, the map scripts and the mode rule
   Mister Peeks Mayhem and Directed: there it stands from the start.
 - **Survival has no normal perk machines** (`zm_rb_survival.gsc`), and it places Der Wunderfizz without a thread of its own, so a wait there would hold up its setup.
 - **Rex Infernus:** the boss rush (`zm_sat_scarab_br.gsc`) sets `level.var_865fa84b8f7cc220` itself, so the machine comes at once.
-  The machine takes the place of Deadshot, which is removed only when it comes.
+  The machine takes the place of Deadshot, which is removed only when it comes. Confirmed in-game 2026-12-21 (user and log): in Cursed both machines of the map,
+  the normal one and the one of the boss rush, came in the set round; in standard the boss rush brought both in round 1 (`game's mark for enough perks=1`).
 - **Paradox Junction:** the boss fight (`zm_sat_mantis_boss_fight.gsc`) packs the perk machines away and puts them back, but skips one that has not come yet.
 - **Saved matches** (`zm_save.gsc`) keep the count and the mark. A resumed match looks at the round once, right after loading.
 

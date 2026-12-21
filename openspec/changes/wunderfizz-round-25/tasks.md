@@ -22,9 +22,9 @@
 
 - [ ] 4.1 A Cursed match with the real setting to round 25. Verify that nothing is heard at round 20 and that the machine comes at round 25
 - [ ] 4.2 Resume a match saved between round 20 and 24. Verify that the machine is not there before round 25
-- [ ] 4.3 Rex Infernus with a test round: Deadshot stays until the machine takes its place. Verify with the user
+- [x] 4.3 Rex Infernus with a test round: Deadshot stays until the machine takes its place. Verify with the user
 - [ ] 4.4 Nothing changes with the option On in Survival, Cursed Survival, Mister Peeks Mayhem and Directed. Verify that the machine is there from the start in each, and that Rogue Run and Starting Room have the game's own limits in the debug log
-- [ ] 4.5 Quest case: the Rex Infernus boss rush before round 25, if the user can reach it. Verify that the machine is there; if it can't be reached, write it in the untested list
+- [x] 4.5 Quest case: the Rex Infernus boss rush before round 25, if the user can reach it. Verify that the machine is there; if it can't be reached, write it in the untested list
 
 ## Workflow follow-up
 
