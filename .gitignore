@@ -9,3 +9,6 @@ desktop.ini
 
 # Helper for this PC only (icon of the Kronos console window), not part of the mod
 tools/console_icon/
+
+# The ready-to-install mod, made by build.ps1
+build/
