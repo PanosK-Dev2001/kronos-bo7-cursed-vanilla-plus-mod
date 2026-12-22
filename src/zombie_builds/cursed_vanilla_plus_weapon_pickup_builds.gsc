@@ -91,7 +91,7 @@ function private cvp_on_weapon_pickup( item, weapon )
         return [ item, weapon ];
     }
 
-    // The full build: the main file's cvp_build_with_zombie_build. If it is missing,
+    // The full build: build_with_zombie_build in cursed_vanilla_plus_starting_weapons.gsc. If it is missing,
     // the game's own call that the wall-buys use.
     if ( isfunction( level.cvp_build_with_zombie_build_function ) )
     {

@@ -36,12 +36,12 @@
 //     game does with every other gun.
 //  6. The game multiplies a gun's damage by its rarity: 4 for legendary, 5 for ultra (measured
 //     2026-12-21). That makes our gun hardly better than its legendary version, and the user wants
-//     about 2.5 times its damage. So we multiply it once more, by a number from the main file's
-//     settings, in the game's list of guns with a damage function of their own
+//     about 2.5 times its damage. So we multiply it once more, by a number from the
+//     settings file, in the game's list of guns with a damage function of their own
 //     (the Ray Gun is in it too). Only bullets of the ultra one: hitting with the gun itself
 //     has no rarity in the game either.
 //  7. The name on the screen (such as Commando, Pack-a-Punched Predator) and the red prompt come from
-//     lua/cursed_vanilla_plus_ultra_gun_names_post.lua; we tell it the gun and the names in
+//     cursed_vanilla_plus_ultra_gun_names_post.lua; we tell it the gun and the names in
 //     the dvar cvp_ultra_gun_names, and the name of the one you carry in cvp_ultra_gun_carried.
 //
 // Quests and other game scripts that use the box or a weapon's rarity (checked 2026-12-21,

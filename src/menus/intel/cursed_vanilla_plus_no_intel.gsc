@@ -1,6 +1,6 @@
 // Cursed Vanilla Plus: no Zombies Intel lying on the maps (audio logs, documents,
 // artifacts), in every Zombies mode (the user, 2026-12-20). The menu shows all of it as
-// found: lua/cursed_vanilla_plus_menu_intel_post.lua.
+// found: cursed_vanilla_plus_menu_intel_post.lua.
 //
 // How (public copy of the game's scripts, zombie_intel.gsc and intel.gsc):
 //  - Before the game puts a piece on the map, shows its button or hands one out, it asks

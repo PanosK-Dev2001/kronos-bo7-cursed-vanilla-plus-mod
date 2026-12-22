@@ -1,6 +1,6 @@
 -- Cursed Vanilla Plus: the name and colour of our ultra guns on the screen.
 --
--- Our ultra guns from the Mystery Box (scripts/cursed_vanilla_plus_ultra_box_weapons.gsc) are
+-- Our ultra guns from the Mystery Box (cursed_vanilla_plus_ultra_box_weapons.gsc) are
 -- Black Ops 6 guns that also exist as normal guns. The game knows no ultra version of them, so
 -- it shows "XM4" for ours too, and a prompt in the colour of the normal gun. The user wants
 -- (2026-12-21): the ultra XM4 is called Commando, and Predator once it is Pack-a-Punched; the

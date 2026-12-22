@@ -1,6 +1,6 @@
 // Cursed Vanilla Plus: your BO6 Zombie Builds keep their reticle in a match.
 //
-// Our menu file lua/cursed_vanilla_plus_bo6_build_camos_post.lua writes the reticle
+// Our menu file cursed_vanilla_plus_bo6_build_camos_post.lua writes the reticle
 // down beside the build, as "t10_sm_p52_lisbon@r=<reticle>" in Kronos's settings
 // kronos_bo6_zmb to kronos_bo6_zmb39. Here we do the same as Kronos does with the camo:
 // write it into your Zombie Build and nothing more. Kronos hands the builds to the player

@@ -1,8 +1,8 @@
 -- Cursed Vanilla Plus: the title "Level I Armor Vest".
 --
 -- The game has the titles "Level II Armor Vest" and "Level III Armor Vest", but
--- no "Level I". While you own no vest, our script (scripts/
--- cursed_vanilla_plus_armor.gsc) gives the armor wall buy the text of the
+-- no "Level I". While you own no vest, our script
+-- (cursed_vanilla_plus_armor.gsc) gives the armor wall buy the text of the
 -- level 1 vest pickup, "Armor Vest: Lv1.". This file then writes the game's own
 -- level 2 title, with "II" changed to "I", on the purchase prompt.
 -- If anything fails, the prompt simply keeps saying "Armor Vest: Lv1.".

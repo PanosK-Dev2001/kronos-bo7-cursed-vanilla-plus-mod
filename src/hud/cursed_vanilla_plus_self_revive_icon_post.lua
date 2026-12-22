@@ -7,7 +7,7 @@
 -- and size.
 --
 -- In the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option of CVP OPTIONS
--- (cursed_vanilla_plus_hud_theme_post.lua asks for that). Our script (scripts/cursed_vanilla_plus.gsc)
+-- (cursed_vanilla_plus_hud_theme_post.lua asks for that). Our script (cursed_vanilla_plus_hud.gsc)
 -- sets the dvar SWITCH_DVAR to 1 there. A dvar is a named value of the game that
 -- both scripts and screen files can read.
 -- Only with the HUD theme Aetherium, too: see cursed_vanilla_plus_hud_theme_post.lua.

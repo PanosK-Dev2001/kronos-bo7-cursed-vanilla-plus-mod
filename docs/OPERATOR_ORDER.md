@@ -1,7 +1,7 @@
 # Operator order
 
 The order of the operator select screen, the user's own choice. With Kronos's BO6 Operators setting
-on, the screen has two tabs, BO7 and BO6 (`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua`), each
+on, the screen has two tabs, BO7 and BO6 (`src/menus/operators/cursed_vanilla_plus_menu_operator_tabs_post.lua`), each
 in its own order below. Not alphabetical, not the game's: keep them when operators are added or the
 code changes.
 
@@ -14,7 +14,7 @@ row 4; then the four COMPETITORs were put in this order. Later that day ROOK wen
 On 2026-12-21 HUNTER KILLER (the 5th tile of row 2) went to the very end, after the BlackCell ones,
 and NICK CAGE moved up from there to right after DOOM SLAYER; everything between moved one place up.
 
-In the code: `OPERATOR_ORDER` in `mod/cursed_vanilla_plus/lua/cursed_vanilla_plus_menu_operators_post.lua`,
+In the code: `OPERATOR_ORDER` in `src/menus/operators/cursed_vanilla_plus_menu_operators_post.lua`,
 by loot id. Names below are as the game shows them in English.
 
 - Place 1 is the shuffle tile, so the first operator is place 2. The screen has 13 tiles in a row.
@@ -22,7 +22,7 @@ by loot id. Names below are as the game shows them in English.
 - An operator that is not in this list (a new one) comes after the last one here, by name, the
   BlackCell ones last.
 - THE WARDEN and T.E.D.D. (places 10 and 11) get the crew's own background, with its animated effect:
-  `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua`.
+  `src/menus/operators/cursed_vanilla_plus_menu_operator_backgrounds_post.lua`.
 
 | Place | Operator | Loot id | Note |
 |---|---|---|---|
@@ -90,7 +90,7 @@ by loot id. Names below are as the game shows them in English.
 The order of the BO6 tab, the user's own choice (2026-12-17). It only shows with Kronos's BO6
 Operators setting on.
 
-In the code: `BO6_OPERATOR_ORDER` in `mod/cursed_vanilla_plus/lua/cursed_vanilla_plus_menu_operators_post.lua`,
+In the code: `BO6_OPERATOR_ORDER` in `src/menus/operators/cursed_vanilla_plus_menu_operators_post.lua`,
 by name as the game shows it in English: a BO6 operator has no loot id.
 
 - Place 1 is the shuffle tile, so the first operator is place 2. The screen has 13 tiles in a row.
@@ -98,7 +98,7 @@ by name as the game shows it in English: a BO6 operator has no loot id.
   COMPETITOR, JACK and JILL.
 - A BO6 operator that is not in this list (a new one) comes after the last one here, by name.
 - KLAUS and BRUTUS (places 6 and 7) get the crew's own background: `BACKGROUND_BO6_OPERATORS` in
-  `lua/cursed_vanilla_plus_menu_operator_backgrounds_post.lua`.
+  `src/menus/operators/cursed_vanilla_plus_menu_operator_backgrounds_post.lua`.
 - The names are the English ones: with the game in another language they do not match, and the BO6
   tab is then in name order, with nothing hidden and no crew background.
 

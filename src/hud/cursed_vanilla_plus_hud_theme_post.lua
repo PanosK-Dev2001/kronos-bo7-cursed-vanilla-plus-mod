@@ -1,8 +1,8 @@
 -- Cursed Vanilla Plus: may our HUD changes show?
 --
 -- Only in some matches: always in the Cursed modes, in standard, Survival, Rogue Run and Starting Room when the
--- HUD option of CVP OPTIONS is on, never elsewhere. Our script (scripts/
--- cursed_vanilla_plus.gsc) knows that and sets the dvar MATCH_DVAR to 1. A dvar is a
+-- HUD option of CVP OPTIONS is on, never elsewhere. Our script
+-- (cursed_vanilla_plus_hud.gsc) knows that and sets the dvar MATCH_DVAR to 1. A dvar is a
 -- named value of the game that scripts and screen files share.
 --
 -- And only with one HUD theme. Our HUD changes (the area name without the compass, the

@@ -7,7 +7,7 @@
 --
 -- Nothing is saved, and matches do not see this: they read the player's own save (zombieIntel
 -- in the game's zombie_intel script). Keeping the pieces off the maps is a part of its own:
--- scripts/cursed_vanilla_plus_no_intel.gsc.
+-- cursed_vanilla_plus_no_intel.gsc.
 --
 -- The reward box of a map (calling card and XP) follows a challenge of its own. Three small
 -- functions give the box its lock, its bar and its percentage; for this box only we answer

@@ -94,6 +94,8 @@ UI Lua. In-game names are only listed where confirmed.
   `.gscc` per file in `scripts/compiled/`). Because every file becomes
   `custom_scripts/<file>`, file names must be unique across all installed
   mods (guess: a clash would break one of them), so prefix them with the mod id.
+- **No folders inside `scripts/` or `lua/`:** Kronos's own scripts and every mod seen are flat, and the name it gives a
+  script has no place for a folder. Not tried in the game. Our feature folders are only in the repo; `build.ps1` makes them flat (2026-12-22).
 - **Offline compile check:** Kronos ships the compiler it uses,
   `cod25/kronos/tools/acts.exe` (Atian tools). Same output as in-game:
   `acts.exe gscc <file>.gsc -o <out> -g bo7 -p bo7 --name "custom_scripts/<file>.gsc"`.
@@ -903,7 +905,7 @@ setting was switched On and Off again. Read in the public HUD Lua (`SAT_S6_Last`
   "Allowed" stays false, so nothing hides them again; switching the setting is a change, which is why that helped.
 - **Directed always keeps its tracker** (the user, 2026-12-21): the file checks the mode first (condition `0x6522dee3cc14ee84`, else
   the game type `zm_guided`) and never hides anything there, nor when it cannot tell the mode.
-- **The fix**, `lua/cursed_vanilla_plus_mission_tracker_post.lua`: catch both widgets at build and keep the widget itself at
+- **The fix**, `src/hud/cursed_vanilla_plus_mission_tracker_post.lua`: catch both widgets at build and keep the widget itself at
   `SetAlpha( 0 )` while "allowed" is false; the intro only animates its parts. The tracker still plays its animations and
   still tells the game `quest_ui_tracker_showing`, so the quest scripts see no change.
 - Not the cause, ruled out on the way: `WCMissionTracker` (`hash_6882d45bc043ec05.lua`) is the tracker of another mode
@@ -1021,7 +1023,7 @@ From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-
 - Kowakujo and Astra Malorum set power only from their Pack-a-Punch quests; Paradox Junction has no power quest.
 
 ## The ammo count in the weapon circle
-`lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
+`src/hud/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on
 screenshots until the user called them **perfectly centred** (2026-12-18). Keep them.
 
@@ -1144,7 +1146,7 @@ From the same public copies, checked with the log (2026-12-14).
 ## The BO7 and BO6 tabs
 Proven in-game 2026-12-17 and 18 (`tools/ui_inspector`, our log lines, the public dump). The full story of the
 runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; the files are
-`lua/cursed_vanilla_plus_menu_operator_tabs_post.lua` and `lua/cursed_vanilla_plus_menu_weapon_tabs_post.lua`.
+`src/menus/operators/cursed_vanilla_plus_menu_operator_tabs_post.lua` and `src/menus/weapons/cursed_vanilla_plus_menu_weapon_tabs_post.lua`.
 
 - **The game's own tab rows can't be used in Zombies.** Both screens have a tab row `0x80d06d74ad5d2a5c` (BO7, BO6,
   MW3), built only when `LOADOUT[0xfb636265a05082e6]()` says yes. Forced on, the weapon list became the game's
@@ -1322,7 +1324,7 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
 - Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself
   (`scripts/mp/zombie_intel.gsc`, `getplayerdata`); Kronos's menu code (`syncIntel`) adds what it recorded.
 - So never write all of it into the save to unlock it: the match would take those pieces for found.
-- **No intel in matches** (`scripts/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
+- **No intel in matches** (`src/menus/intel/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
   before every spawn, button and hand-out. It calls the shared function `#"intel"`, `#"get_intel_collected"`, registered in `zmpostinit` before the first
   round; ours says yes. Pieces built into a map skip the question, so the list of places (`level.var_d269a296de42db6b`) is emptied too.
 - Quests checked (public scripts, all six maps): 14 quest and Easter egg scripts hand out intel with `collect_intel` as an extra, Kowakujo's

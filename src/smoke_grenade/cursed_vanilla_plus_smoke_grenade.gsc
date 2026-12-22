@@ -10,7 +10,7 @@
 //     Aid. When it gives a common tactical, it is a Smoke Grenade one time
 //     in four. That makes it as common as the Stun Grenade: the Stun Grenade is one in
 //     three of them, keeps three quarters of that, so both end up at one in four.
-//  2. The workbench. Our menu part (lua/cursed_vanilla_plus_smoke_workbench_post.lua)
+//  2. The workbench. Our menu part (cursed_vanilla_plus_smoke_workbench_post.lua)
 //     adds a tile next to the other tacticals. Its number is one the game does not
 //     know, so the game ignores the purchase and we handle it here: the game's own
 //     Stun Grenade purchase, with the Smoke Grenade as the item. So the price, the
@@ -18,7 +18,7 @@
 //  3. The "Smoked Out" medal, for 5 kills in one smoke. The game counts them, but
 //     leaves this one medal out in standard and Cursed. (Cursed shows no medals at all.)
 //
-// The loadout menu: lua/cursed_vanilla_plus_menu_smoke_grenade_post.lua.
+// The loadout menu: cursed_vanilla_plus_menu_smoke_grenade_post.lua.
 //
 // Quests: only random loot changes. An item a quest puts down comes with a count, and
 // so does everything a player drops (also by Picky Eater): left alone. Kowakujo's trap

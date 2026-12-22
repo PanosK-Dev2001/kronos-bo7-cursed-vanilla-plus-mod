@@ -5,7 +5,7 @@
 -- script. We add one item at the end of the tab that has the Stun Grenade: a copy of
 -- the Stun Grenade's, so the price is always the same, with the Smoke Grenade's name,
 -- picture and limit, and a number of our own. Our script
--- (scripts/cursed_vanilla_plus_smoke_grenade.gsc) sells it.
+-- (cursed_vanilla_plus_smoke_grenade.gsc) sells it.
 --
 -- The game numbers the items of all tabs in one row, by counting. So our item goes in
 -- when all tabs are done; any earlier and the items of the next tabs would get a wrong number.

@@ -1,6 +1,6 @@
 // Cursed Vanilla Plus: DEBUG LOG
 // Everything in this file only writes the debug log. Nothing here changes the
-// game: with level.cvp_debug = 0 (set in cursed_vanilla_plus.gsc) the
+// game: with level.cvp_debug = 0 (set in cursed_vanilla_plus_settings.gsc) the
 // log stays off and none of this runs.
 // Output: cod25/kronos/cursed_vanilla_plus/debug_<mode>.json, and debug_<mode>_resumed.json
 //   for a saved match, so resuming does not write over the log of the first part.
@@ -13,7 +13,7 @@
 
 #namespace cvp_debug_log;
 
-// Called once by the main file's init(), only in the Cursed modes.
+// Called once by the main file's init(), in every Zombies mode.
 function start_if_enabled()
 {
     // CONSTANTS

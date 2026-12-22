@@ -710,3 +710,12 @@ count in the weapon circle.
 ## 2026-12-22: no more Cursed Reimagined support
 
 The user's decision: Cursed Reimagined was only a reference to answer questions while building this mod, never meant to run together with it. So the mod no longer waits for that mod's hook, no longer steps its armor part aside for it, and no longer puts back the attachments its "Zombie Builds = PaP" option holds back. Without that mod nothing changes, except that our weapon hook and our start without armor no longer wait 10 frames for it. The docs no longer mention it.
+
+## 2026-12-22: files sorted by feature (branch `refactor/feature-folders`)
+
+1. The user wanted the 52 script and Lua files in order before the testing round: everything of one feature together, easier to follow for version 2.
+2. Kronos reads flat folders. So the feature folders are only in the repo (`src/`), and `build.ps1` collects them into the flat mod. Proof that the move changed nothing: the hash of all 55 files, before and after.
+3. The user's changes to the first plan: Intel under the menus; no "machines" folder with the melee Essence in it, since that is a gameplay change (now `economy/`); the start script outside the folders.
+4. The main script did three jobs. Now it only starts things; settings, mode rules, starting weapons and HUD switches have files of their own. Two other scripts read a waiting time that the main script used to set: it is in the settings file now, which runs in every mode.
+5. The code guide (1413 lines) is split the same way: a README in each folder, and only the shared chapters left in `docs/CODE_GUIDE.md`.
+6. Left for version 2: the small helper functions that about ten Lua files each have a copy of.

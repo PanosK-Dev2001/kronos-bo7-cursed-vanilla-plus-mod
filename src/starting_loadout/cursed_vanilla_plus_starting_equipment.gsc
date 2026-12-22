@@ -8,7 +8,7 @@
 // the same way the game gives any equipment, so with the game's own count.
 // A slot you left empty stays as the game leaves it.
 //
-// The main file tells us when the hand-out happens: it already sees the knife being
+// cursed_vanilla_plus_starting_weapons.gsc tells us when the hand-out happens: it sees the knife being
 // built (see cvp_on_add_base_attachments there). No hand-out, such as in a loaded
 // save or after a reconnect, means we give nothing.
 //
@@ -21,7 +21,7 @@
 
 #namespace cvp_starting_equipment;
 
-// Called by the main file at every spawn in a Cursed mode, with self = the player.
+// Called by cursed_vanilla_plus_starting_weapons.gsc at every spawn in a Cursed mode, with self = the player.
 function give_after_hand_out()
 {
     if ( !istrue( level.cvp_mayhem_starting_equipment ) || !cvp_mister_peeks_mayhem::is_on() )
@@ -31,7 +31,7 @@ function give_after_hand_out()
     self thread cvp_wait_and_give();
 }
 
-// self.cvp_hand_out_seen: set by the main file when the game builds the knife.
+// self.cvp_hand_out_seen: set by cursed_vanilla_plus_starting_weapons.gsc when the game builds the knife.
 function private cvp_wait_and_give()
 {
     self notify( #"cvp_starting_equipment" );    // stop the wait of an earlier spawn

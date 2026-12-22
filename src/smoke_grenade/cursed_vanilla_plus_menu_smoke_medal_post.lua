@@ -3,7 +3,7 @@
 -- The screen (Stats, Medal Collection, Gear, Zombies) goes through the mode's list of
 -- medals and shows each one that list describes. The game left "Smoked Out" out of
 -- the Zombies list, so it has no place there. Our script gives the medal in a match
--- (scripts/cursed_vanilla_plus_smoke_grenade.gsc); this file gives it its place.
+-- (cursed_vanilla_plus_smoke_grenade.gsc); this file gives it its place.
 --
 -- The game's function calls a function of the screen once for every medal. When it is
 -- done, we call that function once more, with our medal. How often you earned it is

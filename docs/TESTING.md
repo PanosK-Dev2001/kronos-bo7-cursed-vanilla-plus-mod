@@ -13,7 +13,8 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
+| [Files sorted by feature](#files-sorted-by-feature) | Everything | not open yet |
+| [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | 43 |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground | 39 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
@@ -291,6 +292,23 @@ reference). Our weapon hook and our start without armor now go in 10 frames earl
 | Cursed: your own pistol and melee at the start, with their Zombie Builds | ⬜ | |
 | Cursed: no vest at the start; the wall sells level I | ⬜ | |
 | A weapon picked up from the ground gets your Zombie Build | ⬜ | |
+
+## Files sorted by feature
+
+**What changed (2026-12-22):** the files lie in one folder per feature (`src/`), and the main script is split in five: the start,
+the settings, the mode rules, the starting weapons and the HUD switches. Nothing should work differently.
+
+**Checked without the game:** after the move alone, all 55 files were identical to the ones before. After the split all 23 scripts compile,
+every call between them has its function, and the 31 offline Lua tests pass (758 checks). Only the game links the scripts together,
+so one match per mode is needed.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed: the match loads; own pistol and melee, no vest, our HUD (also covers the section above) | ⬜ | |
+| Mister Peeks Mayhem: also your own lethal and tactical | ⬜ | |
+| Standard with all CVP options Off: the game's own HUD, a vest at the start | ⬜ | |
+| Standard with all CVP options On: our HUD, no vest | ⬜ | |
+| Rogue Run: all upgrades, no perk machine sells | ⬜ | |
 
 ## Template for a new section
 

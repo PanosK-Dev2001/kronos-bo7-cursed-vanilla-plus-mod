@@ -13,7 +13,7 @@
 //  2. Prices: the game's price list has no level 1, so we add it, and level 2 and
 //             3 get our own price. Gold keeps the game's price.
 //  3. Title:  the wall gets the text of the level 1 vest pickup. The file
-//             lua/cursed_vanilla_plus_armor_title_post.lua turns that into
+//             cursed_vanilla_plus_armor_title_post.lua turns that into
 //             "Level I Armor Vest" on the screen.
 //  4. Chalk:  blue, purple, orange, and gold when gold is for sale.
 //  5. HUD:    the armor plates are hidden while the player owns no vest.

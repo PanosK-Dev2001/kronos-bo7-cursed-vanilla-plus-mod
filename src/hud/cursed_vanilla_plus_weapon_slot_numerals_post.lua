@@ -20,7 +20,7 @@
 --
 -- On in every Zombies mode, with every HUD theme, whatever the HUD option of CVP
 -- OPTIONS says (the user's decision, 2026-12-18): our script
--- (scripts/cursed_vanilla_plus.gsc) sets the dvar SWITCH_DVAR to 1 there.
+-- (cursed_vanilla_plus_hud.gsc) sets the dvar SWITCH_DVAR to 1 there.
 --
 -- Writes a log to cod25\poi_reg.log, lines "[cvp] weapon slot numerals: ...".
 

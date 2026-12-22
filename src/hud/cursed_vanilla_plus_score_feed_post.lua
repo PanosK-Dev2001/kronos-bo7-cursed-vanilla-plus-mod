@@ -6,7 +6,7 @@
 --   1. its script cursedpointshud.gscc turns the text in the middle off
 --   2. its menu file cursed_points_hud_post.lua draws the numbers beside the card
 -- Directed always gets the game's own feed back, standard, Survival, Rogue Run and Starting Room with the HUD
--- option of CVP OPTIONS off. Our script (scripts/cursed_vanilla_plus.gsc) undoes half 1 and sets the dvar
+-- option of CVP OPTIONS off. Our script (cursed_vanilla_plus_hud.gsc) undoes half 1 and sets the dvar
 -- SWITCH_DVAR to 1; this file then switches half 2 off, with the switch Kronos's file
 -- has for it. A dvar is a named value of the game that scripts and menu files share.
 -- In every other match Kronos's numbers stay as they are.
