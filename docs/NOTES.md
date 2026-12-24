@@ -1363,6 +1363,17 @@ From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_d
   name comes back as "none".
 - **A swapped-away ultra gun** vanished: the game picks it and takes it, but its function that makes the item gives
   nothing (our own call too). Cause unknown; we make the item from the box entry instead.
+- **The Pack-a-Punch machine of Mister Peeks Mayhem** (rule `var_2a42ba6a1a4e260d`) uses that same function,
+  `item_weapon::function_53da2af5697709f8`, to make an item of your gun, and packs the gun out of that item. With an ultra gun
+  it got nothing and packed the weapon "none": a stand-in model with a red outline, and no gun at the pickup (the user and log,
+  2026-12-25: `PICKUP none ... pap(item)=1 rarity=5`). Standard and Cursed swap the gun in the hands; the Fully Packed GobbleGum
+  does too and worked in the same match. In all logs the function failed only on rarity 5, never on legendary ones of the same
+  type, so we send the gun in as legendary (`item_weapon::function_40e1cbd0e1f47d1a( weapon, rarity, update the HUD )` = set
+  rarity). Not proven in-game yet. Order in the machine: `"on_pap_machine_purchase"`, the item of your gun, the gun is taken,
+  about 2 s later the item of the packed gun, `"zm_packed_weapon"`, the pickup, where the game packs the gun once more to the
+  item's level (`item.var_951c89546ec50477`). Unclaimed, the item goes after about 11 s.
+- **Who listens to the machine** (checked 2026-12-25): challenges, telemetry, voices, and quests of Rex Infernus only. None on
+  the first three maps reads the rarity there.
 - **Damage:** `level.var_f7d8c385fccc43b4[ basename ]` = a function per gun (self = zombie, gets the hit, gives back the
   damage), asked after rarity, Pack-a-Punch and critical. Flag 65536 on `idflags` = a hit without rarity. Rarity and the
   numbers measured: see "Gun damage by rarity" above.

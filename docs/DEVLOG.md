@@ -707,6 +707,12 @@ count in the weapon circle.
 6. Damage: the public data says ultra x1, so we first added x6. Measured, the installed game gives ultra x5 already, and the Commando did about 7 times a legendary XM4. Then x2.5, about 3 times, the user's rule; on 2026-12-22 x2, about 2.5 times: stronger than legendary, not better than the Wonder Weapon. The Maelstrom's per-pellet numbers look low only because a Maelstrom pellet is weak.
 7. The box refused our gun while a normal XM4 was held. On a hit we answer with the box's own list, which skips that check.
 
+## 2026-12-25: the Pack-a-Punch machine lost the ultra gun (branch `fix/ultra-gun-pack-a-punch-mayhem`)
+
+1. The user, in Mister Peeks Mayhem on Paradox Junction: the machine showed a stand-in model for the ultra Krig C, and after the pickup the gun was gone. A normal BO6 gun was fine.
+2. The log: the machine gave back the weapon "none". Only in Mister Peeks Mayhem does the machine make an item of the gun, with the same function that made swapped ultra guns vanish on 2026-12-21. Our Pack-a-Punch tests had not covered this machine.
+3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles; not tested in-game yet.
+
 ## 2026-12-22: no more Cursed Reimagined support
 
 The user's decision: Cursed Reimagined was only a reference to answer questions while building this mod, never meant to run together with it. So the mod no longer waits for that mod's hook, no longer steps its armor part aside for it, and no longer puts back the attachments its "Zombie Builds = PaP" option holds back. Without that mod nothing changes, except that our weapon hook and our start without armor no longer wait 10 frames for it. The docs no longer mention it.
