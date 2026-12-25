@@ -449,11 +449,12 @@ other mode.
 **The game may put your melee weapon in your hands, fixed by us** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
 still there). This is the game, not the mod. After the knuckle crack `inventory_utility::takegunlessweapon()` calls `forcevalidweapon()`: that
 wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
-of `getweaponslistprimaries()`. Not logged, but it fits: the melee weapon is in that list, and it was received before the
-Krig C, which had been picked up again from the machine.
+of `getweaponslistprimaries()`. The order in the log (2026-12-25): 1911, melee weapon, dive knife, climbing hands, Krig C. A gun picked up again
+keeps its place. So the 1911 comes next when you pack the Krig C, and the melee weapon when you pack the 1911.
 Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
-game switches to that one itself. The game writes this field only when a player switches to a real gun (`updatelastweaponobj()` in
-`mp/weapons.gsc`), so not during the knuckle crack. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
+game switches to that one itself. The game writes this field at every weapon change (`updatelastweaponobj()` in
+`mp/weapons.gsc`), also for the bare hands of the knuckle crack (`self.gunnlessweapon`). Our first version named the gun once, the game wrote over it, and
+the knife came anyway (log). So we keep it named while `self.is_crafting` or `self.gunnlessweapon` is set. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
 Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Not tested in-game yet.
 
 ### Alternate weapons at the Pack-a-Punch machine

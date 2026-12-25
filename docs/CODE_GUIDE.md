@@ -304,8 +304,10 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 | `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
 | `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
 | `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
-| `cvp_name_other_gun_as_last( sold_gun )` | 133 | For 4 s: when the last gun held (`self.lastdroppableweaponobj`) is gone, sets it to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
-| `cvp_find_other_gun( sold_gun )` | 160 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
+| `cvp_name_other_gun_as_last( sold_gun )` | 134 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_must_name_other_gun( other_gun )` | 162 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
+| `cvp_last_gun_name()` | 175 | Log only: what the field names now |
+| `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
 ## Functions: `cursed_vanilla_plus_melee_essence.gsc`
 

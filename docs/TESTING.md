@@ -75,8 +75,8 @@ Pack-a-Punch must be off to test a quest.
 
 | Test | Result | Notes |
 |---|---|---|
-| Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ⬜ | Before: the melee weapon (the user, 2026-12-25) |
-| Pack the other gun: you hold the 1911 | ⬜ | |
+| Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ⬜ | First version ❌ 2026-12-25 (the user and log): the knife once, the Krig C once. Second version not tested yet |
+| Pack the other gun: you hold the 1911 | ✅ | 2026-12-25 (log), first version. The 1911 is first in the game's list, so it came without our fix too |
 | Pack the melee weapon: you hold a gun, and can pick the melee weapon up | ⬜ | |
 | Only one gun: pack it, nothing gets stuck | ⬜ | The game chooses, as before |
 | Akimbo 1911 held as one pistol (select fire): the other gun, and no second 1911 | ⬜ | The older fix in the same file |

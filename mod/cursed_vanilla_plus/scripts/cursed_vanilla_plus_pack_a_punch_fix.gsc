@@ -128,8 +128,9 @@ function private cvp_log_weapons( moment )
 
 // Makes the game switch to the other gun after the knuckle crack (2.5 s after paying).
 // sold_gun: the gun the machine takes. The game's own field:
-//   lastdroppableweaponobj   the last real gun the player held. The game only changes it
-//                            when the player switches to a gun, so not to melee or bare hands
+//   lastdroppableweaponobj   the last gun the player held. The game also writes the bare
+//                            hands of the knuckle crack into it, so naming our gun once
+//                            is not enough (log, 2026-12-25)
 function private cvp_name_other_gun_as_last( sold_gun )
 {
     self endon( #"disconnect" );
@@ -143,15 +144,41 @@ function private cvp_name_other_gun_as_last( sold_gun )
     end_time = gettime() + 4000;
     while ( gettime() < end_time && self hasweapon( other_gun ) )
     {
-        // Only when the gun it names is gone. A gun the player chose themselves stays.
-        if ( !isdefined( self.lastdroppableweaponobj ) || !self hasweapon( self.lastdroppableweaponobj ) )
+        // After the knuckle crack a gun the player chose themselves stays.
+        if ( self cvp_must_name_other_gun( other_gun ) )
         {
+            cvp_debug_log::add_line( "PAP SWITCH last gun held: " + self cvp_last_gun_name() + " -> " + cvp_debug_log::to_text( other_gun.basename ) );
             self.lastdroppableweaponobj = other_gun;
-            cvp_debug_log::add_line( "PAP SWITCH last gun held is now " + cvp_debug_log::to_text( other_gun.basename ) );
         }
         waitframe();
     }
     cvp_debug_log::add_line( "PAP SWITCH after the machine took " + cvp_debug_log::to_text( sold_gun.basename ) + ": in hand " + cvp_debug_log::to_text( self getcurrentweapon().basename ) );
+}
+
+// True when the game would not find our gun: during the knuckle crack always (nobody can
+// switch then), else only when the gun it names is gone. The game's own fields:
+//   is_crafting      1 during the knuckle crack
+//   gunnlessweapon   the bare hands, a weapon of its own (the game's spelling)
+function private cvp_must_name_other_gun( other_gun )
+{
+    if ( !isdefined( self.lastdroppableweaponobj ) )
+    {
+        return true;
+    }
+    if ( self.lastdroppableweaponobj == other_gun )
+    {
+        return false;
+    }
+    return istrue( self.is_crafting ) || isdefined( self.gunnlessweapon ) || !self hasweapon( self.lastdroppableweaponobj );
+}
+
+function private cvp_last_gun_name()
+{
+    if ( !isdefined( self.lastdroppableweaponobj ) )
+    {
+        return "-";
+    }
+    return cvp_debug_log::to_text( self.lastdroppableweaponobj.basename );
 }
 
 // The first gun of the player that is not the sold one, the melee weapon or bare fists,
