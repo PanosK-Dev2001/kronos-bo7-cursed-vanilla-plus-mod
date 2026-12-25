@@ -461,7 +461,8 @@ shows `iw9_gunless_mp` being replaced.
 **Numeral boxes while a gun is in the machine** (the user, 2026-12-25): with the 1911 (box I) in the machine, the ultra Krig C selected box II but its red colour sat
 on box I. The selected box comes from the engine, by the gun's real place. The colours come from the scripts: `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`,
 `ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`, which counts the guns without a gap. This is the game's own bug. We write them by real place until
-the player has as many guns as before. The HUD reads them under hashed names we could not match, so the link is from the behaviour; not tested in-game yet.
+the player has as many guns as before. The HUD reads exactly these three: `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7` and `0x83882CDBEAD63259` in its Lua are
+`ui_primary_`, `ui_secondary_` and `ui_tertiary_weapon_rarity` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too).
 
 ### Alternate weapons at the Pack-a-Punch machine
 
@@ -560,8 +561,10 @@ From the public copy of `zombie_mode_modifiers.gsc` and `points.gsc`, all confir
   (`self.var_655852b1b8481deb`), rounded down to a 5. Ours adds the 20 first, so the reward doubles 150: 300, and 320 with
   Melee Macchiato (log).
 
-### Two compiler traps (acts, found while doing this)
+### Three compiler traps (acts, found while doing this)
 
+- An array built in a local variable inside a `foreach` and handed back by a function of ours read "undefined" as its size at the caller, though a `foreach` over
+  it worked and the compiled code looks right (box colours, 2026-12-25). Build it in a `self.cvp_` or `level.cvp_` field, count in a field too.
 - A local variable that holds the function read with `utility::getsharedfunc` read as "not a function" in our
   checking loop (it has a `wait`), while the same read into a `level.` field, or in a function without a wait, saw it.
   Keep such a function in a `level.` field.

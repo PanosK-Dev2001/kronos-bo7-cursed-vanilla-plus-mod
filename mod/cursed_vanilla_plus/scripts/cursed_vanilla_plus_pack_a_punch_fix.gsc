@@ -190,92 +190,144 @@ function private cvp_last_gun_name()
 // The first gun of the player that is not the sold one, or undefined if there is none.
 function private cvp_find_other_gun( sold_gun )
 {
-    foreach ( gun in self cvp_get_guns() )
+    foreach ( weapon in self getweaponslistprimaries() )
     {
-        if ( gun.basename != sold_gun.basename )
+        if ( self cvp_is_gun( weapon ) && weapon.basename != sold_gun.basename )
         {
-            return gun;
+            return weapon;
         }
     }
     return undefined;
 }
 
-// The player's guns in the order of their places (box I, II, III), in their normal
-// version, without the melee weapon and bare fists. Hashed name:
+// True for a gun with a numeral box of its own, in its normal version. Not for the melee
+// weapon, bare fists and the bare hands of the knuckle crack. Hashed name:
 //   var_cc1262e66dbb1c79   the player's melee weapon
-function private cvp_get_guns()
+function private cvp_is_gun( weapon )
 {
-    guns = [];
-    foreach ( weapon in self getweaponslistprimaries() )
+    if ( weapon != weapon getnoaltweapon() )
     {
-        if ( weapon != weapon getnoaltweapon() )
-        {
-            continue;
-        }
-        // Our mod swaps the melee weapon at the start, so we also look at its name: "sat_me_...".
-        if ( issubstr( weapon.basename, "_me_" ) || isdefined( self.var_cc1262e66dbb1c79 ) && weapon.basename == self.var_cc1262e66dbb1c79.basename )
-        {
-            continue;
-        }
-        if ( isdefined( level.defaultfist ) && weapon == level.defaultfist )
-        {
-            continue;
-        }
-        guns[ guns.size ] = weapon;
+        return false;
     }
-    return guns;
+    // Our mod swaps the melee weapon at the start, so we also look at its name: "sat_me_...".
+    if ( issubstr( weapon.basename, "_me_" ) || issubstr( weapon.basename, "gunless" ) )
+    {
+        return false;
+    }
+    if ( isdefined( self.var_cc1262e66dbb1c79 ) && weapon.basename == self.var_cc1262e66dbb1c79.basename )
+    {
+        return false;
+    }
+    return !isdefined( level.defaultfist ) || weapon != level.defaultfist;
 }
 
 // Keeps every gun's rarity colour on its own numeral box while a gun is missing. Ends when
 // the player has as many guns as before (picked up again, or a new one took the free
-// place: the game then colours the boxes itself), or loses another one.
+// place: the game then colours the boxes right itself), or loses another one.
+// The guns are kept on the player, not in local variables: our first version did that and
+// read "undefined" for their number, so it never coloured anything (log, 2026-12-25).
 function private cvp_keep_box_colours()
 {
     self notify( #"cvp_keep_box_colours" );    // only one at a time
     self endon( #"cvp_keep_box_colours" );
     self endon( #"disconnect" );
     self endon( #"death" );
-    places = self cvp_get_guns();    // the machine has not taken the gun yet
-    if ( places.size < 2 )
+    self cvp_remember_boxes();    // the machine has not taken the gun yet
+    cvp_debug_log::add_line( "PAP BOXES before: " + self cvp_boxes_to_text() );
+    if ( self.cvp_box_guns.size < 2 )
     {
         return;    // no other gun to colour
     }
     // An akimbo pistol held as one pistol goes a few frames later, see cvp_take_old_gun().
     end_time = gettime() + 1000;
-    while ( self cvp_get_guns().size >= places.size )
+    while ( self cvp_count_guns() >= self.cvp_box_guns.size )
     {
         if ( gettime() > end_time )
         {
+            cvp_debug_log::add_line( "PAP BOXES no gun went missing" );
             return;
         }
         waitframe();
     }
-    cvp_debug_log::add_line( "PAP BOXES a gun is missing, colours by place, guns before: " + places.size );
-    guns = self cvp_get_guns();
-    while ( guns.size == places.size - 1 )
+    cvp_debug_log::add_line( "PAP BOXES a gun is missing, now: " + self cvp_boxes_to_text() );
+    while ( self cvp_count_guns() == self.cvp_box_guns.size - 1 )
     {
-        self cvp_write_box_colours( places, guns );
+        self cvp_write_box_colours();
         waitframe();
-        guns = self cvp_get_guns();
     }
-    cvp_debug_log::add_line( "PAP BOXES done, guns now: " + guns.size );
+    cvp_debug_log::add_line( "PAP BOXES done, guns now: " + self cvp_count_guns() );
+    // The new gun gets its rarity a moment later. Then the game colours all boxes once more.
+    // Hashed name: function_cf9036e07d207279 = write the colours of the boxes.
+    wait 0.5;
+    self item_weapon::function_cf9036e07d207279( self getcurrentweapon() );
 }
 
-// "ui_..._weapon_rarity": the numbers behind the colours of boxes I, II and III. 0 = no
-// gun. Hashed name: function_fb81bd2fe070faa6 = get the rarity of a weapon.
-function private cvp_write_box_colours( places, guns )
+// self.cvp_box_guns: the names of the player's guns, in the order of boxes I, II and III.
+function private cvp_remember_boxes()
 {
-    box_names = [ "ui_primary_weapon_rarity", "ui_secondary_weapon_rarity", "ui_tertiary_weapon_rarity" ];
-    for ( place = 0; place < places.size && place < box_names.size; place++ )
+    self.cvp_box_guns = [];
+    foreach ( weapon in self getweaponslistprimaries() )
     {
-        rarity = 0;
-        foreach ( gun in guns )
+        if ( self cvp_is_gun( weapon ) )
         {
-            if ( gun.basename == places[ place ].basename )
-            {
-                rarity = self item_weapon::function_fb81bd2fe070faa6( gun );
-            }
+            self.cvp_box_guns[ self.cvp_box_guns.size ] = weapon.basename;
         }
-        self setclientomnvar( box_names[ place ], rarity );
     }
+}
+
+function private cvp_count_guns()
+{
+    self.cvp_gun_count = 0;
+    foreach ( weapon in self getweaponslistprimaries() )
+    {
+        if ( self cvp_is_gun( weapon ) )
+        {
+            self.cvp_gun_count++;
+        }
+    }
+    return self.cvp_gun_count;
+}
+
+// "ui_..._weapon_rarity": the numbers behind the colours of boxes I, II and III.
+function private cvp_write_box_colours()
+{
+    self setclientomnvar( "ui_primary_weapon_rarity", self cvp_box_rarity( 0 ) );
+    self setclientomnvar( "ui_secondary_weapon_rarity", self cvp_box_rarity( 1 ) );
+    if ( self.cvp_box_guns.size > 2 )
+    {
+        self setclientomnvar( "ui_tertiary_weapon_rarity", self cvp_box_rarity( 2 ) );
+    }
+}
+
+// The rarity of the gun of this box, 0 when it has none. place: 0 is box I.
+// Hashed name: function_fb81bd2fe070faa6 = get the rarity of a weapon.
+function private cvp_box_rarity( place )
+{
+    if ( place >= self.cvp_box_guns.size )
+    {
+        return 0;
+    }
+    foreach ( weapon in self getweaponslistprimaries() )
+    {
+        if ( self cvp_is_gun( weapon ) && weapon.basename == self.cvp_box_guns[ place ] )
+        {
+            return self item_weapon::function_fb81bd2fe070faa6( weapon );
+        }
+    }
+    return 0;
+}
+
+// Log only: "I=<gun> rarity <number>, II=...".
+function private cvp_boxes_to_text()
+{
+    return "I=" + self cvp_box_to_text( 0 ) + ", II=" + self cvp_box_to_text( 1 ) + ", III=" + self cvp_box_to_text( 2 ) + ", guns=" + self cvp_count_guns();
+}
+
+function private cvp_box_to_text( place )
+{
+    if ( place >= self.cvp_box_guns.size )
+    {
+        return "-";
+    }
+    return self.cvp_box_guns[ place ] + " rarity " + self cvp_box_rarity( place );
 }

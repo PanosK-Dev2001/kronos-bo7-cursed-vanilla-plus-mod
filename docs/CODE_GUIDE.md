@@ -307,10 +307,14 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 | `cvp_name_other_gun_as_last( sold_gun )` | 140 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
 | `cvp_must_name_other_gun( other_gun )` | 168 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
 | `cvp_last_gun_name()` | 181 | Log only: what the field names now |
-| `cvp_find_other_gun( sold_gun )` | 191 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
-| `cvp_get_guns()` | 206 | The player's guns in the order of their places, without melee and bare fists |
-| `cvp_keep_box_colours()` | 232 | Remembers the places of the guns, then writes the box colours by place until the gun is back. Log lines `PAP BOXES` |
-| `cvp_write_box_colours( places, guns )` | 266 | Writes the rarity numbers behind the colours of boxes I, II and III; 0 for the empty place |
+| `cvp_find_other_gun( sold_gun )` | 191 | The first gun that is not the sold one. Two guns of the same kind count as the sold one: then the game chooses |
+| `cvp_is_gun( weapon )` | 206 | True for a gun with a numeral box of its own: not melee, bare fists or the bare hands of the knuckle crack |
+| `cvp_keep_box_colours()` | 229 | Remembers which gun has which box, then writes the box colours by place until the gun is back; half a second later the game colours them once more. Log lines `PAP BOXES` |
+| `cvp_remember_boxes()` | 266 | Fills `self.cvp_box_guns`: the names of the guns, box I first |
+| `cvp_count_guns()` | 278 | How many guns the player has now. Counts in `self.cvp_gun_count` |
+| `cvp_write_box_colours()` | 292 | Writes the rarity numbers behind the colours of boxes I, II and III; 0 for the empty place |
+| `cvp_box_rarity( place )` | 304 | The rarity of the gun of one box, 0 when it is gone |
+| `cvp_boxes_to_text()`, `cvp_box_to_text( place )` | 321, 326 | Log only: every box with its gun and rarity |
 
 ## Functions: `cursed_vanilla_plus_melee_essence.gsc`
 
