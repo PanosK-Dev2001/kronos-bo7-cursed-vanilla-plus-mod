@@ -14,7 +14,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_armor.gsc` | The start without an armor vest (namespace `cvp_armor`), started by `init()` as `cvp_armor::start()` |
 | `scripts/cursed_vanilla_plus_ammo_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_prices`), started by `init()` as `cvp_ammo_prices::start()` |
 | `scripts/cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem::is_on()`) |
-| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Three fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, your other gun in your hands instead of the melee weapon, and your guns on their own numeral boxes (namespace `cvp_pack_a_punch_fix`), started by `init()` |
+| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_fix`), started by `init()` |
 | `scripts/cursed_vanilla_plus_melee_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_essence`), started by `init()` |
 | `scripts/cursed_vanilla_plus_power_up_gums.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_power_up_gums`), started by `init()` |
 | `scripts/cursed_vanilla_plus_weapon_pickup_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_builds`), started by `init()` |
@@ -57,7 +57,6 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `lua/cursed_vanilla_plus_gobblegum_hud_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
 | `lua/cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `lua/cursed_vanilla_plus_weapon_slot_numerals_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
-| `lua/cursed_vanilla_plus_selected_weapon_box_post.lua` | While a gun is in the Pack-a-Punch machine of Mister Peeks Mayhem: writes the real box of the gun in your hands (dvar `cvp_selected_box`) into the game's value for the selected box. Menu log lines `selected weapon box:` |
 | `lua/cursed_vanilla_plus_mission_tracker_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
 | `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
 | `lua/cursed_vanilla_plus_area_name_post.lua` | Hides the compass, but keeps the name of the area |
@@ -132,45 +131,45 @@ every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything
 |---|---|---|
 | `__init__system__()` | 51 | `autoexec`: registers the system so `init()` runs during level load |
 | `init()` | 56 | Settings (`level.cvp_debug`), constants, reads the gametype, switches the self-revive icon, area name and numeral box parts off. Stops outside Zombies; in every Zombies mode starts the debug log, the picked-up weapons file (and passes it `cvp_build_with_zombie_build`) the box Wonder Weapons file and the power-up GobbleGums, and sets the dvars of the HUD parts (`cvp_our_hud`: by mode and HUD option; `cvp_game_hud`: Directed, and standard, Survival, Rogue Run and Starting Room with the option off, where it also starts `cvp_bring_back_game_score_feed()`). Outside the Cursed modes it calls `cvp_start_armor_in_standard_modes()` and stops; there registers the `player_spawned` callback, starts the hook threads, the armor part, the ammo prices, the Pack-a-Punch fix, the melee Essence and the standard box weapon list |
-| `cvp_is_zombies_mode()` | 228 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
-| `cvp_is_standard_or_survival()` | 233 | True in the two modes the CVP OPTIONS page is about |
-| `cvp_hud_option_decides()` | 239 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
-| `cvp_shows_our_hud()` | 247 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
-| `cvp_shows_game_hud()` | 258 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
-| `cvp_bring_back_game_score_feed()` | 272 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
-| `cvp_wunderfizz_waits_for_our_round()` | 308 | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
-| `cvp_option( name )` | 320 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
-| `cvp_start_armor_in_standard_modes()` | 292 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
-| `cvp_is_cursed_mode()` | 337 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
-| `cvp_is_pistol( weapon_name )` | 345 | Name contains `sat_pi_` or `t10_pi_`, and not `raygun` |
-| `cvp_is_melee( weapon_name )` | 354 | Name contains `sat_me_` or `t10_me_`, and not `fists` |
-| `cvp_mp_name( weapon_name )` | 365 | Adds `_mp` (built weapons and Zombie Build lookups use it) |
+| `cvp_is_zombies_mode()` | 227 | True when the gametype has `zm_` in its name (every Zombies mode; `zm_rb` is the standard one) |
+| `cvp_is_standard_or_survival()` | 232 | True in the two modes the CVP OPTIONS page is about |
+| `cvp_hud_option_decides()` | 238 | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
+| `cvp_shows_our_hud()` | 246 | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `init()` puts it in the dvar `cvp_our_hud` |
+| `cvp_shows_game_hud()` | 257 | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `cvp_bring_back_game_score_feed()` | 271 | Where `cvp_shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_wunderfizz_waits_for_our_round()` | 307 | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
+| `cvp_option( name )` | 319 | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
+| `cvp_start_armor_in_standard_modes()` | 291 | In the standard mode and Survival: starts the armor part when the armor option is on; with it off, only for a match saved without a vest |
+| `cvp_is_cursed_mode()` | 336 | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
+| `cvp_is_pistol( weapon_name )` | 344 | Name contains `sat_pi_` or `t10_pi_`, and not `raygun` |
+| `cvp_is_melee( weapon_name )` | 353 | Name contains `sat_me_` or `t10_me_`, and not `fists` |
+| `cvp_mp_name( weapon_name )` | 364 | Adds `_mp` (built weapons and Zombie Build lookups use it) |
 
 ### 1. Remember the loadout picks
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_hook_loadout_built_callback()` | 378 | Waits 2 frames (Kronos sets the callback in an autoexec), saves the old callback in `level.cvp_previous_loadout_built_callback`, installs `cvp_on_loadout_built` |
-| `cvp_on_loadout_built( loadout_struct )` | 392 | Calls the previous callback **first** (Kronos may rewrite BO6 slots), then stores the pick on the player. Pistol: `loadoutPrimary` if it is a pistol, else the 1911 (with its Zombie Build). Melee: `loadoutTertiary` if it is a melee, else the knife. Also keeps the loadout's built weapons as a fallback |
+| `cvp_hook_loadout_built_callback()` | 377 | Waits 2 frames (Kronos sets the callback in an autoexec), saves the old callback in `level.cvp_previous_loadout_built_callback`, installs `cvp_on_loadout_built` |
+| `cvp_on_loadout_built( loadout_struct )` | 391 | Calls the previous callback **first** (Kronos may rewrite BO6 slots), then stores the pick on the player. Pistol: `loadoutPrimary` if it is a pistol, else the 1911 (with its Zombie Build). Melee: `loadoutTertiary` if it is a melee, else the knife. Also keeps the loadout's built weapons as a fallback |
 
 ### 2. Arm the swap at spawn
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_on_player_spawned( params )` | 435 | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
-| `cvp_mode_forces_starting_weapons()` | 469 | Reads the game's hashed "forced starting weapons" flag |
-| `cvp_is_loading_saved_round()` | 476 | Asks the game whether a saved round is loading |
-| `cvp_cancel_swap_after_window()` | 483 | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wall-buy) is ever swapped |
+| `cvp_on_player_spawned( params )` | 434 | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
+| `cvp_mode_forces_starting_weapons()` | 468 | Reads the game's hashed "forced starting weapons" flag |
+| `cvp_is_loading_saved_round()` | 475 | Asks the game whether a saved round is loading |
+| `cvp_cancel_swap_after_window()` | 482 | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wall-buy) is ever swapped |
 
 ### 3. Swap the 1911 / knife
 
 | Function | Line | Does |
 |---|---|---|
-| `cvp_hook_add_base_attachments()` | 504 | Waits for `level.addbaseattachments` (max 600 frames), then wraps it so ours sees the 1911 / knife first |
-| `cvp_on_add_base_attachments( requested_weapon )` | 523 | The hook. If a flag is armed and the weapon is the 1911 / knife: **cancel the flag first**, then return `cvp_swap_weapon(...)`. Otherwise, or if the swap failed: pass to the previous hook |
-| `cvp_swap_weapon( slot, weapon_name, loadout_weapon )` | 563 | Tries the Zombie Build, then the loadout's built weapon (must have the same name); on failure returns `undefined` |
-| `cvp_build_with_zombie_build( weapon_mp_name )` | 594 | Calls the game's Zombie Build function. Also used by the picked-up weapons file, through `level.cvp_build_with_zombie_build_function` |
-| `cvp_is_usable_weapon( candidate_weapon )` | 600 | Defined, a weapon, and not the "no weapon" placeholder |
+| `cvp_hook_add_base_attachments()` | 503 | Waits for `level.addbaseattachments` (max 600 frames), then wraps it so ours sees the 1911 / knife first |
+| `cvp_on_add_base_attachments( requested_weapon )` | 522 | The hook. If a flag is armed and the weapon is the 1911 / knife: **cancel the flag first**, then return `cvp_swap_weapon(...)`. Otherwise, or if the swap failed: pass to the previous hook |
+| `cvp_swap_weapon( slot, weapon_name, loadout_weapon )` | 562 | Tries the Zombie Build, then the loadout's built weapon (must have the same name); on failure returns `undefined` |
+| `cvp_build_with_zombie_build( weapon_mp_name )` | 593 | Calls the game's Zombie Build function. Also used by the picked-up weapons file, through `level.cvp_build_with_zombie_build_function` |
+| `cvp_is_usable_weapon( candidate_weapon )` | 599 | Defined, a weapon, and not the "no weapon" placeholder |
 
 ## Functions: `cursed_vanilla_plus_armor.gsc`
 
@@ -298,29 +297,17 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 
 | Function | Line | Does |
 |---|---|---|
-| `start()` | 34 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
-| `cvp_on_upgrade_bought( params )` | 42 | Starts `cvp_name_other_gun_as_last()` and `cvp_follow_boxes()`. For an alternate version also `cvp_take_old_gun()` |
-| `cvp_machine_takes_the_gun()` | 61 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
-| `cvp_take_old_gun( held_gun )` | 67 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
-| `cvp_ask_game_to_take( gun )` | 95 | The same request the machine makes |
-| `cvp_find_gun( gun )` | 106 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
-| `cvp_log_weapons( moment )` | 126 | Log only: every weapon of the player |
-| `cvp_name_other_gun_as_last( sold_gun )` | 140 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
-| `cvp_must_name_other_gun( other_gun )` | 168 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
-| `cvp_last_gun_name()` | 181 | Log only: what the field names now |
-| `cvp_find_other_gun( sold_gun )` | 190 | The first gun that is not the sold one. Two guns of the same kind count as the sold one: then the game chooses |
-| `cvp_is_gun( weapon )` | 205 | True for a gun with a numeral box of its own: not melee, bare fists or the bare hands of the knuckle crack |
-| `cvp_follow_boxes()` | 228 | Runs `cvp_keep_boxes_by_place()`, only for the first player: the selected box goes to the screen in a dvar, one value for the whole match |
-| `cvp_forget_selected_box( player )` | 245 | Puts 0 in the dvar when that is done, also when the player died or left |
-| `cvp_keep_boxes_by_place()` | 260 | Remembers which gun has which box, then writes the colours and the selected box by place until the gun is back, and one second longer. Log lines `PAP BOXES` |
-| `cvp_follow_new_places( milliseconds )` | 296 | That last second: the places as they are now |
-| `cvp_box_in_hand()` | 308 | 1, 2 or 3: the box of the gun in the hands; 0 for melee and bare hands |
-| `cvp_select_box( box )` | 326 | Writes the dvar `cvp_selected_box` when it changes; read by `lua/cursed_vanilla_plus_selected_weapon_box_post.lua` |
-| `cvp_remember_boxes()` | 338 | Fills `self.cvp_box_guns`: the names of the guns, box I first |
-| `cvp_count_guns()` | 350 | How many guns the player has now. Counts in `self.cvp_gun_count` |
-| `cvp_write_box_colours()` | 364 | Writes the rarity numbers behind the colours of boxes I, II and III; 0 for the empty place |
-| `cvp_box_rarity( place )` | 376 | The rarity of the gun of one box, 0 when it is gone |
-| `cvp_boxes_to_text()`, `cvp_box_to_text( place )` | 393, 398 | Log only: every box with its gun and rarity |
+| `start()` | 29 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
+| `cvp_on_upgrade_bought( params )` | 37 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
+| `cvp_machine_takes_the_gun()` | 55 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
+| `cvp_take_old_gun( held_gun )` | 61 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
+| `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
+| `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
+| `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
+| `cvp_name_other_gun_as_last( sold_gun )` | 134 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_must_name_other_gun( other_gun )` | 162 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
+| `cvp_last_gun_name()` | 175 | Log only: what the field names now |
+| `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
 ## Functions: `cursed_vanilla_plus_melee_essence.gsc`
 

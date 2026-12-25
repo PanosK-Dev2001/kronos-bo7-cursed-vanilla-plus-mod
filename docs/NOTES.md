@@ -458,12 +458,12 @@ the knife came anyway (log). So we keep it named while `self.is_crafting` or `se
 Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Confirmed in-game 2026-12-25; the log
 shows `iw9_gunless_mp` being replaced.
 
-**Numeral boxes while a gun is in the machine** (the user, 2026-12-25): with the 1911 (box I) in the machine, the ultra Krig C in box II was shown as box I. Two values of the
+**Numeral boxes while a gun is in the machine: a small bug of the game, left as it is** (the user's decision, 2026-12-25; three tries, all taken out, see `DEVLOG.md`): with the 1911 (box I) in the machine, the ultra Krig C in box II was shown as box I. Two values of the
 game move, both by counting the guns you have now, without a gap. This is the game's own bug:
 - **The colours:** `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`, `ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`. In the HUD's Lua:
-  `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7`, `0x83882CDBEAD63259` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too). Our script writes them by real place; confirmed (log and picture).
+  `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7`, `0x83882CDBEAD63259` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too). Writing them by real place from a script works (log and picture), but then the lit box no longer matches the colour.
 - **The selected box:** `_DataSources[0x95EE2F82995715A1][0x331408192FB5B5C6][0xE19EC7D571176E5F][0x94A506BB1BF31ADD]`: 1, 2 or 3, 0 without a gun. Set by the engine, no script variable for it;
-  `HudActiveWeapon` lights the box from it. We write it with `:SetValue( player, box )`, as Kronos does with other values. Not tested in-game yet.
+  `HudActiveWeapon` lights the box from it. Writing it with `:SetValue( player, box )`, as Kronos does with other values, was never really tried: our script always sent 0 (log). The code is in commit 7b6c25f.
 The lightning beside the boxes is decoration: it always points at the middle one, whichever is selected.
 
 ### Alternate weapons at the Pack-a-Punch machine

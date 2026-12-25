@@ -122,7 +122,6 @@ function init()
     setdvar( "cvp_game_hud", "0" );
     setdvar( "cvp_ultra_gun_names", "" );
     setdvar( "cvp_ultra_gun_carried", "" );
-    setdvar( "cvp_selected_box", "0" );
     if ( !cvp_is_zombies_mode() )
     {
         return;

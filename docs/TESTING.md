@@ -72,15 +72,11 @@ Pack-a-Punch must be off to test a quest.
 
 **Problem:** in Mister Peeks Mayhem the game often put the melee weapon in your hands while your gun was in the Pack-a-Punch machine.
 **Change:** we name your other gun as the last one you held, so the game switches to that one. Log: lines `PAP SWITCH`.
+**Not a bug of ours, left as it is:** with gun 1 in the machine, the game shows gun 2 as box I beside the ammo until you have both again (the user's decision, 2026-12-25).
 
 | Test | Result | Notes |
 |---|---|---|
 | Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ✅ | 2026-12-25 (the user and log), second version, twice. First version: the knife once, the Krig C once |
-| The same: the red colour of the Krig C is on box II, box I has no gun colour | ✅ | 2026-12-25 (the user's picture and log), second version. First version: ❌, it never ran. Log: lines `PAP BOXES` |
-| The same: box II is the lit one, not box I | ⬜ | ❌ with the colour fix alone (the user's picture). Now also the selected box. Menu log: lines `selected weapon box` |
-| Three guns (Mule Kick): pack one, the box of the gun in your hands is lit, also after switching | ⬜ | |
-| Pick the 1911 up again: box I and box II have their own colours | ⬜ | |
-| Leave the 1911 in the machine until it is gone: box II stays right; a new gun takes box I | ⬜ | |
 | Pack the other gun: you hold the 1911 | ✅ | 2026-12-25 (log), first version. The 1911 is first in the game's list, so it came without our fix too |
 | Pack the melee weapon: you hold a gun, and can pick the melee weapon up | ⬜ | |
 | Only one gun: pack it, nothing gets stuck | ⬜ | The game chooses, as before |
