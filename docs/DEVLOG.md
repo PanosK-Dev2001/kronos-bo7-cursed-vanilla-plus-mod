@@ -716,3 +716,14 @@ count in the weapon circle.
 ## 2026-12-22: no more Cursed Reimagined support
 
 The user's decision: Cursed Reimagined was only a reference to answer questions while building this mod, never meant to run together with it. So the mod no longer waits for that mod's hook, no longer steps its armor part aside for it, and no longer puts back the attachments its "Zombie Builds = PaP" option holds back. Without that mod nothing changes, except that our weapon hook and our start without armor no longer wait 10 frames for it. The docs no longer mention it.
+
+## 2026-12-25: the scorestreak box at the lightning (branch `fix/scorestreak-box`)
+
+1. The user's screenshot: the scorestreak box floats far left of the weapon circle and above the end of its lightning. They want it level with that end and the gap halved.
+2. Our setting said the box was right beside the I / II boxes, the screenshot said 100 units further left. So the setting did nothing.
+3. The public screen files: the part we moved is `ItemHeldInfo`, the carried bomb or flag of Multiplayer. The scorestreak box is `StreakList`, a widget beside the corner.
+4. We shift that widget inside its holder, by what we measured in the screenshot. Right at the first try, confirmed by the user the same day.
+
+| Pitfall | Fix |
+|---|---|
+| A part was taken for the scorestreak by its place, and never seen moving | Look its name up in the public screen files, and check in the game that the part itself moves |

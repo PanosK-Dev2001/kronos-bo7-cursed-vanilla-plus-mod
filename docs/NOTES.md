@@ -1020,6 +1020,22 @@ From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-
 - The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
 - Kowakujo and Astra Malorum set power only from their Pack-a-Punch quests; Paradox Junction has no power quest.
 
+## Opening a whole map: doors, power, Pack-a-Punch
+From the public copy of the game's scripts (2026-12-25), for `tools/test_tools`. Checked in-game on Paradox Junction (2026-12-25), not on the other maps.
+
+- **The game's own way:** `zm_utility::open_sesame()`, a developer function, still there in the released scripts: power switches on, 10000 Essence and some
+  salvage, `doorbuy::open_all_doorbuys()`, then the level flag `open_sesame`.
+- **Doors:** `level.a_s_doorbuys`, each with `.interact` (deleted, or `b_doorbuy_opened`, once open). Survival marks the edge of its area with
+  `interact.var_df00f5fbf4a6d195`, and those stay shut. `open_all_doorbuys()` clears `level.var_1f0b531f139f7db0` (power doors open without power), which
+  Ashes of the Damned keeps on: put it back afterwards.
+- **Pack-a-Punch:** the quest of all six maps listens for the flag `open_sesame` and completes its steps as skipped. Totenreich does so only when its quest has already
+  started (4 s after `begin_round_logic`). Kowakujo stops listening once `power_on` is set, so the flag has to come before the power.
+- **The flag does more:** Ashes of the Damned turns on the three generators and the garage, Astra Malorum opens the portal to Mars, Kowakujo marks a piece of
+  main quest evidence as found, and several quest steps stop. Never use it to test a quest.
+- **Power:** Astra Malorum, Kowakujo and Rex Infernus set `power_on` at the end of the Pack-a-Punch quest (Rex Infernus once the forge is down). Totenreich has a real switch
+  (`electric_power_switch::function_2d462dbfcc76b0db( 1 )` flips all of them), Paradox Junction flips its own at the start, Ashes has the power quest above.
+- Quests: `level.zm_quests[ ref ]`: `firefly_pap_quest`, `ruby_pap`, `mantis_pap_quest`, `locust_quest_pap`, `hornet_pap_quest`, `scarab_pap_quest`.
+
 ## The ammo count in the weapon circle
 `lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on
@@ -1039,8 +1055,6 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     the panel's top);
   - fire mode icons (`WeaponAltInstruction`, `0xaba06547da296214`, 100 x 27) at
     **left 183, top 198**;
-  - scorestreak icon (`0x18b65747a92461e5`, inside the ammo panel) pinned at **left -15,
-    middle y 80, 80 x 80**: just left of the I / II boxes.
   - ammo mod icon (`0x4126cc0e7b8196fd`, 32 x 32) and Pack-a-Punch tier (`0xe0b3b9f107fab685`, 20 x 20),
     both inside the ammo panel, right of the numbers (placed from the panel's right edge and middle):
     on the circle's edge at **195, 179** and **269, 179**, under the akimbo numbers (2026-12-18, the
@@ -1051,6 +1065,14 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     (looks centred at x 232). Both game places are in the game's own screen file. 191 was a little too high (the user, 2026-12-18).
   - The circle is not centred on the weapon picture (219, 112.5): the first try there and a
     second at 259, 122 were both off.
+- **The scorestreak box is not in the corner** (2026-12-25). It is `StreakList` (`0xf668b9e5a785ca3b`), added to the HUD beside it
+  (74 x 279, 499 from the right, 74 from the bottom; the corner is 400 x 200, at 65 and 21), so its middle is at about x -71
+  in the corner. Multiplayer uses the same widget. Until that day we moved `0x18b65747a92461e5` in the ammo panel instead: that is
+  `ItemHeldInfo`, the carried bomb or flag of Multiplayer, never seen in Zombies.
+  - The game gives each HUD widget a holder with its place, scale and shaking, and stretches the widget over it (all 0). We
+    shift the widget inside the holder: **34 right, 20 down**.
+  - Measured at 2560 x 1440: about 1.43 pixels per unit across and 1.35 down, the HUD tilted by about 2 degrees. The lightning ends about
+    190 pixels left of the circle's edge. The box shakes and the corner does not: the gap varies by about 15 pixels.
 - **Melee weapons** (`<game>_me_...`) keep the game's look, except the Ballistic Knife, which
   has ammo and is treated as a gun (the user, 2026-12-18).
 - **Weapon switches:** a check every 0.1 s alone showed the game's place for a moment after

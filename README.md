@@ -266,8 +266,8 @@ With any other theme you get the game's normal HUD. To have them with every them
 - **The self-revive icon** (the cross) sits on the bottom right corner of your portrait, so there is no gap next to your player card.
 - **The ammo count in the weapon circle.** With a gun, the circle at the bottom right shows your ammo
   instead of the gun's picture, centred, with the reserve under it (both numbers with an akimbo gun). The fire
-  mode icons sit under the circle, the ammo mod icon and the Pack-a-Punch tier on its bottom edge, and the
-  scorestreak icon left of the I / II boxes. Melee weapons keep their
+  mode icons sit under the circle, the ammo mod icon and the Pack-a-Punch tier on its bottom edge. The
+  scorestreak box sits at the end of the circle's lightning, with every weapon. Melee weapons keep their
   icon; the Ballistic Knife counts as a gun, since it has ammo.
 
 **The Roman numeral boxes** beside the ammo (I, II and, with Mule Kick, III), in every Zombies mode, whatever the HUD option says, and with every
@@ -414,7 +414,7 @@ Options:
 | `-Diag` | Also deploys the diagnostic tool (`tools/starting_loadout_diag`) |
 | `-MenuDiag` | Also deploys the menu diagnostic (`tools/loadout_menu_diag`). Never enable it together with the mod |
 | `-ArmorDiag` | Also deploys the armor diagnostic (`tools/armor_wallbuy_diag`). Never enable it together with the mod |
-| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, and the damage of every gun. Switches at the top of its script |
+| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, the damage of every gun, and an open map: all doors, the power and the Pack-a-Punch machine. Switches at the top of its script |
 | `-UiInspector` | Also deploys the UI inspector (`tools/ui_inspector`), which logs HUD and menu parts. Changes nothing |
 | `-KronosDir "<path>\cod25\kronos"` | Your Kronos install is not at the default `D:\Games\Kronos BO7\cod25\kronos` |
 
@@ -450,7 +450,7 @@ Each setting is at the top of its file:
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
-| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_PLACE` in `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | see the file | Where the ammo numbers, the fire mode icons and the scorestreak icon go. Confirmed centred by hand: see `docs/NOTES.md` before changing them |
+| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_MOVE` in `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | see the file | Where the ammo numbers and the fire mode icons go (confirmed centred by hand: see `docs/NOTES.md` before changing them), and how far the scorestreak box moves from the game's place |
 | `AMMO_MOD_MIDDLE`, `PAP_TIER_MIDDLE` in the same file | see the file | Where the ammo mod icon and the Pack-a-Punch tier sit on the circle's edge |
 | `PAP_TIER_MIDDLE_GAME_LOOK` in the same file | `266, 195` | Where the Pack-a-Punch tier sits while the corner has the game's look |
 | `MELEE_WITH_AMMO` in the same file | `ballisticknife` | Melee weapons that show their ammo in the circle instead of their icon |
@@ -508,7 +508,7 @@ Each setting is at the top of its file:
 | `tools/starting_loadout_diag/` | Diagnostic mod used during development. Changes nothing in-game; logs the loadout, the starting-weapon hand-out and Zombie Builds. Deploy with `.\deploy.ps1 -Diag` |
 | `tools/loadout_menu_diag/` | Diagnostic used to find how the loadout menus work. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -MenuDiag` |
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
-| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. Deploy with `.\deploy.ps1 -TestTools` |
+| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. **Open map:** three switches, for all doors open, the power on and the Pack-a-Punch quest done, a few seconds into round 1; it writes what it did to `open_map_<map>.json`. Not in Rogue Run or Starting Room. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |

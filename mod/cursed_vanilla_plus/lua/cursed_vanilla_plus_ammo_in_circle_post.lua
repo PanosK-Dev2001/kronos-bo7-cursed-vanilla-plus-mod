@@ -12,7 +12,7 @@
 --   - the weapon picture twice (type WeaponImage): a faint copy behind, and the main one,
 --   - the ammo count (type ZMAmmoCounterPanel, with an AmmoCounterPanel in it): the clip
 --     number, under it the reserve, and with an akimbo gun a second clip number on the
---     left. Left of the numbers it has the scorestreak part, which moves along.
+--     left.
 --   - the fire mode icons (type WeaponAltInstruction), at the bottom left.
 -- With the Aetherium theme the game does not move these parts itself, so we can.
 --
@@ -23,6 +23,10 @@
 -- The Pack-a-Punch tier (I, II, III): the game puts it closer to the circle's middle than
 -- the ammo mod icon on the other side. While the corner has the game's look we move only
 -- the tier, opposite the ammo mod (the user, 2026-12-18).
+--
+-- The scorestreak box (the framed icon with its button under it) is not in the corner: it
+-- is a widget of its own, StreakList, left of it. The lightning of the circle ends just
+-- right of it, so we move the box to the lightning's end (the user, 2026-12-25).
 --
 -- Only with the Aetherium theme. The ammo in the circle only where our HUD shows
 -- (cursed_vanilla_plus_hud_theme_post.lua), the tier in every Zombies mode. Log lines "[cvp] ammo in circle: ..."
@@ -47,11 +51,10 @@ do
   -- the first try).
   local FIRE_MODE_LEFT = 183
   local FIRE_MODE_TOP = 198
-  -- The scorestreak part (only seen when you have a scorestreak) is inside the ammo
-  -- panel, left of the numbers. It stays in one place instead of moving with them:
-  -- just left of the Roman numeral boxes, where the numbers were (80 x 80, its middle
-  -- at the height the game gives it).
-  local SCORESTREAK_PLACE = { left = -15, middle_y = 80, size = 80 }
+  -- The scorestreak box: how far it moves from the game's place, with every weapon.
+  -- Measured on a screenshot (2560 x 1440, 2026-12-25): the box ended 97 pixels left of
+  -- the lightning's end, now half of that, and its middle was 29 pixels above it.
+  local SCORESTREAK_MOVE = { right = 34, down = 20 }
   -- The ammo mod icon (the lightning...) and the Pack-a-Punch tier (I, II, III) are in
   -- the ammo panel too, right of the numbers. They stay on the circle's edge instead,
   -- the ammo mod under the left number and the tier under the right one (the user,
@@ -84,8 +87,7 @@ do
   local RESERVE = "0x22f67d3205d411a4"            -- reserve number, under the clip number
   -- Right ends of the numbers in the panel (UI inspector, akimbo pistol, 2026-12-18)
   local RIGHT_CLIP_END, LEFT_CLIP_END = 204.5, 131
-  local SCORESTREAK = "0x18b65747a92461e5"         -- in the ammo panel, left of the numbers
-  local SCORESTREAK_GAME_PLACE = { -148.5, -68.5, -40, 40 }   -- left end from the panel's left, height from its middle
+  local SCORESTREAK_WIDGET = "0xf668b9e5a785ca3b"  -- StreakList: the scorestreak box, beside the corner
   -- In the ammo panel, placed from its right edge and its middle (UI inspector, 2026-12-18)
   local AMMO_MOD_ICON = { part = "0x4126cc0e7b8196fd", size = 32, game_place = { 25, 57, 100, 132 } }
   local PAP_TIER_ICON = { part = "0xe0b3b9f107fab685", size = 20, game_place = { 91, 111, 100, 120 } }
@@ -105,6 +107,7 @@ do
   local state = {
     active = true,
     widgets = {},          -- { widget, changed, place }
+    scorestreaks = {},     -- { widget, moved }
     log_lines = 0,
   }
   rawset(_G, "CursedVanillaPlusAmmoInCircle", state)
@@ -201,7 +204,7 @@ do
   end
 
   ---------------------------------------------------------------------------
-  -- 1. Catch the corner widget when the game builds it
+  -- 1. Catch the corner widget and the scorestreak box when the game builds them
   ---------------------------------------------------------------------------
   local menu_builder, original_build, our_build
   local function hook_widget_builder()
@@ -209,6 +212,7 @@ do
     original_build = get_field(menu_builder, "BuildRegisteredType")
     if type(original_build) ~= "function" then original_build = nil; return end
     local widget_hash = tostring(to_hash(LOADOUT_WIDGET))
+    local scorestreak_hash = tostring(to_hash(SCORESTREAK_WIDGET))
     our_build = function(widget_name, options, ...)
       local results = keep_all_results(original_build(widget_name, options, ...))
       if state.active and results[1] ~= nil then
@@ -217,6 +221,10 @@ do
             state.widgets[#state.widgets + 1] = { widget = results[1] }
             if #state.widgets > MAX_KEPT_WIDGETS then table.remove(state.widgets, 1) end
             log_line("weapon corner built")
+          elseif tostring(widget_name) == scorestreak_hash then
+            state.scorestreaks[#state.scorestreaks + 1] = { widget = results[1] }
+            if #state.scorestreaks > MAX_KEPT_WIDGETS then table.remove(state.scorestreaks, 1) end
+            log_line("scorestreak box built")
           end
         end)
       end
@@ -242,16 +250,6 @@ do
     local width = AMMO_PANEL_PLACE.right - AMMO_PANEL_PLACE.left
     local height = AMMO_PANEL_PLACE.bottom - AMMO_PANEL_PLACE.top
     call_method(panel, "SetAnchorsAndPosition", 0, 1, 0, 1, left, left + width, top, top + height)
-    -- The scorestreak part is placed from the panel: put it back where it belongs.
-    local scorestreak = get_field(panel, SCORESTREAK)
-    if left == AMMO_PANEL_PLACE.left and top == AMMO_PANEL_PLACE.top then
-      call_method(scorestreak, "SetAnchorsAndPosition", 0, 1, 0.5, 0.5, unpack(SCORESTREAK_GAME_PLACE))
-    else
-      local from_left = SCORESTREAK_PLACE.left - left
-      local from_middle = SCORESTREAK_PLACE.middle_y - (top + height / 2)
-      local half = SCORESTREAK_PLACE.size / 2
-      call_method(scorestreak, "SetAnchorsAndPosition", 0, 1, 0.5, 0.5, from_left, from_left + SCORESTREAK_PLACE.size, from_middle - half, from_middle + half)
-    end
     -- The ammo mod and the tier: on the circle's edge, or back.
     local at_game_place = left == AMMO_PANEL_PLACE.left and top == AMMO_PANEL_PLACE.top
     for _, icon in ipairs({ { AMMO_MOD_ICON, AMMO_MOD_MIDDLE }, { PAP_TIER_ICON, PAP_TIER_MIDDLE } }) do
@@ -308,6 +306,20 @@ do
     call_method(get_field(entry.widget, FIRE_MODE), "SetAnchorsAndPosition", 0, 1, 0, 1, place.left, place.right, place.top, place.bottom)
   end
 
+  -- The game stretches the box over a holder of its own, which has the place on the
+  -- screen, the size and the shaking. We only shift the box inside that holder: 0 is
+  -- the game's place. Every check: the game sets it right after building.
+  local function place_scorestreak(entry, at_the_lightning)
+    if not at_the_lightning and not entry.moved then return end
+    local right, down = 0, 0
+    if at_the_lightning then right, down = SCORESTREAK_MOVE.right, SCORESTREAK_MOVE.down end
+    call_method(entry.widget, "SetAnchorsAndPosition", 0, 0, 0, 0, right, right, down, down)
+    if entry.moved ~= at_the_lightning then
+      log_line(at_the_lightning and "scorestreak box at the lightning" or "scorestreak box in the game's place")
+    end
+    entry.moved = at_the_lightning
+  end
+
   local function put_back(entry)
     show_pictures(entry, true)
     place_ammo_panel(entry, AMMO_PANEL_PLACE.left, AMMO_PANEL_PLACE.top)
@@ -348,6 +360,7 @@ do
       if entry.changed then pcall(put_back, entry) end
       if entry.tier_moved then pcall(place_tier_in_game_look, entry, false) end
     end
+    for _, entry in ipairs(state.scorestreaks) do pcall(place_scorestreak, entry, false) end
   end
 
   -- A timer is an empty widget of our own.
@@ -360,6 +373,10 @@ do
       if #state.widgets > 0 then
         local weapon_name = weapon_in_hands()
         for _, entry in ipairs(state.widgets) do update(entry, weapon_name) end
+      end
+      if #state.scorestreaks > 0 then
+        local at_the_lightning = theme_allows()
+        for _, entry in ipairs(state.scorestreaks) do place_scorestreak(entry, at_the_lightning) end
       end
     end)
     if not succeeded then log_line("ERROR " .. tostring(error_message)) end
