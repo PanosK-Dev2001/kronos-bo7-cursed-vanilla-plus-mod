@@ -426,6 +426,46 @@ The mode name stays `zm_rb_r_mod_survival`; there is no Survival version of `zm_
 upgrade ran the Pack-a-Punch code twice, which happens when the machine takes your gun. That rule is
 `var_2a42ba6a1a4e260d`: on in Mayhem, off in Cursed Survival (from the data).
 
+### The two ways the Pack-a-Punch machine works
+
+The game has one rule for it, `level.gametypebundle.var_2a42ba6a1a4e260d`. The two ways split at one line, right after the
+callback `"on_pap_machine_purchase"` (public script `mp/pack_a_punch.gsc`).
+
+| | Normal machine | Mister Peeks machine |
+|---|---|---|
+| Where (rule) | Everywhere else: standard, Cursed, Cursed Survival ... (off) | Mister Peeks Mayhem, in Cursed and in Cursed Survival (on) |
+| What happens | The gun is swapped for the packed one in your hands (`pap_weapon`) | The machine makes an item of your gun, takes the gun, makes a second item of the packed gun about 2 s later, and you pick that up (`function_893799cfb3f4d2d7`) |
+| Your hands | The gun never leaves them | Knuckle crack for 2.5 s, then the game picks another weapon |
+| Upgrades run | Once | Twice: in the machine and again at the pickup |
+| Not picked up | Cannot happen | The gun is gone after about 11 s |
+| What can go wrong | Little | The item cannot be made (ultra guns), the gun is not taken (akimbo held as one pistol), the pickup changes the gun |
+
+The Fully Packed GobbleGum swaps in the hands in every mode, so **it does not test the Mister Peeks machine**.
+
+**When to test both:** every change to guns, rarity, builds, camos, reticles, attachments, names, ammo mods, pickups or
+starting weapons. Pack one gun at the machine in Mister Peeks Mayhem, levels 1 to 3 with every pickup, and one in any
+other mode.
+
+**The game may put your melee weapon in your hands, fixed by us** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
+still there). This is the game, not the mod. After the knuckle crack `inventory_utility::takegunlessweapon()` calls `forcevalidweapon()`: that
+wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
+of `getweaponslistprimaries()`. The order in the log (2026-12-25): 1911, melee weapon, dive knife, climbing hands, Krig C. A gun picked up again
+keeps its place. So the 1911 comes next when you pack the Krig C, and the melee weapon when you pack the 1911.
+Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
+game switches to that one itself. The game writes this field at every weapon change (`updatelastweaponobj()` in
+`mp/weapons.gsc`), also for the bare hands of the knuckle crack (`self.gunnlessweapon`). Our first version named the gun once, the game wrote over it, and
+the knife came anyway (log). So we keep it named while `self.is_crafting` or `self.gunnlessweapon` is set. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
+Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Confirmed in-game 2026-12-25; the log
+shows `iw9_gunless_mp` being replaced.
+
+**Numeral boxes while a gun is in the machine: a small bug of the game, left as it is** (the user's decision, 2026-12-25; three tries, all taken out, see `DEVLOG.md`): with the 1911 (box I) in the machine, the ultra Krig C in box II was shown as box I. Two values of the
+game move, both by counting the guns you have now, without a gap. This is the game's own bug:
+- **The colours:** `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`, `ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`. In the HUD's Lua:
+  `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7`, `0x83882CDBEAD63259` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too). Writing them by real place from a script works (log and picture), but then the lit box no longer matches the colour.
+- **The selected box:** `_DataSources[0x95EE2F82995715A1][0x331408192FB5B5C6][0xE19EC7D571176E5F][0x94A506BB1BF31ADD]`: 1, 2 or 3, 0 without a gun. Set by the engine, no script variable for it;
+  `HudActiveWeapon` lights the box from it. Writing it with `:SetValue( player, box )`, as Kronos does with other values, was never really tried: our script always sent 0 (log). The code is in commit 7b6c25f.
+The lightning beside the boxes is decoration: it always points at the middle one, whichever is selected.
+
 ### Alternate weapons at the Pack-a-Punch machine
 
 A weapon can have an alternate version (a launcher under a rifle; akimbo pistols held as one, by select
@@ -523,8 +563,10 @@ From the public copy of `zombie_mode_modifiers.gsc` and `points.gsc`, all confir
   (`self.var_655852b1b8481deb`), rounded down to a 5. Ours adds the 20 first, so the reward doubles 150: 300, and 320 with
   Melee Macchiato (log).
 
-### Two compiler traps (acts, found while doing this)
+### Three compiler traps (acts, found while doing this)
 
+- An array built in a local variable inside a `foreach` and handed back by a function of ours read "undefined" as its size at the caller, though a `foreach` over
+  it worked and the compiled code looks right (box colours, 2026-12-25). Build it in a `self.cvp_` or `level.cvp_` field, count in a field too.
 - A local variable that holds the function read with `utility::getsharedfunc` read as "not a function" in our
   checking loop (it has a `wait`), while the same read into a `level.` field, or in a function without a wait, saw it.
   Keep such a function in a `level.` field.
@@ -1385,6 +1427,18 @@ From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_d
   name comes back as "none".
 - **A swapped-away ultra gun** vanished: the game picks it and takes it, but its function that makes the item gives
   nothing (our own call too). Cause unknown; we make the item from the box entry instead.
+- **The Pack-a-Punch machine of Mister Peeks Mayhem** (rule `var_2a42ba6a1a4e260d`) uses that same function,
+  `item_weapon::function_53da2af5697709f8`, to make an item of your gun, and packs the gun out of that item. With an ultra gun
+  it got nothing and packed the weapon "none": a stand-in model with a red outline, and no gun at the pickup (the user and log,
+  2026-12-25: `PICKUP none ... pap(item)=1 rarity=5`). Standard and Cursed swap the gun in the hands; the Fully Packed GobbleGum
+  does too and worked in the same match. In all logs the function failed only on rarity 5, never on legendary ones of the same
+  type, so we send the gun in as legendary (`item_weapon::function_40e1cbd0e1f47d1a( weapon, rarity, update the HUD )` = set
+  rarity). Proven in-game 2026-12-25: as legendary both items of the Krig C were made, four times out of four, so the ultra
+  rarity was the cause. See "The two ways the Pack-a-Punch machine works". Order in the machine: `"on_pap_machine_purchase"`, the item of your gun, the gun is taken,
+  about 2 s later the item of the packed gun, `"zm_packed_weapon"`, the pickup, where the game packs the gun once more to the
+  item's level (`item.var_951c89546ec50477`). Unclaimed, the item goes after about 11 s.
+- **Who listens to the machine** (checked 2026-12-25): challenges, telemetry, voices, and quests of Rex Infernus only. None on
+  the first three maps reads the rarity there.
 - **Damage:** `level.var_f7d8c385fccc43b4[ basename ]` = a function per gun (self = zombie, gets the hit, gives back the
   damage), asked after rarity, Pack-a-Punch and critical. Flag 65536 on `idflags` = a hit without rarity. Rarity and the
   numbers measured: see "Gun damage by rarity" above.

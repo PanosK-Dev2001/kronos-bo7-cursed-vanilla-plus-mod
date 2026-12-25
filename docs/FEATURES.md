@@ -15,7 +15,7 @@ The details, prices and settings are in the [README](../README.md).
 | [Ammo crate prices](../README.md#ammo-crate-prices) | Our own prices, 1000 to 10000; lower in Mister Peeks Mayhem |
 | [Critical melee kills](../README.md#critical-melee-kills) | 150 Essence instead of 130 |
 | [Standard Mystery Box weapons](../README.md#wonder-weapons-in-the-mystery-box) | The Ballistic Knife is no longer in the box |
-| [Pack-a-Punch fix](../README.md#pack-a-punch) | Mister Peeks Mayhem only: akimbo pistols held as one pistol no longer give a second gun |
+| [Pack-a-Punch fix](../README.md#pack-a-punch) | Mister Peeks Mayhem only: akimbo pistols held as one pistol no longer give a second gun, and while your gun is in the machine you hold your other gun, not the melee weapon |
 
 ## In the Cursed modes, and elsewhere with a CVP option
 

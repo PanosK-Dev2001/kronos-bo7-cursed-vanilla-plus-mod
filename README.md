@@ -252,8 +252,10 @@ With this mod the first three maps get one too, a Black Ops 6 gun:
 
 ### Pack-a-Punch
 
-Fixes a bug of the game: in Mister Peeks Mayhem, akimbo pistols that you held as one pistol (select fire)
-gave you a second gun at the Pack-a-Punch machine.
+Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem, which takes your gun while it upgrades it:
+
+- Akimbo pistols that you held as one pistol (select fire) no longer give you a second gun.
+- You then hold your other gun, not the melee weapon.
 
 ### HUD
 
