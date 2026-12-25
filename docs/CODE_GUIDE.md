@@ -1104,10 +1104,10 @@ parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (
 ## Functions: `cursed_vanilla_plus_ammo_in_circle_post.lua`
 
 With the Aetherium HUD theme, where our HUD shows (`allows_our_hud()`): the weapon corner (`ZMHUDLoadoutWidget`) shows the ammo count
-in the circle instead of the gun's picture, the fire mode icons under the circle, the ammo mod and Pack-a-Punch tier on its edge, and the scorestreak icon left of
-the I / II boxes. Melee weapons keep the game's look, except those in `MELEE_WITH_AMMO` (the Ballistic Knife). The
+in the circle instead of the gun's picture, the fire mode icons under the circle, and the ammo mod and Pack-a-Punch tier on its edge.
+The scorestreak box (a widget of its own, `StreakList`) moves to the end of the circle's lightning, with every weapon. Melee weapons keep the game's look, except those in `MELEE_WITH_AMMO` (the Ballistic Knife). The
 numbers are centred by their digit count (the game cannot measure text). The places, confirmed by the user, are
-in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_circle.lua` (25 checks).
+in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_circle.lua` (30 checks).
 While the corner has the game's look, only the Pack-a-Punch tier moves, opposite the ammo mod icon (`PAP_TIER_MIDDLE_GAME_LOOK`), in every Zombies mode.
 Log lines: `[cvp] ammo in circle: ...`.
 
@@ -1118,9 +1118,10 @@ Log lines: `[cvp] ammo in circle: ...`.
 | `keeps_its_icon( weapon_name )` | A melee weapon without ammo: keeps the game's look |
 | `theme_allows()` | Is the Aetherium theme on (`CursedVanillaPlusHudTheme`)? |
 | `digits_of( part )` | Digits of a shown number; 2 when the game gives no text |
-| `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to keep each weapon corner |
+| `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to keep each weapon corner and scorestreak box |
 | `show_pictures( entry, shown )` | Hides or shows both copies of the weapon picture |
-| `place_ammo_panel( entry, left, top )` | Moves the ammo numbers, and pins the scorestreak icon |
+| `place_ammo_panel( entry, left, top )` | Moves the ammo numbers, and puts the ammo mod and tier on the circle's edge |
+| `place_scorestreak( entry, at_the_lightning )` | The scorestreak box to the lightning's end (`SCORESTREAK_MOVE`), or back |
 | `ammo_place_in_circle( entry )` | Where the numbers go so their middle is the circle's |
 | `is_our_theme()` | Is the Aetherium theme on, whatever the match? |
 | `place_tier_in_game_look( entry, opposite_the_ammo_mod )` | The tier opposite the ammo mod, or back where the game has it |

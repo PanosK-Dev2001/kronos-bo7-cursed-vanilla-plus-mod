@@ -13,6 +13,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground | 39 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
@@ -31,6 +32,21 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
 **Finished:** nothing moved here yet.
+
+## Scorestreak box at the lightning
+
+**The problem:** the scorestreak box floated far left of the weapon circle and above the end of its lightning. Our code already
+tried to place it, but moved another part (the carried bomb or flag icon of Multiplayer).
+
+**The fix:** we move the real box 34 to the right and 20 down: half the gap, its middle at the lightning's height. In the log:
+`[cvp] ammo in circle: scorestreak box built` and `scorestreak box at the lightning`.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed, with a scorestreak: the box is level with the lightning's end, a small gap between them | ✅ | 2026-12-25: "perfect" (the user, screenshot and log), Paradox Junction with Mister Peeks Mayhem |
+| It stays there when you switch guns and to the melee weapon | ⬜ | |
+| Use the scorestreak and get another one: same place | ⬜ | |
+| Standard with the HUD option Off: the box in the game's place | ⬜ | |
 
 ## Ultra gun in the Mystery Box
 

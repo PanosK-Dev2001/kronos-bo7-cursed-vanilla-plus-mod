@@ -266,8 +266,8 @@ With any other theme you get the game's normal HUD. To have them with every them
 - **The self-revive icon** (the cross) sits on the bottom right corner of your portrait, so there is no gap next to your player card.
 - **The ammo count in the weapon circle.** With a gun, the circle at the bottom right shows your ammo
   instead of the gun's picture, centred, with the reserve under it (both numbers with an akimbo gun). The fire
-  mode icons sit under the circle, the ammo mod icon and the Pack-a-Punch tier on its bottom edge, and the
-  scorestreak icon left of the I / II boxes. Melee weapons keep their
+  mode icons sit under the circle, the ammo mod icon and the Pack-a-Punch tier on its bottom edge. The
+  scorestreak box sits at the end of the circle's lightning, with every weapon. Melee weapons keep their
   icon; the Ballistic Knife counts as a gun, since it has ammo.
 
 **The Roman numeral boxes** beside the ammo (I, II and, with Mule Kick, III), in every Zombies mode, whatever the HUD option says, and with every
@@ -450,7 +450,7 @@ Each setting is at the top of its file:
 | `level.cvp_level_..._vest_price` in `scripts/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `scripts/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `lua/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
-| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_PLACE` in `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | see the file | Where the ammo numbers, the fire mode icons and the scorestreak icon go. Confirmed centred by hand: see `docs/NOTES.md` before changing them |
+| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_MOVE` in `lua/cursed_vanilla_plus_ammo_in_circle_post.lua` | see the file | Where the ammo numbers and the fire mode icons go (confirmed centred by hand: see `docs/NOTES.md` before changing them), and how far the scorestreak box moves from the game's place |
 | `AMMO_MOD_MIDDLE`, `PAP_TIER_MIDDLE` in the same file | see the file | Where the ammo mod icon and the Pack-a-Punch tier sit on the circle's edge |
 | `PAP_TIER_MIDDLE_GAME_LOOK` in the same file | `266, 195` | Where the Pack-a-Punch tier sits while the corner has the game's look |
 | `MELEE_WITH_AMMO` in the same file | `ballisticknife` | Melee weapons that show their ammo in the circle instead of their icon |

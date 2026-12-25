@@ -1039,8 +1039,6 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     the panel's top);
   - fire mode icons (`WeaponAltInstruction`, `0xaba06547da296214`, 100 x 27) at
     **left 183, top 198**;
-  - scorestreak icon (`0x18b65747a92461e5`, inside the ammo panel) pinned at **left -15,
-    middle y 80, 80 x 80**: just left of the I / II boxes.
   - ammo mod icon (`0x4126cc0e7b8196fd`, 32 x 32) and Pack-a-Punch tier (`0xe0b3b9f107fab685`, 20 x 20),
     both inside the ammo panel, right of the numbers (placed from the panel's right edge and middle):
     on the circle's edge at **195, 179** and **269, 179**, under the akimbo numbers (2026-12-18, the
@@ -1051,6 +1049,14 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     (looks centred at x 232). Both game places are in the game's own screen file. 191 was a little too high (the user, 2026-12-18).
   - The circle is not centred on the weapon picture (219, 112.5): the first try there and a
     second at 259, 122 were both off.
+- **The scorestreak box is not in the corner** (2026-12-25). It is `StreakList` (`0xf668b9e5a785ca3b`), added to the HUD beside it
+  (74 x 279, 499 from the right, 74 from the bottom; the corner is 400 x 200, at 65 and 21), so its middle is at about x -71
+  in the corner. Multiplayer uses the same widget. Until that day we moved `0x18b65747a92461e5` in the ammo panel instead: that is
+  `ItemHeldInfo`, the carried bomb or flag of Multiplayer, never seen in Zombies.
+  - The game gives each HUD widget a holder with its place, scale and shaking, and stretches the widget over it (all 0). We
+    shift the widget inside the holder: **34 right, 20 down**.
+  - Measured at 2560 x 1440: about 1.43 pixels per unit across and 1.35 down, the HUD tilted by about 2 degrees. The lightning ends about
+    190 pixels left of the circle's edge. The box shakes and the corner does not: the gap varies by about 15 pixels.
 - **Melee weapons** (`<game>_me_...`) keep the game's look, except the Ballistic Knife, which
   has ammo and is treated as a gun (the user, 2026-12-18).
 - **Weapon switches:** a check every 0.1 s alone showed the game's place for a moment after
