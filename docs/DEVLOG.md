@@ -715,7 +715,8 @@ count in the weapon circle.
 4. Confirmed by the user and the log the same day: the Krig C packed four times (levels 1 to 4), Lamentation II, ultra after every pickup. The machine made its items each time, so the ultra rarity was the cause and the fallback was never needed.
 5. Packing the 1911 next to it switched the user to the melee weapon for a moment; no gun was lost. That is the game's own choice of weapon. Both ways the machine works are now in `docs/NOTES.md`.
 6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_fix.gsc`). In-game the knife still came.
-7. The log: the game also counts the bare hands of the knuckle crack as the last gun held and wrote them over ours. We corrected that only one frame after the hands were gone, when the game had already chosen. Now we keep our gun named during the whole knuckle crack. Compiles; not tested in-game yet.
+7. The log: the game also counts the bare hands of the knuckle crack as the last gun held and wrote them over ours. We corrected that only one frame after the hands were gone, when the game had already chosen. Now we keep our gun named during the whole knuckle crack. Confirmed in-game.
+8. The user then saw box I coloured red while box II was selected. The game colours the boxes by counting the guns without a gap, but selects by real place; before, the knife hid this. We write the colours by real place until the gun is back. Compiles; not tested in-game yet.
 
 ## 2026-12-22: no more Cursed Reimagined support
 

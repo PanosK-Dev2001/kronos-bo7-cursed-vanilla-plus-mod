@@ -14,7 +14,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_armor.gsc` | The start without an armor vest (namespace `cvp_armor`), started by `init()` as `cvp_armor::start()` |
 | `scripts/cursed_vanilla_plus_ammo_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_prices`), started by `init()` as `cvp_ammo_prices::start()` |
 | `scripts/cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem::is_on()`) |
-| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_fix`), started by `init()` |
+| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Three fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, your other gun in your hands instead of the melee weapon, and the right colours on the numeral boxes (namespace `cvp_pack_a_punch_fix`), started by `init()` |
 | `scripts/cursed_vanilla_plus_melee_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_essence`), started by `init()` |
 | `scripts/cursed_vanilla_plus_power_up_gums.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_power_up_gums`), started by `init()` |
 | `scripts/cursed_vanilla_plus_weapon_pickup_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_builds`), started by `init()` |
@@ -297,17 +297,20 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 
 | Function | Line | Does |
 |---|---|---|
-| `start()` | 29 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
-| `cvp_on_upgrade_bought( params )` | 37 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
-| `cvp_machine_takes_the_gun()` | 55 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
-| `cvp_take_old_gun( held_gun )` | 61 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
-| `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
-| `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
-| `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
-| `cvp_name_other_gun_as_last( sold_gun )` | 134 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
-| `cvp_must_name_other_gun( other_gun )` | 162 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
-| `cvp_last_gun_name()` | 175 | Log only: what the field names now |
-| `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
+| `start()` | 34 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
+| `cvp_on_upgrade_bought( params )` | 42 | Starts `cvp_name_other_gun_as_last()` and `cvp_keep_box_colours()`. For an alternate version also `cvp_take_old_gun()` |
+| `cvp_machine_takes_the_gun()` | 61 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
+| `cvp_take_old_gun( held_gun )` | 67 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
+| `cvp_ask_game_to_take( gun )` | 95 | The same request the machine makes |
+| `cvp_find_gun( gun )` | 106 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
+| `cvp_log_weapons( moment )` | 126 | Log only: every weapon of the player |
+| `cvp_name_other_gun_as_last( sold_gun )` | 140 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_must_name_other_gun( other_gun )` | 168 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
+| `cvp_last_gun_name()` | 181 | Log only: what the field names now |
+| `cvp_find_other_gun( sold_gun )` | 191 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
+| `cvp_get_guns()` | 206 | The player's guns in the order of their places, without melee and bare fists |
+| `cvp_keep_box_colours()` | 232 | Remembers the places of the guns, then writes the box colours by place until the gun is back. Log lines `PAP BOXES` |
+| `cvp_write_box_colours( places, guns )` | 266 | Writes the rarity numbers behind the colours of boxes I, II and III; 0 for the empty place |
 
 ## Functions: `cursed_vanilla_plus_melee_essence.gsc`
 

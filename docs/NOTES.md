@@ -455,7 +455,13 @@ Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the ma
 game switches to that one itself. The game writes this field at every weapon change (`updatelastweaponobj()` in
 `mp/weapons.gsc`), also for the bare hands of the knuckle crack (`self.gunnlessweapon`). Our first version named the gun once, the game wrote over it, and
 the knife came anyway (log). So we keep it named while `self.is_crafting` or `self.gunnlessweapon` is set. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
-Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Not tested in-game yet.
+Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Confirmed in-game 2026-12-25; the log
+shows `iw9_gunless_mp` being replaced.
+
+**Numeral boxes while a gun is in the machine** (the user, 2026-12-25): with the 1911 (box I) in the machine, the ultra Krig C selected box II but its red colour sat
+on box I. The selected box comes from the engine, by the gun's real place. The colours come from the scripts: `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`,
+`ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`, which counts the guns without a gap. This is the game's own bug. We write them by real place until
+the player has as many guns as before. The HUD reads them under hashed names we could not match, so the link is from the behaviour; not tested in-game yet.
 
 ### Alternate weapons at the Pack-a-Punch machine
 

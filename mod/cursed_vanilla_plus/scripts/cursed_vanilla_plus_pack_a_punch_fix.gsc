@@ -1,4 +1,4 @@
-// Cursed Vanilla Plus: two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem.
+// Cursed Vanilla Plus: three fixes for the Pack-a-Punch machine of Mister Peeks Mayhem.
 // There the machine takes your gun and you pick the upgraded one up again.
 //
 // 1. No second gun. A bug of the game: akimbo pistols can also be held as one
@@ -16,6 +16,11 @@
 // game wants to give you the last gun you held. That one is in the machine, so it took
 // the first weapon of its list, often the melee weapon. While your gun is in the
 // machine we name your other gun as the last one you held; the game does the rest.
+//
+// 3. The right colour on the numeral boxes beside the ammo. The game selects the box by
+// the gun's real place, but colours the boxes by counting your guns without a gap. With
+// gun 1 in the machine, gun 2 lit up box II and coloured box I (the user, 2026-12-25).
+// Until you have your gun back we write the colours by real place.
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -41,6 +46,7 @@ function private cvp_on_upgrade_bought( params )
         return;
     }
     self thread cvp_name_other_gun_as_last( params.weapon );
+    self thread cvp_keep_box_colours();
     if ( params.weapon == params.weapon getnoaltweapon() )
     {
         return;    // the normal version: the game does it right
@@ -181,17 +187,28 @@ function private cvp_last_gun_name()
     return cvp_debug_log::to_text( self.lastdroppableweaponobj.basename );
 }
 
-// The first gun of the player that is not the sold one, the melee weapon or bare fists,
-// in its normal version. Undefined if there is none. Hashed name:
-//   var_cc1262e66dbb1c79   the player's melee weapon
+// The first gun of the player that is not the sold one, or undefined if there is none.
 function private cvp_find_other_gun( sold_gun )
 {
-    other_gun = undefined;
-    weapon_order = "";
+    foreach ( gun in self cvp_get_guns() )
+    {
+        if ( gun.basename != sold_gun.basename )
+        {
+            return gun;
+        }
+    }
+    return undefined;
+}
+
+// The player's guns in the order of their places (box I, II, III), in their normal
+// version, without the melee weapon and bare fists. Hashed name:
+//   var_cc1262e66dbb1c79   the player's melee weapon
+function private cvp_get_guns()
+{
+    guns = [];
     foreach ( weapon in self getweaponslistprimaries() )
     {
-        weapon_order += weapon.basename + " ";
-        if ( isdefined( other_gun ) || weapon != weapon getnoaltweapon() || weapon.basename == sold_gun.basename )
+        if ( weapon != weapon getnoaltweapon() )
         {
             continue;
         }
@@ -204,8 +221,61 @@ function private cvp_find_other_gun( sold_gun )
         {
             continue;
         }
-        other_gun = weapon;
+        guns[ guns.size ] = weapon;
     }
-    cvp_debug_log::add_line( "PAP SWITCH weapons in the game's order: " + weapon_order );
-    return other_gun;
+    return guns;
+}
+
+// Keeps every gun's rarity colour on its own numeral box while a gun is missing. Ends when
+// the player has as many guns as before (picked up again, or a new one took the free
+// place: the game then colours the boxes itself), or loses another one.
+function private cvp_keep_box_colours()
+{
+    self notify( #"cvp_keep_box_colours" );    // only one at a time
+    self endon( #"cvp_keep_box_colours" );
+    self endon( #"disconnect" );
+    self endon( #"death" );
+    places = self cvp_get_guns();    // the machine has not taken the gun yet
+    if ( places.size < 2 )
+    {
+        return;    // no other gun to colour
+    }
+    // An akimbo pistol held as one pistol goes a few frames later, see cvp_take_old_gun().
+    end_time = gettime() + 1000;
+    while ( self cvp_get_guns().size >= places.size )
+    {
+        if ( gettime() > end_time )
+        {
+            return;
+        }
+        waitframe();
+    }
+    cvp_debug_log::add_line( "PAP BOXES a gun is missing, colours by place, guns before: " + places.size );
+    guns = self cvp_get_guns();
+    while ( guns.size == places.size - 1 )
+    {
+        self cvp_write_box_colours( places, guns );
+        waitframe();
+        guns = self cvp_get_guns();
+    }
+    cvp_debug_log::add_line( "PAP BOXES done, guns now: " + guns.size );
+}
+
+// "ui_..._weapon_rarity": the numbers behind the colours of boxes I, II and III. 0 = no
+// gun. Hashed name: function_fb81bd2fe070faa6 = get the rarity of a weapon.
+function private cvp_write_box_colours( places, guns )
+{
+    box_names = [ "ui_primary_weapon_rarity", "ui_secondary_weapon_rarity", "ui_tertiary_weapon_rarity" ];
+    for ( place = 0; place < places.size && place < box_names.size; place++ )
+    {
+        rarity = 0;
+        foreach ( gun in guns )
+        {
+            if ( gun.basename == places[ place ].basename )
+            {
+                rarity = self item_weapon::function_fb81bd2fe070faa6( gun );
+            }
+        }
+        self setclientomnvar( box_names[ place ], rarity );
+    }
 }
