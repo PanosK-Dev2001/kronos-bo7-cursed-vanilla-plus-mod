@@ -14,7 +14,7 @@ The area name, self-revive icon and ammo count in the weapon circle show in the 
 | `scripts/cursed_vanilla_plus_armor.gsc` | The start without an armor vest (namespace `cvp_armor`), started by `init()` as `cvp_armor::start()` |
 | `scripts/cursed_vanilla_plus_ammo_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_prices`), started by `init()` as `cvp_ammo_prices::start()` |
 | `scripts/cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem::is_on()`) |
-| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Fixes a bug of the game: no second gun from the Pack-a-Punch machine (namespace `cvp_pack_a_punch_fix`), started by `init()` |
+| `scripts/cursed_vanilla_plus_pack_a_punch_fix.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_fix`), started by `init()` |
 | `scripts/cursed_vanilla_plus_melee_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_essence`), started by `init()` |
 | `scripts/cursed_vanilla_plus_power_up_gums.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_power_up_gums`), started by `init()` |
 | `scripts/cursed_vanilla_plus_weapon_pickup_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_builds`), started by `init()` |
@@ -293,16 +293,19 @@ above `cvp_set_ammo_prices()` says which is which.
 
 With Mister Peeks Mayhem the machine takes your gun and you pick it up again. The game forgets to take
 akimbo pistols that you hold as one pistol, so you ended up with two guns. We take the old one.
+After the knuckle crack it also could not find the last gun you held (it is in the machine) and often gave you the melee weapon. We name your other gun.
 
 | Function | Line | Does |
 |---|---|---|
-| `start()` | 23 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
-| `cvp_on_upgrade_bought( params )` | 31 | Does nothing for a gun in its normal version. Else starts `cvp_take_old_gun()` |
-| `cvp_machine_takes_the_gun()` | 48 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
-| `cvp_take_old_gun( held_gun )` | 54 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
-| `cvp_ask_game_to_take( gun )` | 82 | The same request the machine makes |
-| `cvp_find_gun( gun )` | 93 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
-| `cvp_log_weapons( moment )` | 113 | Log only: every weapon of the player |
+| `start()` | 29 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
+| `cvp_on_upgrade_bought( params )` | 37 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
+| `cvp_machine_takes_the_gun()` | 55 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
+| `cvp_take_old_gun( held_gun )` | 61 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
+| `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
+| `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
+| `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
+| `cvp_name_other_gun_as_last( sold_gun )` | 133 | For 4 s: when the last gun held (`self.lastdroppableweaponobj`) is gone, sets it to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_find_other_gun( sold_gun )` | 160 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
 ## Functions: `cursed_vanilla_plus_melee_essence.gsc`
 

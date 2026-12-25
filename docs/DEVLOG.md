@@ -714,6 +714,7 @@ count in the weapon circle.
 3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles.
 4. Confirmed by the user and the log the same day: the Krig C packed four times (levels 1 to 4), Lamentation II, ultra after every pickup. The machine made its items each time, so the ultra rarity was the cause and the fallback was never needed.
 5. Packing the 1911 next to it switched the user to the melee weapon for a moment; no gun was lost. That is the game's own choice of weapon. Both ways the machine works are now in `docs/NOTES.md`.
+6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_fix.gsc`). Compiles; not tested in-game yet.
 
 ## 2026-12-22: no more Cursed Reimagined support
 

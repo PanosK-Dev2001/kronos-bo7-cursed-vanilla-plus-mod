@@ -1,6 +1,7 @@
-// Cursed Vanilla Plus: no second gun from the Pack-a-Punch machine.
-// Fixes a bug of the game. In Mister Peeks Mayhem the machine takes your gun and
-// you pick the upgraded one up again. Akimbo pistols can also be held as one
+// Cursed Vanilla Plus: two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem.
+// There the machine takes your gun and you pick the upgraded one up again.
+//
+// 1. No second gun. A bug of the game: akimbo pistols can also be held as one
 // pistol (select fire). Upgrade them like that, and you kept the old gun as well.
 //
 // Why: for the game, "one pistol out" is an alternate version of the weapon, like
@@ -10,6 +11,11 @@
 //
 // Don't ask "hasweapon( normal version )": the game says no while the player holds
 // the alternate one (log, 2026-12-15). Look through the weapon list instead.
+//
+// 2. Your other gun in your hands, not the melee weapon. After the knuckle crack the
+// game wants to give you the last gun you held. That one is in the machine, so it took
+// the first weapon of its list, often the melee weapon. While your gun is in the
+// machine we name your other gun as the last one you held; the game does the rest.
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -34,6 +40,7 @@ function private cvp_on_upgrade_bought( params )
     {
         return;
     }
+    self thread cvp_name_other_gun_as_last( params.weapon );
     if ( params.weapon == params.weapon getnoaltweapon() )
     {
         return;    // the normal version: the game does it right
@@ -117,4 +124,61 @@ function private cvp_log_weapons( moment )
         cvp_debug_log::add_line( "PAP FIX " + moment + ": " + cvp_debug_log::to_text( weapon.basename ) + " type=" + cvp_debug_log::to_text( weapon.inventorytype ) + " alternate=" + cvp_debug_log::to_text( weapon.isalternate ) );
     }
     cvp_debug_log::add_line( "PAP FIX " + moment + ": in hand " + cvp_debug_log::to_text( self getcurrentweapon().basename ) );
+}
+
+// Makes the game switch to the other gun after the knuckle crack (2.5 s after paying).
+// sold_gun: the gun the machine takes. The game's own field:
+//   lastdroppableweaponobj   the last real gun the player held. The game only changes it
+//                            when the player switches to a gun, so not to melee or bare hands
+function private cvp_name_other_gun_as_last( sold_gun )
+{
+    self endon( #"disconnect" );
+    self endon( #"death" );
+    other_gun = self cvp_find_other_gun( sold_gun );
+    if ( !isdefined( other_gun ) )
+    {
+        cvp_debug_log::add_line( "PAP SWITCH no other gun, the game chooses" );
+        return;
+    }
+    end_time = gettime() + 4000;
+    while ( gettime() < end_time && self hasweapon( other_gun ) )
+    {
+        // Only when the gun it names is gone. A gun the player chose themselves stays.
+        if ( !isdefined( self.lastdroppableweaponobj ) || !self hasweapon( self.lastdroppableweaponobj ) )
+        {
+            self.lastdroppableweaponobj = other_gun;
+            cvp_debug_log::add_line( "PAP SWITCH last gun held is now " + cvp_debug_log::to_text( other_gun.basename ) );
+        }
+        waitframe();
+    }
+    cvp_debug_log::add_line( "PAP SWITCH after the machine took " + cvp_debug_log::to_text( sold_gun.basename ) + ": in hand " + cvp_debug_log::to_text( self getcurrentweapon().basename ) );
+}
+
+// The first gun of the player that is not the sold one, the melee weapon or bare fists,
+// in its normal version. Undefined if there is none. Hashed name:
+//   var_cc1262e66dbb1c79   the player's melee weapon
+function private cvp_find_other_gun( sold_gun )
+{
+    other_gun = undefined;
+    weapon_order = "";
+    foreach ( weapon in self getweaponslistprimaries() )
+    {
+        weapon_order += weapon.basename + " ";
+        if ( isdefined( other_gun ) || weapon != weapon getnoaltweapon() || weapon.basename == sold_gun.basename )
+        {
+            continue;
+        }
+        // Our mod swaps the melee weapon at the start, so we also look at its name: "sat_me_...".
+        if ( issubstr( weapon.basename, "_me_" ) || isdefined( self.var_cc1262e66dbb1c79 ) && weapon.basename == self.var_cc1262e66dbb1c79.basename )
+        {
+            continue;
+        }
+        if ( isdefined( level.defaultfist ) && weapon == level.defaultfist )
+        {
+            continue;
+        }
+        other_gun = weapon;
+    }
+    cvp_debug_log::add_line( "PAP SWITCH weapons in the game's order: " + weapon_order );
+    return other_gun;
 }

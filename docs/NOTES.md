@@ -446,11 +446,15 @@ The Fully Packed GobbleGum swaps in the hands in every mode, so **it does not te
 starting weapons. Pack one gun at the machine in Mister Peeks Mayhem, levels 1 to 3 with every pickup, and one in any
 other mode.
 
-**It may put your melee weapon in your hands** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
+**The game may put your melee weapon in your hands, fixed by us** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
 still there). This is the game, not the mod. After the knuckle crack `inventory_utility::takegunlessweapon()` calls `forcevalidweapon()`: that
 wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
 of `getweaponslistprimaries()`. Not logged, but it fits: the melee weapon is in that list, and it was received before the
 Krig C, which had been picked up again from the machine.
+Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
+game switches to that one itself. The game writes this field only when a player switches to a real gun (`updatelastweaponobj()` in
+`mp/weapons.gsc`), so not during the knuckle crack. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
+Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Not tested in-game yet.
 
 ### Alternate weapons at the Pack-a-Punch machine
 

@@ -17,6 +17,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
+| [Your other gun after packing](#your-other-gun-after-packing) | Everything | not open yet |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, not open yet |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
@@ -66,6 +67,20 @@ Pack-a-Punch must be off to test a quest.
 | Rex Infernus: the same, after the forge has come down | ⬜ | |
 | Survival: the edge of the area stays closed | ⬜ | |
 | Only doors on, Pack-a-Punch and power off: the quest can still be played | ⬜ | |
+
+## Your other gun after packing
+
+**Problem:** in Mister Peeks Mayhem the game often put the melee weapon in your hands while your gun was in the Pack-a-Punch machine.
+**Change:** we name your other gun as the last one you held, so the game switches to that one. Log: lines `PAP SWITCH`.
+
+| Test | Result | Notes |
+|---|---|---|
+| Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ⬜ | Before: the melee weapon (the user, 2026-12-25) |
+| Pack the other gun: you hold the 1911 | ⬜ | |
+| Pack the melee weapon: you hold a gun, and can pick the melee weapon up | ⬜ | |
+| Only one gun: pack it, nothing gets stuck | ⬜ | The game chooses, as before |
+| Akimbo 1911 held as one pistol (select fire): the other gun, and no second 1911 | ⬜ | The older fix in the same file |
+| Another mode, normal machine: the gun stays in the hands | ⬜ | Our code does nothing there |
 
 ## Ultra gun in the Mystery Box
 
