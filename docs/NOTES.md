@@ -1020,6 +1020,22 @@ From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-
 - The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
 - Kowakujo and Astra Malorum set power only from their Pack-a-Punch quests; Paradox Junction has no power quest.
 
+## Opening a whole map: doors, power, Pack-a-Punch
+From the public copy of the game's scripts (2026-12-25), for `tools/test_tools`. Checked in-game on Paradox Junction (2026-12-25), not on the other maps.
+
+- **The game's own way:** `zm_utility::open_sesame()`, a developer function, still there in the released scripts: power switches on, 10000 Essence and some
+  salvage, `doorbuy::open_all_doorbuys()`, then the level flag `open_sesame`.
+- **Doors:** `level.a_s_doorbuys`, each with `.interact` (deleted, or `b_doorbuy_opened`, once open). Survival marks the edge of its area with
+  `interact.var_df00f5fbf4a6d195`, and those stay shut. `open_all_doorbuys()` clears `level.var_1f0b531f139f7db0` (power doors open without power), which
+  Ashes of the Damned keeps on: put it back afterwards.
+- **Pack-a-Punch:** the quest of all six maps listens for the flag `open_sesame` and completes its steps as skipped. Totenreich does so only when its quest has already
+  started (4 s after `begin_round_logic`). Kowakujo stops listening once `power_on` is set, so the flag has to come before the power.
+- **The flag does more:** Ashes of the Damned turns on the three generators and the garage, Astra Malorum opens the portal to Mars, Kowakujo marks a piece of
+  main quest evidence as found, and several quest steps stop. Never use it to test a quest.
+- **Power:** Astra Malorum, Kowakujo and Rex Infernus set `power_on` at the end of the Pack-a-Punch quest (Rex Infernus once the forge is down). Totenreich has a real switch
+  (`electric_power_switch::function_2d462dbfcc76b0db( 1 )` flips all of them), Paradox Junction flips its own at the start, Ashes has the power quest above.
+- Quests: `level.zm_quests[ ref ]`: `firefly_pap_quest`, `ruby_pap`, `mantis_pap_quest`, `locust_quest_pap`, `hornet_pap_quest`, `scarab_pap_quest`.
+
 ## The ammo count in the weapon circle
 `lua/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on

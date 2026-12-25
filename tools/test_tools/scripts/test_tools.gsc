@@ -2,7 +2,7 @@
 // Deploy with: .\deploy.ps1 -TestTools
 // (Before 2026-12-17 two tools: test_box and test_essence.)
 //
-// Nine tests, each with its switch below (1 = on, 0 = off). They don't get in each
+// Ten tests, each with its switches below (1 = on, 0 = off). They don't get in each
 // other's way, but turn on only what you are testing:
 // - Wonder Weapons: every spin of the Mystery Box asks for the map's own Wonder
 //   Weapon, so a test does not wait for luck.
@@ -17,6 +17,9 @@
 //   rounds 1, 10, 15, 16, 20, 35, 36 and 40, with the mod's own roll function, without
 //   spinning the box. Needs Carry Forward on and one of the three maps that have the gun.
 //   Writes kronos/test_tools/odds_<map>.json.
+// - Open map: three switches. All doors open, the power on, the Pack-a-Punch machine
+//   there, a few seconds into round 1. Writes what it found and did to
+//   kronos/test_tools/open_map_<map>.json. Not in Rogue Run or Starting Room.
 // - Essence: every player gets a lot of Essence once, when round 1 starts, to
 //   check prices without playing for it.
 // - Salvage: the same for salvage (the game's currency #"salvage"), to craft
@@ -61,6 +64,22 @@
 // ESSENCE. Given 1 s after the game's flag "begin_round_logic" (round 1 has
 // started): earlier, the game could still set the starting Essence over ours.
 
+// OPEN MAP. How (public copy of the game's scripts, 2026-12-25): the game has a developer
+// function for this, zm_utility::open_sesame(). It turns the power on, opens the doors,
+// gives money and sets the level flag "open_sesame". We do the same steps one by one, so
+// that each has its own switch:
+// - Doors: doorbuy::open_all_doorbuys(), as Rogue Run does on Ashes of the Damned. Costs
+//   nothing. A door that Survival keeps shut (the edge of its area) stays shut.
+// - Pack-a-Punch: the flag "open_sesame". The Pack-a-Punch quest of every map listens for
+//   it and then completes its own steps as skipped. Totenreich only does so if its quest has
+//   already started (4 s into round 1), so we wait for that on every map. The flag does more
+//   than the machine: on Ashes of the Damned it also turns on the three generators and the
+//   garage, on Astra Malorum it opens the portal to Mars. So turn it off to test a quest.
+// - Power: the map's power switches, on Ashes of the Damned its power quest, and otherwise
+//   the flag "power_on". Astra Malorum, Kowakujo and Rex Infernus turn the power on at the
+//   end of their Pack-a-Punch quest, so there Pack-a-Punch brings the power with it. It has
+//   to come first: on Kowakujo the quest stops listening once the power is on.
+
 // DIVIDING BY 0. The Scarab boss has an attack that takes one vest level of armor:
 // int( maxarmorhealth / platecarrierlevel ) (public copy of the game's scripts). Without a
 // vest both are 0. If the game stops a script there, the fight would break. Each
@@ -93,12 +112,15 @@
 #using scripts\common\utility;
 #using scripts\mp\common\utility\game_utility;
 #using scripts\mp\currency;
+#using scripts\mp\doorbuy;
+#using scripts\mp\electric_power_switch;
 #using scripts\mp\equipment;
 #using scripts\mp\loot\common_item;
 #using scripts\mp\loot\common_item_weapon;
 #using scripts\mp\magicbox;
 #using scripts\mp\rank;
 #using scripts\mp\zm\points;
+#using scripts\mp\zm\systems\zm_quest;
 
 #namespace test_tools;
 
@@ -117,6 +139,9 @@ function init()
     level.tt_test_ballistic_knife = 0;    // count Ballistic Knives in 3000 rolls of each box list
     level.tt_give_essence = 1;            // every player gets level.tt_essence when round 1 starts
     level.tt_give_salvage = 1;            // every player gets level.tt_salvage then
+    level.tt_open_doors = 1;              // all doors open at the start of round 1
+    level.tt_power_on = 1;                // the power on, a few seconds later
+    level.tt_open_pack_a_punch = 1;       // the Pack-a-Punch quest done: the machine is there (0 to test a quest)
 
     level.tt_test_divide_by_zero = 0;     // divide by 0 once, and write what came out
     level.tt_test_smoke_grenade = 0;      // give Smoke Grenades, and write what the game does with them
@@ -139,6 +164,11 @@ function init()
     level.tt_odds_wait_for_roll = 60;    // seconds: our mod sets its roll once the gun is loaded
     level.tt_first_hits = 6;              // this many hits of each kind are written one by one
     level.tt_longest_pause = 1000;        // milliseconds without a hit that still count as shooting
+    level.tt_seconds_for_quest_start = 30;
+    level.tt_seconds_for_quest_end = 60;
+    level.tt_seconds_for_quest_power = 40;    // Rex Infernus lowers its forge first
+    level.tt_mode_rogue_run = "zm_rb_echo";
+    level.tt_mode_starting_room = "zm_rb_startroom";
 
     mode = game_utility::getgametype();
     if ( !isstring( mode ) || !issubstr( mode, "zm_" ) )
@@ -180,6 +210,11 @@ function init()
         level.tt_smoke_file = "smoke_" + mode;
         level callback::add( #"item_spawn_begin", &tt_on_item_spawn );
         level thread tt_test_smoke( mode );
+    }
+    if ( ( level.tt_open_doors || level.tt_power_on || level.tt_open_pack_a_punch ) && mode != level.tt_mode_rogue_run && mode != level.tt_mode_starting_room )
+    {
+        level.tt_map_lines = [];
+        level thread tt_open_map( mode );
     }
     if ( level.tt_give_essence || level.tt_give_salvage )
     {
@@ -867,6 +902,203 @@ function private tt_smoke_line( text )
     nengine_store_set( level.tt_log_store, "count", level.tt_smoke_lines.size );
     nengine_store_set( level.tt_log_store, key, level.tt_smoke_lines[ line_number ] );
     nengine_store_save( level.tt_log_store, level.tt_smoke_file );
+}
+
+// ---------------------------------------------------------------------
+// Open map: doors, power, Pack-a-Punch
+// ---------------------------------------------------------------------
+
+function private tt_open_map( mode )
+{
+    level endon( #"game_ended" );
+    level utility::flag_wait( "begin_round_logic" );
+    wait 1;
+    tt_map_line( "mode=" + mode + " map=" + level.mapname + " switches: doors=" + level.tt_open_doors + " power=" + level.tt_power_on + " pack_a_punch=" + level.tt_open_pack_a_punch );
+    tt_map_state( "before" );
+
+    if ( level.tt_open_doors )
+    {
+        tt_open_the_doors();
+        wait 2;    // some doors open after a short wait
+        tt_map_state( "doors opened" );
+    }
+    quest_skipped = 0;
+    if ( level.tt_open_pack_a_punch )
+    {
+        quest_skipped = tt_skip_pack_a_punch_quest();
+        tt_map_state( "Pack-a-Punch done" );
+    }
+    if ( level.tt_power_on )
+    {
+        tt_turn_the_power_on( quest_skipped );
+        wait 2;
+        tt_map_state( "power done" );
+    }
+    tt_doors_still_closed();
+    tt_map_line( "done" );
+}
+
+// level.var_1f0b531f139f7db0 (hashed name): doors that need power open without it.
+// open_all_doorbuys() sets it and then clears it, but Ashes of the Damned keeps it on.
+function private tt_open_the_doors()
+{
+    if ( !isdefined( level.a_s_doorbuys ) )
+    {
+        tt_map_line( "no doors in this mode" );
+        return;
+    }
+    value_of_the_map = level.var_1f0b531f139f7db0;
+    doorbuy::open_all_doorbuys();
+    level.var_1f0b531f139f7db0 = value_of_the_map;
+}
+
+// Returns 1 if the quest was skipped. See OPEN MAP at the top.
+function private tt_skip_pack_a_punch_quest()
+{
+    quest = tt_pack_a_punch_quest();
+    for ( second = 0; second < level.tt_seconds_for_quest_start && isdefined( quest ) && !istrue( quest.started ) && !istrue( quest.completed ); second++ )
+    {
+        wait 1;
+    }
+    if ( !isdefined( quest ) || ( !istrue( quest.started ) && !istrue( quest.completed ) ) )
+    {
+        tt_map_line( "no Pack-a-Punch quest here, left alone" );
+        return 0;
+    }
+    if ( istrue( quest.completed ) )
+    {
+        tt_map_line( "Pack-a-Punch quest already done" );
+        return 0;
+    }
+    wait 2;    // the quest's first step sets itself up
+    level utility::flag_set( "open_sesame" );
+    for ( second = 0; second < level.tt_seconds_for_quest_end && !istrue( quest.completed ); second++ )
+    {
+        wait 1;
+    }
+    tt_map_line( "Pack-a-Punch quest skipped, completed=" + istrue( quest.completed ) + " after " + second + " s" );
+    return 1;
+}
+
+// The map's Pack-a-Punch quest, or undefined.
+function private tt_pack_a_punch_quest()
+{
+    if ( !isdefined( level.zm_quests ) )
+    {
+        return undefined;
+    }
+    switch ( level.mapname )
+    {
+        case "zm_sat_firefly":    // Ashes of the Damned
+            return level.zm_quests[ #"firefly_pap_quest" ];
+        case "zm_sat_ruby":       // Astra Malorum
+            return level.zm_quests[ #"ruby_pap" ];
+        case "zm_sat_mantis":     // Paradox Junction
+            return level.zm_quests[ #"mantis_pap_quest" ];
+        case "zm_sat_locust":     // Totenreich
+            return level.zm_quests[ #"locust_quest_pap" ];
+        case "zm_sat_hornet":     // Kowakujo
+            return level.zm_quests[ #"hornet_pap_quest" ];
+        case "zm_sat_scarab":     // Rex Infernus
+            return level.zm_quests[ #"scarab_pap_quest" ];
+    }
+    return undefined;
+}
+
+// quest_skipped: the Pack-a-Punch quest may still be turning the power on itself.
+function private tt_turn_the_power_on( quest_skipped )
+{
+    for ( second = 0; second < level.tt_seconds_for_quest_power && quest_skipped && !utility::flag( "power_on" ); second++ )
+    {
+        wait 1;
+    }
+    // Ashes of the Damned: level.var_759d027eca7a10d1 (hashed name) is its power quest.
+    // Skipped, it turns on all three generators. The same as our mod does in Rogue Run.
+    if ( isdefined( level.var_759d027eca7a10d1 ) && isdefined( level.var_759d027eca7a10d1.steps ) )
+    {
+        for ( second = 0; second < level.tt_seconds_for_quest_start && !istrue( level.var_759d027eca7a10d1.started ); second++ )
+        {
+            wait 1;
+        }
+        foreach ( step in level.var_759d027eca7a10d1.steps )
+        {
+            if ( !istrue( step.completed ) )
+            {
+                zm_quest::function_e65609834444650c( step );    // complete it as skipped
+            }
+        }
+    }
+    // Flips every power switch of the map that is still off (hashed name; 1 = on).
+    electric_power_switch::function_2d462dbfcc76b0db( 1 );
+    wait 1;
+    if ( !utility::flag( "power_on" ) )
+    {
+        tt_map_line( "no switch turned the power on, setting the flag power_on" );
+        level utility::flag_set( "power_on" );
+        level thread doorbuy::function_f036c23977df35fc( 1 );    // tells the power doors
+    }
+}
+
+// One line: doors open of all, the power flags, the Pack-a-Punch quest and machines.
+// level.var_db52bcfd04d45a7a (hashed name): the map's Pack-a-Punch machines.
+function private tt_map_state( title )
+{
+    doors = 0;
+    doors_open = 0;
+    if ( isdefined( level.a_s_doorbuys ) )
+    {
+        foreach ( door in level.a_s_doorbuys )
+        {
+            doors++;
+            if ( tt_door_is_open( door ) )
+            {
+                doors_open++;
+            }
+        }
+    }
+    machines = 0;
+    if ( isdefined( level.var_db52bcfd04d45a7a ) )
+    {
+        machines = level.var_db52bcfd04d45a7a.size;
+    }
+    quest_text = "none";
+    quest = tt_pack_a_punch_quest();
+    if ( isdefined( quest ) )
+    {
+        quest_text = "started=" + istrue( quest.started ) + " completed=" + istrue( quest.completed );
+    }
+    tt_map_line( "STATE " + title + ": doors open=" + doors_open + " of " + doors
+        + "; power_on=" + utility::flag( "power_on" ) + " power_on1=" + utility::flag( "power_on1" ) + " power_on2=" + utility::flag( "power_on2" ) + " power_on3=" + utility::flag( "power_on3" )
+        + "; Pack-a-Punch quest " + quest_text + ", machines=" + machines );
+}
+
+// door.interact: what you hold the button on. The game deletes it or marks it once bought.
+function private tt_door_is_open( door )
+{
+    return !isdefined( door.interact ) || istrue( door.interact.b_doorbuy_opened );
+}
+
+// kept_shut (var_df00f5fbf4a6d195, hashed name): the mark Survival puts on the edge of its area.
+function private tt_doors_still_closed()
+{
+    if ( !isdefined( level.a_s_doorbuys ) )
+    {
+        return;
+    }
+    foreach ( door in level.a_s_doorbuys )
+    {
+        if ( !tt_door_is_open( door ) )
+        {
+            tt_map_line( "STILL CLOSED " + tt_text( door.script_flag_set ) + " kept_shut=" + istrue( door.interact.var_df00f5fbf4a6d195 ) + " kind=" + tt_text( door.script_noteworthy ) + " at " + door.origin );
+        }
+    }
+}
+
+// Adds a line and saves at once, so the last line shows where it stopped.
+function private tt_map_line( text )
+{
+    level.tt_map_lines[ level.tt_map_lines.size ] = "t" + gettime() + " " + text;
+    tt_save_lines( level.tt_map_lines, "open_map_" + level.mapname );
 }
 
 // ---------------------------------------------------------------------
