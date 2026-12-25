@@ -7,6 +7,7 @@ wrong, what we did, and a table with every test and its result.
 
 **After a test:** change the mark, write the result in a few words, and add the date.
 **New feature or fix:** add a section here with its tests (copy the template at the end).
+**Anything with guns:** test the Pack-a-Punch machine in Mister Peeks Mayhem and in another mode. They work differently, see "The two ways the Pack-a-Punch machine works" in `NOTES.md`.
 When everything in a section is ✅, move its line in the overview to "Finished".
 
 ## Overview
@@ -16,7 +17,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
-| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Pack-a-Punch machine in Mister Peeks Mayhem | 39, not open yet |
+| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, not open yet |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
@@ -94,12 +95,14 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | The box set to BO7 guns only (Kronos): the gun still comes | ✅ | 2026-12-21 |
 | The box set to BO6 guns only (Kronos) | ⬜ | Should work the same, from the code |
 | Pack-a-Punched: still ultra | ✅ | 2026-12-21 (log): rarity 5 at levels 1, 2 and 3 |
-| Mister Peeks Mayhem, Pack-a-Punch machine, Paradox Junction: the Krig C floats in it with a red outline, is picked up as Lamentation II, stays in the hands and is ultra, level 1 | ⬜ | Before the fix the gun was lost (the user and log, 2026-12-25). Log: lines `ULTRA machine` |
-| The same for levels 2 and 3 | ⬜ | |
+| Mister Peeks Mayhem, Pack-a-Punch machine, Paradox Junction: the Krig C floats in it with a red outline, is picked up as Lamentation II, stays in the hands and is ultra, level 1 | ✅ | 2026-12-25 (the user and log). Before the fix the gun was lost (the user and log, 2026-12-25). Log: lines `ULTRA machine` |
+| The same for levels 2 and 3 | ✅ | 2026-12-25 (the user and log), level 4 too |
 | The same with the Commando (Ashes of the Damned) and Unbalanced (Astra Malorum) | ⬜ | |
 | Mister Peeks Mayhem: a normal, legendary Krig C from the machine stays legendary | ⬜ | |
 | Mister Peeks Mayhem: Fully Packed on the ultra gun | ✅ | 2026-12-25 (menu log): Lamentation II |
-| Mister Peeks Mayhem: another gun packed while the ultra one is held Pack-a-Punched: ours is still there or on the ground | ⬜ | One of its rules allows only one Pack-a-Punched gun and drops the other, with the same kind of function |
+| Mister Peeks Mayhem: another gun packed while the ultra one is held Pack-a-Punched: ours is still there or on the ground | ✅ | 2026-12-25 (the user and log): the 1911 packed twice, the Krig C stayed. The game shortly switched to the melee weapon, see "The two ways the Pack-a-Punch machine works" in `NOTES.md` |
+| Normal machine (not Mister Peeks Mayhem): the ultra Commando at levels 1, 2 and 3 | ✅ | 2026-12-21 (the user measured its damage at each level) |
+| Normal machine: the ultra Krig C and Unbalanced | ⬜ | Should work the same: the gun is swapped in the hands and our machine fix does nothing there |
 | Knocked out of the box: plain, and ultra after the pickup | ✅ | 2026-12-21, build 2 (screenshot and log) |
 | How it looks in the box and on the ground | ⬜ | |
 | Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box |

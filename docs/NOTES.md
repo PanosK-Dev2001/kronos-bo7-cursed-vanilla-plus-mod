@@ -426,6 +426,32 @@ The mode name stays `zm_rb_r_mod_survival`; there is no Survival version of `zm_
 upgrade ran the Pack-a-Punch code twice, which happens when the machine takes your gun. That rule is
 `var_2a42ba6a1a4e260d`: on in Mayhem, off in Cursed Survival (from the data).
 
+### The two ways the Pack-a-Punch machine works
+
+The game has one rule for it, `level.gametypebundle.var_2a42ba6a1a4e260d`. The two ways split at one line, right after the
+callback `"on_pap_machine_purchase"` (public script `mp/pack_a_punch.gsc`).
+
+| | Normal machine | Mister Peeks machine |
+|---|---|---|
+| Where (rule) | Everywhere else: standard, Cursed, Cursed Survival ... (off) | Mister Peeks Mayhem, in Cursed and in Cursed Survival (on) |
+| What happens | The gun is swapped for the packed one in your hands (`pap_weapon`) | The machine makes an item of your gun, takes the gun, makes a second item of the packed gun about 2 s later, and you pick that up (`function_893799cfb3f4d2d7`) |
+| Your hands | The gun never leaves them | Knuckle crack for 2.5 s, then the game picks another weapon |
+| Upgrades run | Once | Twice: in the machine and again at the pickup |
+| Not picked up | Cannot happen | The gun is gone after about 11 s |
+| What can go wrong | Little | The item cannot be made (ultra guns), the gun is not taken (akimbo held as one pistol), the pickup changes the gun |
+
+The Fully Packed GobbleGum swaps in the hands in every mode, so **it does not test the Mister Peeks machine**.
+
+**When to test both:** every change to guns, rarity, builds, camos, reticles, attachments, names, ammo mods, pickups or
+starting weapons. Pack one gun at the machine in Mister Peeks Mayhem, levels 1 to 3 with every pickup, and one in any
+other mode.
+
+**It may put your melee weapon in your hands** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
+still there). This is the game, not the mod. After the knuckle crack `inventory_utility::takegunlessweapon()` calls `forcevalidweapon()`: that
+wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
+of `getweaponslistprimaries()`. Not logged, but it fits: the melee weapon is in that list, and it was received before the
+Krig C, which had been picked up again from the machine.
+
 ### Alternate weapons at the Pack-a-Punch machine
 
 A weapon can have an alternate version (a launcher under a rifle; akimbo pistols held as one, by select
@@ -1391,7 +1417,8 @@ From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_d
   2026-12-25: `PICKUP none ... pap(item)=1 rarity=5`). Standard and Cursed swap the gun in the hands; the Fully Packed GobbleGum
   does too and worked in the same match. In all logs the function failed only on rarity 5, never on legendary ones of the same
   type, so we send the gun in as legendary (`item_weapon::function_40e1cbd0e1f47d1a( weapon, rarity, update the HUD )` = set
-  rarity). Not proven in-game yet. Order in the machine: `"on_pap_machine_purchase"`, the item of your gun, the gun is taken,
+  rarity). Proven in-game 2026-12-25: as legendary both items of the Krig C were made, four times out of four, so the ultra
+  rarity was the cause. See "The two ways the Pack-a-Punch machine works". Order in the machine: `"on_pap_machine_purchase"`, the item of your gun, the gun is taken,
   about 2 s later the item of the packed gun, `"zm_packed_weapon"`, the pickup, where the game packs the gun once more to the
   item's level (`item.var_951c89546ec50477`). Unclaimed, the item goes after about 11 s.
 - **Who listens to the machine** (checked 2026-12-25): challenges, telemetry, voices, and quests of Rex Infernus only. None on

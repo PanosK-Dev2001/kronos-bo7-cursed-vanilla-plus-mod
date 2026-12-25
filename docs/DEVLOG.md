@@ -711,7 +711,9 @@ count in the weapon circle.
 
 1. The user, in Mister Peeks Mayhem on Paradox Junction: the machine showed a stand-in model for the ultra Krig C, and after the pickup the gun was gone. A normal BO6 gun was fine.
 2. The log: the machine gave back the weapon "none". Only in Mister Peeks Mayhem does the machine make an item of the gun, with the same function that made swapped ultra guns vanish on 2026-12-21. Our Pack-a-Punch tests had not covered this machine.
-3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles; not tested in-game yet.
+3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles.
+4. Confirmed by the user and the log the same day: the Krig C packed four times (levels 1 to 4), Lamentation II, ultra after every pickup. The machine made its items each time, so the ultra rarity was the cause and the fallback was never needed.
+5. Packing the 1911 next to it switched the user to the melee weapon for a moment; no gun was lost. That is the game's own choice of weapon. Both ways the machine works are now in `docs/NOTES.md`.
 
 ## 2026-12-22: no more Cursed Reimagined support
 
