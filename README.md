@@ -256,7 +256,7 @@ Three fixes for the Pack-a-Punch machine of Mister Peeks Mayhem, which takes you
 
 - Akimbo pistols that you held as one pistol (select fire) no longer give you a second gun.
 - You then hold your other gun, not the melee weapon.
-- The rarity colour of that gun stays on its own numeral box beside the ammo.
+- That gun stays on its own numeral box beside the ammo: its rarity colour, and the lit box.
 
 ### HUD
 

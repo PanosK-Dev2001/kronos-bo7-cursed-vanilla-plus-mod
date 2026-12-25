@@ -17,10 +17,9 @@
 // the first weapon of its list, often the melee weapon. While your gun is in the
 // machine we name your other gun as the last one you held; the game does the rest.
 //
-// 3. The right colour on the numeral boxes beside the ammo. The game selects the box by
-// the gun's real place, but colours the boxes by counting your guns without a gap. With
-// gun 1 in the machine, gun 2 lit up box II and coloured box I (the user, 2026-12-25).
-// Until you have your gun back we write the colours by real place.
+// 3. Your guns on their own numeral boxes beside the ammo. With gun 1 in the machine the
+// game counts gun 2 as the first one: its colour and the selected box moved to box I (the
+// user, 2026-12-25). Until you have your gun back we show every gun on its real box.
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -46,7 +45,7 @@ function private cvp_on_upgrade_bought( params )
         return;
     }
     self thread cvp_name_other_gun_as_last( params.weapon );
-    self thread cvp_keep_box_colours();
+    self thread cvp_follow_boxes();
     if ( params.weapon == params.weapon getnoaltweapon() )
     {
         return;    // the normal version: the game does it right
@@ -221,22 +220,50 @@ function private cvp_is_gun( weapon )
     return !isdefined( level.defaultfist ) || weapon != level.defaultfist;
 }
 
-// Keeps every gun's rarity colour on its own numeral box while a gun is missing. Ends when
-// the player has as many guns as before (picked up again, or a new one took the free
-// place: the game then colours the boxes right itself), or loses another one.
-// The guns are kept on the player, not in local variables: our first version did that and
-// read "undefined" for their number, so it never coloured anything (log, 2026-12-25).
-function private cvp_keep_box_colours()
+// Keeps every gun on its own numeral box while a gun is missing: its rarity colour, and
+// the box of the gun in your hands as the selected one. The selected box is a value of the
+// screen, so for that we only tell our screen part, in the dvar "cvp_selected_box":
+// lua/cursed_vanilla_plus_selected_weapon_box_post.lua. A dvar is one value for the whole
+// match, so only for the first player; the others keep the game's own boxes.
+function private cvp_follow_boxes()
 {
-    self notify( #"cvp_keep_box_colours" );    // only one at a time
-    self endon( #"cvp_keep_box_colours" );
+    self notify( #"cvp_follow_boxes" );    // only one at a time
+    self endon( #"cvp_follow_boxes" );
     self endon( #"disconnect" );
     self endon( #"death" );
+    if ( !isdefined( level.players ) || !isdefined( level.players[ 0 ] ) || self != level.players[ 0 ] )
+    {
+        return;
+    }
+    self.cvp_follows_boxes = 1;
+    level thread cvp_forget_selected_box( self );
+    self cvp_keep_boxes_by_place();
+    self.cvp_follows_boxes = 0;
+}
+
+// Gives the selected box back to the game when we are done, also when the player died or left.
+function private cvp_forget_selected_box( player )
+{
+    level notify( #"cvp_forget_selected_box" );
+    level endon( #"cvp_forget_selected_box" );
+    while ( isdefined( player ) && isalive( player ) && istrue( player.cvp_follows_boxes ) )
+    {
+        waitframe();
+    }
+    cvp_select_box( 0 );
+}
+
+// Ends when the player has as many guns as before (picked up again, or a new one took the
+// free place: the game's own count is right then), or loses another one.
+// The guns are kept on the player, not in local variables: our first version did that and
+// read "undefined" for their number, so it never coloured anything (log, 2026-12-25).
+function private cvp_keep_boxes_by_place()
+{
     self cvp_remember_boxes();    // the machine has not taken the gun yet
     cvp_debug_log::add_line( "PAP BOXES before: " + self cvp_boxes_to_text() );
     if ( self.cvp_box_guns.size < 2 )
     {
-        return;    // no other gun to colour
+        return;    // no other gun
     }
     // An akimbo pistol held as one pistol goes a few frames later, see cvp_take_old_gun().
     end_time = gettime() + 1000;
@@ -253,13 +280,58 @@ function private cvp_keep_box_colours()
     while ( self cvp_count_guns() == self.cvp_box_guns.size - 1 )
     {
         self cvp_write_box_colours();
+        cvp_select_box( self cvp_box_in_hand() );
         waitframe();
     }
     cvp_debug_log::add_line( "PAP BOXES done, guns now: " + self cvp_count_guns() );
     // The new gun gets its rarity a moment later. Then the game colours all boxes once more.
     // Hashed name: function_cf9036e07d207279 = write the colours of the boxes.
-    wait 0.5;
+    self cvp_follow_new_places( 500 );
     self item_weapon::function_cf9036e07d207279( self getcurrentweapon() );
+    self cvp_follow_new_places( 500 );
+    cvp_debug_log::add_line( "PAP BOXES after: " + self cvp_boxes_to_text() );
+}
+
+// The screen may still show the box we chose, so we stay until the game has caught up.
+function private cvp_follow_new_places( milliseconds )
+{
+    end_time = gettime() + milliseconds;
+    while ( gettime() < end_time )
+    {
+        self cvp_remember_boxes();
+        cvp_select_box( self cvp_box_in_hand() );
+        waitframe();
+    }
+}
+
+// 1, 2 or 3: the box of the gun in the player's hands. 0 for the melee weapon and bare hands.
+function private cvp_box_in_hand()
+{
+    weapon_in_hand = self getcurrentweapon();
+    if ( !isweapon( weapon_in_hand ) )
+    {
+        return 0;
+    }
+    for ( place = 0; place < self.cvp_box_guns.size; place++ )
+    {
+        if ( weapon_in_hand.basename == self.cvp_box_guns[ place ] )
+        {
+            return place + 1;
+        }
+    }
+    return 0;
+}
+
+// box: 1, 2 or 3, or 0 = the game's own choice.
+function private cvp_select_box( box )
+{
+    if ( isdefined( level.cvp_selected_box_told ) && level.cvp_selected_box_told == box )
+    {
+        return;
+    }
+    level.cvp_selected_box_told = box;
+    setdvar( "cvp_selected_box", "" + box );
+    cvp_debug_log::add_line( "PAP BOXES selected box: " + box );
 }
 
 // self.cvp_box_guns: the names of the player's guns, in the order of boxes I, II and III.

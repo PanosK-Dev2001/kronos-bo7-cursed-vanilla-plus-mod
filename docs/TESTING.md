@@ -76,7 +76,9 @@ Pack-a-Punch must be off to test a quest.
 | Test | Result | Notes |
 |---|---|---|
 | Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ✅ | 2026-12-25 (the user and log), second version, twice. First version: the knife once, the Krig C once |
-| The same: the red colour of the Krig C is on box II, box I has no gun colour | ⬜ | Before: box II selected, but red on box I (the user, screenshot). First version 2026-12-25: ❌, it never ran (log). Second version: to test. Log: lines `PAP BOXES` |
+| The same: the red colour of the Krig C is on box II, box I has no gun colour | ✅ | 2026-12-25 (the user's picture and log), second version. First version: ❌, it never ran. Log: lines `PAP BOXES` |
+| The same: box II is the lit one, not box I | ⬜ | ❌ with the colour fix alone (the user's picture). Now also the selected box. Menu log: lines `selected weapon box` |
+| Three guns (Mule Kick): pack one, the box of the gun in your hands is lit, also after switching | ⬜ | |
 | Pick the 1911 up again: box I and box II have their own colours | ⬜ | |
 | Leave the 1911 in the machine until it is gone: box II stays right; a new gun takes box I | ⬜ | |
 | Pack the other gun: you hold the 1911 | ✅ | 2026-12-25 (log), first version. The 1911 is first in the game's list, so it came without our fix too |

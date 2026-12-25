@@ -458,11 +458,13 @@ the knife came anyway (log). So we keep it named while `self.is_crafting` or `se
 Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Confirmed in-game 2026-12-25; the log
 shows `iw9_gunless_mp` being replaced.
 
-**Numeral boxes while a gun is in the machine** (the user, 2026-12-25): with the 1911 (box I) in the machine, the ultra Krig C selected box II but its red colour sat
-on box I. The selected box comes from the engine, by the gun's real place. The colours come from the scripts: `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`,
-`ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`, which counts the guns without a gap. This is the game's own bug. We write them by real place until
-the player has as many guns as before. The HUD reads exactly these three: `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7` and `0x83882CDBEAD63259` in its Lua are
-`ui_primary_`, `ui_secondary_` and `ui_tertiary_weapon_rarity` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too).
+**Numeral boxes while a gun is in the machine** (the user, 2026-12-25): with the 1911 (box I) in the machine, the ultra Krig C in box II was shown as box I. Two values of the
+game move, both by counting the guns you have now, without a gap. This is the game's own bug:
+- **The colours:** `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`, `ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`. In the HUD's Lua:
+  `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7`, `0x83882CDBEAD63259` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too). Our script writes them by real place; confirmed (log and picture).
+- **The selected box:** `_DataSources[0x95EE2F82995715A1][0x331408192FB5B5C6][0xE19EC7D571176E5F][0x94A506BB1BF31ADD]`: 1, 2 or 3, 0 without a gun. Set by the engine, no script variable for it;
+  `HudActiveWeapon` lights the box from it. We write it with `:SetValue( player, box )`, as Kronos does with other values. Not tested in-game yet.
+The lightning beside the boxes is decoration: it always points at the middle one, whichever is selected.
 
 ### Alternate weapons at the Pack-a-Punch machine
 
