@@ -1,6 +1,6 @@
 {
   "name": "Test Tools",
   "author": "AmazzingKappa (PanosK-Dev2001)",
-  "version": "0.4",
-  "description": "Test tools, every Zombies mode. Switches at the top of scripts/test_tools.gsc. On now: Smoke Grenade (gives every player two, drops a pickup, writes what the game does with them to kronos/test_tools/smoke_<mode>.json), Essence, Salvage. The others: Wonder Weapons (every box spin asks for the map's own Wonder Weapon; in Survival without Mister Peeks Mayhem every spin is a Wonder Weapon roll), Ballistic Knife (a few seconds into a match it rolls the box's weapon lists 3000 times each and writes the knife counts to kronos/test_tools/rolls_<mode>.json), Divide by 0, and Essence (every player gets 900000 Essence when round 1 starts, to check prices)."
+  "version": "0.5",
+  "description": "Test tools, every Zombies mode. Switches at the top of scripts/test_tools.gsc. On now: Open map (all doors open, the power on, the Pack-a-Punch machine there, a few seconds into round 1; not in Rogue Run or Starting Room), Ultra gun (every box spin gives the map's ultra gun), Ultra odds, Damage, Essence, Salvage. Off: Wonder Weapons, Ballistic Knife, Divide by 0, Smoke Grenade. Logs go to kronos/test_tools/."
 }

@@ -13,6 +13,8 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
+| [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground | 39 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
@@ -31,6 +33,38 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
 **Finished:** nothing moved here yet.
+
+## Scorestreak box at the lightning
+
+**The problem:** the scorestreak box floated far left of the weapon circle and above the end of its lightning. Our code already
+tried to place it, but moved another part (the carried bomb or flag icon of Multiplayer).
+
+**The fix:** we move the real box 34 to the right and 20 down: half the gap, its middle at the lightning's height. In the log:
+`[cvp] ammo in circle: scorestreak box built` and `scorestreak box at the lightning`.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed, with a scorestreak: the box is level with the lightning's end, a small gap between them | ✅ | 2026-12-25: "perfect" (the user, screenshot and log), Paradox Junction with Mister Peeks Mayhem |
+| It stays there when you switch guns and to the melee weapon | ⬜ | |
+| Use the scorestreak and get another one: same place | ⬜ | |
+| Standard with the HUD option Off: the box in the game's place | ⬜ | |
+
+## Test tool: open map (doors, power, Pack-a-Punch)
+
+**The idea:** test without playing the map open first. `tools/test_tools`, switches `level.tt_open_doors`, `level.tt_power_on` and
+`level.tt_open_pack_a_punch` (all on). It writes `kronos/test_tools/open_map_<map>.json`: a `STATE` line after each step, and every door still closed.
+Pack-a-Punch must be off to test a quest.
+
+| Test | Status | Result |
+|---|---|---|
+| Ashes of the Damned, Cursed: doors open, three generators on, Pack-a-Punch usable | ⬜ | |
+| Astra Malorum: the same, perk machines on | ⬜ | |
+| Paradox Junction: the same | ✅ | 2026-12-25 (the user and log), Mister Peeks Mayhem: 14 of 14 doors, power on, quest done 9 s after the flag. Two of the four `STATE` lines say `undefined of undefined` for the doors: a fault in the log line, cause unknown |
+| Totenreich: the same | ⬜ | |
+| Kowakujo: the same | ⬜ | |
+| Rex Infernus: the same, after the forge has come down | ⬜ | |
+| Survival: the edge of the area stays closed | ⬜ | |
+| Only doors on, Pack-a-Punch and power off: the quest can still be played | ⬜ | |
 
 ## Ultra gun in the Mystery Box
 

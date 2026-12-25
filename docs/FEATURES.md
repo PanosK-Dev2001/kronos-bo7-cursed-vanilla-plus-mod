@@ -35,6 +35,7 @@ Directed never follows them.
 | [Area name without the compass](../README.md#hud) | The name of a new area shows for 5 seconds. Aetherium theme only |
 | [Self-revive icon](../README.md#hud) | On the corner of your portrait. Aetherium theme only |
 | [Ammo in the weapon circle](../README.md#hud) | The ammo count instead of the gun's picture. Aetherium theme only |
+| [Scorestreak box at the lightning](../README.md#hud) | Closer to the weapon circle, at the height of its lightning. Aetherium theme only |
 | [No empty GobbleGum slots](../README.md#hud) | Used GobbleGums leave no empty circle. Every theme |
 | [Kill points](../README.md#cvp-options) | Beside your player card, as in Cursed. With the option Off, and always in Directed, the game's own score feed is back in the middle of the screen |
 
