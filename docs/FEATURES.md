@@ -15,7 +15,7 @@ The details, prices and settings are in the [README](../README.md).
 | [Ammo crate prices](../README.md#ammo-crate-prices) | Our own prices, 1000 to 10000; lower in Mister Peeks Mayhem |
 | [Critical melee kills](../README.md#critical-melee-kills) | 150 Essence instead of 130 |
 | [Standard Mystery Box weapons](../README.md#wonder-weapons-in-the-mystery-box) | The Ballistic Knife is no longer in the box |
-| [Pack-a-Punch fix](../README.md#pack-a-punch) | Mister Peeks Mayhem only: akimbo pistols held as one pistol no longer give a second gun |
+| [Pack-a-Punch fix](../README.md#pack-a-punch) | Mister Peeks Mayhem only: akimbo pistols held as one pistol no longer give a second gun, and while your gun is in the machine you hold your other gun, not the melee weapon |
 
 ## In the Cursed modes, and elsewhere with a CVP option
 
@@ -35,6 +35,7 @@ Directed never follows them.
 | [Area name without the compass](../README.md#hud) | The name of a new area shows for 5 seconds. Aetherium theme only |
 | [Self-revive icon](../README.md#hud) | On the corner of your portrait. Aetherium theme only |
 | [Ammo in the weapon circle](../README.md#hud) | The ammo count instead of the gun's picture. Aetherium theme only |
+| [Scorestreak box at the lightning](../README.md#hud) | Closer to the weapon circle, at the height of its lightning. Aetherium theme only |
 | [No empty GobbleGum slots](../README.md#hud) | Used GobbleGums leave no empty circle. Every theme |
 | [Kill points](../README.md#cvp-options) | Beside your player card, as in Cursed. With the option Off, and always in Directed, the game's own score feed is back in the middle of the screen |
 

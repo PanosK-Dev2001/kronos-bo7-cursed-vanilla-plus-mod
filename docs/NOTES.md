@@ -428,6 +428,46 @@ The mode name stays `zm_rb_r_mod_survival`; there is no Survival version of `zm_
 upgrade ran the Pack-a-Punch code twice, which happens when the machine takes your gun. That rule is
 `var_2a42ba6a1a4e260d`: on in Mayhem, off in Cursed Survival (from the data).
 
+### The two ways the Pack-a-Punch machine works
+
+The game has one rule for it, `level.gametypebundle.var_2a42ba6a1a4e260d`. The two ways split at one line, right after the
+callback `"on_pap_machine_purchase"` (public script `mp/pack_a_punch.gsc`).
+
+| | Normal machine | Mister Peeks machine |
+|---|---|---|
+| Where (rule) | Everywhere else: standard, Cursed, Cursed Survival ... (off) | Mister Peeks Mayhem, in Cursed and in Cursed Survival (on) |
+| What happens | The gun is swapped for the packed one in your hands (`pap_weapon`) | The machine makes an item of your gun, takes the gun, makes a second item of the packed gun about 2 s later, and you pick that up (`function_893799cfb3f4d2d7`) |
+| Your hands | The gun never leaves them | Knuckle crack for 2.5 s, then the game picks another weapon |
+| Upgrades run | Once | Twice: in the machine and again at the pickup |
+| Not picked up | Cannot happen | The gun is gone after about 11 s |
+| What can go wrong | Little | The item cannot be made (ultra guns), the gun is not taken (akimbo held as one pistol), the pickup changes the gun |
+
+The Fully Packed GobbleGum swaps in the hands in every mode, so **it does not test the Mister Peeks machine**.
+
+**When to test both:** every change to guns, rarity, builds, camos, reticles, attachments, names, ammo mods, pickups or
+starting weapons. Pack one gun at the machine in Mister Peeks Mayhem, levels 1 to 3 with every pickup, and one in any
+other mode.
+
+**The game may put your melee weapon in your hands, fixed by us** (the user, 2026-12-25: the 1911 packed while also carrying the packed Krig C; the Krig C was
+still there). This is the game, not the mod. After the knuckle crack `inventory_utility::takegunlessweapon()` calls `forcevalidweapon()`: that
+wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
+of `getweaponslistprimaries()`. The order in the log (2026-12-25): 1911, melee weapon, dive knife, climbing hands, Krig C. A gun picked up again
+keeps its place. So the 1911 comes next when you pack the Krig C, and the melee weapon when you pack the 1911.
+Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
+game switches to that one itself. The game writes this field at every weapon change (`updatelastweaponobj()` in
+`mp/weapons.gsc`), also for the bare hands of the knuckle crack (`self.gunnlessweapon`). Our first version named the gun once, the game wrote over it, and
+the knife came anyway (log). So we keep it named while `self.is_crafting` or `self.gunnlessweapon` is set. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
+Easter egg of Totenreich, to hand back the gun you held; the field still names a real gun you carry. Confirmed in-game 2026-12-25; the log
+shows `iw9_gunless_mp` being replaced.
+
+**Numeral boxes while a gun is in the machine: a small bug of the game, left as it is** (the user's decision, 2026-12-25; three tries, all taken out, see `DEVLOG.md`): with the 1911 (box I) in the machine, the ultra Krig C in box II was shown as box I. Two values of the
+game move, both by counting the guns you have now, without a gap. This is the game's own bug:
+- **The colours:** `ui_primary_weapon_rarity`, `ui_secondary_weapon_rarity`, `ui_tertiary_weapon_rarity`, written by `item_weapon::function_cf9036e07d207279()`. In the HUD's Lua:
+  `0x4CD8C06ECB8ADFA1`, `0x1A68730F6770B5F7`, `0x83882CDBEAD63259` (name list `csv/iw/omnvars.csv` in yxbxO/xhashdb, useful for other hashed omnvars too). Writing them by real place from a script works (log and picture), but then the lit box no longer matches the colour.
+- **The selected box:** `_DataSources[0x95EE2F82995715A1][0x331408192FB5B5C6][0xE19EC7D571176E5F][0x94A506BB1BF31ADD]`: 1, 2 or 3, 0 without a gun. Set by the engine, no script variable for it;
+  `HudActiveWeapon` lights the box from it. Writing it with `:SetValue( player, box )`, as Kronos does with other values, was never really tried: our script always sent 0 (log). The code is in commit 7b6c25f.
+The lightning beside the boxes is decoration: it always points at the middle one, whichever is selected.
+
 ### Alternate weapons at the Pack-a-Punch machine
 
 A weapon can have an alternate version (a launcher under a rifle; akimbo pistols held as one, by select
@@ -525,8 +565,10 @@ From the public copy of `zombie_mode_modifiers.gsc` and `points.gsc`, all confir
   (`self.var_655852b1b8481deb`), rounded down to a 5. Ours adds the 20 first, so the reward doubles 150: 300, and 320 with
   Melee Macchiato (log).
 
-### Two compiler traps (acts, found while doing this)
+### Three compiler traps (acts, found while doing this)
 
+- An array built in a local variable inside a `foreach` and handed back by a function of ours read "undefined" as its size at the caller, though a `foreach` over
+  it worked and the compiled code looks right (box colours, 2026-12-25). Build it in a `self.cvp_` or `level.cvp_` field, count in a field too.
 - A local variable that holds the function read with `utility::getsharedfunc` read as "not a function" in our
   checking loop (it has a `wait`), while the same read into a `level.` field, or in a function without a wait, saw it.
   Keep such a function in a `level.` field.
@@ -1022,6 +1064,22 @@ From the public copy of `zm_sat_firefly_pap_quest.gsc` and `zm_quest.gsc` (2026-
 - The jump pads stay off in Rogue Run: `level.var_96d4f8dc0c3cfea3` = 1 makes `is_jumppads_enabled()` false whatever the power flags.
 - Kowakujo and Astra Malorum set power only from their Pack-a-Punch quests; Paradox Junction has no power quest.
 
+## Opening a whole map: doors, power, Pack-a-Punch
+From the public copy of the game's scripts (2026-12-25), for `tools/test_tools`. Checked in-game on Paradox Junction (2026-12-25), not on the other maps.
+
+- **The game's own way:** `zm_utility::open_sesame()`, a developer function, still there in the released scripts: power switches on, 10000 Essence and some
+  salvage, `doorbuy::open_all_doorbuys()`, then the level flag `open_sesame`.
+- **Doors:** `level.a_s_doorbuys`, each with `.interact` (deleted, or `b_doorbuy_opened`, once open). Survival marks the edge of its area with
+  `interact.var_df00f5fbf4a6d195`, and those stay shut. `open_all_doorbuys()` clears `level.var_1f0b531f139f7db0` (power doors open without power), which
+  Ashes of the Damned keeps on: put it back afterwards.
+- **Pack-a-Punch:** the quest of all six maps listens for the flag `open_sesame` and completes its steps as skipped. Totenreich does so only when its quest has already
+  started (4 s after `begin_round_logic`). Kowakujo stops listening once `power_on` is set, so the flag has to come before the power.
+- **The flag does more:** Ashes of the Damned turns on the three generators and the garage, Astra Malorum opens the portal to Mars, Kowakujo marks a piece of
+  main quest evidence as found, and several quest steps stop. Never use it to test a quest.
+- **Power:** Astra Malorum, Kowakujo and Rex Infernus set `power_on` at the end of the Pack-a-Punch quest (Rex Infernus once the forge is down). Totenreich has a real switch
+  (`electric_power_switch::function_2d462dbfcc76b0db( 1 )` flips all of them), Paradox Junction flips its own at the start, Ashes has the power quest above.
+- Quests: `level.zm_quests[ ref ]`: `firefly_pap_quest`, `ruby_pap`, `mantis_pap_quest`, `locust_quest_pap`, `hornet_pap_quest`, `scarab_pap_quest`.
+
 ## The ammo count in the weapon circle
 `src/hud/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on
@@ -1041,8 +1099,6 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     the panel's top);
   - fire mode icons (`WeaponAltInstruction`, `0xaba06547da296214`, 100 x 27) at
     **left 183, top 198**;
-  - scorestreak icon (`0x18b65747a92461e5`, inside the ammo panel) pinned at **left -15,
-    middle y 80, 80 x 80**: just left of the I / II boxes.
   - ammo mod icon (`0x4126cc0e7b8196fd`, 32 x 32) and Pack-a-Punch tier (`0xe0b3b9f107fab685`, 20 x 20),
     both inside the ammo panel, right of the numbers (placed from the panel's right edge and middle):
     on the circle's edge at **195, 179** and **269, 179**, under the akimbo numbers (2026-12-18, the
@@ -1053,6 +1109,14 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
     (looks centred at x 232). Both game places are in the game's own screen file. 191 was a little too high (the user, 2026-12-18).
   - The circle is not centred on the weapon picture (219, 112.5): the first try there and a
     second at 259, 122 were both off.
+- **The scorestreak box is not in the corner** (2026-12-25). It is `StreakList` (`0xf668b9e5a785ca3b`), added to the HUD beside it
+  (74 x 279, 499 from the right, 74 from the bottom; the corner is 400 x 200, at 65 and 21), so its middle is at about x -71
+  in the corner. Multiplayer uses the same widget. Until that day we moved `0x18b65747a92461e5` in the ammo panel instead: that is
+  `ItemHeldInfo`, the carried bomb or flag of Multiplayer, never seen in Zombies.
+  - The game gives each HUD widget a holder with its place, scale and shaking, and stretches the widget over it (all 0). We
+    shift the widget inside the holder: **34 right, 20 down**.
+  - Measured at 2560 x 1440: about 1.43 pixels per unit across and 1.35 down, the HUD tilted by about 2 degrees. The lightning ends about
+    190 pixels left of the circle's edge. The box shakes and the corner does not: the gap varies by about 15 pixels.
 - **Melee weapons** (`<game>_me_...`) keep the game's look, except the Ballistic Knife, which
   has ammo and is treated as a gun (the user, 2026-12-18).
 - **Weapon switches:** a check every 0.1 s alone showed the game's place for a moment after
@@ -1365,6 +1429,18 @@ From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_d
   name comes back as "none".
 - **A swapped-away ultra gun** vanished: the game picks it and takes it, but its function that makes the item gives
   nothing (our own call too). Cause unknown; we make the item from the box entry instead.
+- **The Pack-a-Punch machine of Mister Peeks Mayhem** (rule `var_2a42ba6a1a4e260d`) uses that same function,
+  `item_weapon::function_53da2af5697709f8`, to make an item of your gun, and packs the gun out of that item. With an ultra gun
+  it got nothing and packed the weapon "none": a stand-in model with a red outline, and no gun at the pickup (the user and log,
+  2026-12-25: `PICKUP none ... pap(item)=1 rarity=5`). Standard and Cursed swap the gun in the hands; the Fully Packed GobbleGum
+  does too and worked in the same match. In all logs the function failed only on rarity 5, never on legendary ones of the same
+  type, so we send the gun in as legendary (`item_weapon::function_40e1cbd0e1f47d1a( weapon, rarity, update the HUD )` = set
+  rarity). Proven in-game 2026-12-25: as legendary both items of the Krig C were made, four times out of four, so the ultra
+  rarity was the cause. See "The two ways the Pack-a-Punch machine works". Order in the machine: `"on_pap_machine_purchase"`, the item of your gun, the gun is taken,
+  about 2 s later the item of the packed gun, `"zm_packed_weapon"`, the pickup, where the game packs the gun once more to the
+  item's level (`item.var_951c89546ec50477`). Unclaimed, the item goes after about 11 s.
+- **Who listens to the machine** (checked 2026-12-25): challenges, telemetry, voices, and quests of Rex Infernus only. None on
+  the first three maps reads the rarity there.
 - **Damage:** `level.var_f7d8c385fccc43b4[ basename ]` = a function per gun (self = zombie, gets the hit, gives back the
   damage), asked after rarity, Pack-a-Punch and critical. Flag 65536 on `idflags` = a hit without rarity. Rarity and the
   numbers measured: see "Gun damage by rarity" above.

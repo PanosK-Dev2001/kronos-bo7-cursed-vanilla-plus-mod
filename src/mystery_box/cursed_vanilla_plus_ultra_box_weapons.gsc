@@ -44,6 +44,14 @@
 //     cursed_vanilla_plus_ultra_gun_names_post.lua; we tell it the gun and the names in
 //     the dvar cvp_ultra_gun_names, and the name of the one you carry in cvp_ultra_gun_carried.
 //
+//  8. In Mister Peeks Mayhem the Pack-a-Punch machine takes the gun, makes an item of it, and
+//     you pick the packed gun up. The game's function that makes this item gives nothing back
+//     for our gun (the same one as in 5), so the machine packed nothing: a stand-in model, and
+//     no gun at the pickup (the user, 2026-12-25). Every gun it failed on was ultra, legendary
+//     ones of the same type were fine. So our gun goes into the machine as a legendary one,
+//     with the red look, and is ultra again at the pickup. Should the machine still come out
+//     with an empty weapon, we put the packed gun into its item ourselves.
+//
 // Quests and other game scripts that use the box or a weapon's rarity (checked 2026-12-21,
 // see the design of the OpenSpec change): none lowers a rarity. The bear quest on Ashes of
 // the Damned takes your guns and gives them back with their rarity.
@@ -55,6 +63,9 @@
 //   item.var_6828becb300b1c44       the item's notes about its gun: rarity, attachments, camo
 //   level.var_6781718da4f78d1c      the state of the rounds
 //   level.var_f7d8c385fccc43b4      gun name -> function that changes its damage to zombies
+//   level.gametypebundle.var_2a42ba6a1a4e260d   the Pack-a-Punch machine takes your gun (Mister Peeks Mayhem)
+//   spawnoptions.var_8d4f327170228364           the item floats (in the machine), it does not lie on the ground
+//   var_951c89546ec50477            on an item, and in the machine's message: the Pack-a-Punch level
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -77,6 +88,7 @@ function start()
     }
     // CONSTANTS (set once here and never changed)
     level.cvp_rarity_ultra = 5;    // the game's number: 4 is legendary, 6 a Wonder Weapon
+    level.cvp_rarity_legendary = 4;
     // Chance per spin in percent, as in the game's box tables with a map-only gun
     level.cvp_ultra_chance_to_round_15 = 1;
     level.cvp_ultra_chance_to_round_35 = 2;
@@ -171,6 +183,7 @@ function private cvp_add_the_gun_to_the_box()
     magicbox::function_1b154b89e87377fa( &cvp_on_spin );
     level callback::add( #"item_spawn_begin", &cvp_on_item_announced );
     level callback::add( #"item_weapon_drop", &cvp_on_gun_dropped );
+    level callback::add( "on_pap_machine_purchase", &cvp_on_upgrade_bought );
     setdvar( "cvp_ultra_gun_names", level.cvp_ultra_weapon + ";" + level.cvp_ultra_gun_name + ";" + level.cvp_ultra_gun_name_packed );
     level thread cvp_follow_the_carried_gun();
     cvp_set_the_damage();
@@ -309,7 +322,16 @@ function private cvp_gun_lies_in_the_box()
 // params.spawnoptions.weapon is the gun, metadatapayload[ 1 ] the rarity that the prompt reads.
 function private cvp_on_item_announced( params )
 {
-    if ( !isdefined( params ) || !isdefined( params.spawnoptions ) || !self cvp_is_box_with_the_gun() )
+    if ( !isdefined( params ) || !isdefined( params.spawnoptions ) )
+    {
+        return;
+    }
+    if ( cvp_is_item_of_the_machine( params.spawnoptions ) )
+    {
+        cvp_make_machine_item_look_right( params.spawnoptions );
+        return;
+    }
+    if ( !self cvp_is_box_with_the_gun() )
     {
         return;
     }
@@ -374,6 +396,10 @@ function private cvp_make_item_ultra( item, player, where )
 // The game's pickup asks this, on the player, before it gives the gun.
 function private cvp_on_weapon_pickup( item, weapon )
 {
+    if ( self cvp_is_our_gun_from_the_machine( item, weapon ) )
+    {
+        return self cvp_take_the_gun_from_the_machine( item, weapon );
+    }
     if ( isdefined( item ) && isweapon( weapon ) && weapon.basename == level.cvp_ultra_weapon && isdefined( item.var_6828becb300b1c44 ) )
     {
         if ( item.var_6828becb300b1c44.rarity === level.cvp_rarity_ultra )
@@ -546,6 +572,126 @@ function private cvp_on_gun_dropped( params )
     }
     cvp_debug_log::add_line( "ULTRA swap: the game dropped the gun" );
     level thread cvp_log_dropped_gun( params.instance, params.player );
+}
+
+// ---------------------------------------------------------------------
+// In the Pack-a-Punch machine of Mister Peeks Mayhem
+// ---------------------------------------------------------------------
+
+// The game calls this when a player has paid, just before the machine takes the gun.
+// self = the player. params.weapon = the gun in their hands.
+function private cvp_on_upgrade_bought( params )
+{
+    if ( !isplayer( self ) || !isdefined( params ) || !isweapon( params.weapon ) || params.weapon.basename != level.cvp_ultra_weapon )
+    {
+        return;
+    }
+    self.cvp_ultra_in_machine = undefined;
+    if ( !isdefined( level.gametypebundle ) || !istrue( level.gametypebundle.var_2a42ba6a1a4e260d ) )
+    {
+        return;    // the game swaps the gun in your hands, that works
+    }
+    if ( !( self item_weapon::function_fb81bd2fe070faa6( params.weapon ) === level.cvp_rarity_ultra ) )
+    {
+        return;    // a normal one
+    }
+    self.cvp_ultra_in_machine = 1;
+    self.cvp_ultra_machine_level = isdefined( params.var_951c89546ec50477 ) ? params.var_951c89546ec50477 : 1;
+    level.cvp_ultra_machine_player = self;
+    // The game's "set rarity"; the 0 = leave the HUD alone. The machine reads it right after this.
+    self item_weapon::function_40e1cbd0e1f47d1a( params.weapon, level.cvp_rarity_legendary, 0 );
+    cvp_debug_log::add_line( "ULTRA machine: takes the gun for level " + self.cvp_ultra_machine_level + ", as rarity "
+        + cvp_debug_log::to_text( self item_weapon::function_fb81bd2fe070faa6( params.weapon ) ) );
+}
+
+// An item that floats, with our gun in it or with nothing, while our gun is in a machine.
+function private cvp_is_item_of_the_machine( spawnoptions )
+{
+    if ( !isdefined( level.cvp_ultra_machine_player ) || !istrue( level.cvp_ultra_machine_player.cvp_ultra_in_machine ) )
+    {
+        return 0;
+    }
+    if ( !istrue( spawnoptions.var_8d4f327170228364 ) || !isweapon( spawnoptions.weapon ) )
+    {
+        return 0;
+    }
+    return cvp_is_empty_weapon( spawnoptions.weapon ) || spawnoptions.weapon.basename == level.cvp_ultra_weapon;
+}
+
+// What the machine makes when it packs nothing: a weapon called "none" (log, 2026-12-25).
+function private cvp_is_empty_weapon( weapon )
+{
+    return isnullweapon( weapon ) || !isdefined( weapon.basename ) || weapon.basename == "none";
+}
+
+// The red look, and the packed gun where the machine has nothing.
+function private cvp_make_machine_item_look_right( spawnoptions )
+{
+    cvp_debug_log::add_line( "ULTRA machine: makes an item, weapon=" + cvp_debug_log::to_text( spawnoptions.weapon.basename ) );
+    if ( cvp_is_empty_weapon( spawnoptions.weapon ) )
+    {
+        spawnoptions.weapon = level.cvp_ultra_machine_player cvp_packed_gun( level.cvp_ultra_machine_player.cvp_ultra_machine_level );
+    }
+    if ( isarray( spawnoptions.metadatapayload ) && spawnoptions.metadatapayload.size > 1 )
+    {
+        spawnoptions.metadatapayload[ 1 ] = level.cvp_rarity_ultra;
+    }
+}
+
+// The plain gun, Pack-a-Punched by the game's own function. self = the player.
+function private cvp_packed_gun( pap_level )
+{
+    if ( utility::issharedfuncdefined( #"pack_a_punch", #"hash_902a07dfe723b1db" ) )
+    {
+        self.cvp_ultra_packed_gun = self utility::callsharedfunc( #"pack_a_punch", #"hash_902a07dfe723b1db", level.cvp_ultra_test_gun, pap_level );
+        if ( isweapon( self.cvp_ultra_packed_gun ) && !cvp_is_empty_weapon( self.cvp_ultra_packed_gun ) )
+        {
+            return self.cvp_ultra_packed_gun;
+        }
+    }
+    cvp_debug_log::add_line( "ULTRA machine: the game could not pack the gun, the plain one is used" );
+    return level.cvp_ultra_test_gun;
+}
+
+// item.pap_owner: the machine it floats in.
+function private cvp_is_our_gun_from_the_machine( item, weapon )
+{
+    return istrue( self.cvp_ultra_in_machine ) && isdefined( item ) && isdefined( item.pap_owner ) && isweapon( weapon )
+        && ( cvp_is_empty_weapon( weapon ) || weapon.basename == level.cvp_ultra_weapon );
+}
+
+// Just before the game gives the gun. It copies the item's notes to the player, and packs the
+// gun once more to the item's level, as it does with every gun from this machine.
+function private cvp_take_the_gun_from_the_machine( item, weapon )
+{
+    self.cvp_ultra_in_machine = undefined;
+    cvp_debug_log::add_line( "ULTRA machine: picked up, weapon=" + cvp_debug_log::to_text( weapon.basename )
+        + " level=" + cvp_debug_log::to_text( item.var_951c89546ec50477 ) + " ammo_mod=" + cvp_debug_log::to_text( item.ammomod_name ) );
+    gun = weapon;
+    if ( cvp_is_empty_weapon( weapon ) )
+    {
+        if ( !isdefined( item.var_951c89546ec50477 ) || item.var_951c89546ec50477 < 1 )
+        {
+            item.var_951c89546ec50477 = self.cvp_ultra_machine_level;
+        }
+        gun = self cvp_packed_gun( item.var_951c89546ec50477 );
+        item.weaponobj = gun;
+        item.count = common_item::function_598dd39282efb544( weaponclipsize( gun ) );
+        item.weaponstockammo = utility::get_max_stock_ammo( gun );
+        // This machine gives a random ammo mod; the empty weapon could not hold it.
+        if ( !isdefined( item.ammomod_name ) && utility::issharedfuncdefined( #"ammo_mod", #"get_random_ammo_mod" ) )
+        {
+            item.ammomod_name = utility::callsharedfunc( #"ammo_mod", #"get_random_ammo_mod" );
+        }
+    }
+    if ( isdefined( item.var_6828becb300b1c44 ) )
+    {
+        item.var_6828becb300b1c44.rarity = level.cvp_rarity_ultra;
+        item.var_6828becb300b1c44.baseweapon = gun.basename;
+        item.var_6828becb300b1c44.attachments = gun.attachments;
+        item.var_6828becb300b1c44.variantid = gun.variantid;
+    }
+    return [ item, gun ];
 }
 
 // ---------------------------------------------------------------------

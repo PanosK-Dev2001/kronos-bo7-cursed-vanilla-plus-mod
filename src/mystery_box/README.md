@@ -72,4 +72,8 @@ stands for each of the three guns.
 | `cvp_on_weapon_pickup( item, weapon )` | Wraps the game's pickup function; keeps the gun ultra |
 | `cvp_set_the_damage()`, `cvp_damage_of_a_hit( hit )` | Puts our function in the game's per-gun damage list; multiplies bullet hits of the ultra one by `level.cvp_ultra_damage`, after any earlier function |
 | `cvp_watch_the_swap( new_weapon )`, `cvp_drop_the_gun_if_it_is_gone(...)`, `cvp_make_the_dropped_gun(...)`, `cvp_on_gun_dropped( params )` | A swapped-away gun the game made no item for is put on the ground by us, Pack-a-Punch kept |
+| `cvp_on_upgrade_bought( params )` | The player paid at the Pack-a-Punch machine. Only where the machine takes the gun (Mister Peeks Mayhem) and only for the ultra one: remembers it and lowers its rarity to legendary, so that the game can make an item of it |
+| `cvp_is_item_of_the_machine( spawnoptions )`, `cvp_make_machine_item_look_right( spawnoptions )` | The item in the machine: red look, and the packed gun if the machine has an empty weapon |
+| `cvp_is_our_gun_from_the_machine( item, weapon )`, `cvp_take_the_gun_from_the_machine( item, weapon )` | At the pickup from the machine: rarity 5 again, and the packed gun if the item is empty |
+| `cvp_packed_gun( pap_level )`, `cvp_is_empty_weapon( weapon )` | The plain gun packed by the game's own function; true for the weapon "none" |
 | `cvp_follow_the_carried_gun()`, `cvp_tell_the_screen()` | Writes the name of the carried ultra gun to the dvar `cvp_ultra_gun_carried` |

@@ -4,7 +4,7 @@
 #   .\deploy.ps1 -MenuDiag               also deploy the loadout-menu diagnostic (Lua UI mod)
 #   .\deploy.ps1 -ArmorDiag              also deploy the armor wall buy diagnostic (GSC)
 #   .\deploy.ps1 -UiInspector            also deploy the UI inspector (Lua UI mod, logs HUD and menu parts; settings in its file)
-#   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Ballistic Knife / Essence, switches in its script (GSC)
+#   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Essence / open map (doors, power, Pack-a-Punch) and more, switches in its script (GSC)
 #   .\deploy.ps1 -KronosDir "E:\...\kronos"  other install location
 # Copied: mod.json, scripts/*.gsc, lua/*.lua and images/*.png (whichever the mod has).
 # Lua files and scripts in the game that the repo no longer has are deleted there.

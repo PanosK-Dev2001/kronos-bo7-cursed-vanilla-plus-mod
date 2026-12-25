@@ -1,28 +1,33 @@
 # Machines
 
-The machines on the map: the round Der Wunderfizz comes in, and a bug fix for Pack-a-Punch.
+The machines on the map: the round Der Wunderfizz comes in, and two fixes for Pack-a-Punch.
 
 ## Files
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_pack_a_punch_fix.gsc` | Fixes a bug of the game: no second gun from the Pack-a-Punch machine (namespace `cvp_pack_a_punch_fix`), started by `init()` |
+| `cursed_vanilla_plus_pack_a_punch_fix.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_fix`), started by `init()` |
 | `cursed_vanilla_plus_wunderfizz_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
 
 ## Functions: `cursed_vanilla_plus_pack_a_punch_fix.gsc`
 
 With Mister Peeks Mayhem the machine takes your gun and you pick it up again. The game forgets to take
 akimbo pistols that you hold as one pistol, so you ended up with two guns. We take the old one.
+After the knuckle crack it also could not find the last gun you held (it is in the machine) and often gave you the melee weapon. We name your other gun.
 
 | Function | Line | Does |
 |---|---|---|
-| `start()` | 23 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
-| `cvp_on_upgrade_bought( params )` | 31 | Does nothing for a gun in its normal version. Else starts `cvp_take_old_gun()` |
-| `cvp_machine_takes_the_gun()` | 48 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
-| `cvp_take_old_gun( held_gun )` | 54 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
-| `cvp_ask_game_to_take( gun )` | 82 | The same request the machine makes |
-| `cvp_find_gun( gun )` | 93 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
-| `cvp_log_weapons( moment )` | 113 | Log only: every weapon of the player |
+| `start()` | 29 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
+| `cvp_on_upgrade_bought( params )` | 37 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
+| `cvp_machine_takes_the_gun()` | 55 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
+| `cvp_take_old_gun( held_gun )` | 61 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
+| `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
+| `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
+| `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
+| `cvp_name_other_gun_as_last( sold_gun )` | 134 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_must_name_other_gun( other_gun )` | 162 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
+| `cvp_last_gun_name()` | 175 | Log only: what the field names now |
+| `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
 ## Functions: `cursed_vanilla_plus_wunderfizz_round.gsc`
 
