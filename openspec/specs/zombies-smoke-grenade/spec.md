@@ -44,11 +44,15 @@ The workbench SHALL offer the Smoke Grenade as a tactical for the same Salvage a
 - **THEN** nothing is taken and nothing is given
 
 ### Requirement: Random loot gives it
-Random loot SHALL give the Smoke Grenade as often as the Stun Grenade: from zombies, crystals, dig sites, barnacles, Easter egg rewards and Vulture Aid. Items that a quest or a player puts down SHALL stay what they are.
+Random loot SHALL give the Smoke Grenade as often as the Stun Grenade: from crystals, dig sites, barnacles, Easter egg rewards and Vulture Aid, and from zombies where they drop equipment (see `zombie-drops`). Items that a quest or a player puts down SHALL stay what they are.
 
 #### Scenario: Random drop
-- **WHEN** zombies drop many common tacticals
+- **WHEN** random loot gives many common tacticals
 - **THEN** about as many are Smoke Grenades as Stun Grenades
+
+#### Scenario: Zombies without equipment
+- **WHEN** a player without Picky Eater kills many zombies in a Cursed match
+- **THEN** none of them leaves a Smoke Grenade
 
 #### Scenario: Quest item
 - **WHEN** a quest puts down a Decoy or a Stun Grenade
