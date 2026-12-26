@@ -1,5 +1,5 @@
 // Cursed Vanilla Plus: Rogue Run without perk machines you can buy from.
-// In Rogue Run everything comes from the rewards: no wall buys, no armor walls, no
+// In Rogue Run everything comes from the rewards: no wallbuys, no armor walls, no
 // ammo crate, no Mystery Box, no Arsenal and no perk machines. The game turns these
 // off itself (public copy of zm_rb_echo.gsc and of its settings bundle), but the perk
 // machines only once, at the start:
@@ -171,7 +171,7 @@ function private cvp_log_shops()
         cvp_debug_log_game::add_line( "ROGUE RUN SHOPS game's switches: no box=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_7d3d84e96a1a43b5 ) + " no ammo crate=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_3177d46e962e42e5 ) + " no Arsenal=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_e07d21157dd37afb ) );
     }
 
-    // level.var_caf65b937e9cbfaf (hashed name): every wall buy spot of the map, weapons and
+    // level.var_caf65b937e9cbfaf (hashed name): every wallbuy spot of the map, weapons and
     // armor. A spot holds wallbuy_scriptable only when a wall was really put there.
     wall_spots = 0;
     walls = 0;
@@ -186,7 +186,7 @@ function private cvp_log_shops()
             }
         }
     }
-    cvp_debug_log_game::add_line( "ROGUE RUN SHOPS wall buy spots=" + wall_spots + ", with a wall to buy from=" + walls );
+    cvp_debug_log_game::add_line( "ROGUE RUN SHOPS wallbuy spots=" + wall_spots + ", with a wall to buy from=" + walls );
 
     if ( !isdefined( level.a_s_perk_machines ) )
     {

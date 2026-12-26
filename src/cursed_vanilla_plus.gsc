@@ -19,6 +19,7 @@
 #using custom_scripts\cursed_vanilla_plus_hud_switches;
 #using custom_scripts\cursed_vanilla_plus_starting_pistol_and_melee;
 #using custom_scripts\cursed_vanilla_plus_armor_main;
+#using custom_scripts\cursed_vanilla_plus_armor_old_saves;
 #using custom_scripts\cursed_vanilla_plus_weapon_pickup_zombie_builds;
 #using custom_scripts\cursed_vanilla_plus_bo6_zombie_build_reticles;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_wonder_weapons;
@@ -127,5 +128,5 @@ function private cvp_start_armor_in_standard_modes()
         cvp_armor_main::start();
         return;
     }
-    cvp_armor_main::start_if_saved_without_vest();
+    cvp_armor_old_saves::start();
 }

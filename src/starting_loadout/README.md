@@ -46,7 +46,7 @@ you pick them right before the match.
 | `cvp_on_player_spawned( params )` | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
 | `cvp_mode_forces_starting_weapons()` | Reads the game's hashed "forced starting weapons" flag |
 | `cvp_is_loading_saved_round()` | Asks the game whether a saved round is loading |
-| `cvp_cancel_swap_after_window()` | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wall-buy) is ever swapped |
+| `cvp_cancel_swap_after_window()` | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wallbuy) is ever swapped |
 
 ### 3. Swap the 1911 / knife
 

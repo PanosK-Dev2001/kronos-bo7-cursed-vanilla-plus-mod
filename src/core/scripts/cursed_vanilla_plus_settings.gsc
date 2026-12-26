@@ -1,7 +1,7 @@
 // Cursed Vanilla Plus: every setting of the game scripts, in one place.
 // Change a number here, deploy, and start a new match. Most settings are 1 (on) or
 // 0 (as Black Ops 7 has it). The prices of the armor and the ammo crate stand in their
-// own files: cursed_vanilla_plus_armor_main.gsc and cursed_vanilla_plus_ammo_crate_prices.gsc.
+// own files: cursed_vanilla_plus_armor_prices.gsc and cursed_vanilla_plus_ammo_crate_prices.gsc.
 
 #namespace cvp_settings;
 

@@ -18,9 +18,9 @@
 // Started by the main file, cursed_vanilla_plus.gsc.
 
 #using scripts\common\callbacks;
-#using scripts\common\utility;
 #using scripts\mp\weaponmetadata;
 #using custom_scripts\cursed_vanilla_plus_debug_log_game;
+#using custom_scripts\cursed_vanilla_plus_game_mode_rules;
 #using custom_scripts\cursed_vanilla_plus_starting_lethal_and_tactical;
 
 #namespace cvp_starting_pistol_and_melee;
@@ -149,7 +149,7 @@ function private cvp_on_player_spawned( params )
         cvp_debug_log_game::add_line( "SPAWN " + cvp_debug_log_game::to_text( self.name ) + " no starting override, nothing to do" );
         return;
     }
-    if ( cvp_is_loading_saved_round() )
+    if ( cvp_game_mode_rules::is_loading_saved_round() )
     {
         cvp_debug_log_game::add_line( "SPAWN " + cvp_debug_log_game::to_text( self.name ) + " saved round load, nothing to do" );
         return;
@@ -175,15 +175,8 @@ function private cvp_mode_forces_starting_weapons()
     return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.var_a551bdc7e905a4fd );
 }
 
-// True while a saved game is being loaded (the player gets their saved
-// weapons back, so there is nothing to swap).
-function private cvp_is_loading_saved_round()
-{
-    return utility::issharedfuncdefined( #"zombie", #"is_loading_saved_round" ) && istrue( utility::callsharedfunc( #"zombie", #"is_loading_saved_round" ) );
-}
-
 // If the game's 1911 / knife hand-out never comes, cancel the swap, so a
-// later 1911 / knife (Mystery Box, wall-buy) is never touched.
+// later 1911 / knife (Mystery Box, wallbuy) is never touched.
 function private cvp_cancel_swap_after_window()
 {
     self notify( #"cvp_cancel_swap_after_window" );    // stop the timer of an earlier spawn

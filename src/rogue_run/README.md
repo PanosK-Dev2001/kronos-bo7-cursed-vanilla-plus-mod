@@ -25,7 +25,7 @@ Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run"
 | `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), sets `disable_change`, calls the game's `perk_machines::perk_machine_power_off( undefined, 1 )` and puts the map icon on `idle` |
 | `cvp_part_state( machine, part )` | A scriptable part's state as text, `-` when there is no such part, `none` when its state reads undefined |
 | `cvp_perk_name( perk_machine_spot )` | The perk a machine sells, for the log: the machine's `script_notify`, else the spot's `script_noteworthy` |
-| `cvp_log_shops()`, `cvp_flag_text( flag_name )` | Log only: power flags, the game's no box / ammo crate / Arsenal switches, wall buy spots with a wall, and every perk machine |
+| `cvp_log_shops()`, `cvp_flag_text( flag_name )` | Log only: power flags, the game's no box / ammo crate / Arsenal switches, wallbuy spots with a wall, and every perk machine |
 
 `cvp_keep_perk_machines_off()` sets `level.cvp_rogue_run_perk_machine_checks_running` to 1 once the checks start: the power file waits for it.
 

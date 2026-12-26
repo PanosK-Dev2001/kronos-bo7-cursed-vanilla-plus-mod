@@ -9,7 +9,7 @@
 // The main file calls in here as cvp_debug_log_game::<function>( ... ).
 
 #using scripts\common\callbacks;
-#using scripts\common\utility;
+#using custom_scripts\cursed_vanilla_plus_game_mode_rules;
 
 #namespace cvp_debug_log_game;
 
@@ -38,7 +38,7 @@ function private notice_saved_match()
 {
     for ( tries = 0; tries < 18; tries++ )
     {
-        if ( utility::issharedfuncdefined( #"zombie", #"is_loading_saved_round" ) && istrue( utility::callsharedfunc( #"zombie", #"is_loading_saved_round" ) ) )
+        if ( cvp_game_mode_rules::is_loading_saved_round() )
         {
             level.cvp_log_file = "debug_" + level.cvp_gametype + "_resumed";
             return;

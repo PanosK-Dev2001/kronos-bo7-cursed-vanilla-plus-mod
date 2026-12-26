@@ -29,7 +29,7 @@
 // no camo and not the build's attachments. Such a weapon now becomes the
 // player's build. Left alone: weapons without a build (Wonder Weapons too),
 // quest and carousel weapons, Pack-a-Punched weapons, Easter egg charms, and
-// any weapon that was not dropped (a map script's weapon, a wall-buy).
+// any weapon that was not dropped (a map script's weapon, a wallbuy).
 // Every Zombies mode, always the full build (the user's decisions, 2026-12-15).
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
@@ -92,7 +92,7 @@ function private cvp_on_weapon_pickup( item, weapon )
     }
 
     // The full build: build_with_zombie_build in cursed_vanilla_plus_starting_pistol_and_melee.gsc. If it is missing,
-    // the game's own call that the wall-buys use.
+    // the game's own call that the wallbuys use.
     if ( isfunction( level.cvp_build_with_zombie_build_function ) )
     {
         built_weapon = self [[ level.cvp_build_with_zombie_build_function ]]( weapon.basename );
@@ -147,7 +147,7 @@ function private cvp_reason_to_leave_alone( item, weapon )
     }
     // item.var_6828becb300b1c44 (hashed name): what the game knows of a weapon that
     // was dropped (box knock-outs too). A weapon without it was put there fresh by
-    // a script (a quest, a wall-buy), which may remember that exact weapon.
+    // a script (a quest, a wallbuy), which may remember that exact weapon.
     if ( !isdefined( item.var_6828becb300b1c44 ) )
     {
         return "not a dropped weapon";

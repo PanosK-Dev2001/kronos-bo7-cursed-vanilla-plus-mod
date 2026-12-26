@@ -3,6 +3,7 @@
 // the lobby's CVP OPTIONS page, which some of those rules ask for.
 // Only answers questions, as cvp_game_mode_rules::<function>(). Changes nothing in the game.
 
+#using scripts\common\utility;
 #using scripts\mp\common\utility\game_utility;
 
 #namespace cvp_game_mode_rules;
@@ -101,4 +102,11 @@ function is_cursed_mode()
     return mode == level.cvp_mode_cursed
         || mode == level.cvp_mode_cursed_survival
         || mode == level.cvp_mode_mister_peeks_mayhem;
+}
+
+// True while a saved match is being loaded: players then get back what they had. The game
+// says so only early in the match.
+function is_loading_saved_round()
+{
+    return utility::issharedfuncdefined( #"zombie", #"is_loading_saved_round" ) && istrue( utility::callsharedfunc( #"zombie", #"is_loading_saved_round" ) );
 }

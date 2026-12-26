@@ -2,7 +2,7 @@
 --
 -- The game has the titles "Level II Armor Vest" and "Level III Armor Vest", but
 -- no "Level I". While you own no vest, our script
--- (cursed_vanilla_plus_armor_main.gsc) gives the armor wall buy the text of the
+-- (cursed_vanilla_plus_armor_wallbuy_title.gsc) gives the armor wallbuy the text of the
 -- level 1 vest pickup, "Armor Vest: Lv1.". This file then writes the game's own
 -- level 2 title, with "II" changed to "I", on the purchase prompt.
 -- If anything fails, the prompt simply keeps saying "Armor Vest: Lv1.".
