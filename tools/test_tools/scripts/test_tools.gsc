@@ -82,7 +82,7 @@
 //   end of their Pack-a-Punch quest, so there Pack-a-Punch brings the power with it. It has
 //   to come first: on Kowakujo the quest stops listening once the power is on.
 
-// DROPS. For openspec/changes/cleaner-zombie-drops: is the loot of a killed zombie told apart from
+// DROPS. For openspec/changes/archive/2026-12-27-cleaner-zombie-drops: is the loot of a killed zombie told apart from
 // everything else by a mark we put on it before the game rolls it (see tt_before_zombie_loot)?
 // The lines: KILLS = zombies that can give loot. ROLLS PREPARED = marks given, two per kill (loot
 // and ammo). DROP = source | type | item = how many; "stopped by our mod" = it did not land. FIRST = the first marked drops, one by one.

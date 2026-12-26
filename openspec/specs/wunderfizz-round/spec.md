@@ -25,7 +25,7 @@ Where the round 25 rule applies, buying perks SHALL NOT bring Der Wunderfizz, wi
 - **THEN** Der Wunderfizz is not on the map, and the normal perk machines work as before
 
 ### Requirement: The option decides in standard matches
-In a standard match the round 25 rule SHALL apply only while the option "Wunderfizz - CVP rework in Standard" is On. With it Off, the match SHALL have the game's own rule. In co-op the host's option SHALL count.
+In a standard or Starting Room match the round 25 rule SHALL apply only while the option "Wunderfizz - CVP rework in Standard" is On. With it Off, the match SHALL have the game's own rule. In co-op the host's option SHALL count.
 
 #### Scenario: Option On
 - **WHEN** the option is On and a solo player buys four perks in a standard match
@@ -34,6 +34,14 @@ In a standard match the round 25 rule SHALL apply only while the option "Wunderf
 #### Scenario: Option Off
 - **WHEN** the option is Off and a solo player buys four perks in a standard match
 - **THEN** Der Wunderfizz comes a few seconds later, as in the game without the mod
+
+#### Scenario: Starting Room with the option On
+- **WHEN** the option is On and a Starting Room match is in round 20 to 24
+- **THEN** Der Wunderfizz is not on the map, and it comes when round 25 begins
+
+#### Scenario: Starting Room with the option Off
+- **WHEN** the option is Off and round 20 of a Starting Room match begins
+- **THEN** Der Wunderfizz comes, as in the game without the mod
 
 ### Requirement: Sound and machine together
 The sound and effect of the coming machine SHALL play only when it really comes.
@@ -61,7 +69,7 @@ The boss rush of the Rex Infernus super Easter egg SHALL bring Der Wunderfizz at
 - **THEN** Der Wunderfizz is there for the boss rush as in the game without the mod
 
 ### Requirement: Other modes stay as they are
-Survival, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run and Starting Room SHALL keep the game's own rule, whatever the option says.
+Survival, Cursed Survival, Mister Peeks Mayhem, Directed and Rogue Run SHALL keep the game's own rule, whatever the option says.
 
 #### Scenario: Survival
 - **WHEN** the option is On and a Survival or Cursed Survival match starts
