@@ -14,7 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Zombie drops](#zombie-drops) | The option with a controller, a relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
+| [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
@@ -58,7 +58,8 @@ tool (`-TestTools`, switch `level.tt_test_drops`) counts everything that lands o
 | A gun with a suppressor (normal, Monolithic, Redwell Shade-X): about 3 in 100 kills leave one more salvage pile | ✅ | Redwell Shade-X: 2026-12-26 (log), standard with the option On, without Dead Drop: 10 more piles in 211 kills. The other two not tried |
 | The GobbleGum Dead Drop: more salvage for 5 minutes, no equipment; the log has lines "second roll" | ✅ | 2026-12-26 (the user and log): 18 more plates and most of 40 more salvage piles, no equipment; the one grenade of a second roll became salvage |
 | The option: Off at first, the others as they were; still On after a restart | ✅ | 2026-12-26 (menu log) |
-| The option: fourth row, reached with mouse and with controller | ⬜ | |
+| The option: fourth row, reached with mouse and with controller | ✅ | 2026-12-27 (the user) |
+| Equipment that quests need can still be found | ✅ | 2026-12-27, not a match: the workbench sells all of it (read in the game's data), and the maps have some lying around, like Molotovs on Totenreich and Stun Grenades on Ashes of the Damned (the user) |
 | Standard, option Off: zombies drop equipment | ✅ | 2026-12-26 (the user and log), Totenreich: an Impact Grenade within 9 kills, the log says `DROPS zombies drop what the game gives them` |
 | Standard, option On: they do not | ✅ | 2026-12-26 (log), Paradox Junction: 215 kills, 7 drops stopped, 3 of them became salvage |
 | Starting Room, option On: zombies drop equipment as the game does, the log says `DROPS zombies drop what the game gives them` | ⬜ | Changed on 2026-12-27: until then the option counted there (5 rounds on Ashes of the Damned). No map has a workbench at spawn (the user) |

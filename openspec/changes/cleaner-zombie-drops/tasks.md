@@ -20,7 +20,7 @@
 ## 3. The options
 
 - [x] 3.1 Add the row to `OPTION_ROWS`, write the option in the log's start line, and extend the offline Lua test of the page. Verify that all offline Lua tests pass and that the entries of the other options stay untouched
-- [ ] 3.2 Verify in-game: four rows on the page with mouse and controller, the new one Off at first, the others as they were, and still On after closing and starting the game
+- [x] 3.2 Verify in-game: four rows on the page with mouse and controller, the new one Off at first, the others as they were, and still On after closing and starting the game
 - [x] 3.3 Verify in-game in standard: with the option Off zombies drop equipment, with it On they do not
 - [x] 3.4 Let the Wunderfizz rule count in Starting Room, name Starting Room in that option's description, and bring the comments of the rule and of the Wunderfizz script up to date. Verify that the scripts compile and the offline Lua test passes
 - [x] 3.5 Starting Room: the Wunderfizz option counts there, the zombie drops option does not (the user, 2026-12-27; it did at first and was played that way). Not tested in-game any more at the user's word; verify that `docs/TESTING.md` lists both as untested

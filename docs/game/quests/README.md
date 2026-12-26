@@ -34,7 +34,13 @@ A change to lethals, tacticals or scorestreaks must leave a way to get these. Th
 | Combat Bow | `sat_ks_compound_mp` | Kowakujo: archery (the bow only), boss preparation |
 | LT53 Kazimir | - | Astra Malorum: Super Easter Egg toy (guide only) |
 
-*Ours:* the zombie drops rework (its own branch) stops zombies from dropping these in Cursed, so there they come from the workbench, the Mystery Box, the map or the starting equipment.
+**Where to get it, without zombies dropping it:**
+
+- **The workbench sells all of it**, for salvage (read in the game's data): Stun Grenade 250, Combat Axe 200, Molotov 350, Shock Charge 350, Psych Grenade 800, Monkey Bomb 1000, LT53 Kazimir 1500, ARC-XD 1000, Combat Bow 1250, explosives 250 to 350. Kowakujo has a second, cheaper list, for a discount around its Assault Rounds.
+- **It often lies on the map** near where it is needed: Molotovs on Totenreich, Stun Grenades in several places on Ashes of the Damned (the user, 2026-12-27). The scripts put Combat Axes and a Molotov on Ashes of the Damned, not only in Directed.
+- **Paradox Junction:** its scripts put the Molotov and the Combat Axe there **in Directed only**. In the other modes use the workbench.
+
+*Ours:* the zombie drops rework stops zombies from dropping these in Cursed, and in standard and Survival with its option. Quest items are not touched, so no quest gets stuck by it.
 
 ## Quests need a perk, ammo mod or field upgrade
 
