@@ -819,3 +819,10 @@ Older entries above use the old names:
 3. A file with a global table, read in the game, was not used: the order in which Kronos loads UI files is not known for sure, and the shared file would have to be first. `build.ps1` fills the hashes in instead.
 4. Checked: the built files compared with the tested build differ only in our own labels and spaces before comments. The 763 offline checks pass. A misspelled label and a written-out hash both stop the build.
 5. The game scripts use 76 hashes, 7 of them in two or more files. They stay: GSC has no field access by a variable, so `level.var_...` must stand in the code.
+
+## 2026-12-26: CVP OPTIONS below the challenges (branch `feature/cvp-options-below-challenges`)
+
+1. The user: CVP OPTIONS is our own page, so it should stand a little apart from the game's pages in the list.
+2. Bottom right and a bigger gap in the list were considered. The user's own idea won: everything stays in one column, and the challenges panel separates the two.
+3. The panel moved up (its top from 564 to 486) and the button got a place of its own at 930. It stays there on every page of the panel, although the camos page can be higher than the daily one.
+4. The menu scripts: the controller never selects anything in the challenges panel, so Down from CAREER goes straight to CVP OPTIONS. Down on it stays, as in the match lobby.

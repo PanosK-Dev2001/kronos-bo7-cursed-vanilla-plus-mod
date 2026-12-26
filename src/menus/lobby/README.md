@@ -9,7 +9,7 @@ panel and the order of the maps.
 |---|---|
 | `cursed_vanilla_plus_lobby_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
 | `cursed_vanilla_plus_lobby_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
-| `cursed_vanilla_plus_lobby_button_list_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `cursed_vanilla_plus_lobby_button_list_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel below it, CVP OPTIONS at the bottom left |
 | `cursed_vanilla_plus_map_selection_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
 | `cursed_vanilla_plus_lobby_player_card_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
 
@@ -65,12 +65,12 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 | `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
 | `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
 | `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
-| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list |
-| `move_challenges( page )` | The challenges panel to the bottom left, only in the Zombies lobby |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list. A button in the setting `OWN_TOP` (CVP OPTIONS) gets that place, the others stand below each other |
+| `move_challenges( page )` | The challenges panel between CAREER and CVP OPTIONS, only in the Zombies lobby |
 | `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
 | `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |
 | `link_player_list( lobby, player_list )` | Match lobby: left from the players goes to our first button when the game has nothing there |
-| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Up from the top button stays on it (and down from the bottom one in the match lobby). Again whenever the game writes its routes anew |
+| `link_buttons( lobby )` | Controller: up and down through the list, past grey buttons. Up from the top button and down from the bottom one stay on it. The challenges are skipped: the game never selects anything in them. Again whenever the game writes its routes anew |
 | `check_button_screen( lobby )` | Timer: notices that a button's own screen opened and closed; on the same page it selects that button |
 | `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
 

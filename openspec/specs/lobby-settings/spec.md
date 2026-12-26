@@ -6,12 +6,12 @@ Defines the CVP OPTIONS button in the Zombies lobby and the page it opens, where
 
 ## Requirements
 
-### Requirement: A button above SELECT MATCH
-The Zombies lobby SHALL show one button named CVP OPTIONS above SELECT MATCH. The button SHALL NOT cover or move any other part of the lobby.
+### Requirement: A button below the challenges
+The Zombies lobby SHALL show one button named CVP OPTIONS at the bottom left, below the challenges and apart from the list with SELECT MATCH, WEAPONS, OPERATORS and CAREER. The button SHALL NOT cover any other part of the lobby.
 
 #### Scenario: Seeing the button
 - **WHEN** the player opens the PLAY tab of the Zombies lobby
-- **THEN** CVP OPTIONS is shown above SELECT MATCH, and the daily challenges and the buttons around them are where they were
+- **THEN** CVP OPTIONS is shown below the challenges and their NEXT button, and above the voice chat prompt
 
 #### Scenario: Other menus
 - **WHEN** the player is in a Multiplayer or Warzone menu
@@ -36,8 +36,8 @@ The button SHALL open a page named CVP OPTIONS in the style of the game's settin
 The player SHALL be able to reach and press the button, change every option and go back to the lobby with the mouse and with a controller. Every other button of the lobby SHALL keep working as before.
 
 #### Scenario: Controller to the button
-- **WHEN** the player presses up on SELECT MATCH with a controller
-- **THEN** CVP OPTIONS is selected without opening the page, down goes back to SELECT MATCH, and the select button (A) opens the page
+- **WHEN** the player presses down on CAREER with a controller
+- **THEN** CVP OPTIONS is selected without opening the page, up goes back to CAREER, and the select button (A) opens the page
 
 #### Scenario: Controller on the page
 - **WHEN** the player changes an option with a controller and presses back

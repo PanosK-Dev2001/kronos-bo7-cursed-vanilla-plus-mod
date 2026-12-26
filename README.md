@@ -297,8 +297,8 @@ the setting On and Off again. In Directed the tracker always stays on, whatever 
 These fixes are always on, not only in the Cursed modes. The operator and camo screens may be
 shared with the rest of the game, so you may see those two changes outside Zombies as well.
 
-**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS
-stand in one list at the top left, for mouse and controller, and the challenges are at the bottom left. Back on one of those pages returns to the lobby,
+**Lobby menu (experiment).** The Zombies lobby has no tabs at the top. SELECT MATCH, WEAPONS, OPERATORS and CAREER
+stand in one list at the top left, the challenges below them, and CVP OPTIONS, the page of this mod, at the bottom, for mouse and controller. Back on one of those pages returns to the lobby,
 with the button of that page selected. The bumpers do nothing any more, in the lobby and on those pages. The lobby of a match that is
 about to begin has WEAPONS, OPERATORS and CAREER in the same place, and no challenges panel. WEAPONS is grey there, because the game switches it off.
 

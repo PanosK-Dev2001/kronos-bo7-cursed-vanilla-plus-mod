@@ -4,13 +4,14 @@
 -- challenges panel at the top left and SELECT MATCH at the bottom left. Here:
 --   1. NO TABS AT THE TOP: they are moved above the edge of the screen. The bumpers of a
 --      controller do nothing any more, in the lobby and on the other pages.
---   2. ONE LIST at the top left: SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS.
+--   2. ONE LIST at the left: SELECT MATCH, WEAPONS, OPERATORS and CAREER at the top, and
+--      CVP OPTIONS, the page of our mod, apart from them below the challenges (2026-12-26).
 --      WEAPONS, OPERATORS and CAREER open the same pages as the tabs: they tell the game's own
 --      tabs to go there. Back on such a page returns to the lobby, which is the game's own
 --      doing. The button of the page you came from is then selected, not SELECT MATCH; the
 --      same for a button that opens a screen of its own (CVP OPTIONS). The controller stays
 --      in the list: up from the top button and down from the bottom one go nowhere.
---   3. THE CHALLENGES PANEL at the bottom left, where SELECT MATCH was.
+--   3. THE CHALLENGES PANEL between CAREER and CVP OPTIONS.
 --
 -- THE MATCH LOBBY, where a match is about to begin, is another screen of the game. The same
 -- there, with WEAPONS, OPERATORS and CAREER only. The game switches the tab WEAPONS off in
@@ -44,9 +45,12 @@ do
   local SPACE_BELOW_SELECT_MATCH = 30
   local TEXT_SIZE = 33                             -- the game has 36 on its buttons of 50 high
   local GREY_BUTTON_ALPHA = 0.35                   -- how solid a button is that can't be used now
-  -- The panel was at 130. With the daily challenges its lowest part, the NEXT button, ends
-  -- 382 below its top: so at 946, where SELECT MATCH ended before.
-  local CHALLENGES_PLACE = { left = 84, top = 564, width = 424, height = 360 }
+  -- The panel was at 130. Its title starts about 21 below its top. Its lowest part, the NEXT
+  -- button, ends at most 411 below its top (the camos page; the daily page can be lower): at 897.
+  local CHALLENGES_PLACE = { left = 84, top = 486, width = 424, height = 360 }
+  -- Buttons with a place of their own instead of right below the one before: their top. This
+  -- one is between NEXT and "VOICE: ALL LOBBY", which starts at 1020.
+  local OWN_TOP = { ["cvp options"] = 930 }
   local HIDE_TABS = true
   local BUMPERS_OFF = true                         -- only together with HIDE_TABS
   local SELECT_BUTTON_OF_LAST_PAGE = true
@@ -240,6 +244,7 @@ do
     local button = rawget(_G, "MenuBuilder").BuildRegisteredType(name_hash(BUTTON_WIDGET), { controllerIndex = player })
     local page_button = PAGE_BUTTONS[name]
     button.id = "cvp_lobby_button_" .. name:gsub(" ", "_")
+    button.cvp_name = name
     button.cvp_page_button = page_button
     local label = button[name_hash(BUTTON_LABEL)]
     label:SetFontSize(TEXT_SIZE * (tonumber(rawget(_G, "_PT")) or 1))
@@ -292,9 +297,10 @@ do
         if beside ~= nil then place_widget(beside, 540, top + 41, 133, 48) end
         top = top + SELECT_MATCH_HEIGHT + SPACE_BELOW_SELECT_MATCH
       else
-        place_widget(button, MENU_LEFT, top, MENU_WIDTH, BUTTON_HEIGHT)
+        local own_top = OWN_TOP[button.cvp_name]
+        place_widget(button, MENU_LEFT, own_top or top, MENU_WIDTH, BUTTON_HEIGHT)
         page:addElement(button)
-        top = top + BUTTON_HEIGHT + SPACE_BETWEEN
+        if own_top == nil then top = top + BUTTON_HEIGHT + SPACE_BETWEEN end
       end
     end
     return buttons
@@ -367,9 +373,9 @@ do
 
   -- Up and down go through the list. Left and right of every button go where SELECT MATCH
   -- went. Up from the first button stays on it: an empty route makes the game ask the page,
-  -- which went to the player's name. Down from the last does the same in the match lobby; in
-  -- the Zombies lobby it is left to the game (the challenges are below). The game writes the
-  -- routes of its own widgets again at times, in new tables, so the timer looks every time.
+  -- which went to the player's name. Down from the last stays on it too. The challenges between
+  -- CAREER and CVP OPTIONS are skipped: the game never selects anything in that panel. The game
+  -- writes the routes of its own widgets again at times, in new tables, so the timer looks every time.
   local function link_buttons(lobby)
     local select_match = lobby.page[name_hash(SELECT_MATCH)]
     local chain, has_select_match = {}, false
@@ -394,7 +400,7 @@ do
     for number, button in ipairs(chain) do
       if button ~= select_match then button.navigation = { left = routes.left, right = routes.right } end
       button.navigation.up = chain[number - 1] or button
-      button.navigation.down = chain[number + 1] or (lobby == MATCH_LOBBY and button or nil)
+      button.navigation.down = chain[number + 1] or button
     end
     lobby.linked_to = routes
     log_line(lobby.log_name .. "controller: " .. #chain .. " buttons linked")
