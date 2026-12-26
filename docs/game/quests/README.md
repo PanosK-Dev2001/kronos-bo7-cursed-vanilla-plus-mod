@@ -40,7 +40,7 @@ A change to lethals, tacticals or scorestreaks must leave a way to get these. Th
 - **It often lies on the map** near where it is needed: Molotovs on Totenreich, Stun Grenades in several places on Ashes of the Damned (the user, 2026-12-27). The scripts put Combat Axes and a Molotov on Ashes of the Damned, not only in Directed.
 - **Paradox Junction:** its scripts put the Molotov and the Combat Axe there **in Directed only**. In the other modes use the workbench.
 
-*Ours:* the zombie drops rework stops zombies from dropping these in Cursed, and in standard and Survival with its option. Quest items are not touched, so no quest gets stuck by it.
+*Ours:* the zombie drops rework stops zombies from dropping these in Cursed, and in standard and Survival with its option. Quest items are not touched, so no quest gets stuck by it. Loot crystals still give lethals and tacticals (seen in-game, 2026-12-26). That this makes quests a little harder is the user's decision (2026-12-27).
 
 ## Quests need a perk, ammo mod or field upgrade
 

@@ -839,6 +839,7 @@ Older entries above use the old names:
 6. The GobbleGum Dead Drop rolls a zombie's list a second time. The user: it should bring salvage, no equipment. So we stop the equipment there too.
 7. In the same change: the Wunderfizz option also counts in Starting Room.
 8. 2026-12-27: the zombie drops option counted in Starting Room too, until the user saw that no map has a workbench at spawn. Zombies keep the game's own drops there.
+9. 2026-12-27: quests need equipment that zombies no longer drop. The user's decision: that is fine, no extra equipment on the maps. Quests get a little harder, but the player gets tools back: more salvage, the workbench, which sells every item the quests need, and the loot crystals. The mod is not made for speedrunners; what counts is that every quest can be finished.
 
 | Problem | Cause and fix |
 |---|---|
