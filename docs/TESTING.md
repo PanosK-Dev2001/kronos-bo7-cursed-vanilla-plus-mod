@@ -367,7 +367,8 @@ links the scripts together, and the UI files now load in another order (by name)
 | Cursed: buy armor level 1, 2 and 3 at the wallbuy: 2500, 5000 and 10000; the title "Level I Armor Vest" first; chalk blue, purple, orange; plates on the HUD only once you own a vest | ⬜ | |
 | Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ⬜ | |
 | Smoke Grenade: buy it at the workbench; it also drops from zombies | ⬜ | |
-| Paradox Junction, standard: hold its Wonder Weapon from the box; two rounds later the special zombies come (the log says "stage 1") | ⬜ | |
+| Paradox Junction, Cursed: hold its Wonder Weapon from the box; two rounds later the special zombies come (the log says "stage 1"); after the third one the workbench upgrades ("stage 2") | ⬜ | |
+| Paradox Junction, standard: the same, at least up to the special zombies | ⬜ | |
 | Cursed: the log says "BOX weapon list: the standard one now" | ⬜ | |
 | Mister Peeks Mayhem: also your own lethal and tactical | ⬜ | |
 | Standard with all CVP options Off: the game's own HUD, a vest at the start | ⬜ | |
