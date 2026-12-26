@@ -73,7 +73,7 @@ Directed never follows them.
 
 | Feature | What changes |
 |---|---|
-| [Lobby menu](../README.md#menus) | Zombies lobby: no tabs at the top, but SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS in one list at the top left; the challenges are at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there. No bumpers. Experiment |
+| [Lobby menu](../README.md#menus) | Zombies lobby: no tabs at the top, but SELECT MATCH, WEAPONS, OPERATORS and CAREER in one list at the top left, the challenges below them, and CVP OPTIONS alone at the bottom left. The lobby of a match about to begin has WEAPONS (grey), OPERATORS and CAREER there. No bumpers. Experiment |
 | [Lobby menu](../README.md#menus) | Zombies lobbies: your player panel shows your emblem, calling card, level card and calling card showcase, the same in the main lobby and in the lobby of a match about to begin, instead of "*No details on this player" |
 | [Map order](../README.md#menus) | The maps are in our order, per mode |
 | [Operators](../README.md#menus) | Broken and duplicate operators are hidden; the rest are in [our order](OPERATOR_ORDER.md) |

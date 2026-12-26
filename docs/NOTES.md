@@ -1288,6 +1288,9 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
 - In the match lobby LEFT from the players goes to the box of the match (the field of SELECT MATCH), or stays on the players when that box is not shown.
 - A button's outline has corners that reach about 9 below it (screenshot).
 - The challenges panel is as high as its page; its NEXT button ends 382 below its top with the daily page (measured on a screenshot).
+- **The challenges panel is never selected** (public copy, 2026-12-26): `ZMPlayMenu` calls `ACTIONS[0xe2fc3593354bba12]` on it, which sets
+  `skipingFocusableElement`: the search for the next button passes over it. Its NEXT and TRACKED work by their own keys. Its parts, from its top:
+  title at 21, NEXT until at most 411 (camos page, screenshot; the daily page depends on its rows). "VOICE: ALL LOBBY" starts at 1020 on the screen.
 - **Controller routes** (public copy, `LUI.UIElement.GetNextFocusableElement`): a widget's `navigation.up` etc. may be a widget or a function. When it is empty the
   game asks the parent widget, and so on upwards: that is how Up from the top button reached the player name. A route to the widget itself keeps the focus there
   (it loses and gets the focus again). Not checked in-game yet.

@@ -24,7 +24,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
 | [Mission Tracker setting](#mission-tracker-setting) | Directed | 30 |
 | [Zombies Intel](#zombies-intel) | Survival challenges shown as complete | 32 |
-| [Zombies lobby menu](#zombies-lobby-menu) | A few controller steps, match lobby buttons | 33 |
+| [Zombies lobby menu](#zombies-lobby-menu) | CVP OPTIONS with the daily page, a few controller steps, match lobby buttons | 33 |
 | [Full player card in both lobbies](#full-player-card-in-both-lobbies) | Co-op | 37 |
 | [Pistols only after renaming a build](#pistols-only-after-renaming-a-build) | Everything | 33 |
 | [Operator order](#operator-order) | Everything | 33 |
@@ -248,12 +248,18 @@ no reward or XP is given.
 
 ## Zombies lobby menu
 
-**What we changed:** the tabs at the top are gone. SELECT MATCH, WEAPONS, OPERATORS, CAREER and CVP OPTIONS are one
+**What we changed:** the tabs at the top are gone. SELECT MATCH, WEAPONS, OPERATORS and CAREER are one
 list at the top left, and the bumpers no longer change the page. The lobby of a match about to begin has
 WEAPONS (grey), OPERATORS and CAREER in the same place.
+Since 2026-12-26 (branch `feature/cvp-options-below-challenges`) CVP OPTIONS stands below the challenges instead of below CAREER.
 
 | Test | Status | Result |
 |---|---|---|
+| CVP OPTIONS below the challenges: the place, on the camos page | ✅ | Confirmed (user, 2026-12-26). A bigger button was tried too; the user prefers this size |
+| The other buttons of the list still open their pages | ✅ | Confirmed (user, 2026-12-26) |
+| CVP OPTIONS below the challenges: nothing overlaps on the daily page | ⬜ | |
+| CVP OPTIONS opens its page | ✅ | Log, 2026-12-26: opened, and back from it its button was selected |
+| Controller: Down from CAREER goes to CVP OPTIONS, Up goes back to CAREER, Down on CVP OPTIONS stays there | ⬜ | |
 | The list in the Zombies lobby; Back selects the button you came from | ✅ | Confirmed (user, 2026-12-20) |
 | Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | |
 | The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | |
