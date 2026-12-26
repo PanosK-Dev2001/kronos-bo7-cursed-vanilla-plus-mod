@@ -14,7 +14,6 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Files sorted by feature](#files-sorted-by-feature) | Standard with the HUD option Off and the armor option On (one match), a look through the menus | not open yet |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
@@ -34,7 +33,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26).
+**Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
 
 ## Scorestreak box at the lightning
 
@@ -364,14 +363,14 @@ links the scripts together, and the UI files now load in another order (by name)
 |---|---|---|
 | Cursed: the match loads; own pistol and melee, no vest, our HUD (also covers the section above) | ✅ | 2026-12-26 (the user and log), Paradox Junction, a match to round 25 |
 | Cursed: buy armor level 1, 2 and 3 at the wallbuy: 2500, 5000 and 10000; the title "Level I Armor Vest" first; chalk blue, purple, orange; plates on the HUD only once you own a vest | ✅ | 2026-12-26 (the user and log): 2500, 5000, 10000, then the game's gold vest for 45000; title at two walls, all four walls change their look, plates only after the first vest |
-| Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ⬜ | 2026-12-26 (log): every part started and none reported an error; still to look at |
+| Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ✅ | 2026-12-26 (the user and log): every part started, none reported an error |
 | Smoke Grenade: buy it at the workbench; it also drops from zombies | ✅ | 2026-12-26 (the user and log): bought for 250, and 3 of 13 common tacticals became smoke |
 | Paradox Junction, Cursed: hold its Wonder Weapon from the box; two rounds later the special zombies come (the log says "stage 1"); after the third one the workbench upgrades ("stage 2") | ✅ | 2026-12-26 (the user and log): stage 1 at the pickup, three special zombies, stage 2, upgraded weapon 26 seconds later |
 | Cursed: the log says "BOX weapon list: the standard one now" | ✅ | 2026-12-26 (log) |
 | Mister Peeks Mayhem: also your own lethal and tactical | ✅ | 2026-12-26 (the user and log), Ashes of the Damned: Molotov and Smoke Grenade from the loadout |
 | Standard, only the HUD option On: our HUD, a vest at the start, Der Wunderfizz at the game's round | ✅ | 2026-12-26 (the user and log), Totenreich: vest level 1 kept, limits stay the game's (round 20, 3 perks) |
-| Standard, HUD option Off: the game's own HUD | ⬜ | |
-| Standard, armor option On: no vest, the wall sells level I | ⬜ | Starts the armor files from another place than Cursed does |
+| Standard, HUD option Off: the game's own HUD | ✅ | 2026-12-26 (the user and log), Astra Malorum: the game's own HUD and score feed |
+| Standard, armor option On: no vest, the wall sells level I | ✅ | 2026-12-26 (the user and log), the same match, with the Wunderfizz option On: vest taken, level 1 for 2500, limits ours (round 25). It starts the armor files from another place than Cursed does |
 | Rogue Run: all upgrades, no perk machine sells | ✅ | 2026-12-26 (the user and log), Ashes of the Damned: 8 of 8 upgrades, 3 of 3 generators on, every perk machine that came on was switched off again |
 
 ## Template for a new section
