@@ -16,10 +16,9 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 |---|---|---|
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
-| [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) | Everything | not open yet |
-| [Your other gun after packing](#your-other-gun-after-packing) | Everything | not open yet |
-| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, not open yet |
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | A full Cursed match to round 25, saved match, modes that keep their machine, controller, co-op | 38 |
+| [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
+| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
@@ -34,7 +33,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** nothing moved here yet.
+**Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
 
 ## Scorestreak box at the lightning
 
@@ -101,7 +100,7 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | No attachments and no camo, with an XM4 Zombie Build saved | ✅ | 2026-12-21, in the hand |
 | The plain gun already in the box, not the Zombie Build | ✅ | 2026-12-21, build 3 |
 | A normal BO6 gun from the box still has your Zombie Build | ✅ | 2026-12-21 (the user) |
-| Swapped for another gun it lies on the ground, picked up again still ultra and at its Pack-a-Punch level | ✅ | 2026-12-21, build 4 (screenshot and log): at a wall buy and for a gun on the ground |
+| Swapped for another gun it lies on the ground, picked up again still ultra and at its Pack-a-Punch level | ✅ | 2026-12-21, build 4 (screenshot and log): at a wallbuy and for a gun on the ground |
 | Swapped while Pack-a-Punched: keeps its camo on the ground | ✅ | 2026-12-21, build 5 (the user) |
 | Carrying it, a normal XM4 is picked up: ours lies on the ground, and the other way round | ✅ | 2026-12-21, build 5 (the user and log) |
 | Holding a normal XM4, the box still gives the Commando; taking it drops the XM4 | ✅ | 2026-12-21, build 6 (the user and log) |
@@ -158,7 +157,7 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 | Standard, option Off: four perks bring the machine at once | ✅ | User, 2026-12-21; the next match wrote over its log |
 | Standard, option On, test build: four perks don't, round 5 does | ✅ | 5 perks bought, came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | Standard, option On, with the real setting: the machine at round 25 | ✅ | Came in round 25 (user and log, Totenreich, 2026-12-21) |
-| Cursed with the real setting: nothing at round 20, the machine at round 25 | ⬜ | |
+| Cursed with the real setting: nothing at round 20, the machine at round 25 | ✅ | 2026-12-26 (log), Paradox Junction: there at round 25, with 3 perks bought |
 | Resume a Cursed match saved between round 20 and 24: no machine before round 25 | ⬜ | |
 | Rex Infernus, test build: Deadshot stays until the machine takes its place | ✅ | Cursed: 6 perks bought, came in round 5 (user and log, 2026-12-21) |
 | Rex Infernus: the boss rush before round 25 has its machine | ✅ | Standard, option On: the boss rush brought it in round 1 (user and log, 2026-12-21) |
@@ -190,7 +189,7 @@ to upgrading, and parts left on it are gone. Directed is left as it is.
 | Alchemy, cooking / bunker and scarf Easter eggs, the same | ⬜ | |
 | Save and continue the match between the special zombies | ⬜ | |
 | Standard mode | ✅ | "The perfect implementation" (user, 2026-12-21) |
-| Cursed modes, this version | ⬜ | The first version worked in Cursed |
+| Cursed modes, this version | ✅ | 2026-12-26 (the user and log), Cursed: up to the upgraded weapon, nothing built |
 | Directed: the box weapon does not start the upgrade | ⬜ | |
 | Co-op: a friend builds one while you kill the special zombies | ⬜ | |
 | Co-op: both players can upgrade theirs | ⬜ | |
@@ -347,9 +346,32 @@ reference). Our weapon hook and our start without armor now go in 10 frames earl
 
 | Test | Status | Result |
 |---|---|---|
-| Cursed: your own pistol and melee at the start, with their Zombie Builds | ⬜ | |
-| Cursed: no vest at the start; the wall sells level I | ⬜ | |
-| A weapon picked up from the ground gets your Zombie Build | ⬜ | |
+| Cursed: your own pistol and melee at the start, with their Zombie Builds | ✅ | 2026-12-26 (log): both with their Zombie Build |
+| Cursed: no vest at the start; the wall sells level I | ✅ | 2026-12-26 (the user and log) |
+| A weapon picked up from the ground gets your Zombie Build | ✅ | 2026-12-26 (log): five weapons with their build and camo |
+
+## Files sorted by feature
+
+**What changed (2026-12-22, 2026-12-26):** the files lie in one folder per feature (`src/`), with clear names, and `scripts/` and `ui/` where a
+feature has both. The main script is split in five, the armor script in nine, the Smoke Grenade and box Wonder Weapons scripts in three each. Nothing should work differently.
+
+**Checked without the game (2026-12-26):** all 35 scripts compile, every call between them has its function, and the 31 offline Lua tests pass
+(763 checks). Compared line by line with `main`: only names, comments and the few lines that connect the split files differ. Only the game
+links the scripts together, and the UI files now load in another order (by name), so one match per mode and one look through the menus is needed.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed: the match loads; own pistol and melee, no vest, our HUD (also covers the section above) | ✅ | 2026-12-26 (the user and log), Paradox Junction, a match to round 25 |
+| Cursed: buy armor level 1, 2 and 3 at the wallbuy: 2500, 5000 and 10000; the title "Level I Armor Vest" first; chalk blue, purple, orange; plates on the HUD only once you own a vest | ✅ | 2026-12-26 (the user and log): 2500, 5000, 10000, then the game's gold vest for 45000; title at two walls, all four walls change their look, plates only after the first vest |
+| Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ✅ | 2026-12-26 (the user and log): every part started, none reported an error |
+| Smoke Grenade: buy it at the workbench; it also drops from zombies | ✅ | 2026-12-26 (the user and log): bought for 250, and 3 of 13 common tacticals became smoke |
+| Paradox Junction, Cursed: hold its Wonder Weapon from the box; two rounds later the special zombies come (the log says "stage 1"); after the third one the workbench upgrades ("stage 2") | ✅ | 2026-12-26 (the user and log): stage 1 at the pickup, three special zombies, stage 2, upgraded weapon 26 seconds later |
+| Cursed: the log says "BOX weapon list: the standard one now" | ✅ | 2026-12-26 (log) |
+| Mister Peeks Mayhem: also your own lethal and tactical | ✅ | 2026-12-26 (the user and log), Ashes of the Damned: Molotov and Smoke Grenade from the loadout |
+| Standard, only the HUD option On: our HUD, a vest at the start, Der Wunderfizz at the game's round | ✅ | 2026-12-26 (the user and log), Totenreich: vest level 1 kept, limits stay the game's (round 20, 3 perks) |
+| Standard, HUD option Off: the game's own HUD | ✅ | 2026-12-26 (the user and log), Astra Malorum: the game's own HUD and score feed |
+| Standard, armor option On: no vest, the wall sells level I | ✅ | 2026-12-26 (the user and log), the same match, with the Wunderfizz option On: vest taken, level 1 for 2500, limits ours (round 25). It starts the armor files from another place than Cursed does |
+| Rogue Run: all upgrades, no perk machine sells | ✅ | 2026-12-26 (the user and log), Ashes of the Damned: 8 of 8 upgrades, 3 of 3 generators on, every perk machine that came on was switched off again |
 
 ## Template for a new section
 

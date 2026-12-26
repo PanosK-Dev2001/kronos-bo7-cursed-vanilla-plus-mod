@@ -462,7 +462,7 @@ without breaking the quests.
 6. The user's decision: Survival keeps the map's Wonder Weapon out, Ray Guns only. There the switch is never on without
    the mod (no quest runs), so we turn it on instead. The test tool makes every spin a Wonder Weapon roll there.
    Standard Survival and Cursed Survival: Ray Guns only (log). Then, the user's decision: not with Mister Peeks Mayhem.
-   In Survival Mayhem is only a rule, so the box asks `cvp_mister_peeks_mayhem::is_on()` every second.
+   In Survival Mayhem is only a rule, so the box asks `cvp_mister_peeks_mayhem_enabled::is_on()` every second.
 7. The Ballistic Knife came out of the Cursed box but never the standard one. The public game data shows why: Cursed
    has its own box, with the standard weapon list plus the knife. The user's decision: both the same. We put the
    standard list into the field the box reads at every spin.
@@ -714,7 +714,7 @@ count in the weapon circle.
 3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles.
 4. Confirmed by the user and the log the same day: the Krig C packed four times (levels 1 to 4), Lamentation II, ultra after every pickup. The machine made its items each time, so the ultra rarity was the cause and the fallback was never needed.
 5. Packing the 1911 next to it switched the user to the melee weapon for a moment; no gun was lost. That is the game's own choice of weapon. Both ways the machine works are now in `docs/NOTES.md`.
-6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_fix.gsc`). In-game the knife still came.
+6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc`). In-game the knife still came.
 7. The log: the game also counts the bare hands of the knuckle crack as the last gun held and wrote them over ours. We corrected that only one frame after the hands were gone, when the game had already chosen. Now we keep our gun named during the whole knuckle crack. Confirmed in-game.
 8. The user then saw box I coloured red while box II was selected. The game colours the boxes by counting the guns without a gap, but selects by real place; before, the knife hid this. We write the colours by real place until the gun is back. In-game nothing changed.
 9. The log: "guns before: undefined". The list of guns came back from a function of ours without a size, so our loop ended at once and never wrote a colour. It broke our own rule: no local variable changed inside a loop. The list and the count are fields of the player now, the log names every box with its gun and rarity, and a public name list confirms that the HUD reads the three numbers we write. In-game the colours were right.
@@ -724,6 +724,15 @@ count in the weapon circle.
 ## 2026-12-22: no more Cursed Reimagined support
 
 The user's decision: Cursed Reimagined was only a reference to answer questions while building this mod, never meant to run together with it. So the mod no longer waits for that mod's hook, no longer steps its armor part aside for it, and no longer puts back the attachments its "Zombie Builds = PaP" option holds back. Without that mod nothing changes, except that our weapon hook and our start without armor no longer wait 10 frames for it. The docs no longer mention it.
+
+## 2026-12-22: files sorted by feature (branch `refactor/feature-folders`)
+
+1. The user wanted the 52 script and Lua files in order before the testing round: everything of one feature together, easier to follow for version 2.
+2. Kronos reads flat folders. So the feature folders are only in the repo (`src/`), and `build.ps1` collects them into the flat mod. Proof that the move changed nothing: the hash of all 55 files, before and after.
+3. The user's changes to the first plan: Intel under the menus; no "machines" folder with the melee Essence in it, since that is a gameplay change (now `economy/`); the start script outside the folders.
+4. The main script did three jobs. Now it only starts things; settings, mode rules, starting weapons and HUD switches have files of their own. Two other scripts read a waiting time that the main script used to set: it is in the settings file now, which runs in every mode.
+5. The code guide (1413 lines) is split the same way: a README in each folder, and only the shared chapters left in `docs/CODE_GUIDE.md`.
+6. Left for version 2: the small helper functions that about ten Lua files each have a copy of.
 
 ## 2026-12-25: the scorestreak box at the lightning (branch `fix/scorestreak-box`)
 
@@ -735,3 +744,78 @@ The user's decision: Cursed Reimagined was only a reference to answer questions 
 | Pitfall | Fix |
 |---|---|
 | A part was taken for the scorestreak by its place, and never seen moving | Look its name up in the public screen files, and check in the game that the part itself moves |
+
+## 2026-12-26: clear names, `scripts/` and `ui/`, the armor script in nine files (branch `refactor/feature-folders`)
+
+1. The user, before testing the feature folders: scripts and UI apart inside a feature, and names that say what a file does.
+2. First proposal: names like sentences (`critical_melee_kill_give_more_essence`). Too literal. The rules we ended up with are in `src/README.md`, "Names".
+3. The armor script (655 lines) did five jobs, each has its own file now. Every function moved over word for word; a script compared all lines before and after.
+4. Two scripts that load each other are avoided: `armor_wallbuys` gets the title function from a level field, not from `armor_wallbuy_title`.
+5. "Is a saved match loading?" was in three scripts, now once in `game_mode_rules`.
+6. Kronos loads the UI files by name, so new names change the order. Only `menu_hide_parts` cares: it must come after `menu_fixes_loader`, and does.
+7. The user saw it in the name `smoke_grenade_drops_and_workbench`: a file with two jobs in its name is two files. So the Smoke Grenade script is three files now, and the box Wonder Weapons script too (box, standard weapon list, Paradox Junction quest). Checked line by line the same way.
+
+Older entries above use the old names:
+
+| Old | New |
+|---|---|
+| `modes` | `game_mode_rules` |
+| `mister_peeks_mayhem` | `mister_peeks_mayhem_enabled` |
+| `debug_log` | `debug_log_game` |
+| `menu_debug_log` | `debug_log_menu` |
+| `menu_fix_runner` | `menu_fixes_loader` |
+| `armor` | `armor_main` and eight more `armor_...` scripts |
+| `armor_title` | `armor_level_1_title` |
+| `ammo_prices` | `ammo_crate_prices` |
+| `melee_essence` | `melee_critical_kill_essence` |
+| `power_up_gums` | `gobblegum_power_up_drops` |
+| `gobblegum_hud` | `gobblegum_hud_fixes` |
+| `pack_a_punch_fix` | `pack_a_punch_mayhem_fixes` |
+| `wunderfizz_round` | `wunderfizz_spawn_round` |
+| `box_wonder_weapons` | `mystery_box_wonder_weapons`, `mystery_box_standard_weapons`, `paradox_junction_wonder_weapon_quest` |
+| `ultra_box_weapons` | `mystery_box_ultra_guns` |
+| `rogue_run_no_shops` | `rogue_run_disable_perk_machines` |
+| `rogue_run_power` | `rogue_run_power_on` |
+| `rogue_run_unlocks` | `rogue_run_all_upgrades` |
+| `smoke_grenade` | `smoke_grenade_drops`, `smoke_grenade_workbench`, `smoke_grenade_medal` |
+| `smoke_workbench` | `smoke_grenade_workbench_tile` |
+| `menu_smoke_grenade` | `smoke_grenade_loadout` |
+| `menu_smoke_medal` | `smoke_grenade_medal_tile` |
+| `starting_weapons` | `starting_pistol_and_melee` |
+| `starting_equipment` | `starting_lethal_and_tactical` |
+| `menu_loadout` | `loadout_unlock_slots` |
+| `weapon_pickup_builds` | `weapon_pickup_zombie_builds` |
+| `bo6_build_camos` | `bo6_zombie_build_camos_and_reticles` |
+| `bo6_build_reticles` | `bo6_zombie_build_reticles` |
+| `hud` | `hud_switches` |
+| `hud_theme` | `hud_changes_allowed` |
+| `ammo_in_circle` | `ammo_in_weapon_circle` |
+| `area_name` | `area_name_without_compass` |
+| `mission_tracker` | `mission_tracker_hide_when_off` |
+| `score_feed` | `score_feed_original` |
+| `self_revive_icon` | `self_revive_icon_on_portrait` |
+| `weapon_slot_numerals` | `weapon_numeral_brightness` |
+| `menu_debug_options` | `debug_options_page` |
+| `menu_hidden_parts` | `menu_hide_parts` |
+| `menu_intel` | `intel_unlocked_in_menus` |
+| `no_intel` | `intel_remove_from_maps` |
+| `menu_lobby_menu` | `lobby_button_list` |
+| `menu_cvp_options` | `lobby_cvp_options` |
+| `menu_challenges_panel` | `lobby_challenges_panel` |
+| `menu_player_showcase` | `lobby_player_card` |
+| `menu_map_order` | `map_selection_order` |
+| `menu_operators` | `operator_order` |
+| `menu_operator_tabs` | `operator_tabs` |
+| `menu_operator_backgrounds` | `operator_backgrounds` |
+| `menu_weapon_tabs` | `weapon_tabs` |
+| `menu_camo_order` | `camo_category_order` |
+| `menu_camo_categories` | `camo_bo6_tile` |
+| `menu_tactical_order` | `tactical_order` |
+
+## 2026-12-26: shared names of the game in one file (branch `refactor/feature-folders`)
+
+1. The user asked if the hashes at the top of our files are places in memory (no: fixed numbers made from the parts' real names), and if they could stand in one place.
+2. Counted: the menu and HUD files use 269 hashes, 238 in one file only, 31 in two or more, some under different labels (`LOBBY_PAGE` and `PLAY_TAB_WIDGET`). Only the 31 moved: the others explain the code beside them.
+3. A file with a global table, read in the game, was not used: the order in which Kronos loads UI files is not known for sure, and the shared file would have to be first. `build.ps1` fills the hashes in instead.
+4. Checked: the built files compared with the tested build differ only in our own labels and spaces before comments. The 763 offline checks pass. A misspelled label and a written-out hash both stop the build.
+5. The game scripts use 76 hashes, 7 of them in two or more files. They stay: GSC has no field access by a variable, so `level.var_...` must stand in the code.

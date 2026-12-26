@@ -1,4 +1,4 @@
-# Copies the mod from this repo into the Kronos mods folder.
+# Builds the mod (build.ps1: flat folders from src\) and copies it into the Kronos mods folder.
 #   .\deploy.ps1                         deploy the mod
 #   .\deploy.ps1 -Diag                   also deploy the starting-loadout diagnostic (GSC)
 #   .\deploy.ps1 -MenuDiag               also deploy the loadout-menu diagnostic (Lua UI mod)
@@ -7,7 +7,7 @@
 #   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Essence / open map (doors, power, Pack-a-Punch) and more, switches in its script (GSC)
 #   .\deploy.ps1 -KronosDir "E:\...\kronos"  other install location
 # Copied: mod.json, scripts/*.gsc, lua/*.lua and images/*.png (whichever the mod has).
-# Lua files in the game that the repo no longer has are deleted there.
+# Lua files and scripts in the game that the repo no longer has are deleted there.
 # The old compiled cache is deleted so Kronos rebuilds the scripts on the
 # next launch.
 param(
@@ -33,6 +33,10 @@ function Copy-Mod([string]$Source, [string]$Id) {
     # Game scripts (GSC)
     if (Test-Path (Join-Path $Source 'scripts')) {
         New-Item -ItemType Directory -Force (Join-Path $dst 'scripts') | Out-Null
+        # A script that was renamed or removed in the repo would keep running in the game
+        Get-ChildItem (Join-Path $dst 'scripts') -Filter *.gsc |
+            Where-Object { -not (Test-Path (Join-Path (Join-Path $Source 'scripts') $_.Name)) } |
+            ForEach-Object { Remove-Item $_.FullName -Force; Write-Host "Removed old file $($_.Name)" }
         Copy-Item (Join-Path $Source 'scripts\*.gsc') (Join-Path $dst 'scripts') -Force
         $compiled = Join-Path $dst 'scripts\compiled'
         if (Test-Path $compiled) {
@@ -63,7 +67,8 @@ function Copy-Mod([string]$Source, [string]$Id) {
     Write-Host "Deployed $Id -> $dst"
 }
 
-Copy-Mod (Join-Path $PSScriptRoot 'mod\cursed_vanilla_plus') 'cursed_vanilla_plus'
+& (Join-Path $PSScriptRoot 'build.ps1')
+Copy-Mod (Join-Path $PSScriptRoot 'build\cursed_vanilla_plus') 'cursed_vanilla_plus'
 if ($Diag) {
     Copy-Mod (Join-Path $PSScriptRoot 'tools\starting_loadout_diag') 'starting_loadout_diag'
 }
