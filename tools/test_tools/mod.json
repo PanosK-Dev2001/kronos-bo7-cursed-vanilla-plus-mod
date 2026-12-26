@@ -1,6 +1,6 @@
 {
   "name": "Test Tools",
   "author": "AmazzingKappa (PanosK-Dev2001)",
-  "version": "0.5",
-  "description": "Test tools, every Zombies mode. Switches at the top of scripts/test_tools.gsc. On now: Open map (all doors open, the power on, the Pack-a-Punch machine there, a few seconds into round 1; not in Rogue Run or Starting Room), Ultra gun (every box spin gives the map's ultra gun), Ultra odds, Damage, Essence, Salvage. Off: Wonder Weapons, Ballistic Knife, Divide by 0, Smoke Grenade. Logs go to kronos/test_tools/."
+  "version": "0.6",
+  "description": "Test tools, every Zombies mode. Switches at the top of scripts/test_tools.gsc. On now: Drops (counts every item that lands on the ground, by source and type), Open map (all doors open, the power on, the Pack-a-Punch machine there, a few seconds into round 1; not in Rogue Run or Starting Room), Ultra gun (every box spin gives the map's ultra gun), Essence, Salvage. Off: Ultra odds, Damage, Wonder Weapons, Ballistic Knife, Divide by 0, Smoke Grenade. Logs go to kronos/test_tools/."
 }
