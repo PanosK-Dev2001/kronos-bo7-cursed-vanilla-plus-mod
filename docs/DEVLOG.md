@@ -812,7 +812,7 @@ Older entries above use the old names:
 | `menu_camo_categories` | `camo_bo6_tile` |
 | `menu_tactical_order` | `tactical_order` |
 
-## 2026-12-26: shared names of the game in one file (branch `refactor/shared-game-names`)
+## 2026-12-26: shared names of the game in one file (branch `refactor/feature-folders`)
 
 1. The user asked if the hashes at the top of our files are places in memory (no: fixed numbers made from the parts' real names), and if they could stand in one place.
 2. Counted: the menu and HUD files use 269 hashes, 238 in one file only, 31 in two or more, some under different labels (`LOBBY_PAGE` and `PLAY_TAB_WIDGET`). Only the 31 moved: the others explain the code beside them.
