@@ -57,14 +57,14 @@ t = 0       cvp_melee_critical_kill_essence::start()          our points change 
 t ≈ 1 s     cvp_put_ours_back_if_replaced()     Ashes of the Damned: the map's function takes the slot -> ours back on top (then every 1 s)
 t = 0       cvp_gobblegum_power_up_drops::start()          checks every 1 s: each of the six GobbleGums gets our function once its entry is there
 t ≈ 1 s     cvp_change_gum_if_there()           Who's Keeping Score and Power Keg appear and get ours
-t = 0       cvp_mystery_box_wonder_weapons::use_standard_weapon_list()   Cursed: starts the list watch below
+t = 0       cvp_mystery_box_standard_weapons::start()   Cursed: starts the list watch below
 t ≈ 1 s     cvp_keep_standard_weapon_list()     the box has filled in Cursed's own weapon list -> we put the standard one in (then every 1 s)
 later       cvp_on_zombie_killed()              melee kill -> note critical / kind; then the game's callback ->
                 cvp_points_change()             +20 (times Double Points) for a critical melee kill, then the map's function
 later       cvp_drop_power_up()                 a power-up GobbleGum is used -> the game's drop in front of the player
 later       cvp_on_weapon_pickup()              a weapon picked up from the ground -> the player's full build, unless it must stay as it is
 t ≈ 1.3 s   cvp_starting_lethal_and_tactical: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
-t = 0       cvp_smoke_grenade_drops_and_workbench::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
+t = 0       cvp_smoke_grenade_drops, _workbench, _medal::start()   every Zombies mode: listen for loot and workbench purchases, wait for the medal list
 later       cvp_on_item_drop()                  random loot gives a common tactical -> one in four becomes a Smoke Grenade
 t = 0       cvp_mystery_box_ultra_guns::start()      the first three maps, with Carry Forward on: waits up to 10 s for the BO6 gun, then hooks the box, items, pickup, swaps and damage
 later       cvp_on_spin()                       a box spin -> our roll; on a hit the box gives the map's ultra gun
@@ -90,11 +90,12 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_box_survival_only_ray_guns` | `1` | Setting: 1 = in Survival the box keeps the map's own Wonder Weapon out (Ray Guns only), not with Mister Peeks Mayhem |
 | `level.cvp_box_same_weapons_as_standard` | `1` | Setting: 1 = in Cursed the box gives the same weapons as in the standard mode (no Ballistic Knife) |
 | `level.cvp_box_weapon_starts_paradox_upgrade` | `1` | Setting: 1 = on Paradox Junction, a player holding its Wonder Weapon (from the box) starts its upgrade, and the workbench builds until the third special zombie is dead (not in Directed) |
-| `level.cvp_paradox_charges_needed`, `level.cvp_paradox_max_seconds_bench_in_use` | `3`, `10` | Special zombies until stage 2, and how long stage 2 waits for a player at the workbench (set in the box file) |
-| `level.cvp_paradox_map`, `level.cvp_paradox_wonder_weapon` | `"zm_sat_mantis"`, `"sat_ww_mantis_zm"` | Paradox Junction and its Wonder Weapon (set in the box file) |
-| `level.cvp_seconds_until_paradox_check` | `5` | Seconds between finishing the Paradox quest and the log line that checks it (set in the box file) |
-| `level.cvp_seconds_between_list_checks` | `1` | How often we look at the box's weapon list (set in the box file) |
+| `level.cvp_paradox_charges_needed`, `level.cvp_paradox_max_seconds_bench_in_use` | `3`, `10` | Special zombies until stage 2, and how long stage 2 waits for a player at the workbench (set in the Paradox Junction quest file) |
+| `level.cvp_paradox_map`, `level.cvp_paradox_wonder_weapon` | `"zm_sat_mantis"`, `"sat_ww_mantis_zm"` | Paradox Junction and its Wonder Weapon (set in the Paradox Junction quest file) |
+| `level.cvp_seconds_until_paradox_check` | `5` | Seconds between finishing the Paradox quest and the log line that checks it (set in the Paradox Junction quest file) |
+| `level.cvp_seconds_between_list_checks` | `1` | How often we look at the box's weapon list (set in the box standard weapons file) |
 | `level.cvp_seconds_between_box_checks` | `1` | How often we look at the box switch (set in the box file) |
+| `level.cvp_seconds_between_paradox_checks` | `1` | How often we look at the Paradox Junction quest (set in its file) |
 | `level.cvp_survival_mode_marker` | `"survival"` | In the name of the Survival gametypes (`zm_rb_survival`, `zm_rb_r_mod_survival`) (set in the box file) |
 | `level.cvp_zombies_mode_marker` | `"zm_"` | In the name of every Zombies gametype, in no Multiplayer one |
 | `level.cvp_max_pickups_logged` | `40` | Pickups logged per match at most (set in the picked-up weapons file) |
@@ -269,5 +270,5 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 | `MELEE POINTS` | `cvp_points_change` | `MELEE POINTS <name> in=140 added=20 out=320` (out after the map's function) |
 | `MELEE points change` | the slot functions | `ours installed, earlier one there=0`, `another function took the place, ours is back on top and calls it` |
 | `PICKUP` | the picked-up weapons file | `PICKUP sat_sm_otter_mp build=1 camo=camo_none build_camo=... attachments=... source=... pap(item)=- ...`, then `PICKUP sat_sm_otter_mp -> your build: camo=...` or `PICKUP sat_pi_orion_mp left alone: no build for it` |
-| `BOX` | the box Wonder Weapons file | `BOX weapon list the same as standard=0`, `BOX weapon list: the standard one now, no Ballistic Knife`, `BOX map=zm_sat_mantis survival=1`, `BOX Ray Guns only=1 (survival=1, Mister Peeks Mayhem=0)`, `BOX Survival: map's Wonder Weapon kept out, Ray Guns only (time 1)`, `BOX map's Wonder Weapon hidden=1`, `BOX map's Wonder Weapon shown again (time 1)`, `BOX limits 9: ... mantis_ww=0/1 locust_ww=0/1 ruby_ww=0/2 hornet_ww=0/1` |
+| `BOX` | the box Wonder Weapons, standard weapons and Paradox Junction quest files | `BOX weapon list the same as standard=0`, `BOX weapon list: the standard one now, no Ballistic Knife`, `BOX map=zm_sat_mantis survival=1`, `BOX Ray Guns only=1 (survival=1, Mister Peeks Mayhem=0)`, `BOX Survival: map's Wonder Weapon kept out, Ray Guns only (time 1)`, `BOX map's Wonder Weapon hidden=1`, `BOX map's Wonder Weapon shown again (time 1)`, `BOX limits 9: ... mantis_ww=0/1 locust_ww=0/1 ruby_ww=0/2 hornet_ww=0/1` |
 | `GUMS` | the GobbleGum file | `GUMS at the start: kill_joy=1 whos_keeping_score=0 ...`, `GUMS kill_joy now drops its power-up`, `GUMS <name> used kill_joy: insta_kill dropped (or started, if no safe spot)`, `GUMS game started a GobbleGum: slaylist` |

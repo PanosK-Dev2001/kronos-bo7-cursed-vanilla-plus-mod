@@ -753,6 +753,7 @@ The user's decision: Cursed Reimagined was only a reference to answer questions 
 4. Two scripts that load each other are avoided: `armor_wallbuys` gets the title function from a level field, not from `armor_wallbuy_title`.
 5. "Is a saved match loading?" was in three scripts, now once in `game_mode_rules`.
 6. Kronos loads the UI files by name, so new names change the order. Only `menu_hide_parts` cares: it must come after `menu_fixes_loader`, and does.
+7. The user saw it in the name `smoke_grenade_drops_and_workbench`: a file with two jobs in its name is two files. So the Smoke Grenade script is three files now, and the box Wonder Weapons script too (box, standard weapon list, Paradox Junction quest). Checked line by line the same way.
 
 Older entries above use the old names:
 
@@ -763,7 +764,7 @@ Older entries above use the old names:
 | `debug_log` | `debug_log_game` |
 | `menu_debug_log` | `debug_log_menu` |
 | `menu_fix_runner` | `menu_fixes_loader` |
-| `armor` | `armor_main` |
+| `armor` | `armor_main` and eight more `armor_...` scripts |
 | `armor_title` | `armor_level_1_title` |
 | `ammo_prices` | `ammo_crate_prices` |
 | `melee_essence` | `melee_critical_kill_essence` |
@@ -771,15 +772,15 @@ Older entries above use the old names:
 | `gobblegum_hud` | `gobblegum_hud_fixes` |
 | `pack_a_punch_fix` | `pack_a_punch_mayhem_fixes` |
 | `wunderfizz_round` | `wunderfizz_spawn_round` |
-| `box_wonder_weapons` | `mystery_box_wonder_weapons` |
+| `box_wonder_weapons` | `mystery_box_wonder_weapons`, `mystery_box_standard_weapons`, `paradox_junction_wonder_weapon_quest` |
 | `ultra_box_weapons` | `mystery_box_ultra_guns` |
 | `rogue_run_no_shops` | `rogue_run_disable_perk_machines` |
 | `rogue_run_power` | `rogue_run_power_on` |
 | `rogue_run_unlocks` | `rogue_run_all_upgrades` |
-| `smoke_grenade` | `smoke_grenade_drops_and_workbench` |
+| `smoke_grenade` | `smoke_grenade_drops`, `smoke_grenade_workbench`, `smoke_grenade_medal` |
 | `smoke_workbench` | `smoke_grenade_workbench_tile` |
 | `menu_smoke_grenade` | `smoke_grenade_loadout` |
-| `menu_smoke_medal` | `smoke_grenade_medal` |
+| `menu_smoke_medal` | `smoke_grenade_medal_tile` |
 | `starting_weapons` | `starting_pistol_and_melee` |
 | `starting_equipment` | `starting_lethal_and_tactical` |
 | `menu_loadout` | `loadout_unlock_slots` |

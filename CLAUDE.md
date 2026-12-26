@@ -33,8 +33,8 @@ The places of the ammo count in the weapon circle (`src/hud/ui/cursed_vanilla_pl
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`src/menus/general/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
 So does the Mission Tracker setting of the HUD settings: with it Off the quest tracker stays hidden, also after the match-start intro; never in Directed, where it always stays on (the user, 2026-12-21) (`src/hud/ui/cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua`, 2026-12-21).
-The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): `src/smoke_grenade/scripts/cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc`,
-`src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_loadout_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_medal_post.lua`.
+The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): the scripts in `src/smoke_grenade/scripts/` (drops, workbench, medal),
+`src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_loadout_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_medal_tile_post.lua`.
 So does all Zombies Intel open in the menus (`src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua`, 2026-12-20): menu only, never write it into the save.
 In matches no intel lies on the maps, in every Zombies mode (`src/menus/intel/scripts/cursed_vanilla_plus_intel_remove_from_maps.gsc`, the user's decision, 2026-12-20).
 The start with your own lethal and tactical is only for Mister Peeks Mayhem, in Cursed and Cursed Survival
@@ -51,7 +51,7 @@ Rogue Run sells nothing but the trash can: a perk machine that switches itself o
 Rogue Run on Ashes of the Damned starts with the power on, its power quest done (`src/rogue_run/cursed_vanilla_plus_rogue_run_power_on.gsc`, the user's request, 2026-12-20).
 So does the map's own Wonder Weapon in the Mystery Box before its quest
 (`src/mystery_box/scripts/cursed_vanilla_plus_mystery_box_wonder_weapons.gsc`, the user's decision, 2026-12-16); in Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem.
-On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; a second one can still be built until the upgrade's third special zombie dies, then the workbench only upgrades (same file, the user's decision, 2026-12-21; not in Directed).
+On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; a second one can still be built until the upgrade's third special zombie dies, then the workbench only upgrades (`src/mystery_box/scripts/cursed_vanilla_plus_paradox_junction_wonder_weapon_quest.gsc`, the user's decision, 2026-12-21; not in Directed).
 
 ## Read first
 

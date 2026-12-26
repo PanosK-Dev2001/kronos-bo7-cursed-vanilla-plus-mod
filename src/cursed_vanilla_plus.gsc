@@ -23,9 +23,13 @@
 #using custom_scripts\cursed_vanilla_plus_weapon_pickup_zombie_builds;
 #using custom_scripts\cursed_vanilla_plus_bo6_zombie_build_reticles;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_wonder_weapons;
+#using custom_scripts\cursed_vanilla_plus_mystery_box_standard_weapons;
+#using custom_scripts\cursed_vanilla_plus_paradox_junction_wonder_weapon_quest;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_ultra_guns;
 #using custom_scripts\cursed_vanilla_plus_gobblegum_power_up_drops;
-#using custom_scripts\cursed_vanilla_plus_smoke_grenade_drops_and_workbench;
+#using custom_scripts\cursed_vanilla_plus_smoke_grenade_drops;
+#using custom_scripts\cursed_vanilla_plus_smoke_grenade_workbench;
+#using custom_scripts\cursed_vanilla_plus_smoke_grenade_medal;
 #using custom_scripts\cursed_vanilla_plus_intel_remove_from_maps;
 #using custom_scripts\cursed_vanilla_plus_wunderfizz_spawn_round;
 #using custom_scripts\cursed_vanilla_plus_pack_a_punch_mayhem_fixes;
@@ -81,13 +85,17 @@ function private cvp_start_in_every_zombies_mode()
     cvp_bo6_zombie_build_reticles::start();
     // The map's own Wonder Weapon in the Mystery Box from the start (the user's decision, 2026-12-16).
     cvp_mystery_box_wonder_weapons::start();
+    // On Paradox Junction, holding it starts its upgrade (the user, 2026-12-21).
+    cvp_paradox_junction_wonder_weapon_quest::start();
     // An ultra rarity gun from BO6 in the Mystery Box, with Carry Forward on (the user,
     // 2026-12-21). It picks its modes itself.
     cvp_mystery_box_ultra_guns::start();
     // GobbleGums that give a power-up drop it in front of you (the user's decision, 2026-12-17).
     cvp_gobblegum_power_up_drops::start();
     // The Smoke Grenade (the user's decision, 2026-12-20).
-    cvp_smoke_grenade_drops_and_workbench::start();
+    cvp_smoke_grenade_drops::start();
+    cvp_smoke_grenade_workbench::start();
+    cvp_smoke_grenade_medal::start();
     // No Zombies Intel on the maps (the user, 2026-12-20).
     cvp_intel_remove_from_maps::start();
     // Der Wunderfizz at round 25 in Cursed, and in standard with its option (the user,
@@ -111,7 +119,7 @@ function private cvp_start_in_cursed_modes()
     cvp_ammo_crate_prices::start();         // our own prices at the ammo crate
     cvp_pack_a_punch_mayhem_fixes::start();    // no second gun from the Pack-a-Punch machine
     cvp_melee_critical_kill_essence::start();       // 150 Essence for a critical melee kill
-    cvp_mystery_box_wonder_weapons::use_standard_weapon_list();    // the box gives the same weapons as in the standard mode
+    cvp_mystery_box_standard_weapons::start();    // the box gives the same weapons as in the standard mode
 }
 
 // Standard and Survival start without a vest when the player turned the armor option on.

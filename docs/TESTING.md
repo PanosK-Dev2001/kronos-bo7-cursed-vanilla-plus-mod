@@ -355,9 +355,9 @@ reference). Our weapon hook and our start without armor now go in 10 frames earl
 ## Files sorted by feature
 
 **What changed (2026-12-22, 2026-12-26):** the files lie in one folder per feature (`src/`), with clear names, and `scripts/` and `ui/` where a
-feature has both. The main script is split in five, the armor script in nine. Nothing should work differently.
+feature has both. The main script is split in five, the armor script in nine, the Smoke Grenade and box Wonder Weapons scripts in three each. Nothing should work differently.
 
-**Checked without the game (2026-12-26):** all 31 scripts compile, every call between them has its function, and the 31 offline Lua tests pass
+**Checked without the game (2026-12-26):** all 35 scripts compile, every call between them has its function, and the 31 offline Lua tests pass
 (763 checks). Compared line by line with `main`: only names, comments and the few lines that connect the split files differ. Only the game
 links the scripts together, and the UI files now load in another order (by name), so one match per mode and one look through the menus is needed.
 
@@ -366,6 +366,9 @@ links the scripts together, and the UI files now load in another order (by name)
 | Cursed: the match loads; own pistol and melee, no vest, our HUD (also covers the section above) | ⬜ | |
 | Cursed: buy armor level 1, 2 and 3 at the wallbuy: 2500, 5000 and 10000; the title "Level I Armor Vest" first; chalk blue, purple, orange; plates on the HUD only once you own a vest | ⬜ | |
 | Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ⬜ | |
+| Smoke Grenade: buy it at the workbench; it also drops from zombies | ⬜ | |
+| Paradox Junction, standard: hold its Wonder Weapon from the box; two rounds later the special zombies come (the log says "stage 1") | ⬜ | |
+| Cursed: the log says "BOX weapon list: the standard one now" | ⬜ | |
 | Mister Peeks Mayhem: also your own lethal and tactical | ⬜ | |
 | Standard with all CVP options Off: the game's own HUD, a vest at the start | ⬜ | |
 | Standard with all CVP options On: our HUD, no vest | ⬜ | |
