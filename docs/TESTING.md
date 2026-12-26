@@ -14,7 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Zombie drops](#zombie-drops) | The option with a controller, a relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | not yet |
+| [Zombie drops](#zombie-drops) | The option with a controller, a relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
