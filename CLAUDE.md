@@ -68,6 +68,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 | `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
 | `docs/TESTING.md` | What is tested and what still needs a test in the game, one section per feature. Add a section for each new feature or fix, and write in every result |
+| `docs/game/` | What the game itself does: perks and augments, ammo mods, field upgrades, GobbleGums, Cursed relics and trials, and the main quest and side quests of each map (`quests/`). Start with `WHAT_TOUCHES_WHAT.md` before you change a game mechanic |
 
 ## How we work
 
@@ -94,6 +95,9 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
   their rewards working. Name what you checked in the change's design and test steps, and
   test one such case in-game. Why: our melee Essence change first wrote over the Ashes of
   the Damned bear quest reward (double melee Essence) without anyone noticing until a test.
+- **Look the mechanic up in `docs/game/WHAT_TOUCHES_WHAT.md` first** (the user asked for this, 2026-12-26): it names the perks, augments,
+  GobbleGums, relics and quests that use the same thing. Say in the design which of them you checked. When a test or a script shows something new about
+  the game, write it into `docs/game/`. The quest files come from guides and a first reading of the scripts, so the search above is still needed.
 - **Use the real map names, never the codenames** (the user asked for this, 2026-12-21), in every message, test
   step, spec and doc. A codename may only stand in the name of a file, script or field, with the real name beside it.
 

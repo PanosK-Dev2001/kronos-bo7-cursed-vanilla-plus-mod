@@ -857,3 +857,18 @@ Older entries above use the old names:
 6. The user, on a screenshot: also no STORE and BATTLE PASS, no season, and no arrow at the right, because right on Warzone went to ALL GAMES. The arrow is the game's own; it shows when a tile of GAMES is selected, so FEATURED kept it off the screen before.
 7. The tabs leave through the game's own "is it hidden?" functions, the season and the arrow through our list of hidden parts. The arrow is only hidden: the page keeps switching it on, and would stop with an error without it. A hidden part gets no controller focus, so that is enough.
 8. Tested in the game (2026-12-27): it works, no errors in the log.
+
+## 2026-12-26: a reference of how the game works (branch `docs/game-reference`)
+
+The user's idea, before the first release: the game has so many perks, augments, GobbleGums and relics that a change of ours can break one
+without anyone noticing. So `docs/game/` now has them all, and `WHAT_TOUCHES_WHAT.md` turns it around: look up "salvage", see everyone who uses it.
+
+- **Source:** the public copy of the game's files, data first and scripts for the numbers and the fine print. The two written guides gave only the names of the relics and the
+  way to their trials; they disagree in places, so that column says "guides only".
+- **BO6 and BO7 stand side by side in the data** (`_cer` and `_sat`). The game has a list of what BO7 uses; only that is in our files (289 augments).
+- **Found on the way, by reading only:** without a vest Frenzied Guard and Blast Repair give no armor, and Iron Core gives its 100 health at once.
+- **Pitfall:** the `duration` in the GobbleGum data is often wrong (Dead Drop: 60, really 300 s). The number in the script counts.
+- **2026-12-27, the quests** (the user's request): `docs/game/quests/`, one file per map with the main quest, Pack-a-Punch, Wonder Weapon, boss and side quests, and one page for what all maps share.
+  The steps come from written guides, everything marked "(script)" from the game's scripts. The lookup list has a "Quests" line in almost every section.
+- **Useful for us:** the list of equipment that quests need (our zombie drops rework takes it from the zombies), Kowakujo's Coin Purse in the Mystery Box, and the boss rush, which turns down ultra guns.
+- **Pitfall:** the boss scripts hold a test start of the developers that hands out guns, perks and GobbleGums. It looks like part of the fight; look who calls a function before writing it down.
