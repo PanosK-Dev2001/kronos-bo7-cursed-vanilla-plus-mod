@@ -8,14 +8,14 @@ The GobbleGum HUD is in `gobblegums/`, the names of the ultra guns in `mystery_b
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_hud_switches.gsc` | Tells the HUD files what to show in this match, and brings the game's own score feed back where it belongs (namespace `cvp_hud_switches`) |
-| `cursed_vanilla_plus_ammo_in_weapon_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
-| `cursed_vanilla_plus_area_name_without_compass_post.lua` | Hides the compass, but keeps the name of the area |
-| `cursed_vanilla_plus_hud_changes_allowed_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
-| `cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
-| `cursed_vanilla_plus_score_feed_original_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
-| `cursed_vanilla_plus_self_revive_icon_on_portrait_post.lua` | Puts the self-revive icon on the character portrait |
-| `cursed_vanilla_plus_weapon_numeral_brightness_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
+| `scripts/cursed_vanilla_plus_hud_switches.gsc` | Tells the HUD files what to show in this match, and brings the game's own score feed back where it belongs (namespace `cvp_hud_switches`) |
+| `ui/cursed_vanilla_plus_ammo_in_weapon_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
+| `ui/cursed_vanilla_plus_area_name_without_compass_post.lua` | Hides the compass, but keeps the name of the area |
+| `ui/cursed_vanilla_plus_hud_changes_allowed_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
+| `ui/cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
+| `ui/cursed_vanilla_plus_score_feed_original_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `ui/cursed_vanilla_plus_self_revive_icon_on_portrait_post.lua` | Puts the self-revive icon on the character portrait |
+| `ui/cursed_vanilla_plus_weapon_numeral_brightness_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
 
 ## Functions: `cursed_vanilla_plus_hud_switches.gsc`
 
@@ -31,7 +31,7 @@ With the Aetherium HUD theme, where our HUD shows (`allows_our_hud()`): the weap
 in the circle instead of the gun's picture, the fire mode icons under the circle, and the ammo mod and Pack-a-Punch tier on its edge.
 The scorestreak box (a widget of its own, `StreakList`) moves to the end of the circle's lightning, with every weapon. Melee weapons keep the game's look, except those in `MELEE_WITH_AMMO` (the Ballistic Knife). The
 numbers are centred by their digit count (the game cannot measure text). The places, confirmed by the user, are
-in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_circle.lua` (30 checks).
+in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_weapon_circle.lua` (30 checks).
 While the corner has the game's look, only the Pack-a-Punch tier moves, opposite the ammo mod icon (`PAP_TIER_MIDDLE_GAME_LOOK`), in every Zombies mode.
 Log lines: `[cvp] ammo in circle: ...`.
 
@@ -112,7 +112,7 @@ back what it changed (`put_back`). Log lines: `[cvp] HUD theme: ...`.
 With "Mission Tracker" Off, the HUD intro at the start of a Zombies match shows the quest tracker and its splash anyway, and
 nothing hides them again (`docs/NOTES.md`, "The Mission Tracker setting"). This file keeps both see-through while the game's
 "tracker allowed" value is false, in every Zombies mode except Directed, where the tracker always stays on (the user, 2026-12-21). Log lines: `[cvp] mission tracker: ...` (at most 40; lines written
-before the log file is ready wait for it). Offline test: `test_mission_tracker.lua` (23 checks).
+before the log file is ready wait for it). Offline test: `test_mission_tracker_hide_when_off.lua` (23 checks).
 
 | Function | Does |
 |---|---|

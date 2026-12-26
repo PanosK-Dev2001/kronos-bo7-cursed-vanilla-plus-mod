@@ -22,6 +22,8 @@ Start at [src/README.md](../src/README.md), which lists the folders.
 The bar: someone who knows Black Ops 7 and basic coding should understand
 every name without knowing the engine.
 
+- **File names** say the thing first, then what is special about it: `armor_no_starting_vest`,
+  `ammo_crate_prices`. The rules: `src/README.md`, "Names".
 - **Our names** use `snake_case` and full words, and start with `cvp_`
   (Cursed Vanilla Plus; `sld_` in the diagnostic tool), so they never
   clash with the game or other mods on the shared `level` / player objects.
@@ -61,7 +63,7 @@ later       cvp_on_zombie_killed()              melee kill -> note critical / ki
                 cvp_points_change()             +20 (times Double Points) for a critical melee kill, then the map's function
 later       cvp_drop_power_up()                 a power-up GobbleGum is used -> the game's drop in front of the player
 later       cvp_on_weapon_pickup()              a weapon picked up from the ground -> the player's full build, unless it must stay as it is
-t ≈ 1.3 s   cvp_starting_equipment: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
+t ≈ 1.3 s   cvp_starting_lethal_and_tactical: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
 t = 0       cvp_smoke_grenade_drops_and_workbench::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
 later       cvp_on_item_drop()                  random loot gives a common tactical -> one in four becomes a Smoke Grenade
 t = 0       cvp_mystery_box_ultra_guns::start()      the first three maps, with Carry Forward on: waits up to 10 s for the BO6 gun, then hooks the box, items, pickup, swaps and damage
@@ -240,7 +242,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 11. **Leave a GobbleGum alone once something else changed it.** Change its function only while it
     holds the game's own one: the Z-Tron arcade game gives GobbleGums its own functions.
 12. **Only dropped weapons get the build, and the pickup always gets an item and a weapon back.** A weapon
-    a script put on the ground (a quest, a challenge, a wall-buy) may be remembered as that exact weapon:
+    a script put on the ground (a quest, a challenge, a wallbuy) may be remembered as that exact weapon:
     Astra Malorum's relic challenge does. On any doubt, give back what came in.
 13. **Only the box switch changes, never a quest** (off, or on in Survival). Turn it off with the game's own function, and set no
     quest flag and no limit: every quest still turns the switch on and off, raises its limit and gives its
@@ -259,7 +261,7 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 | `HOOK` | `cvp_hook_add_base_attachments` | `HOOK installed` |
 | `LOADOUT` | `cvp_on_loadout_built` | `... -> pistol=sat_pi_timir melee=sat_me_ballisticknife` |
 | `SPAWN` | `cvp_on_player_spawned` | `SPAWN <name> armed pistol=1 melee=1` |
-| `ARMOR` | the armor file | `ARMOR <name> bought level 1 for 2500` |
+| `ARMOR` | the armor files | `ARMOR <name> bought level 1 for 2500` |
 | `SWAP` | `cvp_swap_weapon` | `SWAP pistol -> sat_pi_timir_mp (zombie build)` or `(loadout weapon)` |
 | `EXPIRE` | `cvp_cancel_swap_after_window` | hand-out not seen within 5 s |
 | `PAP` | `cvp_debug_log_game::on_pack_a_punch` / `..._after_callbacks` | weapon, level and attachment list before / after callbacks |

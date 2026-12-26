@@ -102,7 +102,7 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | No attachments and no camo, with an XM4 Zombie Build saved | ✅ | 2026-12-21, in the hand |
 | The plain gun already in the box, not the Zombie Build | ✅ | 2026-12-21, build 3 |
 | A normal BO6 gun from the box still has your Zombie Build | ✅ | 2026-12-21 (the user) |
-| Swapped for another gun it lies on the ground, picked up again still ultra and at its Pack-a-Punch level | ✅ | 2026-12-21, build 4 (screenshot and log): at a wall buy and for a gun on the ground |
+| Swapped for another gun it lies on the ground, picked up again still ultra and at its Pack-a-Punch level | ✅ | 2026-12-21, build 4 (screenshot and log): at a wallbuy and for a gun on the ground |
 | Swapped while Pack-a-Punched: keeps its camo on the ground | ✅ | 2026-12-21, build 5 (the user) |
 | Carrying it, a normal XM4 is picked up: ours lies on the ground, and the other way round | ✅ | 2026-12-21, build 5 (the user and log) |
 | Holding a normal XM4, the box still gives the Commando; taking it drops the XM4 | ✅ | 2026-12-21, build 6 (the user and log) |
@@ -354,17 +354,18 @@ reference). Our weapon hook and our start without armor now go in 10 frames earl
 
 ## Files sorted by feature
 
-**What changed (2026-12-22):** the files lie in one folder per feature (`src/`), and the main script is split in five: the start,
-the settings, the mode rules, the starting weapons and the HUD switches. Nothing should work differently.
+**What changed (2026-12-22, 2026-12-26):** the files lie in one folder per feature (`src/`), with clear names, and `scripts/` and `ui/` where a
+feature has both. The main script is split in five, the armor script in nine. Nothing should work differently.
 
-**Checked without the game:** after the move alone, all 55 files were identical to the ones before. After the split all 23 scripts compile,
-every call between them has its function, and the 31 offline Lua tests pass (763 checks). Checked again on 2026-12-26, with PR 45 in:
-against `main` only comments differ outside the main script, and the split kept every line of code and its order. Only the game links the scripts together,
-so one match per mode is needed.
+**Checked without the game (2026-12-26):** all 31 scripts compile, every call between them has its function, and the 31 offline Lua tests pass
+(763 checks). Compared line by line with `main`: only names, comments and the few lines that connect the split files differ. Only the game
+links the scripts together, and the UI files now load in another order (by name), so one match per mode and one look through the menus is needed.
 
 | Test | Status | Result |
 |---|---|---|
 | Cursed: the match loads; own pistol and melee, no vest, our HUD (also covers the section above) | ⬜ | |
+| Cursed: buy armor level 1, 2 and 3 at the wallbuy: 2500, 5000 and 10000; the title "Level I Armor Vest" first; chalk blue, purple, orange; plates on the HUD only once you own a vest | ⬜ | |
+| Menus: the lobby list, CVP OPTIONS, weapon and operator tabs, camos, map order, Intel, no double XP tokens (also on the loading screen) | ⬜ | |
 | Mister Peeks Mayhem: also your own lethal and tactical | ⬜ | |
 | Standard with all CVP options Off: the game's own HUD, a vest at the start | ⬜ | |
 | Standard with all CVP options On: our HUD, no vest | ⬜ | |

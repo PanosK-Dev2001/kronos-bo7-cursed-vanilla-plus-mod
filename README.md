@@ -71,7 +71,7 @@ Called "Cursed Starting Loadout" up to v0.3.
 
 ### Start without armor
 
-You spawn with no armor vest and no plates. The armor wall buy sells one level at a time:
+You spawn with no armor vest and no plates. The armor wallbuy sells one level at a time:
 
 | You own | The wall sells | Price | With Mister Peeks Mayhem | Chalk |
 |---|---|---|---|---|
@@ -457,7 +457,7 @@ Each setting is at the top of its file:
 | `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
 | `level.cvp_ultra_box_weapons` in `src/core/scripts/cursed_vanilla_plus_settings.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2` | Times the game's own damage of each ultra gun; `2` = about 2.5 times its legendary version, `2.5` about 3 times, `1` about 1.2 times |
-| `level.cvp_level_..._vest_price` in `src/armor/scripts/cursed_vanilla_plus_armor_main.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
+| `level.cvp_level_..._vest_price` in `src/armor/scripts/cursed_vanilla_plus_armor_prices.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `src/economy/cursed_vanilla_plus_ammo_crate_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `ONLY_WITH_AETHERIUM` in `src/hud/ui/cursed_vanilla_plus_hud_changes_allowed_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
 | `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_MOVE` in `src/hud/ui/cursed_vanilla_plus_ammo_in_weapon_circle_post.lua` | see the file | Where the ammo numbers and the fire mode icons go (confirmed centred by hand: see `docs/NOTES.md` before changing them), and how far the scorestreak box moves from the game's place |

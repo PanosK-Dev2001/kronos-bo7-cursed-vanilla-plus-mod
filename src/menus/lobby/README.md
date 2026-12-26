@@ -17,7 +17,7 @@ panel and the order of the maps.
 
 Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
 Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything else while the chosen mode is a Zombies one (the lobby of a match that is about to begin, the pause menu).
-Offline test: `test_challenges_panel.lua` (29 checks).
+Offline test: `test_lobby_challenges_panel.lua` (29 checks).
 
 | Function | Does |
 |---|---|
@@ -53,7 +53,7 @@ Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLo
 Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
 has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
 (`ZMMainMenu`, `ZMPublicLobby`), to move the tabs away before they are drawn. The orders are the settings `MENU_ORDER` and `MATCH_LOBBY_ORDER`.
-Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_menu.lua` (58 checks).
+Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offline test: `test_lobby_button_list.lua` (58 checks).
 
 | Function | Does |
 |---|---|
@@ -100,7 +100,7 @@ The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb
 `0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".
 Hooks `MenuBuilder.BuildRegisteredType` for the two panel types, only while the chosen mode is a Zombies one.
 Since 2026-12-21 the emblem, calling card and online lines stay on too, so the main lobby looks like the lobby of a match about to begin.
-Offline test: `test_player_showcase.lua` (29 checks).
+Offline test: `test_lobby_player_card.lua` (29 checks).
 
 | Function | Does |
 |---|---|

@@ -6,8 +6,8 @@ Power-up GobbleGums drop their power-up in front of you, and the fixes of the Go
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_gobblegum_power_up_drops.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_gobblegum_power_up_drops`), started by `init()` |
-| `cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
+| `scripts/cursed_vanilla_plus_gobblegum_power_up_drops.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_gobblegum_power_up_drops`), started by `init()` |
+| `ui/cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
 
 ## Functions: `cursed_vanilla_plus_gobblegum_power_up_drops.gsc`
 

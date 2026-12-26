@@ -7,9 +7,9 @@ reticles of BO6 weapons.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_bo6_zombie_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_zombie_build_reticles`), started by `init()` |
-| `cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_zombie_builds`), started by `init()` |
-| `cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
+| `scripts/cursed_vanilla_plus_bo6_zombie_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_zombie_build_reticles`), started by `init()` |
+| `scripts/cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_zombie_builds`), started by `init()` |
+| `ui/cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 
 ## Functions: `cursed_vanilla_plus_bo6_zombie_build_reticles.gsc`
 

@@ -744,3 +744,69 @@ The user's decision: Cursed Reimagined was only a reference to answer questions 
 | Pitfall | Fix |
 |---|---|
 | A part was taken for the scorestreak by its place, and never seen moving | Look its name up in the public screen files, and check in the game that the part itself moves |
+
+## 2026-12-26: clear names, `scripts/` and `ui/`, the armor script in nine files (branch `refactor/feature-folders`)
+
+1. The user, before testing the feature folders: scripts and UI apart inside a feature, and names that say what a file does.
+2. First proposal: names like sentences (`critical_melee_kill_give_more_essence`). Too literal. The rules we ended up with are in `src/README.md`, "Names".
+3. The armor script (655 lines) did five jobs, each has its own file now. Every function moved over word for word; a script compared all lines before and after.
+4. Two scripts that load each other are avoided: `armor_wallbuys` gets the title function from a level field, not from `armor_wallbuy_title`.
+5. "Is a saved match loading?" was in three scripts, now once in `game_mode_rules`.
+6. Kronos loads the UI files by name, so new names change the order. Only `menu_hide_parts` cares: it must come after `menu_fixes_loader`, and does.
+
+Older entries above use the old names:
+
+| Old | New |
+|---|---|
+| `modes` | `game_mode_rules` |
+| `mister_peeks_mayhem` | `mister_peeks_mayhem_enabled` |
+| `debug_log` | `debug_log_game` |
+| `menu_debug_log` | `debug_log_menu` |
+| `menu_fix_runner` | `menu_fixes_loader` |
+| `armor` | `armor_main` |
+| `armor_title` | `armor_level_1_title` |
+| `ammo_prices` | `ammo_crate_prices` |
+| `melee_essence` | `melee_critical_kill_essence` |
+| `power_up_gums` | `gobblegum_power_up_drops` |
+| `gobblegum_hud` | `gobblegum_hud_fixes` |
+| `pack_a_punch_fix` | `pack_a_punch_mayhem_fixes` |
+| `wunderfizz_round` | `wunderfizz_spawn_round` |
+| `box_wonder_weapons` | `mystery_box_wonder_weapons` |
+| `ultra_box_weapons` | `mystery_box_ultra_guns` |
+| `rogue_run_no_shops` | `rogue_run_disable_perk_machines` |
+| `rogue_run_power` | `rogue_run_power_on` |
+| `rogue_run_unlocks` | `rogue_run_all_upgrades` |
+| `smoke_grenade` | `smoke_grenade_drops_and_workbench` |
+| `smoke_workbench` | `smoke_grenade_workbench_tile` |
+| `menu_smoke_grenade` | `smoke_grenade_loadout` |
+| `menu_smoke_medal` | `smoke_grenade_medal` |
+| `starting_weapons` | `starting_pistol_and_melee` |
+| `starting_equipment` | `starting_lethal_and_tactical` |
+| `menu_loadout` | `loadout_unlock_slots` |
+| `weapon_pickup_builds` | `weapon_pickup_zombie_builds` |
+| `bo6_build_camos` | `bo6_zombie_build_camos_and_reticles` |
+| `bo6_build_reticles` | `bo6_zombie_build_reticles` |
+| `hud` | `hud_switches` |
+| `hud_theme` | `hud_changes_allowed` |
+| `ammo_in_circle` | `ammo_in_weapon_circle` |
+| `area_name` | `area_name_without_compass` |
+| `mission_tracker` | `mission_tracker_hide_when_off` |
+| `score_feed` | `score_feed_original` |
+| `self_revive_icon` | `self_revive_icon_on_portrait` |
+| `weapon_slot_numerals` | `weapon_numeral_brightness` |
+| `menu_debug_options` | `debug_options_page` |
+| `menu_hidden_parts` | `menu_hide_parts` |
+| `menu_intel` | `intel_unlocked_in_menus` |
+| `no_intel` | `intel_remove_from_maps` |
+| `menu_lobby_menu` | `lobby_button_list` |
+| `menu_cvp_options` | `lobby_cvp_options` |
+| `menu_challenges_panel` | `lobby_challenges_panel` |
+| `menu_player_showcase` | `lobby_player_card` |
+| `menu_map_order` | `map_selection_order` |
+| `menu_operators` | `operator_order` |
+| `menu_operator_tabs` | `operator_tabs` |
+| `menu_operator_backgrounds` | `operator_backgrounds` |
+| `menu_weapon_tabs` | `weapon_tabs` |
+| `menu_camo_order` | `camo_category_order` |
+| `menu_camo_categories` | `camo_bo6_tile` |
+| `menu_tactical_order` | `tactical_order` |

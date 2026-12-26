@@ -7,10 +7,10 @@ its medal.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade_drops_and_workbench`), started by `init()` |
-| `cursed_vanilla_plus_smoke_grenade_loadout_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
-| `cursed_vanilla_plus_smoke_grenade_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
-| `cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua` | The Smoke Grenade's tile at the workbench |
+| `scripts/cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade_drops_and_workbench`), started by `init()` |
+| `ui/cursed_vanilla_plus_smoke_grenade_loadout_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
+| `ui/cursed_vanilla_plus_smoke_grenade_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
+| `ui/cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua` | The Smoke Grenade's tile at the workbench |
 
 ## Functions: `cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc`
 

@@ -7,9 +7,9 @@ three maps, and in Cursed the same weapon list as in standard.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_mystery_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_mystery_box_wonder_weapons`), started by `init()` |
-| `cursed_vanilla_plus_mystery_box_ultra_guns.gsc` | An ultra rarity BO6 gun in the Mystery Box on the first three maps, with Carry Forward on (namespace `cvp_mystery_box_ultra_guns`), started by `init()` in every Zombies mode; it picks its modes itself |
-| `cursed_vanilla_plus_ultra_gun_names_post.lua` | The names of the ultra box guns on the HUD and on their prompt, and the red prompt; reads the dvars `cvp_ultra_gun_names` and `cvp_ultra_gun_carried` |
+| `scripts/cursed_vanilla_plus_mystery_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_mystery_box_wonder_weapons`), started by `init()` |
+| `scripts/cursed_vanilla_plus_mystery_box_ultra_guns.gsc` | An ultra rarity BO6 gun in the Mystery Box on the first three maps, with Carry Forward on (namespace `cvp_mystery_box_ultra_guns`), started by `init()` in every Zombies mode; it picks its modes itself |
+| `ui/cursed_vanilla_plus_ultra_gun_names_post.lua` | The names of the ultra box guns on the HUD and on their prompt, and the red prompt; reads the dvars `cvp_ultra_gun_names` and `cvp_ultra_gun_carried` |
 
 ## Functions: `cursed_vanilla_plus_mystery_box_wonder_weapons.gsc`
 

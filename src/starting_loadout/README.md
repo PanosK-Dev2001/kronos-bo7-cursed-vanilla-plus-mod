@@ -8,16 +8,16 @@ you pick them right before the match.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_starting_lethal_and_tactical.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_lethal_and_tactical`), called at every spawn in the Cursed modes |
-| `cursed_vanilla_plus_starting_pistol_and_melee.gsc` | You start with your own pistol and melee instead of the 1911 and knife (namespace `cvp_starting_pistol_and_melee`), started by `init()` in the Cursed modes |
-| `cursed_vanilla_plus_loadout_unlock_slots_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
+| `scripts/cursed_vanilla_plus_starting_lethal_and_tactical.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_lethal_and_tactical`), called at every spawn in the Cursed modes |
+| `scripts/cursed_vanilla_plus_starting_pistol_and_melee.gsc` | You start with your own pistol and melee instead of the 1911 and knife (namespace `cvp_starting_pistol_and_melee`), started by `init()` in the Cursed modes |
+| `ui/cursed_vanilla_plus_loadout_unlock_slots_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 
 ## Functions: `cursed_vanilla_plus_starting_lethal_and_tactical.gsc`
 
 | Function | Does |
 |---|---|
-| `give_after_hand_out()` | Called by the main file at every spawn it arms. Stops unless `level.cvp_mayhem_starting_equipment` is 1 and Mister Peeks Mayhem is on |
-| `cvp_wait_and_give()` | Waits for `self.cvp_hand_out_seen`, which the main file sets when the game builds the knife, then two frames. Never seen (a saved match): gives nothing |
+| `give_after_hand_out()` | Called by `starting_pistol_and_melee` at every spawn it arms. Stops unless `level.cvp_mayhem_starting_equipment` is 1 and Mister Peeks Mayhem is on |
+| `cvp_wait_and_give()` | Waits for `self.cvp_hand_out_seen`, which `starting_pistol_and_melee` sets when the game builds the knife, then two frames. Never seen (a saved match): gives nothing |
 | `cvp_give( slot, ref )` | The game's `giveequipment` with the loadout's pick; an empty slot stays as it is. Logs what was there and what is there now |
 | `cvp_slot_text( slot )` | "equip_frag x2", for the log |
 
@@ -45,7 +45,6 @@ you pick them right before the match.
 |---|---|
 | `cvp_on_player_spawned( params )` | Only when the mode forces starting weapons and no saved round is loading: sets the one-time flags `cvp_pistol_swap_pending` / `cvp_melee_swap_pending` and starts the 5 s window |
 | `cvp_mode_forces_starting_weapons()` | Reads the game's hashed "forced starting weapons" flag |
-| `cvp_is_loading_saved_round()` | Asks the game whether a saved round is loading |
 | `cvp_cancel_swap_after_window()` | After 5 s clears both flags (logs if the hand-out never came), so no later 1911 / knife (Box, wallbuy) is ever swapped |
 
 ### 3. Swap the 1911 / knife
@@ -62,7 +61,7 @@ you pick them right before the match.
 
 Runs in the menus, before the match. Independent of the scripts: it only lets
 the player edit the normal Zombies loadout, which the scripts read later.
-Offline test: `test_menu_loadout.lua` (21 checks).
+Offline test: `test_loadout_unlock_slots.lua` (21 checks).
 
 | Function | Does |
 |---|---|

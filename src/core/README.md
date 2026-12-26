@@ -7,12 +7,12 @@ and the shared code of the menu fixes. Nothing here changes the game by itself.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_debug_log_game.gsc` | The debug log only (namespace `cvp_debug_log_game`). Changes nothing in the game |
-| `cursed_vanilla_plus_mister_peeks_mayhem_enabled.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem_enabled::is_on()`) |
-| `cursed_vanilla_plus_game_mode_rules.gsc` | Which mode is this, which mode gets what, and the CVP OPTIONS (namespace `cvp_game_mode_rules`) |
-| `cursed_vanilla_plus_settings.gsc` | Every setting of the game scripts, except the armor and ammo prices (namespace `cvp_settings`) |
-| `cursed_vanilla_plus_debug_log_menu_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
-| `cursed_vanilla_plus_menu_fixes_loader_post.lua` | What all menu fixes share: hooks the game function of each fix |
+| `scripts/cursed_vanilla_plus_debug_log_game.gsc` | The debug log only (namespace `cvp_debug_log_game`). Changes nothing in the game |
+| `scripts/cursed_vanilla_plus_mister_peeks_mayhem_enabled.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem_enabled::is_on()`) |
+| `scripts/cursed_vanilla_plus_game_mode_rules.gsc` | Which mode is this, which mode gets what, and the CVP OPTIONS (namespace `cvp_game_mode_rules`) |
+| `scripts/cursed_vanilla_plus_settings.gsc` | Every setting of the game scripts, except the armor and ammo prices (namespace `cvp_settings`) |
+| `ui/cursed_vanilla_plus_debug_log_menu_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
+| `ui/cursed_vanilla_plus_menu_fixes_loader_post.lua` | What all menu fixes share: hooks the game function of each fix |
 
 ## Functions: `cursed_vanilla_plus_debug_log_game.gsc`
 
@@ -52,6 +52,7 @@ Only answers questions; changes nothing in the game.
 | `shows_game_hud()` | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `wunderfizz_waits_for_our_round()` | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
 | `option( name )` | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
+| `is_loading_saved_round()` | True while a saved match is being loaded. Asked by the debug log, the starting pistol and melee, and the armor |
 
 ## Functions: `cursed_vanilla_plus_settings.gsc`
 

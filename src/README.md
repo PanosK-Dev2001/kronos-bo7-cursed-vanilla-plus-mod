@@ -1,8 +1,11 @@
 # The mod's files
 
-One folder per feature. A folder holds everything of that feature: the scripts (`.gsc`, what
-happens in a match) and the Lua files (`_post.lua`, what you see in the menus and on the HUD).
-Each folder has a README that explains its files and functions.
+One folder per feature. A folder holds everything of that feature. When it has both kinds of files:
+
+- `scripts/`: the game scripts (`.gsc`), what happens in a match
+- `ui/`: the Lua files (`_post.lua`), what the menus and the HUD draw
+
+A feature with one kind has no such folders, until it needs them. Each folder has a README that explains its files and functions.
 
 Two files lie outside the folders:
 
@@ -15,7 +18,7 @@ Two files lie outside the folders:
 | Folder | What it does | What is in it |
 |---|---|---|
 | [`core/`](core/README.md) | What every feature needs. Changes nothing by itself | Settings, the rules for which mode gets what, the two debug logs, "is Mister Peeks Mayhem on?", the shared code of the menu fixes |
-| [`armor/`](armor/README.md) | You start without a vest and buy level 1, 2 and 3 | The armor start, wall and prices; the title "Level I Armor Vest" |
+| [`armor/`](armor/README.md) | You start without a vest and buy level 1, 2 and 3 | No starting vest, the prices, the wallbuy with its title and chalk, the HUD plates; started by `armor_main` |
 | [`starting_loadout/`](starting_loadout/README.md) | What you hold when a Cursed match begins | Your own pistol and melee; your lethal and tactical (Mister Peeks Mayhem); the Edit Loadout screen before the match |
 | [`mystery_box/`](mystery_box/README.md) | What the Mystery Box can give | The map's Wonder Weapon from the start; the ultra guns, and their names on the screen |
 | [`zombie_builds/`](zombie_builds/README.md) | Your saved builds count in more places | Weapons from the ground; camos and reticles of BO6 weapons |
@@ -32,6 +35,19 @@ Two files lie outside the folders:
 | [`menus/general/`](menus/general/README.md) | Menus of the whole game | Start in Black Ops 7, Debug Options page, hidden parts |
 | `menus/images/` | Pictures | The BO7 and BO6 tab pictures |
 
+## Names
+
+You should know what a file does without opening it. After `cursed_vanilla_plus_` a name says:
+
+1. **The thing, then what is special about it**, in a few words: `armor_no_starting_vest`, `ammo_crate_prices`,
+   `rogue_run_all_upgrades`.
+2. **In the words Zombies players use**: wallbuy (one word), chalk, spawn, pickup, Zombie Build.
+3. **With a verb when it does something at a certain moment**: `armor_hide_hud_plates` (only without a vest),
+   `rogue_run_disable_perk_machines` (when one switches itself on).
+4. **Whose or which, when that is not clear**: `armor_players_vest_check`.
+
+The namespace of a script is `cvp_` and the same name: `cvp_ammo_crate_prices::start()`.
+
 ## How it gets into the game
 
 Kronos reads flat folders: `scripts/`, `lua/` and `images/`. So `build.ps1` collects the files from
@@ -45,7 +61,7 @@ In the game, a file has no feature folder. That is why:
 
 ## Adding something
 
-1. Put it in the folder of its feature. A new feature gets a folder of its own.
+1. Put it in the folder of its feature (`scripts/` or `ui/`, if it has them) and name it by the rules above. A new feature gets a folder of its own.
 2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself.
 3. A setting goes in `core/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/cursed_vanilla_plus_game_mode_rules.gsc`.
 4. Explain it in the folder's README, and add it to `docs/FEATURES.md` and `docs/TESTING.md`.

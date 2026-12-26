@@ -1,55 +1,117 @@
 # Armor
 
-You start without an armor vest and buy level 1, 2 and 3 at the armor wall. In the Cursed modes,
+You start without an armor vest and buy level 1, 2 and 3 at the armor wallbuy. In the Cursed modes,
 and in standard and Survival with the option "Armor - CVP rework in Standard".
 
 ## Files
 
+Each name below starts with `cursed_vanilla_plus_`. The namespace of a script is `cvp_` and its name.
+
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_armor_main.gsc` | The start without an armor vest (namespace `cvp_armor_main`), started by `init()` as `cvp_armor_main::start()` |
-| `cursed_vanilla_plus_armor_level_1_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
+| `scripts/` `armor_main.gsc` | Starts all the others |
+| `scripts/` `armor_no_starting_vest.gsc` | You spawn without a vest, and keep every vest you get later |
+| `scripts/` `armor_prices.gsc` | The prices of level 1, 2 and 3 |
+| `scripts/` `armor_wallbuys.gsc` | Finds every armor wallbuy of the map |
+| `scripts/` `armor_wallbuy_title.gsc` | The title the wallbuy gives a player without a vest |
+| `scripts/` `armor_wallbuy_chalk_colors.gsc` | Blue, purple, orange or gold chalk, by the vest for sale |
+| `scripts/` `armor_hide_hud_plates.gsc` | No armor plates on the HUD while you own no vest |
+| `scripts/` `armor_players_vest_check.gsc` | Which player owns which vest? Only answers, changes nothing |
+| `scripts/` `armor_old_saves.gsc` | A match saved without a vest stays playable with the armor option off |
+| `ui/` `armor_level_1_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
+
+The main file calls only `cvp_armor_main::start()` and, in a standard or Survival match with the option off,
+`cvp_armor_old_saves::start()`.
 
 ## Functions: `cursed_vanilla_plus_armor_main.gsc`
 
-Independent of the weapon swap. The main file calls only `cvp_armor_main::start()`
-and, in a standard or Survival match with the option off, `cvp_armor_main::start_if_saved_without_vest()`.
+| Function | Does |
+|---|---|
+| `start()` | Called once, by the main file or by `armor_old_saves`. Starts the parts, before the game makes the walls |
+| `cvp_start_without_vest()` | Registers the spawn callback, starts the vest, price and chalk parts; runs our spawn code for players already there |
+| `cvp_on_player_spawned( params )` | Starts the player's two match-long threads once (chalk and HUD plates), and has the vest taken away |
 
-| Function | Line | Does |
-|---|---|---|
-| `start()` | 38 | Called once. Constants, then the thread below |
-| `start_if_saved_without_vest()`, `cvp_watch_for_saved_player_without_vest()` | With the armor option off: looks for a living player at vest level 0 in the first two minutes of round play, and then starts this part so the wall sells level I | Option off: looks for 30 s after a saved match is loaded, and calls `start()` when a player has no vest |
-| `cvp_is_anyone_without_vest()` | 126 | True when a player has vest level 0 and no gold |
-| `cvp_start_without_vest()` | 148 | Registers the spawn and purchase callbacks and starts the threads; runs our spawn code for players already there |
-| `cvp_on_player_spawned( params )` | 173 | Starts the player's two match-long threads once, and takes the vest away (when a saved round loads: only checks it) |
-| `cvp_is_loading_saved_round()` | 195 | Asks the game whether a saved round is loading |
-| `cvp_check_saved_vest()` | 202 | Saved match: logs the vest that came back; at level 0 removes the room for armor points |
-| `cvp_take_unearned_vest()` | 219 | Takes the vest every 0.1 s until round 1 starts, and once more 1 s later |
-| `cvp_take_vest_if_unearned()` | 238 | Takes vest, armor points and plates, unless the player owns a vest that is not the starting one |
-| `cvp_remove_armor_points()` | 261 | 0 points out of 0, which the game sees as full |
-| `cvp_on_armor_purchased( params )` | 268 | Remembers that the player bought a vest |
-| `cvp_choose_vest_prices()` | 282 | Settings: the prices with and without Mister Peeks Mayhem |
-| `cvp_set_vest_prices()` | 305 | Waits for the game's price list, then sets our prices of level 1, 2 and 3 |
-| `cvp_set_vest_price( vest_level, price )` | 325 | Puts our own entry in the price list. The repair price is the game's, but never more than buying |
-| `cvp_give_new_walls_our_text()` | 351 | Puts our text function in the one place where the game gets it for every new armor wall. Once, before any wall exists |
-| `cvp_on_wall_created( params )` | 370 | The game's callback for each new wall: remembers it |
-| `cvp_is_armor_wall( interactable )` | 378 | True for an armor wall |
-| `cvp_remember_walls_in_game_list()` | 385 | Second way to find walls: the game's list `level.interacts` |
-| `cvp_remember_wall( armor_wall, found_by )` | 401 | Adds a wall to `level.cvp_armor_walls`, once. Gives it our text function if it has another one |
-| `cvp_position_to_text( position )` | 421 | "x y" for the log |
-| `cvp_wall_text( armor_wall, player )` | 427 | Calls the game's function first; without a vest, changes only the title |
-| `cvp_send_vest_number_for_wall()` | 480 | Per player, every 0.25 s: the vest number for the chalk near a wall, the real one elsewhere |
-| `cvp_vest_number_near_wall()` | 501 | The level the wall sells next; 3 for gold |
-| `cvp_real_vest_number()` | 516 | What the game itself would send |
-| `cvp_is_near_a_wall()` | 525 | Within 1000 units of an armor wall |
-| `cvp_keep_wall_look_right()` | 538 | Every 0.25 s: looks for walls we don't know yet, then the look all walls should have |
-| `cvp_is_orange_needed()` | 553 | True while level 3 is for sale, or after level 3 in a match without gold |
-| `cvp_set_wall_look( look )` | 565 | Changes only walls that show something else now |
-| `cvp_everybody_has_vest_level( vest_level )` | 585 | True when every player has at least this level |
-| `cvp_has_gold_vest()` | 598 | Reads the game's gold flag of the player |
-| `cvp_is_gold_only_relic_on()` | 605 | Reads the game's flag of the relic that removes all armor except gold |
-| `cvp_hide_hud_armor_without_vest()` | 621 | Per player: shows the HUD plates only with a vest. Leaves it to the gold-only relic while that is on |
-| `cvp_show_hud_armor( is_shown )` | 647 | The two steps that switch the plates on the player card |
+## Functions: `cursed_vanilla_plus_armor_no_starting_vest.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | Registers the purchase callback |
+| `take_vest_at_spawn()` | Per player, at every spawn: takes the vest away; when a saved match loads, only checks it |
+| `cvp_check_saved_vest()` | Saved match: logs the vest that came back; at level 0 removes the room for armor points |
+| `cvp_take_unearned_vest()` | Takes the vest every 0.1 s until round 1 starts, and once more 1 s later |
+| `cvp_take_vest_if_unearned()` | Takes vest, armor points and plates, unless the player owns a vest that is not the starting one |
+| `cvp_remove_armor_points()` | 0 points out of 0, which the game sees as full |
+| `cvp_on_armor_purchased( params )` | Remembers that the player bought a vest |
+
+## Functions: `cursed_vanilla_plus_armor_prices.gsc`
+
+| Function | Does |
+|---|---|
+| `cvp_choose_vest_prices()` | Settings: the prices with and without Mister Peeks Mayhem |
+| `start()` | Starts the function below |
+| `cvp_set_vest_prices()` | Waits for the game's price list, then sets our prices of level 1, 2 and 3 |
+| `cvp_set_vest_price( vest_level, price )` | Puts our own entry in the price list. The repair price is the game's, but never more than buying |
+
+## Functions: `cursed_vanilla_plus_armor_wallbuys.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | The list of walls, and the game's callback for new ones |
+| `cvp_on_wall_created( params )` | The game's callback for each new wall: remembers it |
+| `is_armor_wall( interactable )` | True for an armor wall |
+| `remember_walls_in_game_list()` | Second way to find walls: the game's list `level.interacts` |
+| `remember_wall( armor_wall, found_by )` | Adds a wall to `level.cvp_armor_walls`, once. Gives it our text function if it has another one |
+| `position_to_text( position )` | "x y" for the log |
+
+## Functions: `cursed_vanilla_plus_armor_wallbuy_title.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | Our text function in a level field, for `armor_wallbuys`, then the thread below |
+| `cvp_give_new_walls_our_text()` | Puts our text function in the one place where the game gets it for every new armor wall. Once, before any wall exists |
+| `cvp_wall_text( armor_wall, player )` | Calls the game's function first; without a vest, changes only the title |
+
+## Functions: `cursed_vanilla_plus_armor_wallbuy_chalk_colors.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | Constants and the look of the walls |
+| `send_vest_number_for_wall()` | Per player, every 0.25 s: the vest number for the chalk near a wall, the real one elsewhere |
+| `cvp_vest_number_near_wall()` | The level the wall sells next; 3 for gold |
+| `cvp_real_vest_number()` | What the game itself would send |
+| `cvp_is_near_a_wall()` | Within 1000 units of an armor wall |
+| `cvp_keep_wall_look_right()` | Every 0.25 s: looks for walls we don't know yet, then the look all walls should have |
+| `cvp_is_orange_needed()` | True while level 3 is for sale, or after level 3 in a match without gold |
+| `cvp_set_wall_look( look )` | Changes only walls that show something else now |
+
+## Functions: `cursed_vanilla_plus_armor_hide_hud_plates.gsc`
+
+| Function | Does |
+|---|---|
+| `hide_without_vest()` | Per player: shows the HUD plates only with a vest. Leaves it to the gold-only relic while that is on |
+| `cvp_show_hud_armor( is_shown )` | The two steps that switch the plates on the player card |
+
+## Functions: `cursed_vanilla_plus_armor_players_vest_check.gsc`
+
+| Function | Does |
+|---|---|
+| `has_no_vest()` | True when this player has vest level 0 and no gold |
+| `has_gold_vest()` | Reads the game's gold flag of the player |
+| `is_anyone_without_vest()` | True when a player has vest level 0 and no gold |
+| `everybody_has_vest_level( vest_level )` | True when every player has at least this level |
+| `is_gold_only_relic_on()` | Reads the game's flag of the relic that removes all armor except gold |
+
+## Functions: `cursed_vanilla_plus_armor_old_saves.gsc`
+
+| Function | Does |
+|---|---|
+| `start()` | Called by the main file in standard and Survival with the option off. Writes down new walls and starts the watch |
+| `cvp_note_wall( params )` | Writes a new wall down, in case the armor part starts later |
+| `cvp_watch_for_saved_player_without_vest()` | In the first two minutes of round play: when a living player has vest level 0, starts `armor_main` so the wall sells level I |
+| `cvp_remember_noted_walls()` | Hands the walls written down to `armor_wallbuys` |
+| `cvp_log_vests_of_players()` | Logs what vest each player has |
+
+## Settings, variables and game names
 
 | Setting / constant | Value | Meaning |
 |---|---|---|
@@ -70,6 +132,7 @@ and, in a standard or Survival match with the option off, `cvp_armor_main::start
 | `self.cvp_hud_armor_shown`, `self.cvp_wanted_hud_armor` | HUD plates: what we set last, and what they should be |
 | `level.cvp_is_start_without_vest_on` | 1 once the start without a vest runs. Until then our wall text passes everything on |
 | `level.cvp_armor_walls` | All armor walls of the map |
+| `level.cvp_our_wall_text` | Our own one (`armor_wallbuy_title`), so `armor_wallbuys` can give it to a wall that misses it |
 | `level.cvp_game_wall_text` | The game's text function for armor walls |
 | `armor_wall.cvp_previous_wall_text` | Only for a wall that had another text function: that function |
 | `armor_wall.cvp_is_remembered`, `armor_wall.cvp_had_our_text`, `armor_wall.cvp_showed_level_1` | The wall is in our list; it had our text from the start; it showed the level 1 title (log) |
@@ -87,7 +150,7 @@ and, in a standard or Survival match with the option off, `cvp_armor_main::start
 | `ui_show_armor_global`, `"toggle_squad_armor"` | The switch and the event behind the HUD plates |
 | the wall's part `"wallbuy"` | Its look: `"universal"` (normal) or `"orange"` |
 
-Rules to keep:
+## Rules to keep
 
 1. **Let the game sell.** We never give a vest or take Essence.
 2. **Near a wall only.** The vest number also feeds the HUD, so away from walls

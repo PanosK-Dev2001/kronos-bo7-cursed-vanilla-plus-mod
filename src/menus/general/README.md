@@ -31,7 +31,7 @@ same), or when the game is told to start in Multiplayer or Warzone. Coming back 
 One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
 page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
 wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
-adds its own rows to what our function gives. Offline test: `test_debug_options.lua` (13 checks).
+adds its own rows to what our function gives. Offline test: `test_debug_options_page.lua` (13 checks).
 
 | Name | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ setting changes (it would stop with an error without them), so it has `keep_fiel
 tokens hidden instead. One menu fixes loader fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched for these parts (every 100 ms for the first 10 seconds, then once a second), by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the menu fixes loader to hook its fixes at once (`hook_now`).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_menu_hide_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the menu fixes loader to hook its fixes at once (`hook_now`).
 
 | Function | Does |
 |---|---|

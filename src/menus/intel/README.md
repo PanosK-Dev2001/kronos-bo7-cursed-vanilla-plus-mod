@@ -7,8 +7,8 @@ it works during a match, but belongs to the same feature.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_intel_remove_from_maps.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_intel_remove_from_maps`), started by `init()` |
-| `cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` | All Zombies Intel open in the menus |
+| `scripts/cursed_vanilla_plus_intel_remove_from_maps.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_intel_remove_from_maps`), started by `init()` |
+| `ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` | All Zombies Intel open in the menus |
 
 ## Functions: `cursed_vanilla_plus_intel_remove_from_maps.gsc`
 
@@ -30,4 +30,4 @@ that question. Nothing is written.
 bar, 100 percent (`MAP_REWARD`) or "1/1" (`SURVIVAL_CHALLENGE`). Each game function gives back the function the box calls for its value; we put ours around that one.
 There are two places: `INTEL_SCREEN` (no map chosen yet: the game's own value) and `CHALLENGES_PANEL`, the panel at map selection
 and in the lobby. In Zombies that panel also has the challenges of the Survival maps; every other kind, and Multiplayer, keeps the
-game's values. Offline test: `test_intel.lua` (14 checks).
+game's values. Offline test: `test_intel_unlocked_in_menus.lua` (14 checks).
