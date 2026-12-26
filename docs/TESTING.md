@@ -358,7 +358,8 @@ reference). Our weapon hook and our start without armor now go in 10 frames earl
 the settings, the mode rules, the starting weapons and the HUD switches. Nothing should work differently.
 
 **Checked without the game:** after the move alone, all 55 files were identical to the ones before. After the split all 23 scripts compile,
-every call between them has its function, and the 31 offline Lua tests pass (758 checks). Only the game links the scripts together,
+every call between them has its function, and the 31 offline Lua tests pass (763 checks). Checked again on 2026-12-26, with PR 45 in:
+against `main` only comments differ outside the main script, and the split kept every line of code and its order. Only the game links the scripts together,
 so one match per mode is needed.
 
 | Test | Status | Result |
