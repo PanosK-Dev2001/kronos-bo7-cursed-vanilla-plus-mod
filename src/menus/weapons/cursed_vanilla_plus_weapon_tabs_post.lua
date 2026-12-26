@@ -91,29 +91,29 @@ do
   local FILL_WEAPON_LIST = "0x651a6c4adce94d00"   -- WEAPON: (picker, controller) fills the picker's list
   local SHOW_WEAPON_LIST = "0x2a4a8b69a4073ac3"   -- LOADOUT: (controller, list, blueprints) shows it
   local WEAPON_NAME = "0x89e9c01960f4c582"        -- bundleData: the weapon's name, such as sat_pi_alcor
-  local LOOT_ID = "0x8028887f70bf5eba"            -- bundleData: the weapon's loot id
+  local LOOT_ID = GAME_NAMES.LOOT_ID            -- bundleData: the weapon's loot id
   local IS_HEADING = "0xe960b8e9adb741b0"         -- a row that is a heading
-  local HEADING_TEXT = "0x39f7fcec8fcb623d"       -- its text
-  local GAME_TAB_ROW = "0x80d06d74ad5d2a5c"       -- the game's own tab row, a part of the picker
-  local GET_EQUIPPED_WEAPON = "0x5332ce251602c7a1" -- LOADOUT: (controller, slot) -> name of the equipped weapon
+  local HEADING_TEXT = GAME_NAMES.LABEL       -- its text
+  local GAME_TAB_ROW = GAME_NAMES.GAME_TAB_ROW    -- the game's own tab row, a part of the picker
+  local GET_EQUIPPED_WEAPON = GAME_NAMES.GET_EQUIPPED_WEAPON -- LOADOUT: (controller, slot) -> name of the equipped weapon
   -- The builds list of the chosen weapon (CREATE NEW BUILD and the builds), a part
   -- of the picker. It has the focus in the builds view, after you pick a weapon.
   local BUILDS_LIST = "0x5021d169df7de2f8"
   -- Which view of the picker is open, the game's own value (public copy of
   -- WeaponBaseSelect, 2026-12-18): 1 the weapon list, 2 the builds. The numbers are in
   -- the table WeaponBuildUtils[VIEWS].
-  local OPEN_VIEW = { "0x08a94a07b5502cf8", "0x41cbd901b87fabb6", "0xf5e2f4190ce482de", "0x8c58f68f1b37dd22", "0xad24d66cac2db1e8" }
+  local OPEN_VIEW = { GAME_NAMES.WEAPON_MENU_DATA_1, GAME_NAMES.WEAPON_MENU_DATA_2, GAME_NAMES.WEAPON_MENU_DATA_3, "0x8c58f68f1b37dd22", "0xad24d66cac2db1e8" }
   local VIEWS = "0xa8779724e5380640"
   local BUILDS_VIEW = "0x3a6129602c615ff1"
   -- LOADOUT: () -> are the game's own game tabs on? No in Zombies.
-  local GAME_TABS_ON = "0xfb636265a05082e6"
+  local GAME_TABS_ON = GAME_NAMES.GAME_TABS_ON
   -- The event a widget gets while the right stick is pushed.
-  local RIGHT_STICK_EVENT = "0xdbc220b2d867b42c"
+  local RIGHT_STICK_EVENT = GAME_NAMES.RIGHT_STICK_EVENT
   -- The event a widget that handles the mouse gets when a click ends ("inside":
   -- the pointer was over the widget).
-  local CLICK_EVENT = "0xe6b5f268c17d0d24"
+  local CLICK_EVENT = GAME_NAMES.CLICK_EVENT
   -- LUI: (controller) -> is the player on mouse and keyboard?
-  local USING_MOUSE_AND_KEYBOARD = "0x63f8d1201ea0ad95"
+  local USING_MOUSE_AND_KEYBOARD = GAME_NAMES.USING_MOUSE_AND_KEYBOARD
   local STICK_SIDEWAYS_FIELD = "rightStickYaw"
   -- How the game switches STATS / MASTERY (public copy of WeaponBaseSelect,
   -- 2026-12-18): the picker hears the gamepad button event, asks CONDITIONS if the
@@ -124,7 +124,7 @@ do
   local STICK_WENT_RIGHT = "0x52f6ced43ad4074f"  -- CONDITIONS: (picker, event)
   local SET_VALUE = "0x45c26814372f380e"         -- DatasourceUtils: (controller, value, on or off)
   local MASTERY_SHOWN = "0x73faf8416d26772b"     -- MASTERY: ()
-  local PICKER_PANEL_VALUE = { "0x08a94a07b5502cf8", "0x41cbd901b87fabb6", "0xf5e2f4190ce482de", "0x8c58f68f1b37dd22", "0xc5afc092f2bf14c9" }
+  local PICKER_PANEL_VALUE = { GAME_NAMES.WEAPON_MENU_DATA_1, GAME_NAMES.WEAPON_MENU_DATA_2, GAME_NAMES.WEAPON_MENU_DATA_3, "0x8c58f68f1b37dd22", "0xc5afc092f2bf14c9" }
   local MASTERY_PANEL_VALUE = { "0x65bd4931568b0af6", "0x294fa1b3f0f5f070", "0x5da8a0d5db28bc7e", "0xc5afc092f2bf14c9" }
   -- The panel (LoadoutItemDetails), a part of the picker, and in it the right stick
   -- prompt left of STATS (built only when MASTERY is shown; gamepad only).

@@ -106,7 +106,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 
 ## Workflow
 
-1. Edit in this repo (`src/<feature>/`; with both kinds of files: `scripts/` and `ui/`). Name files by the rules in `src/README.md`, "Names" (the user, 2026-12-26): clear without opening the file, a few words, the players' own words. Settings: `src/core/scripts/cursed_vanilla_plus_settings.gsc`; which mode gets what: `src/core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
+1. Edit in this repo (`src/<feature>/`; with both kinds of files: `scripts/` and `ui/`). Name files by the rules in `src/README.md`, "Names" (the user, 2026-12-26): clear without opening the file, a few words, the players' own words. A hash that two or more Lua files use goes in `src/core/ui/shared_game_names.lua` and is written `GAME_NAMES.<label>`; `build.ps1` fills it in. Settings: `src/core/scripts/cursed_vanilla_plus_settings.gsc`; which mode gets what: `src/core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
 2. Deploy to the game: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
    (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage, division by 0, the map's ultra gun from every spin, odds of its roll, damage per gun, open map: doors, power, Pack-a-Punch), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It runs `build.ps1` first, which
    collects `src/` into the flat folders Kronos reads (`build/`, never edit there), and clears the compiled

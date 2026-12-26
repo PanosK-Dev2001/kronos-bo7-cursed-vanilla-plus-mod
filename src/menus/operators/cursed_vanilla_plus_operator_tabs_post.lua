@@ -72,12 +72,12 @@ do
   ---------------------------------------------------------------------------
   -- Names of the game
   ---------------------------------------------------------------------------
-  local OPERATOR_SCREEN_WIDGET = "0x6f5877a0229c03a2"   -- SoloOperatorSelect
+  local OPERATOR_SCREEN = GAME_NAMES.OPERATOR_SCREEN   -- SoloOperatorSelect
   local OPERATOR_GRID = "0x6f9269969df7d039"            -- the grid, a part of the screen
-  local GAME_TAB_ROW = "0x80d06d74ad5d2a5c"             -- the game's own tab row, a part of the screen
+  local GAME_TAB_ROW = GAME_NAMES.GAME_TAB_ROW          -- the game's own tab row, a part of the screen
   local ITEM_DETAILS_WIDGET = "0x2bf79e19a8b0091c"      -- the skin screen of an operator (ItemDetails)
   -- LOADOUT: () -> are the game's own game tabs on? No in Zombies.
-  local GAME_TABS_ON = "0xfb636265a05082e6"
+  local GAME_TABS_ON = GAME_NAMES.GAME_TABS_ON
   -- CONDITIONS: () -> does the grid start with the shuffle tile? The grid then
   -- has one tile more than the list.
   local HAS_SHUFFLE_TILE = "0x46478178a93ec857"
@@ -87,21 +87,21 @@ do
   local PLACE_IN_GRID = "0xb0a40fac7a2f4c0f"
   -- The event a widget gets while the right stick is pushed (the game's own tab
   -- rows listen for it the same way).
-  local RIGHT_STICK_EVENT = "0xdbc220b2d867b42c"
+  local RIGHT_STICK_EVENT = GAME_NAMES.RIGHT_STICK_EVENT
   -- The event a widget that handles the mouse gets when a click ends; its field
   -- "inside" says whether the pointer was over the widget (the game's own tabs
   -- take their clicks this way).
-  local CLICK_EVENT = "0xe6b5f268c17d0d24"
+  local CLICK_EVENT = GAME_NAMES.CLICK_EVENT
   -- LUI: (controller) -> is the player on mouse and keyboard? The game's tab rows
   -- hide their stick prompt with it.
-  local USING_MOUSE_AND_KEYBOARD = "0x63f8d1201ea0ad95"
+  local USING_MOUSE_AND_KEYBOARD = GAME_NAMES.USING_MOUSE_AND_KEYBOARD
   -- The right stick's sideways value, a field of the stick events.
   local STICK_SIDEWAYS_FIELD = "rightStickYaw"
 
   local fix = {
     module_name = "MenuBuilder",
     function_name = "BuildRegisteredType",   -- builds every widget of the game: (widget, options) -> the widget
-    only_for = OPERATOR_SCREEN_WIDGET,
+    only_for = OPERATOR_SCREEN,
   }
 
   -- The loader gives the fix its game_hash at the first build; until then (this

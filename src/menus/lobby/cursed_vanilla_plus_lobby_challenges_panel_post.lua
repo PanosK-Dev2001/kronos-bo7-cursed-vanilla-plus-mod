@@ -35,15 +35,15 @@ do
   ---------------------------------------------------------------------------
   -- Names in the game (hashes)
   ---------------------------------------------------------------------------
-  local PLAY_TAB_WIDGET = "0x7b4082f076a1aac5"     -- ZMPlayMenu: the PLAY tab of the Zombies lobby
-  local PANEL = "0xee20bb189595aaaf"               -- ChallengePlaylistContainer: its id, and the field of the tab it is in
+  local PLAY_TAB_WIDGET = GAME_NAMES.PLAY_TAB_WIDGET -- ZMPlayMenu: the PLAY tab of the Zombies lobby
+  local CHALLENGES_PANEL = GAME_NAMES.CHALLENGES_PANEL -- ChallengePlaylistContainer: its id, and the field of the tab it is in
   local DAILY_PAGE = "0x54a9060fff3b97eb"          -- ChallengesDailyCore: the id of the daily page
   local WEEKLY_PAGE = "0x8843477f2e779b31"         -- WeeklyChallengesSlide: in the panel when the game builds all pages at once
   local BOX = "0x3fc85cd08d4bc988"                 -- in the panel: the box around the page
   local ROWS = "0x7214997f83f34938"                -- in the daily page: the list of rows
   local RUN_LATER = "0xe63f17cb67ff4bed"           -- in WEAPON: ( widget, function, milliseconds )
   local ARE_WEEKLY_CHALLENGES_ON = "0xf6b62727dc4f49ec"   -- in CONDITIONS
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"                 -- in GameModesUtils: is the chosen mode a Zombies one?
+  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES                -- in GameModesUtils: is the chosen mode a Zombies one?
 
   local function name_hash(name) return rawget(_G, "CLUA").PushXHash(name) end
 
@@ -94,7 +94,7 @@ do
   -- inputs: widget, function, milliseconds.
   function pages_fix.change_inputs(inputs, log_line)
     local panel = inputs[1]
-    if panel == nil or panel.id ~= name_hash(PANEL) or type(inputs[2]) ~= "function" then return end
+    if panel == nil or panel.id ~= name_hash(CHALLENGES_PANEL) or type(inputs[2]) ~= "function" then return end
     if not is_our_panel_being_built and not our_panels[panel] then return end
     -- Now, not when the tab is ready: once the weapon data is there the game does not wait
     -- but runs the function at once, and that sets the height of the box too.
@@ -211,7 +211,7 @@ do
   -- answers: the new PLAY tab.
   function tab_fix.change_answers(answers, log_line)
     is_our_panel_being_built = false
-    local panel = answers[1] and answers[1][name_hash(PANEL)]
+    local panel = answers[1] and answers[1][name_hash(CHALLENGES_PANEL)]
     if panel == nil then log_line("no challenges panel on this tab") return end
     watch_box(panel, log_line)    -- normally done already, when its pages went in
   end
@@ -222,7 +222,7 @@ do
     return rawget(_G, "GameModesUtils")[name_hash(IS_ZOMBIES)]() == true
   end
 
-  local panel_fix = { module_name = "MenuBuilder", function_name = "BuildRegisteredType", only_for = PANEL }
+  local panel_fix = { module_name = "MenuBuilder", function_name = "BuildRegisteredType", only_for = CHALLENGES_PANEL }
   function panel_fix.before_call()
     if is_zombies() then is_our_panel_being_built = true end
   end

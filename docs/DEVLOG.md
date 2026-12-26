@@ -811,3 +811,11 @@ Older entries above use the old names:
 | `menu_camo_order` | `camo_category_order` |
 | `menu_camo_categories` | `camo_bo6_tile` |
 | `menu_tactical_order` | `tactical_order` |
+
+## 2026-12-26: shared names of the game in one file (branch `refactor/shared-game-names`)
+
+1. The user asked if the hashes at the top of our files are places in memory (no: fixed numbers made from the parts' real names), and if they could stand in one place.
+2. Counted: the menu and HUD files use 269 hashes, 238 in one file only, 31 in two or more, some under different labels (`LOBBY_PAGE` and `PLAY_TAB_WIDGET`). Only the 31 moved: the others explain the code beside them.
+3. A file with a global table, read in the game, was not used: the order in which Kronos loads UI files is not known for sure, and the shared file would have to be first. `build.ps1` fills the hashes in instead.
+4. Checked: the built files compared with the tested build differ only in our own labels and spaces before comments. The 763 offline checks pass. A misspelled label and a written-out hash both stop the build.
+5. The game scripts use 76 hashes, 7 of them in two or more files. They stay: GSC has no field access by a variable, so `level.var_...` must stand in the code.

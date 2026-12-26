@@ -37,7 +37,7 @@ do
   local CHALLENGE_KINDS = "0x63b40d39f4a57bec"           -- PlaylistUtils: kind -> its number
   local KIND_INTEL = "0xfaeaf28f43731257"
   local KIND_OF_PLAYLIST = "0xad525fbbec8e2a64"          -- in Zombies only the Survival maps have these; Multiplayer uses them too
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"                -- GameModesUtils: () -> true or false
+  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES               -- GameModesUtils: () -> true or false
   local GET_TEXT = "0xaed84c33ec5f01ea"                  -- Engine: (text, values...) -> the text in your language
   local PERCENT_TEXT, COUNT_TEXT = "0x0a7bcecec1a831b4", "0x4589b9d3130dd7a5"   -- "<number>%" and "<done>/<needed>"
 

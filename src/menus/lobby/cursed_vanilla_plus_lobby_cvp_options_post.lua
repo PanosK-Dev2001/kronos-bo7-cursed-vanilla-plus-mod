@@ -50,22 +50,22 @@ do
   ---------------------------------------------------------------------------
   -- Names of the game and of Kronos
   ---------------------------------------------------------------------------
-  local PLAY_TAB_WIDGET = "0x7b4082f076a1aac5"     -- ZMPlayMenu: the PLAY tab of the Zombies lobby
+  local PLAY_TAB_WIDGET = GAME_NAMES.PLAY_TAB_WIDGET -- ZMPlayMenu: the PLAY tab of the Zombies lobby
   local SETTINGS_SCREEN = "0x62fef28ef5004504"     -- OptionsMenuLayout
   -- Functions. The first is in ACTIONS, the others are in OPTIONS.
   local OPEN_SETTINGS = "0x8ae007e284e3fc26"       -- (player, page id, by shortcut, without page list, refresh)
   local GET_PAGE_LIST = "0x8efe237d7efb0f68"       -- (player, pages to add) -> list of pages
   local GET_PAGES_BY_ID = "0x907ea00bf5887c1f"     -- the same pages -> page id to page
-  local GET_PAGE = "0xfec7d49c20195a9e"            -- (player, page id) -> page; gives the title of the screen
-  local GET_ROW = "0xe7686f7a9907efd8"             -- (row id) -> row data
+  local GET_PAGE = GAME_NAMES.GET_SETTINGS_PAGE    -- (player, page id) -> page; gives the title of the screen
+  local GET_ROW = GAME_NAMES.GET_SETTINGS_ROW      -- (row id) -> row data
   local GET_ROW_IF_ALLOWED = "0x9f6c4b08602983fb"  -- (row id, player) -> row data
   -- Fields of a page, of its groups and of a row.
-  local FIELD_ID, FIELD_NAME = "0x08b72e07b55c3ac0", "0xc4bcadba8e631b86"
-  local FIELD_LIST = "0xde7843f98867b161"
-  local FIELD_LIST_FUNCTION = "0xae7778960a1afa85" -- page: the name of the OPTIONS function that gives its groups
+  local FIELD_ID, FIELD_NAME = GAME_NAMES.ID, GAME_NAMES.NAME
+  local FIELD_LIST = GAME_NAMES.SETTINGS_LIST
+  local FIELD_LIST_FUNCTION = GAME_NAMES.SETTINGS_LIST_FUNCTION -- page: the name of the OPTIONS function that gives its groups
   local FIELD_LOG_ID = "0x488ca93aa60dc466"
-  local FIELD_ROW_ID = "0x7228576e3216368b"
-  local FIELD_DESCRIPTION, FIELD_KIND = "0x0cc44970c8397929", "0xa79439ef7bfa9c2d"
+  local FIELD_ROW_ID = GAME_NAMES.SETTINGS_ROW_ID
+  local FIELD_DESCRIPTION, FIELD_KIND = GAME_NAMES.DESCRIPTION, "0xa79439ef7bfa9c2d"
   local FIELD_CHOICES, FIELD_DEFAULT = "0x4bc513f856980a8a", "0x1230e315819fab00"
   local FIELD_READ, FIELD_CHANGE = "0x7ce4fd9430e80cea", "0x6568640b035a56df"
   local OFF_CHOICE, ON_CHOICE = 1, 2               -- their places in the choices "Off", "On"

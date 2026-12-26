@@ -26,13 +26,13 @@ do
   ---------------------------------------------------------------------------
   -- Names of the game, all in the table OPTIONS
   ---------------------------------------------------------------------------
-  local GET_PAGE = "0xfec7d49c20195a9e"            -- (player, page id) -> a new table with the page
+  local GET_PAGE = GAME_NAMES.GET_SETTINGS_PAGE    -- (player, page id) -> a new table with the page
   local GET_ROWS = "0x4a4b7403f983e744"            -- (name of a list of rows) -> its sections
-  local GET_ROW = "0xe7686f7a9907efd8"             -- (row id) -> what the row is: its name, kind...
+  local GET_ROW = GAME_NAMES.GET_SETTINGS_ROW      -- (row id) -> what the row is: its name, kind...
   local FIELD_ICON = "0xdbff4cc56c2092f0"
-  local FIELD_LIST = "0xde7843f98867b161"          -- page: the name of its list. Section, group: what is in it
-  local FIELD_LIST_FUNCTION = "0xae7778960a1afa85" -- page: the name of the OPTIONS function that gives its sections
-  local FIELD_ROW_ID = "0x7228576e3216368b"
+  local FIELD_LIST = GAME_NAMES.SETTINGS_LIST      -- page: the name of its list. Section, group: what is in it
+  local FIELD_LIST_FUNCTION = GAME_NAMES.SETTINGS_LIST_FUNCTION -- page: the name of the OPTIONS function that gives its sections
+  local FIELD_ROW_ID = GAME_NAMES.SETTINGS_ROW_ID
   local OUR_LIST_FUNCTION = "0x63767000000000fd"   -- a number of our own
   local NAME_NOT_KNOWN = "Unavailable"             -- what the game calls a row without a name
 

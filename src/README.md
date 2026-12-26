@@ -17,7 +17,7 @@ Two files lie outside the folders:
 
 | Folder | What it does | What is in it |
 |---|---|---|
-| [`core/`](core/README.md) | What every feature needs. Changes nothing by itself | Settings, the rules for which mode gets what, the two debug logs, "is Mister Peeks Mayhem on?", the shared code of the menu fixes |
+| [`core/`](core/README.md) | What every feature needs. Changes nothing by itself | Settings, the rules for which mode gets what, the two debug logs, "is Mister Peeks Mayhem on?", the shared code of the menu fixes, the shared names of the game |
 | [`armor/`](armor/README.md) | You start without a vest and buy level 1, 2 and 3 | No starting vest, the prices, the wallbuy with its title and chalk, the HUD plates; started by `armor_main` |
 | [`starting_loadout/`](starting_loadout/README.md) | What you hold when a Cursed match begins | Your own pistol and melee; your lethal and tactical (Mister Peeks Mayhem); the Edit Loadout screen before the match |
 | [`mystery_box/`](mystery_box/README.md) | What the Mystery Box can give | The map's Wonder Weapon from the start; the ultra guns, and their names on the screen |
@@ -48,6 +48,15 @@ You should know what a file does without opening it. After `cursed_vanilla_plus_
 
 The namespace of a script is `cvp_` and the same name: `cvp_ammo_crate_prices::start()`.
 
+## Names of the game (hashes)
+
+The finished game knows its parts only by a hash, a fixed number made from their real name (`0x589367a5b3c4aa7f`). We give each one a label:
+
+- **Used by one menu or HUD file:** at the top of that file, beside the code that needs it.
+- **Used by two or more:** in `core/ui/shared_game_names.lua`, and the files write `GAME_NAMES.<label>`. That file is not installed: `build.ps1`
+  writes the hash in the place of the label. So it does not matter in which order Kronos loads the files.
+- **In the game scripts** (`var_...`, `function_...`) the hash has to stand in the code itself, with a comment.
+
 ## How it gets into the game
 
 Kronos reads flat folders: `scripts/`, `lua/` and `images/`. So `build.ps1` collects the files from
@@ -56,12 +65,13 @@ In the game, a file has no feature folder. That is why:
 
 - Every file name exists only once and starts with `cursed_vanilla_plus`; Lua files end in `_post.lua`.
   The build stops with a message if one does not.
+- `GAME_NAMES.<label>` becomes its hash (see above). The build stops for a label it does not know, and for a shared hash written out in a file.
 - A script loads another one as `#using custom_scripts\<file name>;`, without its folder.
   Moving a file to another folder never breaks the mod.
 
 ## Adding something
 
 1. Put it in the folder of its feature (`scripts/` or `ui/`, if it has them) and name it by the rules above. A new feature gets a folder of its own.
-2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself.
-3. A setting goes in `core/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/cursed_vanilla_plus_game_mode_rules.gsc`.
+2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself. Look in `core/ui/shared_game_names.lua` first for the hashes it needs.
+3. A setting goes in `core/scripts/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
 4. Explain it in the folder's README, and add it to `docs/FEATURES.md` and `docs/TESTING.md`.

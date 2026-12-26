@@ -106,11 +106,11 @@ do
   -- The camo grid's count: DatasourceUtils[SET_COUNT]( data, controller, count ),
   -- with data = _DataSources[...] along this path
   local SET_COUNT = "0xcebeef9039cfa976"
-  local CAMO_GRID_DATA_PATH = { "0x08a94a07b5502cf8", "0x41cbd901b87fabb6", "0xf5e2f4190ce482de",
+  local CAMO_GRID_DATA_PATH = { GAME_NAMES.WEAPON_MENU_DATA_1, GAME_NAMES.WEAPON_MENU_DATA_2, GAME_NAMES.WEAPON_MENU_DATA_3,
     "0x8371b88bd6dadd70", "0x544d11cb2599012a", "0xb9ce399c9d45210f", "0xe386eaf2fe30c107" }
   -- Fields and other modules
-  local LOOT_ID = "0x8028887f70bf5eba"                -- of a camo
-  local SELECTED_SLOT, WEAPON_IN_SLOT = "0x77d09d94b38f7ab0", "0x5332ce251602c7a1"   -- LOADOUT
+  local LOOT_ID = GAME_NAMES.LOOT_ID                -- of a camo
+  local SELECTED_SLOT, GET_EQUIPPED_WEAPON = "0x77d09d94b38f7ab0", GAME_NAMES.GET_EQUIPPED_WEAPON -- LOADOUT
   local ITEM_REF, OWNS_ITEM = "0x3d5d69ba555e016d", "0x33568d3533d63f69"            -- LOOT
 
   local KRONOS_CUT_CONTENT = "BO7 Cut Content"       -- the name Kronos gives its tile
@@ -206,7 +206,7 @@ do
     local tiles = camos_module[key(TILE_LIST)]
     if type(tiles) ~= "table" or tiles == screen.tiles or next(tiles) == nil then return end
 
-    local weapon = LOADOUT[key(WEAPON_IN_SLOT)](controller, LOADOUT[key(SELECTED_SLOT)](controller))
+    local weapon = LOADOUT[key(GET_EQUIPPED_WEAPON)](controller, LOADOUT[key(SELECTED_SLOT)](controller))
     local on_bo6 = string.sub(tostring(weapon), 1, #BO6_WEAPON_NAME_START) == BO6_WEAPON_NAME_START
 
     -- 1. Split Kronos's BO7 Cut Content tile.

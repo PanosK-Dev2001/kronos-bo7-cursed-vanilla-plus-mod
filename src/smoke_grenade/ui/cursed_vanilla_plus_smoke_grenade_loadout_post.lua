@@ -24,21 +24,21 @@ do
   local SMOKE_DESCRIPTION = "Deploys a smoke screen. Zombies lose track of you inside it, unless one is already next to you."
 
   -- The game's names, as hashes. EQUIPMENT:
-  local EQUIPMENT_DATA = "0x15b97d8cf426b333"      -- (ref) -> the game's data of a piece of equipment
+  local GET_EQUIPMENT_DATA = GAME_NAMES.GET_EQUIPMENT_DATA -- (ref) -> the game's data of a piece of equipment
   local IS_EQUIPPED = "0xce030565af62a482"         -- (controller, ref) -> in the loadout being edited?
   -- Fields of that data (the Stun Grenade's weapon also tells us we have the Zombies equipment):
   local DATA = {
-    name = "0xc4bcadba8e631b86",
-    picture = "0x2ab612888528489a",
+    name = GAME_NAMES.NAME,
+    picture = GAME_NAMES.PICTURE,
     weapon = "0x84553caac3243e18",
     model = "0x9de543933e6e703a",
     order = "0xdb2ad75398f1bcbd",
-    loot_number = "0x8028887f70bf5eba",
+    loot_number = GAME_NAMES.LOOT_ID,
   }
 
   local fix = {
     module_name = "EQUIPMENT",
-    function_hash = "0xaa07c09d38fa4e9e",   -- (controller) -> the list of the slot being edited
+    function_hash = GAME_NAMES.GET_EQUIPMENT_LIST, -- (controller) -> the list of the slot being edited
   }
 
   -- The descriptions, see the top of this file.
@@ -59,7 +59,7 @@ do
 
   local function is_zombies_smoke(ref, game_mode)
     if ref ~= SMOKE then return false end
-    local stun = rawget(_G, "EQUIPMENT")[key(EQUIPMENT_DATA)](STUN, game_mode)
+    local stun = rawget(_G, "EQUIPMENT")[key(GET_EQUIPMENT_DATA)](STUN, game_mode)
     return type(stun) == "table" and stun[key(DATA.weapon)] == ZOMBIES_STUN_WEAPON
   end
 
@@ -79,7 +79,7 @@ do
   function data_text.change_answers(answers, log_line, _, item_data)
     local weapon = type(item_data) == "table" and item_data[key(DATA.weapon)]
     if not weapon then return end
-    local smoke_data = rawget(_G, "EQUIPMENT")[key(EQUIPMENT_DATA)](SMOKE)
+    local smoke_data = rawget(_G, "EQUIPMENT")[key(GET_EQUIPMENT_DATA)](SMOKE)
     if type(smoke_data) ~= "table" or smoke_data[key(DATA.weapon)] ~= weapon then return end
     if not is_zombies_smoke(SMOKE) then return end
     answers[1] = SMOKE_DESCRIPTION
@@ -101,7 +101,7 @@ do
     end
 
     local equipment = rawget(_G, "EQUIPMENT")
-    local data = equipment[key(EQUIPMENT_DATA)](SMOKE)
+    local data = equipment[key(GET_EQUIPMENT_DATA)](SMOKE)
     if type(data) ~= "table" then
       log_line("no data of the Smoke Grenade")
       return

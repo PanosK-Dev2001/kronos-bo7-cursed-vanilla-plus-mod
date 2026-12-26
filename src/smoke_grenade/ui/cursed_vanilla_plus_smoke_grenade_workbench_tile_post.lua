@@ -25,10 +25,10 @@ do
   local TAB_ITEMS = "0x3e7884bf4f412c6f"
   local ITEM = {
     ref = "0x5d3bf36cd0208187",
-    name = "0x455f116bf695c8f6",
+    name = GAME_NAMES.ITEM_NAME,
     short_name = "0x9a661bb517690f26",
-    description = "0x0cc44970c8397929",
-    picture = "0x2ab612888528489a",
+    description = GAME_NAMES.DESCRIPTION,
+    picture = GAME_NAMES.PICTURE,
     most_you_carry = "0x8b4fb25579c73f53",
     number = "0x30ba635b40657d07",
     number_in_tab = "0xb7f04639fd95bc39",
@@ -37,8 +37,8 @@ do
     shown_by_game_value = "0xbad3f6f2a679497d",
   }
   -- EQUIPMENT: (ref) -> the game's data of a piece of equipment
-  local EQUIPMENT_DATA = "0x15b97d8cf426b333"
-  local DATA_NAME = "0xc4bcadba8e631b86"
+  local GET_EQUIPMENT_DATA = GAME_NAMES.GET_EQUIPMENT_DATA
+  local DATA_NAME = GAME_NAMES.NAME
 
   local fix = {
     module_name = "PurchaseMenuUtils",
@@ -49,7 +49,7 @@ do
 
   local function smoke_data()
     local equipment = rawget(_G, "EQUIPMENT")
-    local succeeded, data = pcall(function() return equipment[key(EQUIPMENT_DATA)](SMOKE) end)
+    local succeeded, data = pcall(function() return equipment[key(GET_EQUIPMENT_DATA)](SMOKE) end)
     return succeeded and type(data) == "table" and data or {}
   end
 

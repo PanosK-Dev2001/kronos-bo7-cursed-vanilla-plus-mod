@@ -39,20 +39,20 @@ do
   ---------------------------------------------------------------------------
   local HIDDEN_PARTS = {
     { widget_type = "0xddc1f7838e9f0e4e", name = "level in the top bar",
-      id = "0xdffc2cf2d66f1248", parent_id = "0x2e79be206b9120b3" },
+      id = GAME_NAMES.LEVEL_CARD, parent_id = "0x2e79be206b9120b3" },
     { widget_type = "0x3a8b7ba4b90a9302", name = "mode box of the main menu",
       id = "0x3a8b7ba4b90a9302", parent_id = "0xbf762ad5a72088ed" },
-    { widget_type = "0x7b4082f076a1aac5", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the Zombies lobby",
-      id = "0x3f5ce2c88a2f6a6d", parent_id = "0x7b4082f076a1aac5" },
+    { widget_type = GAME_NAMES.PLAY_TAB_WIDGET, field = "0x3f5ce2c88a2f6a6d", name = "tokens of the Zombies lobby",
+      id = "0x3f5ce2c88a2f6a6d", parent_id = GAME_NAMES.PLAY_TAB_WIDGET },
     -- LobbyPlayTab and PrelobbyMainTab: the LOBBY tab of a match that is about to begin.
-    { widget_type = "0xfa33f32901703730", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the match lobby",
-      id = "0x3f5ce2c88a2f6a6d", parent_id = "0xfa33f32901703730", only_in_zombies = true },
+    { widget_type = GAME_NAMES.MATCH_LOBBY_PAGE, field = "0x3f5ce2c88a2f6a6d", name = "tokens of the match lobby",
+      id = "0x3f5ce2c88a2f6a6d", parent_id = GAME_NAMES.MATCH_LOBBY_PAGE, only_in_zombies = true },
     { widget_type = "0xe068147fcd4509ae", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the second match lobby",
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0xe068147fcd4509ae", only_in_zombies = true },
-    { widget_type = "0xfa33f32901703730", field = "0xee20bb189595aaaf", name = "challenges of the match lobby",
-      id = "0xee20bb189595aaaf", parent_id = "0xfa33f32901703730", only_in_zombies = true, close = true },
-    { widget_type = "0xe068147fcd4509ae", field = "0xee20bb189595aaaf", name = "challenges of the second match lobby",
-      id = "0xee20bb189595aaaf", parent_id = "0xe068147fcd4509ae", only_in_zombies = true, close = true },
+    { widget_type = GAME_NAMES.MATCH_LOBBY_PAGE, field = GAME_NAMES.CHALLENGES_PANEL, name = "challenges of the match lobby",
+      id = GAME_NAMES.CHALLENGES_PANEL, parent_id = GAME_NAMES.MATCH_LOBBY_PAGE, only_in_zombies = true, close = true },
+    { widget_type = "0xe068147fcd4509ae", field = GAME_NAMES.CHALLENGES_PANEL, name = "challenges of the second match lobby",
+      id = GAME_NAMES.CHALLENGES_PANEL, parent_id = "0xe068147fcd4509ae", only_in_zombies = true, close = true },
     -- LoadingParallax: the loading screen of a match, in every mode and on every map.
     { widget_type = "0x1cd72da255210708", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the loading screen",
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0x1cd72da255210708", only_in_zombies = true },
@@ -61,7 +61,7 @@ do
     { widget_type = "0x9b5f10de5ca4516e", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the pause menu",
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0x9b5f10de5ca4516e", only_in_zombies = true, keep_field = true },
   }
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"   -- in GameModesUtils: is the chosen mode a Zombies one?
+  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES  -- in GameModesUtils: is the chosen mode a Zombies one?
   -- Looking through the screen for parts built before the hook: every LOOK_FAST_EVERY_MS for
   -- the first LOOK_FAST_FOR_MS (when a match loads, its loading screen is built while the
   -- menu code starts again: 2026-12-21, its tokens showed for 1-2 seconds), then every

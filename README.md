@@ -408,7 +408,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 
 What it does:
 
-- Runs `build.ps1`, which collects the files from the feature folders in `src/` into `build/cursed_vanilla_plus/`.
+- Runs `build.ps1`, which collects the files from the feature folders in `src/` into `build/cursed_vanilla_plus/` and writes the shared names of the game (`src/core/ui/shared_game_names.lua`) into them.
 - Copies `mod.json`, `scripts/*.gsc`, `lua/*.lua` and `images/*.png` (only pictures
   that changed) from there into `cod25/kronos/mods/cursed_vanilla_plus/`.
 - Deletes scripts and Lua files there that the repo no longer has (renamed or removed ones).

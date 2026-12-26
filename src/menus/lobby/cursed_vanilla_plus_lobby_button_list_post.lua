@@ -62,26 +62,26 @@ do
   -- Names in the game (hashes)
   ---------------------------------------------------------------------------
   local LOBBY_SCREEN = "0x89e9918304f5ed42"        -- ZMMainMenu: the whole screen, with the tabs
-  local LOBBY_PAGE = "0x7b4082f076a1aac5"          -- ZMPlayMenu: the page of its PLAY tab
+  local PLAY_TAB_WIDGET = GAME_NAMES.PLAY_TAB_WIDGET -- ZMPlayMenu: the page of its PLAY tab
   local MATCH_LOBBY_SCREEN = "0x5581b8d8a3324627"  -- ZMPublicLobby: the screen of a match about to begin
-  local MATCH_LOBBY_PAGE = "0xfa33f32901703730"    -- LobbyPlayTab: the page of its LOBBY tab, also in Multiplayer
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"          -- in GameModesUtils: is the chosen mode a Zombies one?
+  local MATCH_LOBBY_PAGE = GAME_NAMES.MATCH_LOBBY_PAGE -- LobbyPlayTab: the page of its LOBBY tab, also in Multiplayer
+  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES         -- in GameModesUtils: is the chosen mode a Zombies one?
   local TAB_PART = "0xa4b3acf19c88894f"            -- MainMenuTabs, a field of both screens: the top bar and the open page
   local TABS = "0xd92753ef0779b5cd"                -- a field of that: the row of tabs itself
   -- Fields of the two pages.
   local SELECT_MATCH = "0x7440db132e41f482"        -- in the match lobby the box "MATCH IS ABOUT TO BEGIN"
   local PLAYER_LIST = "0x48c322a0c381e5de"
-  local CHALLENGES_PANEL = "0xee20bb189595aaaf"
+  local CHALLENGES_PANEL = GAME_NAMES.CHALLENGES_PANEL
   local BESIDE_SELECT_MATCH = "0x446209285fa7465f" -- a small button right of SELECT MATCH; not always there
   local FEATURED_BOXES = { "0xfb2b8544672caf8c", "0x7298fab469cf283d" }  -- a box at 615 to 825, only with an online event
   -- The pages our buttons open: the game's names of the tabs.
-  local WEAPONS_PAGE, OPERATORS_PAGE = "0x422b75235c38fd23", "0x6f5877a0229c03a2"
+  local WEAPONS_PAGE, OPERATOR_SCREEN = "0x422b75235c38fd23", GAME_NAMES.OPERATOR_SCREEN
   local CAREER_PAGE = "0x3744606a3e0acbbc"        -- MPBarracksMenu
   local CAREER_ROW = "0x9bb14b296de16337"         -- its field: the row of PROGRESSION, STATS...
   -- MPWeaponMenuButton: the button of LOADOUT, AUGMENTS and FIRING RANGE. It brings its own
   -- frame, centred text, colours when selected and sounds, at any size.
   local BUTTON_WIDGET = "0x5347348e83c176eb"
-  local BUTTON_LABEL = "0x39f7fcec8fcb623d"        -- its text, a field of the button
+  local BUTTON_LABEL = GAME_NAMES.LABEL        -- its text, a field of the button
   -- (0xb0a3c7cac3e03af5 is "got the focus", not "pressed": it fires on passing over.)
   local PRESSED_EVENT = "0xe7eefe998522ec88"
   -- In ACTIONS, both used by the game on SELECT MATCH when it builds the page:
@@ -111,7 +111,7 @@ do
   shared.lobbies = shared.lobbies or { {}, {} }
   local LOBBY, MATCH_LOBBY = shared.lobbies[1], shared.lobbies[2]
   LOBBY.log_name, LOBBY.order = "", MENU_ORDER
-  LOBBY.screen_type, LOBBY.page_type = LOBBY_SCREEN, LOBBY_PAGE
+  LOBBY.screen_type, LOBBY.page_type = LOBBY_SCREEN, PLAY_TAB_WIDGET
   MATCH_LOBBY.log_name, MATCH_LOBBY.order = "match lobby: ", MATCH_LOBBY_ORDER
   MATCH_LOBBY.screen_type, MATCH_LOBBY.page_type = MATCH_LOBBY_SCREEN, MATCH_LOBBY_PAGE
   MATCH_LOBBY.only_in_zombies = true
@@ -174,7 +174,7 @@ do
 
   local PAGE_BUTTONS = {
     weapons = { text = "WEAPONS", page = WEAPONS_PAGE },
-    operators = { text = "OPERATORS", page = OPERATORS_PAGE },
+    operators = { text = "OPERATORS", page = OPERATOR_SCREEN },
     career = { text = "CAREER", page = CAREER_PAGE },
   }
 

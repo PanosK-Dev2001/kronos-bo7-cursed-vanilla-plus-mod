@@ -46,7 +46,7 @@ do
   local AREA_NAME = "0x02bb694a8a1c1c5e"            -- LocationCallout, a part of the heading
   local THEME_PICTURE_1 = "0xca703c78cc727608"      -- parts of the compass: the HUD theme fills
   local THEME_PICTURE_2 = "0x0865d1a8dda4cc63"      -- these two pictures
-  local PART_NAME = "0x08b72e07b55c3ac0"            -- field of every part: its own name
+  local PART_NAME = GAME_NAMES.ID            -- field of every part: its own name
 
   local SWITCH_DVAR = "cvp_show_only_area_name"
 

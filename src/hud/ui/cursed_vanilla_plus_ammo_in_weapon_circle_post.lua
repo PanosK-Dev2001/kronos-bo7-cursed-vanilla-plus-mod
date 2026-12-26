@@ -74,7 +74,7 @@ do
   ---------------------------------------------------------------------------
   -- Names of the game (hashes)
   ---------------------------------------------------------------------------
-  local LOADOUT_WIDGET = "0x05671cb57eb82497"     -- ZMHUDLoadoutWidget: the weapon corner
+  local WEAPON_CORNER_WIDGET = GAME_NAMES.WEAPON_CORNER_WIDGET -- ZMHUDLoadoutWidget: the weapon corner
   local PICTURES = { "0x1636f88bf5d83896", "0x69cee846c0c6d4aa" }   -- the main picture and the faint one
   local AMMO_PANEL = "0x979c695fd683d45c"         -- AmmoCounterPanel
   local AMMO_PANEL_PLACE = { left = -125, right = 157, top = 40, bottom = 120 }   -- where the game puts it
@@ -211,7 +211,7 @@ do
     menu_builder = rawget(_G, "MenuBuilder")
     original_build = get_field(menu_builder, "BuildRegisteredType")
     if type(original_build) ~= "function" then original_build = nil; return end
-    local widget_hash = tostring(to_hash(LOADOUT_WIDGET))
+    local widget_hash = tostring(to_hash(WEAPON_CORNER_WIDGET))
     local scorestreak_hash = tostring(to_hash(SCORESTREAK_WIDGET))
     our_build = function(widget_name, options, ...)
       local results = keep_all_results(original_build(widget_name, options, ...))

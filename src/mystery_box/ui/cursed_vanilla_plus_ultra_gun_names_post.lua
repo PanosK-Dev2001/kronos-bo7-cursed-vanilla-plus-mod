@@ -33,13 +33,13 @@ do
   ---------------------------------------------------------------------------
   local SWITCH_DVAR = "cvp_ultra_gun_names"
   local CARRIED_DVAR = "cvp_ultra_gun_carried"      -- the name of the ultra gun you carry, or empty
-  local CORNER_WIDGET = "0x05671cb57eb82497"        -- ZMHUDLoadoutWidget: the weapon corner in Zombies
+  local WEAPON_CORNER_WIDGET = GAME_NAMES.WEAPON_CORNER_WIDGET -- ZMHUDLoadoutWidget: the weapon corner in Zombies
   local CORNER_NAME = "0x2989878a1c3a5cd1"          -- in it: the text with the gun's name
   -- Where the corner reads that name: steps from _DataSources
-  local CORNER_NAME_SOURCE = { "0x08a25107b54a1a2f", "0x4580fab03b7eb9c0", "0xa55a4e6de0bb623a", "0x455f116bf695c8f6" }
+  local CORNER_NAME_SOURCE = { "0x08a25107b54a1a2f", "0x4580fab03b7eb9c0", "0xa55a4e6de0bb623a", GAME_NAMES.ITEM_NAME }
   local NAME_WIDGET = "0xc602170082c1a2ba"          -- WeaponName, in other HUDs; its text is a field with the same name
   local CARD_WIDGET = "0xe9b31c304386da44"          -- ZMInteractiveLootCard: the prompt of an item
-  local CARD_TITLE = "0x3a506cb501761960"           -- in it: the text with the item's name
+  local CARD_TITLE = GAME_NAMES.HEADER           -- in it: the text with the item's name
   local ITEM_LOOKED_AT = "0x9196f372d8c10ca1"       -- Game: ( player ) -> the item of the prompt
   local ENTRY_FOR_RARITY = "0xa0065fcadf0733a5"     -- COMMON_ITEM: ( gun, rarity ) -> the item entry
   local ENTRY_RARITY = "0x63a56ef37819b0ca"         -- field of an item entry: its rarity
@@ -235,7 +235,7 @@ do
     menu_builder = rawget(_G, "MenuBuilder")
     original_build = get_field(menu_builder, "BuildRegisteredType")
     if type(original_build) ~= "function" then original_build = nil; return end
-    local corner_widget = tostring(to_hash(CORNER_WIDGET))
+    local corner_widget = tostring(to_hash(WEAPON_CORNER_WIDGET))
     local name_widget, card_widget = tostring(to_hash(NAME_WIDGET)), tostring(to_hash(CARD_WIDGET))
     our_build = function(widget_name, options, ...)
       local results = keep_all_results(original_build(widget_name, options, ...))

@@ -13,6 +13,7 @@ and the shared code of the menu fixes. Nothing here changes the game by itself.
 | `scripts/cursed_vanilla_plus_settings.gsc` | Every setting of the game scripts, except the armor and ammo prices (namespace `cvp_settings`) |
 | `ui/cursed_vanilla_plus_debug_log_menu_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
 | `ui/cursed_vanilla_plus_menu_fixes_loader_post.lua` | What all menu fixes share: hooks the game function of each fix |
+| `ui/shared_game_names.lua` | The 31 names of the game (hashes) that two or more menu and HUD files use. Not installed: `build.ps1` writes them into the files |
 
 ## Functions: `cursed_vanilla_plus_debug_log_game.gsc`
 

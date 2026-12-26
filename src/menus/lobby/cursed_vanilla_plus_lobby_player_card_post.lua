@@ -46,16 +46,16 @@ do
     { type = "0x48c0012e4265afd3", name = "restricted player panel" }, -- SocialPlayerRestrictedInfos
   }
   local SHOWCASE = "0xd7f8f87220a5dceb"      -- SocialShowcase: the field of both panels
-  local IS_ZOMBIES = "0x589367a5b3c4aa7f"    -- in GameModesUtils: is the chosen mode a Zombies one?
+  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES   -- in GameModesUtils: is the chosen mode a Zombies one?
   -- _DataSources[...][...][...]: the list of showcase pages; its field COUNT is how many.
   local SHOWCASE_PAGES = { "0x023986b8399c4f32", "0xce56e0959ab8ffd0", "0x714989bb0ae42fb9" }
   local COUNT = "0xb1e5e28e4479a274"
-  local HEADER = "0x3a506cb501761960"        -- SocialPlayerProfileHeader
+  local HEADER = GAME_NAMES.HEADER        -- SocialPlayerProfileHeader
   -- The panel's parts, by their path of fields from the panel, and whether they stay on or off.
   -- solid: also never see-through. only_player_panel: left alone in the restricted panel.
   local LOCKED_PARTS = {
     { path = { SHOWCASE }, name = "showcase", shown = true, solid = true },
-    { path = { "0xdffc2cf2d66f1248" }, name = "level card", shown = true },        -- Progression
+    { path = { GAME_NAMES.LEVEL_CARD }, name = "level card", shown = true },       -- Progression
     { path = { HEADER, "0x42b5bc3744982c89" }, name = "no details text", shown = false },   -- "*No details on this player"
     { path = { HEADER, "0x99ab8a015671d37b" }, name = "emblem", shown = true, solid = true, only_player_panel = true },
     { path = { HEADER, "0xe5a59957285a94b1" }, name = "calling card", shown = true, solid = true, only_player_panel = true },
@@ -69,7 +69,7 @@ do
   local PLACES = {
     { path = { "0xdf1b346ca03f7d6c" }, name = "box", place = { 0, 1, 0, 1, 0, 500, 100, 464 } },
     -- 20 to the left: the big "LEVEL 1000" reaches further right than its own part.
-    { path = { "0xdffc2cf2d66f1248" }, name = "level card", place = { 0, 1, 0, 1, -20, 480, 310, 444 } },
+    { path = { GAME_NAMES.LEVEL_CARD }, name = "level card", place = { 0, 1, 0, 1, -20, 480, 310, 444 } },
     { path = { SHOWCASE }, name = "showcase", place = { 0, 0, 0, 1, 0, 0, 480, 820 } },
   }
   local MAX_LOG_LINES_PER_PART = 3

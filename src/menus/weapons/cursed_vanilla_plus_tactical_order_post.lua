@@ -15,7 +15,7 @@ do
 
   local fix = {
     module_name = "EQUIPMENT",
-    function_hash = "0xaa07c09d38fa4e9e",   -- (controller) -> the list of the slot being edited
+    function_hash = GAME_NAMES.GET_EQUIPMENT_LIST, -- (controller) -> the list of the slot being edited
   }
 
   function fix.change_answers(answers, log_line)

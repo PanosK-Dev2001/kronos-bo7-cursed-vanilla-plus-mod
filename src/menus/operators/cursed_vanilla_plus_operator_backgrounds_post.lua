@@ -43,7 +43,7 @@ do
   local OPERATOR_TILE_WIDGET = "0x830b559187400e41"   -- one tile of the operator grid
   -- Parts of the tile
   local CREW_IMAGE = "0x3281713f79b37c0c"             -- shown for the Zombies crew only
-  local PICTURE = "0x2ab612888528489a"                -- the operator's picture
+  local PICTURE = GAME_NAMES.PICTURE                -- the operator's picture
   -- A function of the tile: (tile, operator details) shows or hides CREW_IMAGE.
   local SHOW_CREW_IMAGE = "0x5bd0e218f082370c"
 
