@@ -100,3 +100,4 @@ Directed never follows them.
 | Feature | What changes |
 |---|---|
 | [Start in Black Ops 7](../README.md#menus) | The game opens the Black Ops 7 menu instead of staying in Call of Duty HQ. Not with Vega Menu on |
+| [Only the games in Call of Duty HQ](../README.md#menus) | Its home page has no FEATURED and no LAST PLAYED tile; Black Ops 7 and Warzone stand in the middle. No STORE and BATTLE PASS tabs, no season text and no arrow to ALL GAMES either |

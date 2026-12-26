@@ -829,6 +829,17 @@ Older entries above use the old names:
 5. First test: the user likes the place, but the button was easy to miss when the menu opens. Tried bigger: 66 high with text of 44 (the other buttons 46 and 33, SELECT MATCH 89).
 6. Second test: easier to see, but the user prefers the smaller one after all. Back to the size of WEAPONS, OPERATORS and CAREER.
 
+## 2026-12-26: only the games in Call of Duty HQ (branch `feature/hq-home-only-games`)
+
+1. The user: clean up the home page of Call of Duty HQ. No FEATURED, no LAST PLAYED, only GAMES, and no empty places where the others were.
+2. Hiding the two parts would leave the gaps, and the controller would still start on the hidden FEATURED tile. The menu scripts show that the page has its own layout without each of them, so we make it use that.
+3. Pitfall found while reading: the list of games starts at another place when FEATURED has no width. Set too early, there would be one tile more than now. So it is set after the list is filled.
+4. Without the two, GAMES stood at the left. It is put in the middle, and 100 lower, since the row below is gone.
+5. Tested in the game (2026-12-27): it works, and the log shows both parts gone. Left and right with a controller work.
+6. The user, on a screenshot: also no STORE and BATTLE PASS, no season, and no arrow at the right, because right on Warzone went to ALL GAMES. The arrow is the game's own; it shows when a tile of GAMES is selected, so FEATURED kept it off the screen before.
+7. The tabs leave through the game's own "is it hidden?" functions, the season and the arrow through our list of hidden parts. The arrow is only hidden: the page keeps switching it on, and would stop with an error without it. A hidden part gets no controller focus, so that is enough.
+8. Tested in the game (2026-12-27): it works, no errors in the log.
+
 ## 2026-12-26: a reference of how the game works (branch `docs/game-reference`)
 
 The user's idea, before the first release: the game has so many perks, augments, GobbleGums and relics that a change of ours can break one
