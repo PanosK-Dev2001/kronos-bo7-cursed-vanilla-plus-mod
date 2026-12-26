@@ -14,6 +14,10 @@
 --   GAMES         then stands at the left. After the page is built we put it in the middle. It is
 --                 tied to the middle, so it stays there when the page changes its width later.
 --
+-- The arrow at the right edge of the page, the season at its top left and the tabs STORE and BATTLE
+-- PASS are gone too: see cursed_vanilla_plus_menu_hide_parts_post.lua and
+-- cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua.
+--
 -- Nothing is saved, and nothing of this is Zombies only: the page belongs to the whole game.
 -- The log says what was done ("[cvp] hq home ...: ..." in cod25\poi_reg.log).
 --
@@ -28,7 +32,6 @@ do
   ---------------------------------------------------------------------------
   -- Names in the game (hashes)
   ---------------------------------------------------------------------------
-  local HOME_PAGE = "0x4ee904189cbd65f9"             -- CODHQHome
   local HAS_LAST_PLAYED = "0x465529480b70e020"       -- CODHQ: (player, last game) -> is there a LAST PLAYED tile?
   local FILL_LIST_OF_GAMES = "0xb8c14ceb029e2a6f"    -- CODHQ: (player, list): fills the list of GAMES
   -- _DataSources[...][...][...]: what the FEATURED tile shows; its field COLUMNS is its width.
@@ -36,7 +39,6 @@ do
   local COLUMNS = "0x6911f8de1f27bf19"
   -- Parts of the page
   local GAMES = "0xe5455e63f6681c93"                 -- GamesContainer: the title GAMES and the tiles
-  local NEXT_TAB_ARROW = "0x9c3e3bdecc4d2acf"        -- at the right edge, beside the middle of the tiles; not always there
   local OTHER_PARTS = {                              -- for the log only
     { name = "featured", field = "0x49a21015e5623056" },
     { name = "last played", field = "0x43b4a431990d654e" },
@@ -44,13 +46,6 @@ do
   }
 
   local function name_hash(name) return rawget(_G, "CLUA").PushXHash(name) end
-
-  -- Moves a part up or down; its height and its left and right side stay.
-  local function move_down(widget, distance)
-    local place = widget:GetAnchorsAndPosition()
-    widget:SetTop(place.top + distance)
-    widget:SetBottom(place.bottom + distance)
-  end
 
   local function put_games_in_the_middle(page, log_line)
     local games = page[name_hash(GAMES)]
@@ -62,8 +57,6 @@ do
     end
     -- Four anchors, then left, right, top, bottom. 0.5: measured from the middle of the page.
     games:SetAnchorsAndPosition(0.5, 0.5, 0, 1, -width / 2, width / 2, GAMES_TOP, GAMES_TOP + height)
-    local arrow = page[name_hash(NEXT_TAB_ARROW)]
-    if arrow ~= nil then move_down(arrow, GAMES_TOP - place.top) end
 
     local seen = {}
     for _, part in ipairs(OTHER_PARTS) do
@@ -107,7 +100,7 @@ do
   fixes["hq home games"] = {
     module_name = "MenuBuilder",
     function_name = "BuildRegisteredType",
-    only_for = HOME_PAGE,
+    only_for = GAME_NAMES.HQ_HOME_PAGE,
     change_answers = function(answers, log_line)
       if answers[1] ~= nil then put_games_in_the_middle(answers[1], log_line) end
     end,

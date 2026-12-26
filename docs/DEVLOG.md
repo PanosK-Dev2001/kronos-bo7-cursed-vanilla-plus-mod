@@ -835,4 +835,7 @@ Older entries above use the old names:
 2. Hiding the two parts would leave the gaps, and the controller would still start on the hidden FEATURED tile. The menu scripts show that the page has its own layout without each of them, so we make it use that.
 3. Pitfall found while reading: the list of games starts at another place when FEATURED has no width. Set too early, there would be one tile more than now. So it is set after the list is filled.
 4. Without the two, GAMES stood at the left. It is put in the middle, and 100 lower, since the row below is gone.
-5. Tested in the game (2026-12-27): it works, and the log shows both parts gone.
+5. Tested in the game (2026-12-27): it works, and the log shows both parts gone. Left and right with a controller work.
+6. The user, on a screenshot: also no STORE and BATTLE PASS, no season, and no arrow at the right, because right on Warzone went to ALL GAMES. The arrow is the game's own; it shows when a tile of GAMES is selected, so FEATURED kept it off the screen before.
+7. The tabs leave through the game's own "is it hidden?" functions, the season and the arrow through our list of hidden parts. The arrow is only hidden: the page keeps switching it on, and would stop with an error without it. A hidden part gets no controller focus, so that is enough.
+8. Tested in the game (2026-12-27): it works, no errors in the log.

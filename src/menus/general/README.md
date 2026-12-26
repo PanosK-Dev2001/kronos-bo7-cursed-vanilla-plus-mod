@@ -9,6 +9,7 @@ Debug Options page, and menu parts that are hidden.
 |---|---|
 | `cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle |
+| `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua` | Call of Duty HQ without the tabs STORE and BATTLE PASS, also in its side panel |
 | `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
 | `cursed_vanilla_plus_menu_hide_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 
@@ -42,8 +43,13 @@ Offline test: `test_cod_hq_home_only_games.lua` (16 checks).
 | Name | Does |
 |---|---|
 | `GAMES_TOP` | Setting: the top of the title GAMES on the 1080 high page |
-| `put_games_in_the_middle( page, log_line )` | Ties GAMES to the middle of the page, `GAMES_TOP` from the top, and moves the arrow to the next tab as far down. Logs which other parts are still there |
-| `move_down( widget, distance )` | Moves a part up or down |
+| `put_games_in_the_middle( page, log_line )` | Ties GAMES to the middle of the page, `GAMES_TOP` from the top. Logs which other parts are still there |
+
+## Functions: `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua`
+
+Two menu fixes loader fixes with only `own_answer`: the game asks `MAINMENUTABS[0x5965b6f6318ecf9b]` (STORE) and `MAINMENUTABS[0x4277af4ed895e153]`
+(BATTLE PASS) if they are hidden, for the tabs of Call of Duty HQ and for the list in its side panel. We say yes. The list is `HIDDEN`: take a line
+out to bring one back. The Black Ops 7 menus ask other functions. Offline test: `test_cod_hq_hide_store_and_battle_pass.lua` (6 checks).
 
 ## Functions: `cursed_vanilla_plus_debug_options_page_post.lua`
 
@@ -63,7 +69,9 @@ adds its own rows to what our function gives. Offline test: `test_debug_options_
 
 ## Functions: `cursed_vanilla_plus_menu_hide_parts_post.lua`
 
-Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
+Hides six parts of the menus. The two in Call of Duty HQ (2026-12-27) are the season at the top left (`0xc8e0a77a33b16f2e` in `CODHQMenuTitle`, closed, since it has a timer)
+and the arrow at the right edge of HOME (`0x9c3e3bdecc4d2acf`). The page switches the arrow on each time a game is selected, so it has `keep_field`; the controller never goes
+to a hidden part, so right on the last game does nothing. Two more in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
 mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
 (`0x3f5ce2c88a2f6a6d`) of the PLAY tab (type `0x7b4082f076a1aac5`) and of the LOBBY tab of a match that is about to begin
 (`0xfa33f32901703730` and `0xe068147fcd4509ae`). Multiplayer has that LOBBY tab too, so there `only_in_zombies` asks the game for the
@@ -76,7 +84,7 @@ setting changes (it would stop with an error without them), so it has `keep_fiel
 tokens hidden instead. One menu fixes loader fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched for these parts (every 100 ms for the first 10 seconds, then once a second), by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_menu_hide_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the menu fixes loader to hook its fixes at once (`hook_now`).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_menu_hide_parts.lua` (33 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the menu fixes loader to hook its fixes at once (`hook_now`).
 
 | Function | Does |
 |---|---|

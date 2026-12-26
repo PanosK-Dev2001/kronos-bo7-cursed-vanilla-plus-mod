@@ -32,7 +32,7 @@ Two files lie outside the folders:
 | [`menus/weapons/`](menus/weapons/README.md) | Loadout and Gunsmith screens | BO7 and BO6 tabs, camo categories, tactical order |
 | [`menus/operators/`](menus/operators/README.md) | The operator screen | Order, hidden operators, BO7 and BO6 tabs, backgrounds |
 | [`menus/intel/`](menus/intel/README.md) | Zombies Intel | All open in the menus; none on the maps |
-| [`menus/general/`](menus/general/README.md) | Menus of the whole game | Start in Black Ops 7, only GAMES on the home page of Call of Duty HQ, Debug Options page, hidden parts |
+| [`menus/general/`](menus/general/README.md) | Menus of the whole game | Start in Black Ops 7, a tidy Call of Duty HQ (only GAMES, no STORE and BATTLE PASS), Debug Options page, hidden parts |
 | `menus/images/` | Pictures | The BO7 and BO6 tab pictures |
 
 ## Names

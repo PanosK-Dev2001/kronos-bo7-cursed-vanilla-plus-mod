@@ -11,6 +11,9 @@
 --   - the challenges panel at the top left of the lobby where a match is about to begin
 --     (2026-12-20). The Zombies lobby before it and the pause menu keep theirs. This one is
 --     closed, not only hidden: it would still listen to its buttons "Next" and "All challenges".
+--   - in Call of Duty HQ (2026-12-27): the season at the top left ("SEASON 1 COMING SOON"), and the
+--     arrow at the right edge of HOME, which goes to ALL GAMES. Right on the last game went to it, and
+--     so to ALL GAMES; the controller does not go to a hidden part. The bumpers change the page.
 --
 -- How: the game builds every widget with MenuBuilder.BuildRegisteredType(type,
 -- options). When it builds one of these types we hide the new widget: invisible and
@@ -60,6 +63,12 @@ do
     -- setting changes it measures the tokens to place a part beside them, so it keeps them.
     { widget_type = "0x9b5f10de5ca4516e", field = "0x3f5ce2c88a2f6a6d", name = "tokens of the pause menu",
       id = "0x3f5ce2c88a2f6a6d", parent_id = "0x9b5f10de5ca4516e", only_in_zombies = true, keep_field = true },
+    -- CODHQMenuTitle: the top of Call of Duty HQ. The season counts down with a timer, so it is closed.
+    { widget_type = "0x7d6b7c790fca0085", field = "0xc8e0a77a33b16f2e", name = "season in Call of Duty HQ",
+      id = "0xc8e0a77a33b16f2e", parent_id = "0x7d6b7c790fca0085", close = true },
+    -- The page switches the arrow on each time a game is selected, so it stays, locked hidden.
+    { widget_type = GAME_NAMES.HQ_HOME_PAGE, field = "0x9c3e3bdecc4d2acf", name = "arrow to ALL GAMES",
+      id = "0x9c3e3bdecc4d2acf", parent_id = GAME_NAMES.HQ_HOME_PAGE, keep_field = true },
   }
   local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES  -- in GameModesUtils: is the chosen mode a Zombies one?
   -- Looking through the screen for parts built before the hook: every LOOK_FAST_EVERY_MS for

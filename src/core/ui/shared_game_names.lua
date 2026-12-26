@@ -27,6 +27,7 @@ local GAME_NAMES = {
   MATCH_LOBBY_PAGE = "0xfa33f32901703730",          -- LobbyPlayTab: the LOBBY tab of a match about to begin, also in Multiplayer
   CHALLENGES_PANEL = "0xee20bb189595aaaf",          -- ChallengePlaylistContainer: its id, and the field of the tab it is in
   LEVEL_CARD = "0xdffc2cf2d66f1248",                -- Progression: your level, in the top bar and in the player panel
+  HQ_HOME_PAGE = "0x4ee904189cbd65f9",              -- CODHQHome: the page HOME of Call of Duty HQ
   OPERATOR_SCREEN = "0x6f5877a0229c03a2",           -- SoloOperatorSelect: the page OPERATORS
   GAME_TAB_ROW = "0x80d06d74ad5d2a5c",              -- the game's own row of game tabs, a part of the weapon list and the operator screen
   WEAPON_CORNER_WIDGET = "0x05671cb57eb82497",      -- ZMHUDLoadoutWidget: the weapon corner of the HUD in Zombies

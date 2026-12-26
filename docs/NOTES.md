@@ -1369,6 +1369,10 @@ From the public copy of the menu scripts (`hash_7077e4678a49d236.lua`, `hash_226
   of the page when there is a FEATURED, else from place 1 (then one tile more, and the first one two columns wide). So we write the 0 after that.
 - **LAST PLAYED** is there when `CODHQ[0x465529480b70e020]( player, last game )` says yes. The page has a sequence of its own for "no".
 - **The row of playlists** below GAMES was still on when the page was built at game start (log, 2026-12-27), just before the mod opens Black Ops 7. With the back arrow it was off.
+- **Tabs:** `MAINMENUTABS.Layouts` gives the list for a menu, `MAINMENUTABS.TabData[tab].isHidden` leaves tabs out. For STORE and BATTLE PASS it asks the two functions we answer; `CODHQ[0xf38f6f92773c03f7]`, the list of the side panel, asks the same two.
+- **The season** is `CODHQBPStatus` (`0xc8e0a77a33b16f2e`) in `CODHQMenuTitle` (`0x7d6b7c790fca0085`); the title only uses it when it is there.
+- **The arrow** is `CODHQTabsArrow` (`0x9c3e3bdecc4d2acf`), the game's own, and the `right` neighbour of the last tile: focus on it opens the next tab. `GetNextFocusableElement` (`hash_2f06f7cd1006a8c3.lua`) skips an
+  invisible neighbour and asks that one for its own neighbour. ALL GAMES has the same arrow at its left edge, to HOME; we left it.
 - `LAYOUT[0xb091709c762029d5]( part, width )` keeps the left side of a part tied to the left (anchors 0, 1), and the middle of one tied to the middle (0.5, 0.5).
 
 ## The XP tokens on the loading screen and in the pause menu (2026-12-21)
