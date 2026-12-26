@@ -43,6 +43,7 @@ local GAME_NAMES = {
   DESCRIPTION = "0x0cc44970c8397929",               -- of a workbench tile and of a settings row
   PICTURE = "0x2ab612888528489a",                   -- of equipment and of an operator
   LOOT_ID = "0x8028887f70bf5eba",                   -- the game's number of a weapon, camo or piece of equipment
+  COUNT = "0xb1e5e28e4479a274",                     -- of a list: how many it holds
   LABEL = "0x39f7fcec8fcb623d",                     -- the text of a menu button and of a heading in a list
   SETTINGS_LIST = "0xde7843f98867b161",             -- of a page: the name of its list. Of a section or group: what is in it
   SETTINGS_LIST_FUNCTION = "0xae7778960a1afa85",    -- of a page: the name of the OPTIONS function that gives its sections

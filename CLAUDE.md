@@ -32,6 +32,7 @@ So does the tidied Debug Options page of the settings (`src/menus/general/cursed
 The places of the ammo count in the weapon circle (`src/hud/ui/cursed_vanilla_plus_ammo_in_weapon_circle_post.lua`, Aetherium theme only,
 2026-12-18), confirmed by the user, are in `docs/NOTES.md`. The start in the Black Ops 7 menu (`src/menus/general/cursed_vanilla_plus_boot_into_bo7_post.lua`)
 works for the whole game.
+So does the home page of Call of Duty HQ with only GAMES, in the middle: no FEATURED, no LAST PLAYED (`src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua`, the user's request, 2026-12-26).
 So does the Mission Tracker setting of the HUD settings: with it Off the quest tracker stays hidden, also after the match-start intro; never in Directed, where it always stays on (the user, 2026-12-21) (`src/hud/ui/cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua`, 2026-12-21).
 The Smoke Grenade works in every Zombies mode too (the user's decision, 2026-12-20): the scripts in `src/smoke_grenade/scripts/` (drops, workbench, medal),
 `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_loadout_post.lua`, `src/smoke_grenade/ui/cursed_vanilla_plus_smoke_grenade_medal_tile_post.lua`.

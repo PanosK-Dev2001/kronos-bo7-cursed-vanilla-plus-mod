@@ -828,3 +828,11 @@ Older entries above use the old names:
 4. The menu scripts: the controller never selects anything in the challenges panel, so Down from CAREER goes straight to CVP OPTIONS. Down on it stays, as in the match lobby.
 5. First test: the user likes the place, but the button was easy to miss when the menu opens. Tried bigger: 66 high with text of 44 (the other buttons 46 and 33, SELECT MATCH 89).
 6. Second test: easier to see, but the user prefers the smaller one after all. Back to the size of WEAPONS, OPERATORS and CAREER.
+
+## 2026-12-26: only the games in Call of Duty HQ (branch `feature/hq-home-only-games`)
+
+1. The user: clean up the home page of Call of Duty HQ. No FEATURED, no LAST PLAYED, only GAMES, and no empty places where the others were.
+2. Hiding the two parts would leave the gaps, and the controller would still start on the hidden FEATURED tile. The menu scripts show that the page has its own layout without each of them, so we make it use that.
+3. Pitfall found while reading: the list of games starts at another place when FEATURED has no width. Set too early, there would be one tile more than now. So it is set after the list is filled.
+4. Without the two, GAMES stood at the left. It is put in the middle, and 100 lower, since the row below is gone.
+5. Tested in the game (2026-12-27): it works, and the log shows both parts gone.

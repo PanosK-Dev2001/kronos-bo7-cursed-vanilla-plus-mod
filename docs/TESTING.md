@@ -14,6 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Controller, ALL GAMES and back | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
@@ -34,6 +35,21 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
 **Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+
+## Only the games in Call of Duty HQ
+
+**The problem:** the home page of Call of Duty HQ (the back arrow of the Black Ops 7 menu) shows Black Ops 7 three times: FEATURED, GAMES and LAST PLAYED.
+
+**The fix:** only GAMES, in the middle of the screen. In the log: `[cvp] hq home games: GAMES in the middle, 848 wide; featured gone, last played gone, playlists gone`.
+Offline: 16 checks pass (2026-12-26).
+
+| Test | Status | Result |
+|---|---|---|
+| Back from the Black Ops 7 menu: only GAMES with Black Ops 7 and Warzone, in the middle, no empty places | ✅ | 2026-12-27 (the user and log): "it works"; both parts gone, no errors |
+| Black Ops 7 is selected first; left and right (controller or arrow keys) go between the two | ⬜ | |
+| Black Ops 7 opens its menu | ⬜ | |
+| ALL GAMES and back to HOME: still the same | ⬜ | |
+| Restart the game: it still goes to the Black Ops 7 menu by itself | ✅ | 2026-12-27 (log) |
 
 ## Scorestreak box at the lightning
 
