@@ -46,11 +46,12 @@ do
   local TEXT_SIZE = 33                             -- the game has 36 on its buttons of 50 high
   local GREY_BUTTON_ALPHA = 0.35                   -- how solid a button is that can't be used now
   -- The panel was at 130. Its title starts about 21 below its top. Its lowest part, the NEXT
-  -- button, ends at most 411 below its top (the camos page; the daily page can be lower): at 897.
-  local CHALLENGES_PLACE = { left = 84, top = 486, width = 424, height = 360 }
-  -- Buttons with a place of their own instead of right below the one before: their top. This
-  -- one is between NEXT and "VOICE: ALL LOBBY", which starts at 1020.
-  local OWN_TOP = { ["cvp options"] = 930 }
+  -- button, ends at most 411 below its top (the camos page; the daily page can be lower): at 883.
+  local CHALLENGES_PLACE = { left = 84, top = 472, width = 424, height = 360 }
+  -- Buttons with a place and size of their own instead of right below the one before. This
+  -- one is between NEXT and "VOICE: ALL LOBBY", which starts at 1020. Its size is between the
+  -- other buttons and SELECT MATCH: as small as the others it was easy to miss (the user, 2026-12-26).
+  local OWN_LOOK = { ["cvp options"] = { top = 914, height = 66, text_size = 44 } }
   local HIDE_TABS = true
   local BUMPERS_OFF = true                         -- only together with HIDE_TABS
   local SELECT_BUTTON_OF_LAST_PAGE = true
@@ -247,7 +248,7 @@ do
     button.cvp_name = name
     button.cvp_page_button = page_button
     local label = button[name_hash(BUTTON_LABEL)]
-    label:SetFontSize(TEXT_SIZE * (tonumber(rawget(_G, "_PT")) or 1))
+    label:SetFontSize((OWN_LOOK[name] and OWN_LOOK[name].text_size or TEXT_SIZE) * (tonumber(rawget(_G, "_PT")) or 1))
     label:setText(page_button and page_button.text or lobby_buttons[name].text)
     button:addEventHandler(name_hash(PRESSED_EVENT), function(_, event)
       if button.cvp_is_grey then return true end
@@ -297,10 +298,14 @@ do
         if beside ~= nil then place_widget(beside, 540, top + 41, 133, 48) end
         top = top + SELECT_MATCH_HEIGHT + SPACE_BELOW_SELECT_MATCH
       else
-        local own_top = OWN_TOP[button.cvp_name]
-        place_widget(button, MENU_LEFT, own_top or top, MENU_WIDTH, BUTTON_HEIGHT)
+        local own_look = OWN_LOOK[button.cvp_name]
+        if own_look ~= nil then
+          place_widget(button, MENU_LEFT, own_look.top, MENU_WIDTH, own_look.height)
+        else
+          place_widget(button, MENU_LEFT, top, MENU_WIDTH, BUTTON_HEIGHT)
+          top = top + BUTTON_HEIGHT + SPACE_BETWEEN
+        end
         page:addElement(button)
-        if own_top == nil then top = top + BUTTON_HEIGHT + SPACE_BETWEEN end
       end
     end
     return buttons

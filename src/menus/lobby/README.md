@@ -65,7 +65,7 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 | `select_first( lobby, page, button )`, `select_now( ... )` | The button the page selects when it opens or gets the focus back, instead of SELECT MATCH; `select_now` also selects it at once |
 | `come_back_to( lobby, button, lobby_button, player )` | A button that opens a screen of its own (`screen` in `CursedVanillaPlusLobbyButtons`, CVP OPTIONS): back from it, that button is selected |
 | `build_button( lobby, name, player )` | One button of the list: the game's own button of LOADOUT and AUGMENTS, with the text and press of `CursedVanillaPlusLobbyButtons` |
-| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list. A button in the setting `OWN_TOP` (CVP OPTIONS) gets that place, the others stand below each other |
+| `build_menu( lobby, page, player )` | Builds all buttons first, then places them, and SELECT MATCH if it is in the list. A button in the setting `OWN_LOOK` (CVP OPTIONS) gets that place, height and text size, the others stand below each other |
 | `move_challenges( page )` | The challenges panel between CAREER and CVP OPTIONS, only in the Zombies lobby |
 | `grey_out_buttons( lobby, tab_part )` | A button whose tab the game has switched off is grey and does nothing. Only WEAPONS in the match lobby, as far as we know |
 | `select_button_of_last_page( lobby, player )` | Back from another page: selects the button of that page. The tabs remember it in `previousTabIndex` |

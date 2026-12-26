@@ -824,5 +824,6 @@ Older entries above use the old names:
 
 1. The user: CVP OPTIONS is our own page, so it should stand a little apart from the game's pages in the list.
 2. Bottom right and a bigger gap in the list were considered. The user's own idea won: everything stays in one column, and the challenges panel separates the two.
-3. The panel moved up (its top from 564 to 486) and the button got a place of its own at 930. It stays there on every page of the panel, although the camos page can be higher than the daily one.
+3. The panel moved up (its top from 564 to 486, now 472) and the button got a place of its own (930, now 914). It stays there on every page of the panel, although the camos page can be higher than the daily one.
 4. The menu scripts: the controller never selects anything in the challenges panel, so Down from CAREER goes straight to CVP OPTIONS. Down on it stays, as in the match lobby.
+5. First test: the user likes the place, but the button was easy to miss when the menu opens. It got bigger: 66 high with text of 44 (the other buttons 46 and 33, SELECT MATCH 89).

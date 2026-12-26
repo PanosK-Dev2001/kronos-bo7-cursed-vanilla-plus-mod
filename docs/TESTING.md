@@ -255,8 +255,9 @@ Since 2026-12-26 (branch `feature/cvp-options-below-challenges`) CVP OPTIONS sta
 
 | Test | Status | Result |
 |---|---|---|
-| CVP OPTIONS below the challenges: nothing overlaps or looks crowded, on the daily page and on the camos page | ⬜ | |
-| CVP OPTIONS opens its page with the mouse | ⬜ | |
+| CVP OPTIONS below the challenges: the place, on the camos page | ✅ | The user likes the place, but the button was easy to miss (2026-12-26): made bigger |
+| The bigger CVP OPTIONS: easy to see when the menu opens, nothing overlaps or looks crowded, on the daily page and on the camos page | ⬜ | |
+| CVP OPTIONS opens its page | ✅ | Log, 2026-12-26: opened, and back from it its button was selected |
 | Controller: Down from CAREER goes to CVP OPTIONS, Up goes back to CAREER, Down on CVP OPTIONS stays there | ⬜ | |
 | The list in the Zombies lobby; Back selects the button you came from | ✅ | Confirmed (user, 2026-12-20) |
 | Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | |
