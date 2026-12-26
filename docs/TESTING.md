@@ -15,6 +15,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | Feature | Still to test | Pull request |
 |---|---|---|
 | [Zombie drops](#zombie-drops) | The option with a controller, a relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
+| [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
@@ -66,6 +67,25 @@ tool (`-TestTools`, switch `level.tt_test_drops`) counts everything that lands o
 | Relic challenge "only explosive kills": zombies drop equipment during it, none after it | ⬜ | |
 | Cursed Survival and Mister Peeks Mayhem: it works, and there is a workbench | ⬜ | |
 | Directed and Rogue Run, option On: the log says `DROPS zombies drop what the game gives them` | ⬜ | |
+
+## Only the games in Call of Duty HQ
+
+**The problem:** the home page of Call of Duty HQ (the back arrow of the Black Ops 7 menu) shows Black Ops 7 three times: FEATURED, GAMES and LAST PLAYED.
+
+**The fix:** only GAMES, in the middle of the screen. Since 2026-12-27 also no STORE and BATTLE PASS tabs, no season at the top left and no arrow to ALL GAMES at the right. In the log: `[cvp] hq home games: GAMES in the middle, 848 wide; featured gone, last played gone, playlists gone`.
+Also `hq store: hidden`, `hq battle pass: hidden`, `hidden season in Call of Duty HQ: hidden` and `hidden arrow to ALL GAMES: hidden`. Offline: all checks pass (2026-12-27).
+
+| Test | Status | Result |
+|---|---|---|
+| Back from the Black Ops 7 menu: only GAMES with Black Ops 7 and Warzone, in the middle, no empty places | ✅ | 2026-12-27 (the user and log): "it works"; both parts gone, no errors |
+| Black Ops 7 is selected first; left and right (controller or arrow keys) go between the two | ✅ | 2026-12-27 (the user, with a controller, and a screenshot) |
+| The tabs are only HOME and ALL GAMES, and the bumpers go between them | ✅ | 2026-12-27 (the user: "it works", and log) |
+| The side panel (the button at the top right) has no STORE and no BATTLE PASS either | ✅ | 2026-12-27 (the user: "it works") |
+| No SEASON 1 COMING SOON at the top left | ✅ | 2026-12-27 (the user: "it works", and log) |
+| No arrow at the right edge; right on Warzone does nothing | ✅ | 2026-12-27 (the user: "it works", and log) |
+| Black Ops 7 opens its menu | ⬜ | |
+| ALL GAMES and back to HOME: still the same | ✅ | 2026-12-27 (the user: "it works") |
+| Restart the game: it still goes to the Black Ops 7 menu by itself | ✅ | 2026-12-27 (log) |
 
 ## Scorestreak box at the lightning
 

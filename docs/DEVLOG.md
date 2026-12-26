@@ -846,3 +846,14 @@ Older entries above use the old names:
 | The next match: every line said "not noted" | The game clears everything scripts wrote on a dead zombie, our note too. The notes are now in a list of our own, found by the place where the zombie died. Without that, zombies of boss fights and quests would have lost their own drop lists |
 | No kill counted as made with a suppressor, although the FG42 had one | The tool looked for "suppressor" in the attachment names; that muzzle is `sat_muzzle_hybrid_ar_wren`. Then it asked the game, `weapon issilenced()`, which said no for the same kind of muzzle. Claude took that as "no suppressor"; the user knew better: it is the Redwell Shade-X Suppressor, and its text gives extra salvage. The tool now writes both |
 | The GobbleGum Dead Drop was missed when the quests and GobbleGums were checked | The copy of the game's scripts on this PC lacks the folder of the unnamed scripts (`hashed/`). The important searches were repeated online over that folder: nothing else rolls a zombie's normal loot |
+
+## 2026-12-26: only the games in Call of Duty HQ (branch `feature/hq-home-only-games`)
+
+1. The user: clean up the home page of Call of Duty HQ. No FEATURED, no LAST PLAYED, only GAMES, and no empty places where the others were.
+2. Hiding the two parts would leave the gaps, and the controller would still start on the hidden FEATURED tile. The menu scripts show that the page has its own layout without each of them, so we make it use that.
+3. Pitfall found while reading: the list of games starts at another place when FEATURED has no width. Set too early, there would be one tile more than now. So it is set after the list is filled.
+4. Without the two, GAMES stood at the left. It is put in the middle, and 100 lower, since the row below is gone.
+5. Tested in the game (2026-12-27): it works, and the log shows both parts gone. Left and right with a controller work.
+6. The user, on a screenshot: also no STORE and BATTLE PASS, no season, and no arrow at the right, because right on Warzone went to ALL GAMES. The arrow is the game's own; it shows when a tile of GAMES is selected, so FEATURED kept it off the screen before.
+7. The tabs leave through the game's own "is it hidden?" functions, the season and the arrow through our list of hidden parts. The arrow is only hidden: the page keeps switching it on, and would stop with an error without it. A hidden part gets no controller focus, so that is enough.
+8. Tested in the game (2026-12-27): it works, no errors in the log.
