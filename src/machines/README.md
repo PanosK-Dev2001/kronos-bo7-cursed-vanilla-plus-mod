@@ -7,7 +7,7 @@ The machines on the map: the round Der Wunderfizz comes in, and two fixes for Pa
 | File | Holds |
 |---|---|
 | `cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_mayhem_fixes`), started by `init()` |
-| `cursed_vanilla_plus_wunderfizz_spawn_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_spawn_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
+| `cursed_vanilla_plus_wunderfizz_spawn_round.gsc` | Der Wunderfizz comes at round 25, in Cursed, and in standard and Starting Room with its option (namespace `cvp_wunderfizz_spawn_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
 
 ## Functions: `cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc`
 

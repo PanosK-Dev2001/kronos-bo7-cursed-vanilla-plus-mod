@@ -5,7 +5,7 @@
 // in its smoke, swapping, Max Ammo, Picky Eater and the Mule Kick augments
 // (seen in matches and read in the public copy of the game's scripts, 2026-12-20).
 //
-// Random loot: zombies, crystals, dig sites, barnacles, Easter egg rewards, Vulture
+// Random loot: zombies (where they still drop equipment, see cursed_vanilla_plus_zombie_drops.gsc), crystals, dig sites, barnacles, Easter egg rewards, Vulture
 // Aid. When it gives a common tactical, it is a Smoke Grenade one time
 // in four. That makes it as common as the Stun Grenade: the Stun Grenade is one in
 // three of them, keeps three quarters of that, so both end up at one in four.
@@ -43,6 +43,11 @@ function start()
 // self = what drops it: the zombie, the level or a player (Vulture Aid).
 function private cvp_on_item_drop( params )
 {
+    // A zombie's equipment that will not drop, see cursed_vanilla_plus_zombie_drops.gsc.
+    if ( istrue( level.cvp_stop_this_drop ) )
+    {
+        return;
+    }
     // Only random loot comes without a count. A player's own drop and a quest's item have one.
     if ( isdefined( params.count ) || !isdefined( params.itembundle ) )
     {

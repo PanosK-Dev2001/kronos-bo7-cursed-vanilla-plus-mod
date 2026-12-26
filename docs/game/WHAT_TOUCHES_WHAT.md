@@ -184,7 +184,7 @@ Many things wait for the same callback, `on_ai_killed` or `on_zombie_ai_killed`.
 | Random each round | Power Switch |
 | Needed for relic trials | Combat Axe, C4 and others (guides) |
 
-**Quests:** steps on every map need one: Combat Axe, Molotov, Stun Grenade, Shock Charge, Psych Grenade, 10 Monkey Bombs... **[The list](quests/README.md#quests-need-equipment-the-list).** On Rex Infernus the grapple is a tactical.
+**Quests:** steps on every map need one: Combat Axe, Molotov, Stun Grenade, Shock Charge, Psych Grenade, 10 Monkey Bombs... The workbench sells all of them. **[The list](quests/README.md#quests-need-equipment-the-list).** On Rex Infernus the grapple is a tactical.
 
 *Ours:* own lethal and tactical at the start of Mister Peeks Mayhem, the Smoke Grenade everywhere, the zombie drops rework.
 

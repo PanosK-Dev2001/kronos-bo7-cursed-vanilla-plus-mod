@@ -27,7 +27,9 @@ function set_all()
     level.cvp_smoke_grenade = 1;    // 1 = the Smoke Grenade drops from zombies and is sold at the workbench
     level.cvp_mayhem_starting_equipment = 1;    // 1 = with Mister Peeks Mayhem you start with your loadout's lethal and tactical, 0 = two Frags as in Cursed
     level.cvp_no_intel_on_maps = 1;    // 1 = no audio logs, documents and artifacts on the maps, 0 = the ones you have not found
-    level.cvp_wunderfizz_round = 25;    // Der Wunderfizz comes at this round, however many perks you buy, in Cursed (standard: only with the option), 0 = as the game has it: round 20 or enough bought perks
+    level.cvp_wunderfizz_round = 25;    // Der Wunderfizz comes at this round, however many perks you buy, in Cursed (standard and Starting Room: only with the option), 0 = as the game has it: round 20 or enough bought perks
+    level.cvp_zombie_drops_no_equipment = 1;    // 1 = killed zombies drop no lethals, tacticals and scorestreaks in the Cursed modes (standard and Survival: only with the option), 0 = the game's own drops in every mode
+    level.cvp_stopped_drops_to_salvage_percent = 50;    // this many in 100 of the drops stopped that way become a salvage pile, the others leave nothing
     level.cvp_ultra_box_weapons = 1;    // 1 = with Carry Forward on, the Mystery Box can give an ultra rarity BO6 gun on Ashes of the Damned, Astra Malorum and Paradox Junction
     // Damage of these guns, times what the game gives them by itself: 2 is about 2.5 times the
     // legendary version (the user's decision, 2026-12-22: stronger than legendary, not better than

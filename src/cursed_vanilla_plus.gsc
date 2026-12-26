@@ -27,6 +27,7 @@
 #using custom_scripts\cursed_vanilla_plus_paradox_junction_wonder_weapon_quest;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_ultra_guns;
 #using custom_scripts\cursed_vanilla_plus_gobblegum_power_up_drops;
+#using custom_scripts\cursed_vanilla_plus_zombie_drops;
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade_drops;
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade_workbench;
 #using custom_scripts\cursed_vanilla_plus_smoke_grenade_medal;
@@ -58,7 +59,7 @@ function init()
     cvp_debug_log_game::start_if_enabled();
     cvp_debug_log_game::add_line( "INIT mode=" + level.cvp_gametype );
     // What the player chose on the lobby's CVP OPTIONS page.
-    cvp_debug_log_game::add_line( "CVP OPTIONS: armor=" + cvp_game_mode_rules::option( "cvpnoarmor" ) + " hud=" + cvp_game_mode_rules::option( "cvphud" ) + " wunderfizz=" + cvp_game_mode_rules::option( "cvpwunderfizz" ) );
+    cvp_debug_log_game::add_line( "CVP OPTIONS: armor=" + cvp_game_mode_rules::option( "cvpnoarmor" ) + " hud=" + cvp_game_mode_rules::option( "cvphud" ) + " wunderfizz=" + cvp_game_mode_rules::option( "cvpwunderfizz" ) + " drops=" + cvp_game_mode_rules::option( "cvpdrops" ) );
 
     cvp_start_in_every_zombies_mode();
     if ( level.cvp_gametype == level.cvp_mode_rogue_run )
@@ -92,14 +93,17 @@ function private cvp_start_in_every_zombies_mode()
     cvp_mystery_box_ultra_guns::start();
     // GobbleGums that give a power-up drop it in front of you (the user's decision, 2026-12-17).
     cvp_gobblegum_power_up_drops::start();
+    // No equipment from killed zombies in the Cursed modes, elsewhere with the option (the user,
+    // 2026-12-26). In every other mode it only writes the log. Before the Smoke Grenade part.
+    cvp_zombie_drops::start( cvp_game_mode_rules::zombies_drop_no_equipment() );
     // The Smoke Grenade (the user's decision, 2026-12-20).
     cvp_smoke_grenade_drops::start();
     cvp_smoke_grenade_workbench::start();
     cvp_smoke_grenade_medal::start();
     // No Zombies Intel on the maps (the user, 2026-12-20).
     cvp_intel_remove_from_maps::start();
-    // Der Wunderfizz at round 25 in Cursed, and in standard with its option (the user,
-    // 2026-12-21). In every other mode it only writes the log.
+    // Der Wunderfizz at round 25 in Cursed, and in standard and Starting Room with its option
+    // (the user, 2026-12-21 and 2026-12-26). In every other mode it only writes the log.
     cvp_wunderfizz_spawn_round::start( cvp_game_mode_rules::wunderfizz_waits_for_our_round() );
     // Tells the HUD files what to show.
     cvp_hud_switches::start();

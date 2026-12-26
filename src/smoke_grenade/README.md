@@ -21,7 +21,7 @@ The three scripts are started by `init()` in every Zombies mode, unless `level.c
 | Function | Does |
 |---|---|
 | `start()` | Constants and the callback for items on the ground |
-| `cvp_on_item_drop( params )` | Random loot only: an item with a count is a quest's or a player's, left alone. A common tactical becomes smoke with `level.cvp_smoke_drop_percent` |
+| `cvp_on_item_drop( params )` | Random loot only: an item with a count is a quest's or a player's, left alone. So is a zombie's drop that `zombie_drops` has stopped. A common tactical becomes smoke with `level.cvp_smoke_drop_percent` |
 
 ## Functions: `cursed_vanilla_plus_smoke_grenade_workbench.gsc`
 

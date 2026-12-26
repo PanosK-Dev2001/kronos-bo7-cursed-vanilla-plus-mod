@@ -829,6 +829,25 @@ Older entries above use the old names:
 5. First test: the user likes the place, but the button was easy to miss when the menu opens. Tried bigger: 66 high with text of 44 (the other buttons 46 and 33, SELECT MATCH 89).
 6. Second test: easier to see, but the user prefers the smaller one after all. Back to the size of WEAPONS, OPERATORS and CAREER.
 
+## 2026-12-26: zombies drop no equipment (branch `feature/cleaner-zombie-drops`)
+
+1. The user: the floor gets too crowded. Zombies should drop only salvage, plates and ammo; equipment comes from the workbench and the loot of the map. OpenSpec change `cleaner-zombie-drops`.
+2. The drop lists in the game's data showed what falls and how often, and one surprise: self-revive kits stand in the same list as grenades. So we go by the type of an item, not by its list. The user keeps them.
+3. "The dropper is a zombie" was no good sign for random loot: a relic challenge and quest items also drop from zombies. The game calls one function only before a zombie's loot, so the mark goes there.
+4. First a counter in the test tools, without changing a drop. One match to round 20: the mark works. It also showed that Vulture Aid leaves more on the floor than all equipment of the zombies.
+5. The user wanted more zombies to drop salvage, not more salvage per pile: half of the stopped drops become a pile.
+6. The GobbleGum Dead Drop rolls a zombie's list a second time. The user: it should bring salvage, no equipment. So we stop the equipment there too.
+7. In the same change: the Wunderfizz option also counts in Starting Room.
+8. 2026-12-27: the zombie drops option counted in Starting Room too, until the user saw that no map has a workbench at spawn. Zombies keep the game's own drops there.
+9. 2026-12-27: quests need equipment that zombies no longer drop. The user's decision: that is fine, no extra equipment on the maps. Quests get a little harder, but the player gets tools back: more salvage, the workbench, which sells every item the quests need, and the loot crystals. The mod is not made for speedrunners; what counts is that every quest can be finished.
+
+| Problem | Cause and fix |
+|---|---|
+| Every marked drop said the zombie was `undefined` instead of normal or special | The game waits for its turn before it rolls the loot, and has cleared `aicategory` by then. We note it when the zombie dies |
+| The next match: every line said "not noted" | The game clears everything scripts wrote on a dead zombie, our note too. The notes are now in a list of our own, found by the place where the zombie died. Without that, zombies of boss fights and quests would have lost their own drop lists |
+| No kill counted as made with a suppressor, although the FG42 had one | The tool looked for "suppressor" in the attachment names; that muzzle is `sat_muzzle_hybrid_ar_wren`. Then it asked the game, `weapon issilenced()`, which said no for the same kind of muzzle. Claude took that as "no suppressor"; the user knew better: it is the Redwell Shade-X Suppressor, and its text gives extra salvage. The tool now writes both |
+| The GobbleGum Dead Drop was missed when the quests and GobbleGums were checked | The copy of the game's scripts on this PC lacks the folder of the unnamed scripts (`hashed/`). The important searches were repeated online over that folder: nothing else rolls a zombie's normal loot |
+
 ## 2026-12-26: only the games in Call of Duty HQ (branch `feature/hq-home-only-games`)
 
 1. The user: clean up the home page of Call of Duty HQ. No FEATURED, no LAST PLAYED, only GAMES, and no empty places where the others were.

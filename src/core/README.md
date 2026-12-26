@@ -51,7 +51,8 @@ Only answers questions; changes nothing in the game.
 | `hud_option_decides()` | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
 | `shows_our_hud()` | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `cvp_hud_switches::start()` puts it in the dvar `cvp_our_hud` |
 | `shows_game_hud()` | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
-| `wunderfizz_waits_for_our_round()` | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
+| `wunderfizz_waits_for_our_round()` | True in Cursed, and in standard and Starting Room with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
+| `zombies_drop_no_equipment()` | True in the Cursed modes, and in standard and Survival with the option `cvpdrops`. Never in Directed, Rogue Run and Starting Room |
 | `option( name )` | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
 | `is_loading_saved_round()` | True while a saved match is being loaded. Asked by the debug log, the starting pistol and melee, and the armor |
 
