@@ -47,5 +47,5 @@ In the game, a file has no feature folder. That is why:
 
 1. Put it in the folder of its feature. A new feature gets a folder of its own.
 2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself.
-3. A setting goes in `core/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/cursed_vanilla_plus_modes.gsc`.
+3. A setting goes in `core/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/cursed_vanilla_plus_game_mode_rules.gsc`.
 4. Explain it in the folder's README, and add it to `docs/FEATURES.md` and `docs/TESTING.md`.

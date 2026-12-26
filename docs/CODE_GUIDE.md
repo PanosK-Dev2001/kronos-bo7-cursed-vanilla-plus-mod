@@ -26,7 +26,7 @@ every name without knowing the engine.
   (Cursed Vanilla Plus; `sld_` in the diagnostic tool), so they never
   clash with the game or other mods on the shared `level` / player objects.
 - **Constants** (mode names, weapon names, timings) are `level.cvp_...` fields
-  set once: settings in `cvp_settings::set_all()`, mode names in `cvp_modes::start()`,
+  set once: settings in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rules::start()`,
   the rest in the `start()` of the file that uses them. GSC has no `const` keyword that we've seen
   compile, so this is the substitute: change a value there, nowhere else.
 - **Names we can't change** (the game's, Kronos's, and
@@ -40,9 +40,9 @@ every name without knowing the engine.
 
 ```
 t = 0       init()                              settings, mode names, HUD dvars off; Zombies check: debug log, cvp_start_in_every_zombies_mode(); then Rogue Run, the Cursed modes, or the armor option in standard
-t = 0       cvp_starting_weapons::start()       Cursed modes: weapon names, spawn callback, the two hook threads below
-t = 0       cvp_weapon_pickup_builds::start()   every Zombies mode: our function goes into the game's empty pickup slot
-t = 0       cvp_box_wonder_weapons::start()     every Zombies mode: starts the box watch below
+t = 0       cvp_starting_pistol_and_melee::start()       Cursed modes: weapon names, spawn callback, the two hook threads below
+t = 0       cvp_weapon_pickup_zombie_builds::start()   every Zombies mode: our function goes into the game's empty pickup slot
+t = 0       cvp_mystery_box_wonder_weapons::start()     every Zombies mode: starts the box watch below
 t ≈ 1 s     cvp_watch_the_box()                 the map's quest has turned the box switch on -> we turn it off (then every 1 s)
 later       cvp_do_next_paradox_stage()         Paradox Junction: a player holds its Wonder Weapon -> its upgrade can start; third special zombie dead -> the workbench upgrades instead of builds
 t ≈ 0.1 s   cvp_hook_loadout_built_callback()   wraps the game's "loadout built" callback
@@ -51,32 +51,32 @@ t ≈ 0.2 s   cvp_on_loadout_built()              game builds the loadout -> rem
 t ≈ 0.2 s   cvp_on_player_spawned()             player spawns -> arm the one-time swap (5 s window)
 t ≈ 1.2 s   cvp_on_add_base_attachments()       game builds the 1911 / knife
                 -> cvp_swap_weapon() -> build_with_zombie_build()   return the chosen weapon instead
-t = 0       cvp_melee_essence::start()          our points change function goes into the game's slot
+t = 0       cvp_melee_critical_kill_essence::start()          our points change function goes into the game's slot
 t ≈ 1 s     cvp_put_ours_back_if_replaced()     Ashes of the Damned: the map's function takes the slot -> ours back on top (then every 1 s)
-t = 0       cvp_power_up_gums::start()          checks every 1 s: each of the six GobbleGums gets our function once its entry is there
+t = 0       cvp_gobblegum_power_up_drops::start()          checks every 1 s: each of the six GobbleGums gets our function once its entry is there
 t ≈ 1 s     cvp_change_gum_if_there()           Who's Keeping Score and Power Keg appear and get ours
-t = 0       cvp_box_wonder_weapons::use_standard_weapon_list()   Cursed: starts the list watch below
+t = 0       cvp_mystery_box_wonder_weapons::use_standard_weapon_list()   Cursed: starts the list watch below
 t ≈ 1 s     cvp_keep_standard_weapon_list()     the box has filled in Cursed's own weapon list -> we put the standard one in (then every 1 s)
 later       cvp_on_zombie_killed()              melee kill -> note critical / kind; then the game's callback ->
                 cvp_points_change()             +20 (times Double Points) for a critical melee kill, then the map's function
 later       cvp_drop_power_up()                 a power-up GobbleGum is used -> the game's drop in front of the player
 later       cvp_on_weapon_pickup()              a weapon picked up from the ground -> the player's full build, unless it must stay as it is
 t ≈ 1.3 s   cvp_starting_equipment: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
-t = 0       cvp_smoke_grenade::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
+t = 0       cvp_smoke_grenade_drops_and_workbench::start()          every Zombies mode: listens for loot and workbench purchases, waits for the medal list
 later       cvp_on_item_drop()                  random loot gives a common tactical -> one in four becomes a Smoke Grenade
-t = 0       cvp_ultra_box_weapons::start()      the first three maps, with Carry Forward on: waits up to 10 s for the BO6 gun, then hooks the box, items, pickup, swaps and damage
+t = 0       cvp_mystery_box_ultra_guns::start()      the first three maps, with Carry Forward on: waits up to 10 s for the BO6 gun, then hooks the box, items, pickup, swaps and damage
 later       cvp_on_spin()                       a box spin -> our roll; on a hit the box gives the map's ultra gun
 later       cvp_damage_of_a_hit()               a bullet of the ultra gun hits a zombie -> times level.cvp_ultra_damage
-later       cvp_debug_log::on_pack_a_punch()    Pack-a-Punch -> log only
-every 1 s   cvp_debug_log::save_every_second()  writes the debug log if anything changed
+later       cvp_debug_log_game::on_pack_a_punch()    Pack-a-Punch -> log only
+every 1 s   cvp_debug_log_game::save_every_second()  writes the debug log if anything changed
 ```
 
 ## Variables
 
 ### Constants (set once)
 
-Settings are set in `cvp_settings::set_all()`, mode names in `cvp_modes::start()`, weapon names in
-`cvp_starting_weapons::start()`. The others say where.
+Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rules::start()`, weapon names in
+`cvp_starting_pistol_and_melee::start()`. The others say where.
 
 | Variable | Value | Meaning |
 |---|---|---|
@@ -136,8 +136,8 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_modes::start()
 
 | Variable | Set by | Meaning |
 |---|---|---|
-| `level.cvp_gametype` | `cvp_modes::start` | Current gametype string |
-| `level.cvp_log_lines`, `level.cvp_log_has_unsaved_lines` | `cvp_debug_log::add_line` | Debug lines, "needs writing" flag |
+| `level.cvp_gametype` | `cvp_game_mode_rules::start` | Current gametype string |
+| `level.cvp_log_lines`, `level.cvp_log_has_unsaved_lines` | `cvp_debug_log_game::add_line` | Debug lines, "needs writing" flag |
 | `level.cvp_previous_loadout_built_callback` | `cvp_hook_loadout_built_callback` | Loadout callback we wrapped (Kronos's) |
 | `level.cvp_previous_add_base_attachments` | `cvp_hook_add_base_attachments` | `addbaseattachments` we wrapped (Cursed's or stock) |
 | `level.cvp_melee_kill_time`, `_player`, `_is_critical`, `_is_ten_point_kind`, `_is_special` | `cvp_on_zombie_killed` | The note about the last melee kill, read by `cvp_points_change` in the same moment |
@@ -148,12 +148,12 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_modes::start()
 | `level.cvp_game_gum_use[ name ]` | `cvp_change_gum_if_there` | The game's own function of each GobbleGum we changed |
 | `level.cvp_gum_left_alone[ name ]` | the same | 1 once something else (Z-Tron) changed that GobbleGum after us and we logged it |
 | `level.cvp_gum_drop_power_up` | `cvp_keep_power_up_gums_changed` | The game's drop function. A level field on purpose, see rule 10 |
-| `level.cvp_earlier_pickup_function` | `cvp_weapon_pickup_builds::start` | A function another mod put in the pickup slot before us (called first), or `undefined` |
-| `level.cvp_build_with_zombie_build_function` | `init` | `cvp_starting_weapons::build_with_zombie_build`, for the picked-up weapons file |
+| `level.cvp_earlier_pickup_function` | `cvp_weapon_pickup_zombie_builds::start` | A function another mod put in the pickup slot before us (called first), or `undefined` |
+| `level.cvp_build_with_zombie_build_function` | `init` | `cvp_starting_pistol_and_melee::build_with_zombie_build`, for the picked-up weapons file |
 | `level.cvp_pickups_logged` | `cvp_on_weapon_pickup` | Pickups logged so far |
 | `level.cvp_box_switch_seen`, `level.cvp_box_limits_seen` | `cvp_watch_the_box` | The switch and limits as last logged (log only) |
 | `level.cvp_box_weapon_list_checked` | `cvp_keep_standard_weapon_list` | 1 once the box's list was compared with the standard one (log once) |
-| `level.cvp_box_is_survival` | `cvp_box_wonder_weapons::start` | 1 in Survival when the setting is on |
+| `level.cvp_box_is_survival` | `cvp_mystery_box_wonder_weapons::start` | 1 in Survival when the setting is on |
 | `level.cvp_box_keep_map_weapon_out` | `cvp_watch_the_box` | 1 = keep the switch on (Survival, not Mister Peeks Mayhem), 0 = keep it off |
 | `level.cvp_box_switch_turned_off`, `level.cvp_box_switch_turned_on` | `cvp_watch_the_box` | How often we turned the switch off, or on in Survival (log) |
 | `level.cvp_paradox_steps_done_before`, `level.cvp_paradox_steps_skipped` | `cvp_skip_paradox_quest_step` | Paradox quest steps already done, and completed by us (log) |
@@ -232,7 +232,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_modes::start()
 7. **Mode gate.** Nothing is installed outside the three Cursed modes. The menu fixes and the
    GobbleGum HUD fixes are the exception: they only touch menus and the HUD, and work everywhere. So are
    picked-up weapons, the box Wonder Weapons and the power-up GobbleGums (the user's
-   decisions): every Zombies mode, never Multiplayer (`cvp_modes::is_zombies_mode()`).
+   decisions): every Zombies mode, never Multiplayer (`cvp_game_mode_rules::is_zombies_mode()`).
 8. **Never lose the map's points change function.** Never store ours as the earlier one, and never act on
     an empty read of the slot. Keep what you read from the slot in a `level.` field, not in a local variable
     (one read as "not a function" while the slot held ours), and never name a variable `function_...`
@@ -262,7 +262,7 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 | `ARMOR` | the armor file | `ARMOR <name> bought level 1 for 2500` |
 | `SWAP` | `cvp_swap_weapon` | `SWAP pistol -> sat_pi_timir_mp (zombie build)` or `(loadout weapon)` |
 | `EXPIRE` | `cvp_cancel_swap_after_window` | hand-out not seen within 5 s |
-| `PAP` | `cvp_debug_log::on_pack_a_punch` / `..._after_callbacks` | weapon, level and attachment list before / after callbacks |
+| `PAP` | `cvp_debug_log_game::on_pack_a_punch` / `..._after_callbacks` | weapon, level and attachment list before / after callbacks |
 | `MELEE KILL` | `cvp_on_zombie_killed` | `MELEE KILL <name> critical=1 category=normal body_part=head ten_point_kind=0 macchiato=1 multiplier=1 quest_double_melee=1` |
 | `MELEE POINTS` | `cvp_points_change` | `MELEE POINTS <name> in=140 added=20 out=320` (out after the map's function) |
 | `MELEE points change` | the slot functions | `ours installed, earlier one there=0`, `another function took the place, ours is back on top and calls it` |

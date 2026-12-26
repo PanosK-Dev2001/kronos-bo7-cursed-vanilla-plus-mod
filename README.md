@@ -176,16 +176,16 @@ In every Zombies mode. Multiplayer is untouched.
 - **Smoked Out:** five kills from inside one smoke give this medal, and it is on the Medal Collection screen. Modes and
   options that show no medals (Cursed, or our HUD option) do not show this one either.
 - Items a quest gives you never turn into smoke.
-- Setting: `level.cvp_smoke_grenade` in `src/core/cursed_vanilla_plus_settings.gsc`.
+- Setting: `level.cvp_smoke_grenade` in `src/core/scripts/cursed_vanilla_plus_settings.gsc`.
 
 ### Camos and reticles of BO6 Zombie Builds
 
 With Carry Forward on, Kronos gives BO6 weapons from the Mystery Box the attachments of your Zombie Build, but not
 the camo. This mod adds the camo of your saved build, in the box and from the ground. Charms and stickers are not
-kept by Kronos. File: `src/zombie_builds/cursed_vanilla_plus_bo6_build_camos_post.lua`.
+kept by Kronos. File: `src/zombie_builds/ui/cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua`.
 
 The reticle of your optic is kept the same way. The weapon you start with gets it a few seconds into the match. Kronos's match script cannot read
-one, so a script of ours writes it into the build: `src/zombie_builds/cursed_vanilla_plus_bo6_build_reticles.gsc`.
+one, so a script of ours writes it into the build: `src/zombie_builds/scripts/cursed_vanilla_plus_bo6_zombie_build_reticles.gsc`.
 
 ### Weapons from the ground
 
@@ -316,8 +316,8 @@ The others are in our own order: the Zombies crew first, then a fixed list chose
 [docs/OPERATOR_ORDER.md](docs/OPERATOR_ORDER.md)). An operator the game adds later comes after them, by name,
 the BlackCell ones last. THE WARDEN and T.E.D.D., right after the crew, get the crew's purple
 background, with its animated effect; so do KLAUS and BRUTUS on the BO6 tab. The lists are `HIDDEN_OPERATORS` and `OPERATOR_ORDER` in
-`src/menus/operators/cursed_vanilla_plus_menu_operators_post.lua`, and `BACKGROUND_OPERATORS` in
-`src/menus/operators/cursed_vanilla_plus_menu_operator_backgrounds_post.lua`.
+`src/menus/operators/cursed_vanilla_plus_operator_order_post.lua`, and `BACKGROUND_OPERATORS` in
+`src/menus/operators/cursed_vanilla_plus_operator_backgrounds_post.lua`.
 
 **Camos.** In the Gunsmith, under Camos > Universal, the BO6 tile showed the BlackCell logo, so there
 seemed to be two BlackCell tiles. It now says BO6 and looks like the other tiles.
@@ -327,7 +327,7 @@ BlackCell, Promotional on top; Weeklies, Other Camos, BO7 PAP, BO6, MWIII, MWII,
 BO7 Cut Content is split in two: **BO7 Cut** keeps the 10 camos cut from the game, **BO7 PAP** has the maps'
 34 Pack-a-Punch and relic camos (the one that is also in another category last). The `<` `>` arrows inside a
 category follow the same order, through every category. The settings are at the top of
-`src/menus/weapons/cursed_vanilla_plus_menu_camo_order_post.lua`.
+`src/menus/weapons/cursed_vanilla_plus_camo_category_order_post.lua`.
 On a BO6 weapon the camo categories have their own order, without Unlocked: Promotional, BO7 (Kronos's BO7 Cut,
 named BO7 there), BO7 PAP, BO6, MWIII, MWII.
 
@@ -351,30 +351,30 @@ or click a tab, to switch. The stick icon beside them shows only while you use a
 - Sometimes Kronos loads you as T.E.D.D. instead of the BO6 operator you picked, with or without this mod
   (seen 2026-12-18; it comes and goes, see `docs/NOTES.md`).
 
-The files are `src/menus/weapons/cursed_vanilla_plus_menu_weapon_tabs_post.lua` and `src/menus/operators/cursed_vanilla_plus_menu_operator_tabs_post.lua`;
+The files are `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua` and `src/menus/operators/cursed_vanilla_plus_operator_tabs_post.lua`;
 the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
 **Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
 maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, and the
-three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `src/menus/intel/cursed_vanilla_plus_menu_intel_post.lua` and
-`src/menus/intel/cursed_vanilla_plus_no_intel.gsc`.
+three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` and
+`src/menus/intel/scripts/cursed_vanilla_plus_intel_remove_from_maps.gsc`.
 
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
 menu is gone too, and so are the double XP tokens at the bottom right of the Zombies lobby, also while a match is about to begin, on the loading screen of every Zombies match and in the pause menu (Multiplayer keeps them).
 The challenges panel of the lobby where a match is about to begin is gone as well (Zombies only).
-The list is `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hidden_parts_post.lua`.
+The list is `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hide_parts_post.lua`.
 
 **Challenges panel.** In the Zombies lobby and in the pause menu of a Zombies match, the panel on the left no longer has the weekly challenges page, and the box
 around the daily challenges ends right under the last one. The weekly challenges still count. Multiplayer keeps its
-panel. File: `src/menus/lobby/cursed_vanilla_plus_menu_challenges_panel_post.lua`.
+panel. File: `src/menus/lobby/cursed_vanilla_plus_lobby_challenges_panel_post.lua`.
 
 **Tactical list.** The LT53 Kazimir is the last one in the tactical list of the Zombies loadout, below the Cymbal Monkey.
-File: `src/menus/weapons/cursed_vanilla_plus_menu_tactical_order_post.lua`.
+File: `src/menus/weapons/cursed_vanilla_plus_tactical_order_post.lua`.
 
 **Debug Options.** Kronos's Debug Options page in the settings has the icon of PATCH NOTES instead of a white square, and
 the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page.
-File: `src/menus/general/cursed_vanilla_plus_menu_debug_options_post.lua`.
+File: `src/menus/general/cursed_vanilla_plus_debug_options_page_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
@@ -443,7 +443,7 @@ Each setting is at the top of its file:
 | Setting | Default | Does |
 |---|---|---|
 | `level.cvp_debug` | `1` | Writes a log per mode to `cod25/kronos/cursed_vanilla_plus/debug_<mode>.json` |
-| `level.cvp_self_revive_icon_on_portrait` in `src/core/cursed_vanilla_plus_settings.gsc` | `1` | `0` leaves the self-revive icon next to the armor plates |
+| `level.cvp_self_revive_icon_on_portrait` in `src/core/scripts/cursed_vanilla_plus_settings.gsc` | `1` | `0` leaves the self-revive icon next to the armor plates |
 | `level.cvp_show_only_area_name` in the same file | `1` | `0` keeps the normal compass |
 | `level.cvp_bright_weapon_slot_numerals` in the same file | `1` | `0`: the Roman numeral boxes I and II stay dimmer than III, as in Black Ops 7 |
 | `level.cvp_critical_melee_kill_essence` in the same file | `150` | Essence for a critical melee kill, before Double Points; `130` is the game's own amount |
@@ -455,40 +455,40 @@ Each setting is at the top of its file:
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
 | `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
-| `level.cvp_ultra_box_weapons` in `src/core/cursed_vanilla_plus_settings.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
+| `level.cvp_ultra_box_weapons` in `src/core/scripts/cursed_vanilla_plus_settings.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2` | Times the game's own damage of each ultra gun; `2` = about 2.5 times its legendary version, `2.5` about 3 times, `1` about 1.2 times |
-| `level.cvp_level_..._vest_price` in `src/armor/cursed_vanilla_plus_armor.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
-| `level.cvp_ammo_price_...` in `src/economy/cursed_vanilla_plus_ammo_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
-| `ONLY_WITH_AETHERIUM` in `src/hud/cursed_vanilla_plus_hud_theme_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
-| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_MOVE` in `src/hud/cursed_vanilla_plus_ammo_in_circle_post.lua` | see the file | Where the ammo numbers and the fire mode icons go (confirmed centred by hand: see `docs/NOTES.md` before changing them), and how far the scorestreak box moves from the game's place |
+| `level.cvp_level_..._vest_price` in `src/armor/scripts/cursed_vanilla_plus_armor_main.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
+| `level.cvp_ammo_price_...` in `src/economy/cursed_vanilla_plus_ammo_crate_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
+| `ONLY_WITH_AETHERIUM` in `src/hud/ui/cursed_vanilla_plus_hud_changes_allowed_post.lua` | `true` | `false` shows our HUD changes with every HUD theme |
+| `CIRCLE_MIDDLE`, `FIRE_MODE_LEFT`, `SCORESTREAK_MOVE` in `src/hud/ui/cursed_vanilla_plus_ammo_in_weapon_circle_post.lua` | see the file | Where the ammo numbers and the fire mode icons go (confirmed centred by hand: see `docs/NOTES.md` before changing them), and how far the scorestreak box moves from the game's place |
 | `AMMO_MOD_MIDDLE`, `PAP_TIER_MIDDLE` in the same file | see the file | Where the ammo mod icon and the Pack-a-Punch tier sit on the circle's edge |
 | `PAP_TIER_MIDDLE_GAME_LOOK` in the same file | `266, 195` | Where the Pack-a-Punch tier sits while the corner has the game's look |
 | `MELEE_WITH_AMMO` in the same file | `ballisticknife` | Melee weapons that show their ammo in the circle instead of their icon |
-| `SECONDS_VISIBLE` in `src/hud/cursed_vanilla_plus_area_name_post.lua` | `5` | How long the area name stays; `0` = always |
+| `SECONDS_VISIBLE` in `src/hud/ui/cursed_vanilla_plus_area_name_without_compass_post.lua` | `5` | How long the area name stays; `0` = always |
 | `DISTANCE_FROM_TOP` in the same file | `33` | How far the area name is from the top, on a screen 1080 high |
 | `THEME_EFFECT_SIZE` in the same file | `0.75` | Size of the HUD theme's effect behind the area name; `0` = none |
-| `MAP_NAME_ORDER`, `SURVIVAL_CARD_ORDER`, `ROGUE_RUN_CARD_ORDER` in `src/menus/lobby/cursed_vanilla_plus_menu_map_order_post.lua` | see Menus | The order of the maps |
-| `HIDDEN_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_menu_operators_post.lua` | 8 operators | Operators that are not shown. Remove a line to bring one back |
+| `MAP_NAME_ORDER`, `SURVIVAL_CARD_ORDER`, `ROGUE_RUN_CARD_ORDER` in `src/menus/lobby/cursed_vanilla_plus_map_selection_order_post.lua` | see Menus | The order of the maps |
+| `HIDDEN_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_operator_order_post.lua` | 8 operators | Operators that are not shown. Remove a line to bring one back |
 | `OPERATOR_ORDER` in the same file | 52 operators | The order of the screen, by loot id; see `docs/OPERATOR_ORDER.md` |
 | `BO6_OPERATOR_ORDER` in the same file | see `docs/OPERATOR_ORDER.md` | The order of the BO6 tab, by English name |
 | `HIDDEN_BO6_OPERATORS` in the same file | 4 operators | BO6 operators that are not shown, by English name |
 | `SORT_OTHER_OPERATORS` in the same file | `true` | For operators in neither order list: `true` puts them in order of their names, BlackCell last; `false` keeps the game's order |
 | `LOG_OPERATOR_LIST` in the same file | `false` | `true` writes all operators as the screen shows them, with place, name and id, to find the id of one |
-| `HEADER_PLACE` in `src/menus/operators/cursed_vanilla_plus_menu_operator_tabs_post.lua` and in `src/menus/weapons/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | see the files | Where the BO7 / BO6 header sits and its size, in the screen's units (1920 x 1080) |
+| `HEADER_PLACE` in `src/menus/operators/cursed_vanilla_plus_operator_tabs_post.lua` and in `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua` | see the files | Where the BO7 / BO6 header sits and its size, in the screen's units (1920 x 1080) |
 | `TAB_PICTURES` in the same two files | `cvp_tab_bo7`, `cvp_tab_bo6` | The tab pictures in `images/`; without them the tabs show "BO" and the number in its colour (`NUMBER_COLORS`) |
 | `STICK_PUSHED`, `STICK_CENTERED` in the same two files | `0.6`, `0.3` | How far the right stick must go to switch tabs, and come back before the next switch |
-| `NAME_STARTS` in `src/menus/weapons/cursed_vanilla_plus_menu_weapon_tabs_post.lua` | `sat_`, `t10_` | How a weapon's game name tells BO7 from BO6 |
+| `NAME_STARTS` in `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua` | `sat_`, `t10_` | How a weapon's game name tells BO7 from BO6 |
 | `SWITCH_PANEL_EVERY_MS` in the same file | `10000` | How often the STATS / MASTERY panel switches by itself while the tabs are shown, in milliseconds; `0` = never |
 | `LOG_WEAPON_LIST` in the same file | `false` | `true` writes each weapon list to the log, weapon by weapon |
-| `UNLOCK_ALL_INTEL` in `src/menus/intel/cursed_vanilla_plus_menu_intel_post.lua` | `true` | `false` shows only the intel you found |
+| `UNLOCK_ALL_INTEL` in `src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` | `true` | `false` shows only the intel you found |
 | `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |
 | `SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE` in the same file | `true` | `false` shows your real progress in the challenges of the Survival maps |
-| `BACKGROUND_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
+| `BACKGROUND_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |
-| `HIDE_WEEKLY_PAGE` in `src/menus/lobby/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
-| `FIT_BOX_TO_DAILY_ROWS` in `src/menus/lobby/cursed_vanilla_plus_menu_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
-| `TILE_ORDER` in `src/menus/weapons/cursed_vanilla_plus_menu_camo_order_post.lua` | see Menus | The order of the camo categories after Unlocked, as you read the screen. Categories not in it come after |
+| `HIDE_WEEKLY_PAGE` in `src/menus/lobby/cursed_vanilla_plus_lobby_challenges_panel_post.lua` | `true` | `false` brings the weekly challenges page back |
+| `FIT_BOX_TO_DAILY_ROWS` in `src/menus/lobby/cursed_vanilla_plus_lobby_challenges_panel_post.lua` | `true` | `false` leaves the box of the daily challenges as high as the game has it |
+| `TILE_ORDER` in `src/menus/weapons/cursed_vanilla_plus_camo_category_order_post.lua` | see Menus | The order of the camo categories after Unlocked, as you read the screen. Categories not in it come after |
 | `READ_ACROSS_ROWS` in the same file | `true` | `false`: the order goes down each column instead (the screen fills its two rows column by column) |
 | `PAP_CAMO_NAMES` in the same file | `sat_camo_pap_`, `sat_camo_relic_` | Which camos of Kronos's BO7 Cut Content go to BO7 PAP; the rest stays in BO7 Cut |
 | `LAST_PAP_CAMO_NAMES` in the same file | `sat_camo_pap_global_` | BO7 PAP camos shown last |
@@ -496,8 +496,8 @@ Each setting is at the top of its file:
 | `TILE_ORDER_ON_BO6` in the same file | see Menus | The camo category order on a BO6 weapon |
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
-| `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hidden_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby | Menu parts that are hidden. Remove a line to bring one back |
-| `HIDE_EMPTY_SLOTS` in `src/gobblegums/cursed_vanilla_plus_gobblegum_hud_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
+| `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hide_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby | Menu parts that are hidden. Remove a line to bring one back |
+| `HIDE_EMPTY_SLOTS` in `src/gobblegums/ui/cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |
 | `BLOCK_OPEN_WHEN_ALL_EMPTY` in the same file | `true` | `false` lets D-pad left open the GobbleGum menu with no GobbleGums (then your second press reaches the weapon) |
 | `CENTRE_FRAME_ON_FIRST_THREE` in the same file | `true` | `false` leaves the START :: EQUIPPED frame where the game puts it |
@@ -505,10 +505,10 @@ Each setting is at the top of its file:
 | `KEEP_PACK_BELOW_SAVING` in the same file | `true` | `false` leaves the GobbleGum pack over "Saving..." while you leave a match |
 | `GAP_BELOW_SAVING` in the same file | `8` | Pixels between "Saving..." and the pack |
 | `LABEL_GAP_ABOVE_FRAME` in the same file | `5` | Pixels (on a screen 1080 high) between that text and the frame |
-| `OPTION_ROWS` in `src/menus/lobby/cursed_vanilla_plus_menu_cvp_options_post.lua` | 3 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
+| `OPTION_ROWS` in `src/menus/lobby/cursed_vanilla_plus_lobby_cvp_options_post.lua` | 3 options | The rows of the CVP OPTIONS page: name, description, and the name each is remembered under |
 | `BUTTON_TEXT`, `PAGE_TITLE`, `ROWS_HEADING` in the same file | see the file | The texts of the button and the page |
-| `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `src/menus/lobby/cursed_vanilla_plus_menu_lobby_menu_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
-| `DEBUG_LOG` in `src/core/cursed_vanilla_plus_menu_debug_log_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
+| `MENU_ORDER`, `MATCH_LOBBY_ORDER` and the places in `src/menus/lobby/cursed_vanilla_plus_lobby_button_list_post.lua` | see the file | The buttons of the two Zombies lobbies from top to bottom, and where they and the challenges sit |
+| `DEBUG_LOG` in `src/core/ui/cursed_vanilla_plus_debug_log_menu_post.lua` | `true` | Writes `[cvp]` lines about the menus and the HUD to `cod25/poi_reg.log` |
 
 ## Repository layout
 

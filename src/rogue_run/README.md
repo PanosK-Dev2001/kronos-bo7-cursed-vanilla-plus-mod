@@ -7,11 +7,11 @@ sell, and the power on from the start on Ashes of the Damned.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_rogue_run_no_shops.gsc` | No perk machine to buy from in Rogue Run: one that switches itself on again is switched off; logs every kind of shop once (namespace `cvp_rogue_run_no_shops`), started by `init()` in Rogue Run only |
-| `cursed_vanilla_plus_rogue_run_power.gsc` | Rogue Run on Ashes of the Damned starts with the power on: completes the map's power quest as skipped (namespace `cvp_rogue_run_power`), started by `init()` in Rogue Run only |
-| `cursed_vanilla_plus_rogue_run_unlocks.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_unlocks`), started by `init()` in Rogue Run only |
+| `cursed_vanilla_plus_rogue_run_disable_perk_machines.gsc` | No perk machine to buy from in Rogue Run: one that switches itself on again is switched off; logs every kind of shop once (namespace `cvp_rogue_run_disable_perk_machines`), started by `init()` in Rogue Run only |
+| `cursed_vanilla_plus_rogue_run_power_on.gsc` | Rogue Run on Ashes of the Damned starts with the power on: completes the map's power quest as skipped (namespace `cvp_rogue_run_power_on`), started by `init()` in Rogue Run only |
+| `cursed_vanilla_plus_rogue_run_all_upgrades.gsc` | Every permanent upgrade of Rogue Run from the first match (namespace `cvp_rogue_run_all_upgrades`), started by `init()` in Rogue Run only |
 
-## Functions: `cursed_vanilla_plus_rogue_run_no_shops.gsc`
+## Functions: `cursed_vanilla_plus_rogue_run_disable_perk_machines.gsc`
 
 Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run".
 
@@ -29,7 +29,7 @@ Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run"
 
 `cvp_keep_perk_machines_off()` sets `level.cvp_rogue_run_perk_machine_checks_running` to 1 once the checks start: the power file waits for it.
 
-## Functions: `cursed_vanilla_plus_rogue_run_power.gsc`
+## Functions: `cursed_vanilla_plus_rogue_run_power_on.gsc`
 
 How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Damned".
 
@@ -40,7 +40,7 @@ How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Dam
 | `cvp_flip_power_switches()` | For each generator that is on: gives its power switch (`power_switch_sbl`) the end state of the game's own flip: farm and Ashwood handle turned down with its light, switch unusable; lake cabin electrical box `on`; entity flag `on` on every switch. Returns how many it flipped |
 | `cvp_power_text()`, `cvp_flag_text( flag_name )` | Log only: the three area power flags and how many generators are on |
 
-## Functions: `cursed_vanilla_plus_rogue_run_unlocks.gsc`
+## Functions: `cursed_vanilla_plus_rogue_run_all_upgrades.gsc`
 
 How Rogue Run keeps its upgrades: `docs/NOTES.md`, "The permanent upgrades of Rogue Run".
 

@@ -8,24 +8,24 @@ The GobbleGum HUD is in `gobblegums/`, the names of the ultra guns in `mystery_b
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_hud.gsc` | Tells the HUD files what to show in this match, and brings the game's own score feed back where it belongs (namespace `cvp_hud`) |
-| `cursed_vanilla_plus_ammo_in_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
-| `cursed_vanilla_plus_area_name_post.lua` | Hides the compass, but keeps the name of the area |
-| `cursed_vanilla_plus_hud_theme_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
-| `cursed_vanilla_plus_mission_tracker_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
-| `cursed_vanilla_plus_score_feed_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
-| `cursed_vanilla_plus_self_revive_icon_post.lua` | Puts the self-revive icon on the character portrait |
-| `cursed_vanilla_plus_weapon_slot_numerals_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
+| `cursed_vanilla_plus_hud_switches.gsc` | Tells the HUD files what to show in this match, and brings the game's own score feed back where it belongs (namespace `cvp_hud_switches`) |
+| `cursed_vanilla_plus_ammo_in_weapon_circle_post.lua` | With the Aetherium theme, a gun's picture in the weapon corner's circle is hidden, the ammo count is centred there and the fire mode icons go under it; melee weapons keep their icon, except the Ballistic Knife |
+| `cursed_vanilla_plus_area_name_without_compass_post.lua` | Hides the compass, but keeps the name of the area |
+| `cursed_vanilla_plus_hud_changes_allowed_post.lua` | Tells the icon and area name parts if the HUD theme is Aetherium |
+| `cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua` | With "Mission Tracker" Off, keeps the quest tracker and its splash hidden after the HUD intro, in every Zombies mode |
+| `cursed_vanilla_plus_score_feed_original_post.lua` | The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
+| `cursed_vanilla_plus_self_revive_icon_on_portrait_post.lua` | Puts the self-revive icon on the character portrait |
+| `cursed_vanilla_plus_weapon_numeral_brightness_post.lua` | Makes the Roman numeral boxes I and II beside the ammo as bright as box III, in every Zombies mode |
 
-## Functions: `cursed_vanilla_plus_hud.gsc`
+## Functions: `cursed_vanilla_plus_hud_switches.gsc`
 
 | Function | Does |
 |---|---|
 | `switch_everything_off()` | Called by `init()` in every match, Multiplayer too: all HUD dvars off, so none keeps the value of an earlier match |
 | `start()` | Every Zombies mode: sets the dvars the Lua files read. `cvp_our_hud` by mode and HUD option, `cvp_game_hud` in Directed and where the option is off, and one for each HUD setting |
-| `cvp_bring_back_game_score_feed()` | Where `cvp_modes::shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
+| `cvp_bring_back_game_score_feed()` | Where `cvp_game_mode_rules::shows_game_hud()` is true (Directed; standard, Survival, Rogue Run and Starting Room with the HUD option off): waits until Kronos has turned the text in the middle of the screen off, and turns it on again |
 
-## Functions: `cursed_vanilla_plus_ammo_in_circle_post.lua`
+## Functions: `cursed_vanilla_plus_ammo_in_weapon_circle_post.lua`
 
 With the Aetherium HUD theme, where our HUD shows (`allows_our_hud()`): the weapon corner (`ZMHUDLoadoutWidget`) shows the ammo count
 in the circle instead of the gun's picture, the fire mode icons under the circle, and the ammo mod and Pack-a-Punch tier on its edge.
@@ -40,7 +40,7 @@ Log lines: `[cvp] ammo in circle: ...`.
 | `log_line`, `to_hash`, `get_field`, `call_method`, `keep_all_results`, `player_number` | As in the self-revive icon file |
 | `weapon_in_hands()` | The game name of the weapon in the player's hands |
 | `keeps_its_icon( weapon_name )` | A melee weapon without ammo: keeps the game's look |
-| `theme_allows()` | Is the Aetherium theme on (`CursedVanillaPlusHudTheme`)? |
+| `theme_allows()` | Is the Aetherium theme on (`CursedVanillaPlusHudChangesAllowed`)? |
 | `digits_of( part )` | Digits of a shown number; 2 when the game gives no text |
 | `hook_widget_builder()` | Wraps `MenuBuilder.BuildRegisteredType` to keep each weapon corner and scorestreak box |
 | `show_pictures( entry, shown )` | Hides or shows both copies of the weapon picture |
@@ -54,7 +54,7 @@ Log lines: `[cvp] ammo in circle: ...`.
 | `check_now()`, `follow_weapon_switches()`, `check_again()` | Checks at once on a weapon switch (subscribed to the weapon name), and every 100 ms |
 | `state.stop()` | Undoes everything when the file is loaded again |
 
-## Functions: `cursed_vanilla_plus_area_name_post.lua`
+## Functions: `cursed_vanilla_plus_area_name_without_compass_post.lua`
 
 Hides the compass at the top of the screen, except the name of the area. Runs
 only while our script has set the dvar `cvp_show_only_area_name` to 1 (setting
@@ -88,7 +88,7 @@ with the name, smaller and behind it: `THEME_EFFECT_SIZE` (0 = none),
 | `update_compasses()` | Every 50 ms: the above for each compass on the screen; forgets closed ones |
 | `state.stop()` | Takes our wrapper out again when the file is loaded a second time |
 
-## Functions: `cursed_vanilla_plus_hud_theme_post.lua`
+## Functions: `cursed_vanilla_plus_hud_changes_allowed_post.lua`
 
 Our HUD changes show only in some matches and only with the Aetherium theme. This file checks both: the dvar
 `cvp_our_hud`, which `init()` sets for the mode and the HUD option, and which theme is on. It
@@ -107,7 +107,7 @@ back what it changed (`put_back`). Log lines: `[cvp] HUD theme: ...`.
 | `hud_theme.is_our_theme()` | True with the Aetherium theme, whatever the match |
 | `hud_theme.allows_our_hud()` | True when the three parts may change the HUD. Logs the theme when it changes |
 
-## Functions: `cursed_vanilla_plus_mission_tracker_post.lua`
+## Functions: `cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua`
 
 With "Mission Tracker" Off, the HUD intro at the start of a Zombies match shows the quest tracker and its splash anyway, and
 nothing hides them again (`docs/NOTES.md`, "The Mission Tracker setting"). This file keeps both see-through while the game's
@@ -122,7 +122,7 @@ before the log file is ready wait for it). Offline test: `test_mission_tracker.l
 | `follow_setting( tracker )` | In Directed, or when the mode cannot be told: leaves the widget to the game (and gives back an alpha we took). Otherwise, false: keeps the widget at alpha 0, remembering its own alpha. True: gives that alpha back. Nil: leaves it alone |
 | `check_again()` | Every 100 ms: hooks the builder if not yet, runs `follow_setting()` for each widget, writes waiting log lines; stops when a newer copy of this file runs (`stop()` undoes the hook) |
 
-## Functions: `cursed_vanilla_plus_score_feed_post.lua`
+## Functions: `cursed_vanilla_plus_score_feed_original_post.lua`
 
 The game's own score feed in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off. Kronos replaces it in two halves
 (`docs/NOTES.md`, "The score feed"). The script undoes the first (`cvp_bring_back_game_score_feed()`) and sets the
@@ -135,7 +135,7 @@ Log lines: `[cvp] score feed: ...`.
 | `check()` | Calls `Disable()` of Kronos's `LumenCursedPointsP2` when it should be off, and switches it on again in a later match, only if we switched it off |
 | `check_again()` | Runs `check()` four times a second; stops when a newer copy of this file runs |
 
-## Functions: `cursed_vanilla_plus_self_revive_icon_post.lua`
+## Functions: `cursed_vanilla_plus_self_revive_icon_on_portrait_post.lua`
 
 Runs during the match, and only acts when our script has set the dvar
 `cvp_self_revive_icon_on_portrait` to 1 (setting
@@ -165,7 +165,7 @@ screen, and corrects the icon's place until it fits.
 Look settings at the top of the file: `CROSS_SIZE` (part of the portrait's width)
 and `CROSS_OVERHANG` (how much of the cross sticks out of the corner).
 
-## Functions: `cursed_vanilla_plus_weapon_slot_numerals_post.lua`
+## Functions: `cursed_vanilla_plus_weapon_numeral_brightness_post.lua`
 
 The Roman numeral boxes beside the ammo (I, II, and III with Mule Kick), in every Zombies mode, whatever the HUD option says, and with every HUD theme,
 while our script has set the dvar `cvp_bright_weapon_slot_numerals` to 1 (setting `level.cvp_bright_weapon_slot_numerals`).

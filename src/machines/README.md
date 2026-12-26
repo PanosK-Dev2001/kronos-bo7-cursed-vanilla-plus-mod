@@ -6,10 +6,10 @@ The machines on the map: the round Der Wunderfizz comes in, and two fixes for Pa
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_pack_a_punch_fix.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_fix`), started by `init()` |
-| `cursed_vanilla_plus_wunderfizz_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
+| `cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc` | Two fixes for the Pack-a-Punch machine of Mister Peeks Mayhem: no second gun, and your other gun in your hands instead of the melee weapon (namespace `cvp_pack_a_punch_mayhem_fixes`), started by `init()` |
+| `cursed_vanilla_plus_wunderfizz_spawn_round.gsc` | Der Wunderfizz comes at round 25, in Cursed and in standard with its option (namespace `cvp_wunderfizz_spawn_round`), started by `init()` in every Zombies mode, where it otherwise only writes the log |
 
-## Functions: `cursed_vanilla_plus_pack_a_punch_fix.gsc`
+## Functions: `cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc`
 
 With Mister Peeks Mayhem the machine takes your gun and you pick it up again. The game forgets to take
 akimbo pistols that you hold as one pistol, so you ended up with two guns. We take the old one.
@@ -29,7 +29,7 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 | `cvp_last_gun_name()` | 175 | Log only: what the field names now |
 | `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
-## Functions: `cursed_vanilla_plus_wunderfizz_round.gsc`
+## Functions: `cursed_vanilla_plus_wunderfizz_spawn_round.gsc`
 
 How the game brings the machine: `docs/NOTES.md`, "Der Wunderfizz".
 

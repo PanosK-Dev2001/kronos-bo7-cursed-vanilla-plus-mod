@@ -8,11 +8,11 @@ you pick them right before the match.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_starting_equipment.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_equipment`), called at every spawn in the Cursed modes |
-| `cursed_vanilla_plus_starting_weapons.gsc` | You start with your own pistol and melee instead of the 1911 and knife (namespace `cvp_starting_weapons`), started by `init()` in the Cursed modes |
-| `cursed_vanilla_plus_menu_loadout_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
+| `cursed_vanilla_plus_starting_lethal_and_tactical.gsc` | Your own lethal and tactical at the start, only with Mister Peeks Mayhem (namespace `cvp_starting_lethal_and_tactical`), called at every spawn in the Cursed modes |
+| `cursed_vanilla_plus_starting_pistol_and_melee.gsc` | You start with your own pistol and melee instead of the 1911 and knife (namespace `cvp_starting_pistol_and_melee`), started by `init()` in the Cursed modes |
+| `cursed_vanilla_plus_loadout_unlock_slots_post.lua` | The menu part: opens the pistol and melee slots before a Cursed match. Kronos runs every `lua/*_post.lua` of a `"type": "ui"` mod in the menus |
 
-## Functions: `cursed_vanilla_plus_starting_equipment.gsc`
+## Functions: `cursed_vanilla_plus_starting_lethal_and_tactical.gsc`
 
 | Function | Does |
 |---|---|
@@ -21,7 +21,7 @@ you pick them right before the match.
 | `cvp_give( slot, ref )` | The game's `giveequipment` with the loadout's pick; an empty slot stays as it is. Logs what was there and what is there now |
 | `cvp_slot_text( slot )` | "equip_frag x2", for the log |
 
-## Functions: `cursed_vanilla_plus_starting_weapons.gsc`
+## Functions: `cursed_vanilla_plus_starting_pistol_and_melee.gsc`
 
 ### Setup
 
@@ -58,7 +58,7 @@ you pick them right before the match.
 | `build_with_zombie_build( weapon_mp_name )` | Calls the game's Zombie Build function. Also used by the picked-up weapons file, through `level.cvp_build_with_zombie_build_function` |
 | `cvp_is_usable_weapon( candidate_weapon )` | Defined, a weapon, and not the "no weapon" placeholder |
 
-## Functions: `cursed_vanilla_plus_menu_loadout_post.lua`
+## Functions: `cursed_vanilla_plus_loadout_unlock_slots_post.lua`
 
 Runs in the menus, before the match. Independent of the scripts: it only lets
 the player edit the normal Zombies loadout, which the scripts read later.

@@ -7,12 +7,12 @@ its medal.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_smoke_grenade.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade`), started by `init()` |
-| `cursed_vanilla_plus_menu_smoke_grenade_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
-| `cursed_vanilla_plus_menu_smoke_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
-| `cursed_vanilla_plus_smoke_workbench_post.lua` | The Smoke Grenade's tile at the workbench |
+| `cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc` | The Smoke Grenade from random loot and the workbench, and its medal, in every Zombies mode (namespace `cvp_smoke_grenade_drops_and_workbench`), started by `init()` |
+| `cursed_vanilla_plus_smoke_grenade_loadout_post.lua` | The Smoke Grenade in the tactical list of the Zombies loadout, with our description |
+| `cursed_vanilla_plus_smoke_grenade_medal_post.lua` | "Smoked Out" on the Medal Collection screen |
+| `cursed_vanilla_plus_smoke_grenade_workbench_tile_post.lua` | The Smoke Grenade's tile at the workbench |
 
-## Functions: `cursed_vanilla_plus_smoke_grenade.gsc`
+## Functions: `cursed_vanilla_plus_smoke_grenade_drops_and_workbench.gsc`
 
 | Function | Does |
 |---|---|
@@ -22,4 +22,4 @@ its medal.
 | `cvp_number_of_stun_grenade( menu_name )` | Finds that purchase in the game's workbench list |
 | `cvp_bring_back_smoked_out_medal()` | Waits for the game's medal list and adds "Smoked Out", which standard and Cursed leave out |
 
-Its three Lua files use the fix runner; the comment at the top of each says which game functions it hooks and why.
+Its three Lua files use the menu fixes loader; the comment at the top of each says which game functions it hooks and why.

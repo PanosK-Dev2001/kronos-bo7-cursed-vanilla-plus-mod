@@ -453,7 +453,7 @@ still there). This is the game, not the mod. After the knuckle crack `inventory_
 wants the last gun you held (`self.lastdroppableweaponobj`), but the machine has just taken it. So it takes the first weapon
 of `getweaponslistprimaries()`. The order in the log (2026-12-25): 1911, melee weapon, dive knife, climbing hands, Krig C. A gun picked up again
 keeps its place. So the 1911 comes next when you pack the Krig C, and the melee weapon when you pack the 1911.
-Our fix (`cursed_vanilla_plus_pack_a_punch_fix.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
+Our fix (`cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc`): while the gun is in the machine we set `self.lastdroppableweaponobj` to the other gun, so the
 game switches to that one itself. The game writes this field at every weapon change (`updatelastweaponobj()` in
 `mp/weapons.gsc`), also for the bare hands of the knuckle crack (`self.gunnlessweapon`). Our first version named the gun once, the game wrote over it, and
 the knife came anyway (log). So we keep it named while `self.is_crafting` or `self.gunnlessweapon` is set. Who else reads it (checked 2026-12-25): reviving, last stand, scorestreaks and a gnome
@@ -947,7 +947,7 @@ setting was switched On and Off again. Read in the public HUD Lua (`SAT_S6_Last`
   "Allowed" stays false, so nothing hides them again; switching the setting is a change, which is why that helped.
 - **Directed always keeps its tracker** (the user, 2026-12-21): the file checks the mode first (condition `0x6522dee3cc14ee84`, else
   the game type `zm_guided`) and never hides anything there, nor when it cannot tell the mode.
-- **The fix**, `src/hud/cursed_vanilla_plus_mission_tracker_post.lua`: catch both widgets at build and keep the widget itself at
+- **The fix**, `src/hud/ui/cursed_vanilla_plus_mission_tracker_hide_when_off_post.lua`: catch both widgets at build and keep the widget itself at
   `SetAlpha( 0 )` while "allowed" is false; the intro only animates its parts. The tracker still plays its animations and
   still tells the game `quest_ui_tracker_showing`, so the quest scripts see no change.
 - Not the cause, ruled out on the way: `WCMissionTracker` (`hash_6882d45bc043ec05.lua`) is the tracker of another mode
@@ -1081,7 +1081,7 @@ From the public copy of the game's scripts (2026-12-25), for `tools/test_tools`.
 - Quests: `level.zm_quests[ ref ]`: `firefly_pap_quest`, `ruby_pap`, `mantis_pap_quest`, `locust_quest_pap`, `hornet_pap_quest`, `scarab_pap_quest`.
 
 ## The ammo count in the weapon circle
-`src/hud/cursed_vanilla_plus_ammo_in_circle_post.lua`, Aetherium theme only, where our HUD shows.
+`src/hud/ui/cursed_vanilla_plus_ammo_in_weapon_circle_post.lua`, Aetherium theme only, where our HUD shows.
 Found with the UI inspector and the public dump (2026-12-18); the places below were tuned on
 screenshots until the user called them **perfectly centred** (2026-12-18). Keep them.
 
@@ -1210,7 +1210,7 @@ From the same public copies, checked with the log (2026-12-14).
 ## The BO7 and BO6 tabs
 Proven in-game 2026-12-17 and 18 (`tools/ui_inspector`, our log lines, the public dump). The full story of the
 runs is in `openspec/changes/archive/2026-12-18-bo7-bo6-menu-tabs/design.md`; the files are
-`src/menus/operators/cursed_vanilla_plus_menu_operator_tabs_post.lua` and `src/menus/weapons/cursed_vanilla_plus_menu_weapon_tabs_post.lua`.
+`src/menus/operators/cursed_vanilla_plus_operator_tabs_post.lua` and `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua`.
 
 - **The game's own tab rows can't be used in Zombies.** Both screens have a tab row `0x80d06d74ad5d2a5c` (BO7, BO6,
   MW3), built only when `LOADOUT[0xfb636265a05082e6]()` says yes. Forced on, the weapon list became the game's
@@ -1363,7 +1363,7 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
   `AnimateSequenceBinary`, and on a change of a data source calls `LAYOUT[0xafc1d4e5471e6e5b]( part, name, tokens, -9.5 )`, which
   calls `tokens:getCurrentGlobalRect()` without checking for nil: so there the field must stay.
   In-game 2026-12-21 (user and log): pause menu works. Loading screen: the tokens showed 1-2 seconds, log "hidden (built before the hook)". When a
-  match loads the menu Lua starts again; the fix runner loads before the hidden parts file (alphabetical), so its first try missed them and the
+  match loads the menu Lua starts again; the menu fixes loader loads before the menu_hide_parts file (alphabetical), so its first try missed them and the
   next came 1 second later, and the screen search also looked once a second. Now `hook_now` and a search every 100 ms for 10 seconds: confirmed in-game 2026-12-21 (user, and log: hidden by the hook as it was built).
 
 ## A vest level of 0 in the game's own scripts (2026-12-18)
@@ -1388,7 +1388,7 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
 - Which intel you found is in the player's save: `zombieIntel`, one number per piece. The match reads and writes it itself
   (`scripts/mp/zombie_intel.gsc`, `getplayerdata`); Kronos's menu code (`syncIntel`) adds what it recorded.
 - So never write all of it into the save to unlock it: the match would take those pieces for found.
-- **No intel in matches** (`src/menus/intel/cursed_vanilla_plus_no_intel.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
+- **No intel in matches** (`src/menus/intel/scripts/cursed_vanilla_plus_intel_remove_from_maps.gsc`, confirmed in-game 2026-12-20: 9 places emptied in Mister Peeks Mayhem). `player_has_intel` (`scripts/common/intel.gsc`) stands
   before every spawn, button and hand-out. It calls the shared function `#"intel"`, `#"get_intel_collected"`, registered in `zmpostinit` before the first
   round; ours says yes. Pieces built into a map skip the question, so the list of places (`level.var_d269a296de42db6b`) is emptied too.
 - Quests checked (public scripts, all six maps): 14 quest and Easter egg scripts hand out intel with `collect_intel` as an extra, Kowakujo's

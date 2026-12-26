@@ -7,10 +7,10 @@ Essence for a critical melee kill. The armor prices are in `armor/`.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_ammo_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_prices`), started by `init()` as `cvp_ammo_prices::start()` |
-| `cursed_vanilla_plus_melee_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_essence`), started by `init()` |
+| `cursed_vanilla_plus_ammo_crate_prices.gsc` | Our prices at the ammo crate (namespace `cvp_ammo_crate_prices`), started by `init()` as `cvp_ammo_crate_prices::start()` |
+| `cursed_vanilla_plus_melee_critical_kill_essence.gsc` | 150 Essence for a critical melee kill (namespace `cvp_melee_critical_kill_essence`), started by `init()` |
 
-## Functions: `cursed_vanilla_plus_ammo_prices.gsc`
+## Functions: `cursed_vanilla_plus_ammo_crate_prices.gsc`
 
 Only the ammo crate, not ammo bought from a weapon on the wall. The crate picks the price and sells;
 we only replace the numbers it reads.
@@ -34,7 +34,7 @@ we only replace the numbers it reads.
 `level._ammo_cache_info` is the game's crate settings. Its price fields have hashed names; the table
 above `cvp_set_ammo_prices()` says which is which.
 
-## Functions: `cursed_vanilla_plus_melee_essence.gsc`
+## Functions: `cursed_vanilla_plus_melee_critical_kill_essence.gsc`
 
 Cursed gives 130 for every melee kill, critical or not. The game's last "change the points" step
 (the shared function `"zombie"` / `hash_f2c6034e2393f380`, below "the slot") runs after Double Points and

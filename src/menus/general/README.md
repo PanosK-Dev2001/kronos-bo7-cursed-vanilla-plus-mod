@@ -8,8 +8,8 @@ parts that are hidden.
 | File | Holds |
 |---|---|
 | `cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
-| `cursed_vanilla_plus_menu_debug_options_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
-| `cursed_vanilla_plus_menu_hidden_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
+| `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
+| `cursed_vanilla_plus_menu_hide_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 
 ## Functions: `cursed_vanilla_plus_boot_into_bo7_post.lua`
 
@@ -26,7 +26,7 @@ same), or when the game is told to start in Multiplayer or Warzone. Coming back 
 | `check_once()`, `check_again()` | Launches Black Ops 7 once, when all of the above allow it |
 | `state.stop()` | Stops when the file is loaded again |
 
-## Functions: `cursed_vanilla_plus_menu_debug_options_post.lua`
+## Functions: `cursed_vanilla_plus_debug_options_page_post.lua`
 
 One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
 page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
@@ -42,7 +42,7 @@ adds its own rows to what our function gives. Offline test: `test_debug_options.
 | `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
 | `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
 
-## Functions: `cursed_vanilla_plus_menu_hidden_parts_post.lua`
+## Functions: `cursed_vanilla_plus_menu_hide_parts_post.lua`
 
 Hides four parts of the menus. Two in every mode: the level widget in the top bar (type `0xddc1f7838e9f0e4e`) and the
 mode box at the bottom right of the Black Ops 7 main menu (type `0x3a8b7ba4b90a9302`). Two only in Zombies: the XP tokens, a `field`
@@ -54,10 +54,10 @@ would still listen to its buttons NEXT and ALL CHALLENGES.
 Since 2026-12-21 also the XP tokens of the loading screen of a match (`LoadingParallax`, `0x1cd72da255210708`) and of the NAVIGATION page of the
 pause menu's side panel (`GlobalPanelNavigation`, `0x9b5f10de5ca4516e`), both only in Zombies. That page measures the tokens again when a
 setting changes (it would stop with an error without them), so it has `keep_field`: `keep_hidden( widget )` keeps the field and locks the
-tokens hidden instead. One fix runner fix per part,
+tokens hidden instead. One menu fixes loader fix per part,
 on `MenuBuilder.BuildRegisteredType` with `only_for`. The first top bar can be built before the hook is ready, so
 for 3 minutes after start the screen is also searched for these parts (every 100 ms for the first 10 seconds, then once a second), by their id and their
-parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the fix runner to hook its fixes at once (`hook_now`).
+parent's id. The list is `HIDDEN_PARTS`. Offline test: `test_hidden_parts.lua` (29 checks). When a match loads, the menu code starts again and builds the loading screen before the hooks are back (2026-12-21: its tokens showed for 1-2 seconds), so this file asks the menu fixes loader to hook its fixes at once (`hook_now`).
 
 | Function | Does |
 |---|---|

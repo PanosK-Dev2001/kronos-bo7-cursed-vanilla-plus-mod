@@ -7,11 +7,11 @@ three maps, and in Cursed the same weapon list as in standard.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_box_wonder_weapons`), started by `init()` |
-| `cursed_vanilla_plus_ultra_box_weapons.gsc` | An ultra rarity BO6 gun in the Mystery Box on the first three maps, with Carry Forward on (namespace `cvp_ultra_box_weapons`), started by `init()` in every Zombies mode; it picks its modes itself |
+| `cursed_vanilla_plus_mystery_box_wonder_weapons.gsc` | The map's own Wonder Weapon in the Mystery Box before its quest, in every Zombies mode; and in Cursed the standard box weapons (no Ballistic Knife) (namespace `cvp_mystery_box_wonder_weapons`), started by `init()` |
+| `cursed_vanilla_plus_mystery_box_ultra_guns.gsc` | An ultra rarity BO6 gun in the Mystery Box on the first three maps, with Carry Forward on (namespace `cvp_mystery_box_ultra_guns`), started by `init()` in every Zombies mode; it picks its modes itself |
 | `cursed_vanilla_plus_ultra_gun_names_post.lua` | The names of the ultra box guns on the HUD and on their prompt, and the red prompt; reads the dvars `cvp_ultra_gun_names` and `cvp_ultra_gun_carried` |
 
-## Functions: `cursed_vanilla_plus_box_wonder_weapons.gsc`
+## Functions: `cursed_vanilla_plus_mystery_box_wonder_weapons.gsc`
 
 The Mystery Box leaves the map's own Wonder Weapon out while one switch is on, `level.var_20cf5eda0c956d52`
 (set with `magicbox::function_2e49cd8681e36211( 1 or 0 )`): then its Wonder Weapon roll uses the general list (Ray
@@ -19,7 +19,7 @@ Guns) and the spin leaves the map's weapon out. Every map's Wonder Weapon quest 
 match and off when the quest is done. We turn it off again whenever it is on, with the game's own function. The
 box's limits (how many of a weapon may exist at once) stay the game's: none blocks a map's own weapon. In every
 Zombies mode. In Survival the other way round: the switch is kept **on**, so the box gives only the Ray Guns; not with
-Mister Peeks Mayhem on (`cvp_mister_peeks_mayhem::is_on()`, asked every second).
+Mister Peeks Mayhem on (`cvp_mister_peeks_mayhem_enabled::is_on()`, asked every second).
 
 Also, in the Cursed modes only: the box gives the same weapons as in the standard mode. Cursed has its own box,
 whose weapon list is the standard one plus the Ballistic Knife. The box reads its list from
@@ -49,7 +49,7 @@ whose weapon list is the standard one plus the Ballistic Knife. The box reads it
 | `cvp_weapon_label( item_entry )` | 475 | Log only: the name of a map's own Wonder Weapon entry (`zm_sat_item_weapon_ww_<map>`), else `other` |
 | `cvp_value_text( value )` | 505 | Text for the log: only text and numbers are written out, never a hashed name |
 
-## Functions: `cursed_vanilla_plus_ultra_box_weapons.gsc`
+## Functions: `cursed_vanilla_plus_mystery_box_ultra_guns.gsc`
 
 How the box, the item notes and the damage work: `docs/NOTES.md`, "Ultra guns in the Mystery Box". The XM4 below
 stands for each of the three guns.

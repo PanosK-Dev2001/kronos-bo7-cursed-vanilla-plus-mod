@@ -7,10 +7,10 @@ it works during a match, but belongs to the same feature.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_no_intel.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_no_intel`), started by `init()` |
-| `cursed_vanilla_plus_menu_intel_post.lua` | All Zombies Intel open in the menus |
+| `cursed_vanilla_plus_intel_remove_from_maps.gsc` | No Zombies Intel on the maps, in every Zombies mode (namespace `cvp_intel_remove_from_maps`), started by `init()` |
+| `cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` | All Zombies Intel open in the menus |
 
-## Functions: `cursed_vanilla_plus_no_intel.gsc`
+## Functions: `cursed_vanilla_plus_intel_remove_from_maps.gsc`
 
 How the game places intel: `docs/NOTES.md`, "Zombies Intel".
 
@@ -20,7 +20,7 @@ How the game places intel: `docs/NOTES.md`, "Zombies Intel".
 | `cvp_take_over_question()` | Waits until the game registered its shared function `get_intel_collected`, puts `cvp_has_intel` in its place and empties the game's list of places for intel |
 | `cvp_has_intel( intel_name )` | "Does this player have this piece?": always yes |
 
-## Functions: `cursed_vanilla_plus_menu_intel_post.lua`
+## Functions: `cursed_vanilla_plus_intel_unlocked_in_menus_post.lua`
 
 One fix with only an `own_answer`: the game's `ZMIntelUtils[0x22db6014e3035dfc]()`, "is all intel unlocked?", always says
 no; we say yes. `ZMIntelUtils[0xfca24e6bb4f19e9e]( saved, name )`, which the Intel screens ask for each piece, starts with

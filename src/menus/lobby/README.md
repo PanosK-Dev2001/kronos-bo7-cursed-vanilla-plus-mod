@@ -7,13 +7,13 @@ panel and the order of the maps.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_menu_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
-| `cursed_vanilla_plus_menu_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
-| `cursed_vanilla_plus_menu_lobby_menu_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
-| `cursed_vanilla_plus_menu_map_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
-| `cursed_vanilla_plus_menu_player_showcase_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
+| `cursed_vanilla_plus_lobby_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
+| `cursed_vanilla_plus_lobby_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
+| `cursed_vanilla_plus_lobby_button_list_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel at the bottom left |
+| `cursed_vanilla_plus_map_selection_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
+| `cursed_vanilla_plus_lobby_player_card_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
 
-## Functions: `cursed_vanilla_plus_menu_challenges_panel_post.lua`
+## Functions: `cursed_vanilla_plus_lobby_challenges_panel_post.lua`
 
 Two changes to the challenges panel (`ChallengePlaylistContainer`, `0xee20bb189595aaaf`), only when the PLAY tab of the
 Zombies lobby (`ZMPlayMenu`, `0x7b4082f076a1aac5`) builds it, or anything else while the chosen mode is a Zombies one (the lobby of a match that is about to begin, the pause menu).
@@ -28,7 +28,7 @@ Offline test: `test_challenges_panel.lua` (29 checks).
 | `tab_fix` | Notes that the PLAY tab is being built (for `pages_fix`), then calls `watch_box` in case the pages did not |
 | `panel_fix` | The same for the panel itself, wherever it is built while `is_zombies()` says yes: the match lobby and the side menu behind the pause menu |
 
-## Functions: `cursed_vanilla_plus_menu_cvp_options_post.lua`
+## Functions: `cursed_vanilla_plus_lobby_cvp_options_post.lua`
 
 Test build of the OpenSpec change `start-without-armor-switch`: the armor option works, the HUD option does nothing yet.
 The page is the game's own settings screen. It asks the `OPTIONS` module for its pages and for the data of each row;
@@ -48,7 +48,7 @@ while our page is open we answer with ours. A new option is one line in `OPTION_
 
 Its button is the entry `"cvp options"` in the global table `CursedVanillaPlusLobbyButtons`; the next file builds and places it.
 
-## Functions: `cursed_vanilla_plus_menu_lobby_menu_post.lua`
+## Functions: `cursed_vanilla_plus_lobby_button_list_post.lua`
 
 Two lobbies with the same code: the Zombies lobby (`LOBBY`) and the lobby where a match is about to begin (`MATCH_LOBBY`). Each
 has a table with its page, buttons and tabs, and two hooks: on its page (`ZMPlayMenu`, `LobbyPlayTab`), to build the list, and on the whole screen
@@ -76,7 +76,7 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 
 Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
 
-## Functions: `cursed_vanilla_plus_menu_map_order_post.lua`
+## Functions: `cursed_vanilla_plus_map_selection_order_post.lua`
 
 The game function `Lobby[0x0abec982187838da]` builds the rows of the Map Selection screen for
 the mode you picked. We wrap it and change the order of the rows it returns. The order lists at
@@ -94,7 +94,7 @@ edit for another order. Log lines: `[cvp] map order: ...`, with the game's list 
 Rule to keep: **only change the order of the rows, never the playlist data under them.** Kronos
 looks maps up there by position; moving them could start the wrong map. A row carries its own playlist.
 
-## Functions: `cursed_vanilla_plus_menu_player_showcase_post.lua`
+## Functions: `cursed_vanilla_plus_lobby_player_card_post.lua`
 
 The player panel at the right of the Zombies lobbies (`SocialPlayerInfos`, `0xcb92e10599bc6354`; also the restricted one,
 `0x48c0012e4265afd3`, without the new places): your level card and calling card showcase instead of "*No details on this player".

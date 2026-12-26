@@ -7,16 +7,16 @@ and the shared code of the menu fixes. Nothing here changes the game by itself.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_debug_log.gsc` | The debug log only (namespace `cvp_debug_log`). Changes nothing in the game |
-| `cursed_vanilla_plus_mister_peeks_mayhem.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem::is_on()`) |
-| `cursed_vanilla_plus_modes.gsc` | Which mode is this, which mode gets what, and the CVP OPTIONS (namespace `cvp_modes`) |
+| `cursed_vanilla_plus_debug_log_game.gsc` | The debug log only (namespace `cvp_debug_log_game`). Changes nothing in the game |
+| `cursed_vanilla_plus_mister_peeks_mayhem_enabled.gsc` | One question, for the armor, the ammo prices and the box Wonder Weapons: is Mister Peeks Mayhem on? Also asked by the starting equipment. (`cvp_mister_peeks_mayhem_enabled::is_on()`) |
+| `cursed_vanilla_plus_game_mode_rules.gsc` | Which mode is this, which mode gets what, and the CVP OPTIONS (namespace `cvp_game_mode_rules`) |
 | `cursed_vanilla_plus_settings.gsc` | Every setting of the game scripts, except the armor and ammo prices (namespace `cvp_settings`) |
-| `cursed_vanilla_plus_menu_debug_log_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
-| `cursed_vanilla_plus_menu_fix_runner_post.lua` | What all menu fixes share: hooks the game function of each fix |
+| `cursed_vanilla_plus_debug_log_menu_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
+| `cursed_vanilla_plus_menu_fixes_loader_post.lua` | What all menu fixes share: hooks the game function of each fix |
 
-## Functions: `cursed_vanilla_plus_debug_log.gsc`
+## Functions: `cursed_vanilla_plus_debug_log_game.gsc`
 
-Called from the main file as `cvp_debug_log::<name>`. The private ones are
+Called from the main file as `cvp_debug_log_game::<name>`. The private ones are
 only used inside this file.
 
 | Function | Line | Does |
@@ -31,13 +31,13 @@ only used inside this file.
 | `to_text( value )` | 126 | Any value → text (`undefined`, `[array n]`) |
 | `list_to_text( list )` | 140 | Array → `"a,b,c,"`, skipping `"none"` |
 
-## Functions: `cursed_vanilla_plus_mister_peeks_mayhem.gsc`
+## Functions: `cursed_vanilla_plus_mister_peeks_mayhem_enabled.gsc`
 
 | Function | Line | Does |
 |---|---|---|
 | `is_on()` | 12 | True in the mode Mister Peeks Mayhem, and in Cursed Survival with its rules on. Survival keeps its own mode name, so we read a rule: the Pack-a-Punch machine takes your gun |
 
-## Functions: `cursed_vanilla_plus_modes.gsc`
+## Functions: `cursed_vanilla_plus_game_mode_rules.gsc`
 
 Only answers questions; changes nothing in the game.
 
@@ -48,7 +48,7 @@ Only answers questions; changes nothing in the game.
 | `is_cursed_mode()` | True in Cursed, Cursed Survival and Mister Peeks Mayhem |
 | `is_standard_or_survival()` | True in the two modes the CVP OPTIONS page is about |
 | `hud_option_decides()` | True in standard, Survival, Rogue Run and Starting Room: the modes where the HUD option counts |
-| `shows_our_hud()` | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `cvp_hud::start()` puts it in the dvar `cvp_our_hud` |
+| `shows_our_hud()` | True in the Cursed modes, and in standard, Survival, Rogue Run and Starting Room with the HUD option on. `cvp_hud_switches::start()` puts it in the dvar `cvp_our_hud` |
 | `shows_game_hud()` | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `wunderfizz_waits_for_our_round()` | True in Cursed, and in standard with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
 | `option( name )` | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
@@ -61,7 +61,7 @@ Only answers questions; changes nothing in the game.
 
 What each setting does: the table in the main [README](../../README.md#settings).
 
-## Functions: `cursed_vanilla_plus_menu_debug_log_post.lua`
+## Functions: `cursed_vanilla_plus_debug_log_menu_post.lua`
 
 Lua files of a mod cannot include each other (no `#using`), so this one puts
 its function in a global table, `CursedVanillaPlusMenuLog`, and the menu
@@ -72,7 +72,7 @@ that the first line (`menu part ready`) is missing if this file loads last.
 |---|---|
 | `add_line( message )` | Writes `[cvp] <message>` to `cod25/poi_reg.log`, unless `DEBUG_LOG` at the top is `false` |
 
-## Functions: `cursed_vanilla_plus_menu_fix_runner_post.lua`
+## Functions: `cursed_vanilla_plus_menu_fixes_loader_post.lua`
 
 A menu fix changes what one game function answers. Each fix file puts a table in the global
 `CursedVanillaPlusMenuFixes`, under its name. This file hooks them all. So a new menu fix is
@@ -83,7 +83,7 @@ function, and from then on a fix only runs when the game calls that function:
 
 ```
 game start   the fix files put themselves in CursedVanillaPlusMenuFixes
-             the runner wraps the game function of each one ("ready" in the log)
+             the loader wraps the game function of each one ("ready" in the log)
 later        you open Map Selection     -> the game asks for its maps      -> map order
              you open the operators     -> the game asks for its operators -> operators
              you open Camos             -> the game builds its tiles       -> camo categories
@@ -101,7 +101,7 @@ later        you open Map Selection     -> the game asks for its maps      -> ma
 | `before_call( log_line, ... )` | Optional. Runs just before the game function, with what the game gave it |
 | `change_inputs( inputs, log_line )` | Optional. Changes the list of what the game function is given; `before_call` and `change_answers` still see what the game gave |
 | `own_answer( log_line, ... )` | Optional. When it returns something, the game gets that and its own function is not called |
-| `game_hash` | Filled in by the runner, see below |
+| `game_hash` | Filled in by the loader, see below |
 
 | Function | Does |
 |---|---|

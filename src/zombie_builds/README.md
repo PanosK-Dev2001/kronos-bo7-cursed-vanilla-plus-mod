@@ -7,11 +7,11 @@ reticles of BO6 weapons.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_bo6_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_build_reticles`), started by `init()` |
-| `cursed_vanilla_plus_weapon_pickup_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_builds`), started by `init()` |
-| `cursed_vanilla_plus_bo6_build_camos_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
+| `cursed_vanilla_plus_bo6_zombie_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_zombie_build_reticles`), started by `init()` |
+| `cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_zombie_builds`), started by `init()` |
+| `cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 
-## Functions: `cursed_vanilla_plus_bo6_build_reticles.gsc`
+## Functions: `cursed_vanilla_plus_bo6_zombie_build_reticles.gsc`
 
 The match half of the reticles, in every Zombies mode. Kronos gives every BO6 build the reticle "none" and skips the `@r`
 entries our menu file writes, so we write them into the builds (`favoriteweapons`), the way Kronos does with the camo.
@@ -30,7 +30,7 @@ are there (about 4 seconds in). Settings: `level.cvp_bo6_build_reticles`, `level
 | `cvp_reason_not_to_swap( old_weapon, new_weapon )` | Leaves it alone when more than the reticle would change: charm, stickers, fewer attachments, akimbo, Pack-a-Punched |
 | `cvp_is_usable_weapon( candidate_weapon )` | Helper |
 
-## Functions: `cursed_vanilla_plus_weapon_pickup_builds.gsc`
+## Functions: `cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc`
 
 Every pickup of a weapon runs `item_weapon::function_5be1bc100827adc7` on the player. Before it gives the weapon, it asks
 the shared function `"favorite_builds"` / `hash_b2236b923c23b575` ( item, weapon ) and goes on with the item and weapon it gets
@@ -47,7 +47,7 @@ that, from the item. A weapon knocked out of the Mystery Box lies there with no 
 | `cvp_log_pickup( item, weapon )` | 196 | Log only: one line with what the weapon on the ground carries |
 | `cvp_value_text( value )` | 238 | Text for the log: only text and numbers are written out, never a hashed name |
 
-## Functions: `cursed_vanilla_plus_bo6_build_camos_post.lua`
+## Functions: `cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua`
 
 Every 2 s in the menus. The text format of Kronos's settings is at the top of the file and in `docs/NOTES.md`.
 

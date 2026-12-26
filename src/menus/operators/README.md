@@ -7,11 +7,11 @@ crew backgrounds. The order itself: `docs/OPERATOR_ORDER.md`.
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_menu_operator_backgrounds_post.lua` | Gives chosen operators the crew's purple background on the operator select screen |
-| `cursed_vanilla_plus_menu_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
-| `cursed_vanilla_plus_menu_operators_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
+| `cursed_vanilla_plus_operator_backgrounds_post.lua` | Gives chosen operators the crew's purple background on the operator select screen |
+| `cursed_vanilla_plus_operator_tabs_post.lua` | BO7 and BO6 tabs on the operator select screen, when Kronos adds BO6 operators, in every Zombies mode |
+| `cursed_vanilla_plus_operator_order_post.lua` | Hides and sorts operators on the operator select screen, in the user's order (`docs/OPERATOR_ORDER.md`) |
 
-## Functions: `cursed_vanilla_plus_menu_operator_backgrounds_post.lua`
+## Functions: `cursed_vanilla_plus_operator_backgrounds_post.lua`
 
 Every operator tile (widget `0x830b559187400e41`) has a crew image (part `0x3281713f79b37c0c`) behind the
 operator's picture. The game shows it only for operators made for this game, the Zombies crew: the tile
@@ -28,14 +28,14 @@ so it runs again for every operator a tile gets.
 | `plain_background_of( tile )` | Our background, made once per tile, under the picture (`addElementBefore`) |
 | `give_background( tile, log_line )` | After the game's choice: the look for the operator the tile shows now (`tile._operatorLootID`); hides ours again for any other |
 
-## Functions: `cursed_vanilla_plus_menu_operator_tabs_post.lua`
+## Functions: `cursed_vanilla_plus_operator_tabs_post.lua`
 
 Splits the operator grid in two tabs, BO7 and BO6, when Kronos's BO6 Operators setting adds BO6 operators.
 A BO7 operator has the field `lootIndex`, a BO6 one has none. The screen (SoloOperatorSelect
 `0x6f5877a0229c03a2`) keeps its list in `_operators`; we keep the whole list and give the screen only the open
 tab's part, then redraw its grid (`SetNumRows`, `SetNumChildren`, `RefreshContent`). The order stays the one of
-`cursed_vanilla_plus_menu_operators_post.lua`. Opens on the tab of the equipped operator; no BO6 operator, no tabs. Where the game's own
-tab row is on (Multiplayer, Warzone), it stands aside. Hooks through the fix runner: the screen's build, and the
+`cursed_vanilla_plus_operator_order_post.lua`. Opens on the tab of the equipped operator; no BO6 operator, no tabs. Where the game's own
+tab row is on (Multiplayer, Warzone), it stands aside. Hooks through the menu fixes loader: the screen's build, and the
 skin screen's (ItemDetails), so backing out of a BO6 operator's skins comes back to the BO6 tab and that operator.
 Settings at the top: the header's place and size, the tab pictures, colours, and how far the right stick must go.
 Offline test: `test_operator_tabs.lua` (53 checks). Log lines: `[cvp] operator tabs: ...`.
@@ -52,9 +52,9 @@ Offline test: `test_operator_tabs.lua` (53 checks). Log lines: `[cvp] operator t
 | `show_tab( screen, state, tab, first_time )` | Opens a tab |
 | `check_screen()` | Every 150 ms: a new list from the game is kept and cut again |
 | `can_switch( screen )`, `on_click( screen, tab )`, `on_stick( screen, event )` | A click on a tab, or a right stick push left or right, switches tabs (once per push) |
-| `fix.change_answers`, `details_fix.change_answers` | The two fix runner hooks: the operator screen and its skin screen |
+| `fix.change_answers`, `details_fix.change_answers` | The two menu fixes loader hooks: the operator screen and its skin screen |
 
-## Functions: `cursed_vanilla_plus_menu_operators_post.lua`
+## Functions: `cursed_vanilla_plus_operator_order_post.lua`
 
 The game function `OPERATOR[0xf984b15da88608ac]` returns the operators of the operator select
 screen and how many are unlocked. We leave the hidden ones out, lower that count, and put

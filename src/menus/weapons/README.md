@@ -7,12 +7,12 @@ tactical list. Which slots a Cursed match lets you change is in `starting_loadou
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_menu_camo_categories_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
-| `cursed_vanilla_plus_menu_camo_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
-| `cursed_vanilla_plus_menu_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
-| `cursed_vanilla_plus_menu_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
+| `cursed_vanilla_plus_camo_bo6_tile_post.lua` | The BO6 tile on the Camos screen says BO6, without the BlackCell look |
+| `cursed_vanilla_plus_camo_category_order_post.lua` | The camo categories in the user's order, and Kronos's BO7 Cut Content split into BO7 Cut and BO7 PAP; on a BO6 weapon BO7 Cut is called BO7, and the tiles have their own order without Unlocked |
+| `cursed_vanilla_plus_tactical_order_post.lua` | The LT53 Kazimir last in the tactical list of the Zombies loadout |
+| `cursed_vanilla_plus_weapon_tabs_post.lua` | BO7 and BO6 tabs on each weapon class list of the Zombies loadout, when Kronos's Carry Forward adds BO6 weapons |
 
-## Functions: `cursed_vanilla_plus_menu_camo_categories_post.lua`
+## Functions: `cursed_vanilla_plus_camo_bo6_tile_post.lua`
 
 The Camos screen uses its tile widgets again while you scroll. The BlackCell look hides the name,
 paints it yellow, shows the logo and changes the frame, and the game never undoes that when the
@@ -30,17 +30,17 @@ Rule to keep: **don't hook the function that builds the list of tiles**
 (`WEAPON_CAMO_CATEGORY[0x5edef36c87c43df4]`). Kronos wraps it to add its own tiles, and does it again
 when it finds another wrapper on top: its tiles could then be there twice.
 
-## Functions: `cursed_vanilla_plus_menu_camo_order_post.lua`
+## Functions: `cursed_vanilla_plus_camo_category_order_post.lua`
 
 When the Camos tab opens, the game fills the tile list `WEAPON_CAMO_CATEGORY[0x2931b7f8ff93f2af]` (Unlocked,
 then its categories), Kronos adds MWII, MWIII, BO6 and BO7 Cut Content at the end, and the tab is shown. We
-change that list in place just before the tab shows: two runner fixes call the same step, `camo order` before the tab
+change that list in place just before the tab shows: two menu fixes call the same step, `camo order` before the tab
 `0x362dd8d6deed5589` is built, and `camo order (open tab)` before `TAB[0xe48c3b2eb6514028]`, which keeps the open tab
 when you come back from a category (the game fills the list again then). Then four game functions that turn a
 tile's number into its category answer from our note, while the screen shows our list or an opened category of it
 (the game empties the list then, and looks the category up again after every camo you equip). Kronos wraps the
 tile-number function too, so each time the tab shows we put ours back on top if needed (`keep_on_top`), outside
-the runner.
+the loader.
 
 | Name | Meaning |
 |---|---|
@@ -61,14 +61,14 @@ the runner.
 | `keep_on_top( module_name, function_hash, make_ours, log_line )` | Puts our function on top unless it is already |
 | `before_the_tab_shows( log_line, controller )` | The step both fixes run |
 
-## Functions: `cursed_vanilla_plus_menu_tactical_order_post.lua`
+## Functions: `cursed_vanilla_plus_tactical_order_post.lua`
 
 One fix with only `change_answers`, on `EQUIPMENT[0xaa07c09d38fa4e9e]( controller )`: the game builds the tactical or lethal list
 there and sorts it by order number. We move `equip_blackhole_bomb` (the LT53 Kazimir) to the end of the finished list. The
 Smoke Grenade is added in the same function's answer; the order of the two fixes makes no difference. Offline test:
 `test_tactical_order.lua` (7 checks).
 
-## Functions: `cursed_vanilla_plus_menu_weapon_tabs_post.lua`
+## Functions: `cursed_vanilla_plus_weapon_tabs_post.lua`
 
 Splits each weapon class list (PISTOLS, SHOTGUNS...) of the Zombies loadout in two tabs, BO7 (`sat_` weapons) and
 BO6 (`t10_`), when Kronos's Carry Forward adds BO6 weapons. The game fills the list with

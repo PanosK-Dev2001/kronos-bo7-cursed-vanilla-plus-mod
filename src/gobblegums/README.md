@@ -6,10 +6,10 @@ Power-up GobbleGums drop their power-up in front of you, and the fixes of the Go
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_power_up_gums.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_power_up_gums`), started by `init()` |
-| `cursed_vanilla_plus_gobblegum_hud_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
+| `cursed_vanilla_plus_gobblegum_power_up_drops.gsc` | Six GobbleGums drop their power-up in front of you (namespace `cvp_gobblegum_power_up_drops`), started by `init()` |
+| `cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | Hides empty GobbleGum slots on the match HUD and centres the START :: EQUIPPED frame and its text, in every Zombies mode |
 
-## Functions: `cursed_vanilla_plus_power_up_gums.gsc`
+## Functions: `cursed_vanilla_plus_gobblegum_power_up_drops.gsc`
 
 Six GobbleGums start a power-up at once in Black Ops 7. Each GobbleGum is an entry `level.bgb[ "<name>" ]`
 whose field `var_eeaed1eb223197cd` is the function the game runs on the player when it is used. We put our
@@ -28,7 +28,7 @@ look every second for the whole match.
 | `cvp_drop_power_up( gum_name, power_up )` | 146 | Calls the drop (no place, "safe" on) and logs it. Without the drop: the game's own function, so a GobbleGum is never lost |
 | `cvp_on_gum_used( params )` | 163 | Log only: every GobbleGum the game starts, by name |
 
-## Functions: `cursed_vanilla_plus_gobblegum_hud_post.lua`
+## Functions: `cursed_vanilla_plus_gobblegum_hud_fixes_post.lua`
 
 Three GobbleGum fixes, in every Zombies mode and with every HUD theme; in standard, Survival, Rogue Run and Starting Room with the HUD option off
 (dvar `cvp_game_hud` = 1, `wants_game_hud()`) only the frame and the pack, and `show_all_again()` gives hidden slots back. The file catches two widgets when the

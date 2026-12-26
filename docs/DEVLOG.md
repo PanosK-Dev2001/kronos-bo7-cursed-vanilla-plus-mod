@@ -462,7 +462,7 @@ without breaking the quests.
 6. The user's decision: Survival keeps the map's Wonder Weapon out, Ray Guns only. There the switch is never on without
    the mod (no quest runs), so we turn it on instead. The test tool makes every spin a Wonder Weapon roll there.
    Standard Survival and Cursed Survival: Ray Guns only (log). Then, the user's decision: not with Mister Peeks Mayhem.
-   In Survival Mayhem is only a rule, so the box asks `cvp_mister_peeks_mayhem::is_on()` every second.
+   In Survival Mayhem is only a rule, so the box asks `cvp_mister_peeks_mayhem_enabled::is_on()` every second.
 7. The Ballistic Knife came out of the Cursed box but never the standard one. The public game data shows why: Cursed
    has its own box, with the standard weapon list plus the knife. The user's decision: both the same. We put the
    standard list into the field the box reads at every spin.
@@ -714,7 +714,7 @@ count in the weapon circle.
 3. All logs together: that function failed only on rarity 5. So the gun goes in as legendary and is ultra again at the pickup. If the machine still ends up empty, we put the packed gun into its item. Compiles.
 4. Confirmed by the user and the log the same day: the Krig C packed four times (levels 1 to 4), Lamentation II, ultra after every pickup. The machine made its items each time, so the ultra rarity was the cause and the fallback was never needed.
 5. Packing the 1911 next to it switched the user to the melee weapon for a moment; no gun was lost. That is the game's own choice of weapon. Both ways the machine works are now in `docs/NOTES.md`.
-6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_fix.gsc`). In-game the knife still came.
+6. The user asked to fix that switch. The game looks for the last gun held, which is in the machine. We now name the other gun there (`cursed_vanilla_plus_pack_a_punch_mayhem_fixes.gsc`). In-game the knife still came.
 7. The log: the game also counts the bare hands of the knuckle crack as the last gun held and wrote them over ours. We corrected that only one frame after the hands were gone, when the game had already chosen. Now we keep our gun named during the whole knuckle crack. Confirmed in-game.
 8. The user then saw box I coloured red while box II was selected. The game colours the boxes by counting the guns without a gap, but selects by real place; before, the knife hid this. We write the colours by real place until the gun is back. In-game nothing changed.
 9. The log: "guns before: undefined". The list of guns came back from a function of ours without a size, so our loop ended at once and never wrote a colour. It broke our own rule: no local variable changed inside a loop. The list and the count are fields of the player now, the log names every box with its gun and rarity, and a public name list confirms that the HUD reads the three numbers we write. In-game the colours were right.

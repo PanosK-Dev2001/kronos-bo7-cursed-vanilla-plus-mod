@@ -7,13 +7,13 @@ and in standard and Survival with the option "Armor - CVP rework in Standard".
 
 | File | Holds |
 |---|---|
-| `cursed_vanilla_plus_armor.gsc` | The start without an armor vest (namespace `cvp_armor`), started by `init()` as `cvp_armor::start()` |
-| `cursed_vanilla_plus_armor_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
+| `cursed_vanilla_plus_armor_main.gsc` | The start without an armor vest (namespace `cvp_armor_main`), started by `init()` as `cvp_armor_main::start()` |
+| `cursed_vanilla_plus_armor_level_1_title_post.lua` | Writes "Level I Armor Vest" on the purchase prompt during a match |
 
-## Functions: `cursed_vanilla_plus_armor.gsc`
+## Functions: `cursed_vanilla_plus_armor_main.gsc`
 
-Independent of the weapon swap. The main file calls only `cvp_armor::start()`
-and, in a standard or Survival match with the option off, `cvp_armor::start_if_saved_without_vest()`.
+Independent of the weapon swap. The main file calls only `cvp_armor_main::start()`
+and, in a standard or Survival match with the option off, `cvp_armor_main::start_if_saved_without_vest()`.
 
 | Function | Line | Does |
 |---|---|---|
@@ -98,7 +98,7 @@ Rules to keep:
    `level.cvp_` fields, or `return` from inside the loop. No
    `foreach` directly in a loop that waits either: put it in a function of its own.
 
-## Functions: `cursed_vanilla_plus_armor_title_post.lua`
+## Functions: `cursed_vanilla_plus_armor_level_1_title_post.lua`
 
 Runs during the match. Catches the purchase prompt when the game builds it, and
 every 50 ms checks whether its title is the level 1 pickup text. If so it writes
