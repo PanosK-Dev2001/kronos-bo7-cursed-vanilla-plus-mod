@@ -49,7 +49,7 @@ do
   local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES   -- in GameModesUtils: is the chosen mode a Zombies one?
   -- _DataSources[...][...][...]: the list of showcase pages; its field COUNT is how many.
   local SHOWCASE_PAGES = { "0x023986b8399c4f32", "0xce56e0959ab8ffd0", "0x714989bb0ae42fb9" }
-  local COUNT = "0xb1e5e28e4479a274"
+  local COUNT = GAME_NAMES.COUNT
   local HEADER = GAME_NAMES.HEADER        -- SocialPlayerProfileHeader
   -- The panel's parts, by their path of fields from the panel, and whether they stay on or off.
   -- solid: also never see-through. only_player_panel: left alone in the restricted panel.

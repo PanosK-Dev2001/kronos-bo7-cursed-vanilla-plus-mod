@@ -1357,6 +1357,24 @@ From the public dump of the menu Lua. In-game 2026-12-20 (user and log): tabs go
   Camera. The settings drawer and the icon column of the settings screen both draw a page's field `0xdbff4cc56c2092f0` with
   `RegisterMaterial`, and this page has no working picture there; PATCH NOTES uses `icon_section_patch_notes`. Works (user, 2026-12-20; log: the icon was empty).
 
+## The home page of Call of Duty HQ (2026-12-26)
+
+From the public copy of the menu scripts (`hash_7077e4678a49d236.lua`, `hash_226360f1571f78a9.lua`); our change works in-game (the user and log, 2026-12-27).
+
+- The menu `mainmenu` shows the page `CODHQHome` (`0x4ee904189cbd65f9`), 1920 x 1080. Tiles are 400 wide per column, 528 high, 48 apart.
+- **Order of building:** featured data (`CODHQ[0x130f655a2a7cc87d]`), list of games (`CODHQ[0xb8c14ceb029e2a6f]`), playlists, last played, the parts,
+  then the layout. A playlist update from the network does all of it again on the same page.
+- **FEATURED** has a width in columns, `_DataSources[0xc464c94184cfc50d][0x925d4aabdb3d77da][0xca30f9448d48152a][0x6911f8de1f27bf19]`. With 0 the
+  layout hides it and starts with GAMES; the game's own setting to hide it does the same. The list of games reads the same number: it fills from place 2
+  of the page when there is a FEATURED, else from place 1 (then one tile more, and the first one two columns wide). So we write the 0 after that.
+- **LAST PLAYED** is there when `CODHQ[0x465529480b70e020]( player, last game )` says yes. The page has a sequence of its own for "no".
+- **The row of playlists** below GAMES was still on when the page was built at game start (log, 2026-12-27), just before the mod opens Black Ops 7. With the back arrow it was off.
+- **Tabs:** `MAINMENUTABS.Layouts` gives the list for a menu, `MAINMENUTABS.TabData[tab].isHidden` leaves tabs out. For STORE and BATTLE PASS it asks the two functions we answer; `CODHQ[0xf38f6f92773c03f7]`, the list of the side panel, asks the same two.
+- **The season** is `CODHQBPStatus` (`0xc8e0a77a33b16f2e`) in `CODHQMenuTitle` (`0x7d6b7c790fca0085`); the title only uses it when it is there.
+- **The arrow** is `CODHQTabsArrow` (`0x9c3e3bdecc4d2acf`), the game's own, and the `right` neighbour of the last tile: focus on it opens the next tab. `GetNextFocusableElement` (`hash_2f06f7cd1006a8c3.lua`) skips an
+  invisible neighbour and asks that one for its own neighbour. ALL GAMES has the same arrow at its left edge, to HOME; we left it.
+- `LAYOUT[0xb091709c762029d5]( part, width )` keeps the left side of a part tied to the left (anchors 0, 1), and the middle of one tied to the middle (0.5, 0.5).
+
 ## The XP tokens on the loading screen and in the pause menu (2026-12-21)
 
 - **Tokens on the loading screen and in the pause menu (2026-12-21, from the public dump, confirmed in-game):** 16 screens build `LobbyTokensButton`.
