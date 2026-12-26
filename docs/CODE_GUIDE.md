@@ -45,6 +45,7 @@ t = 0       init()                              settings, mode names, HUD dvars 
 t = 0       cvp_starting_pistol_and_melee::start()       Cursed modes: weapon names, spawn callback, the two hook threads below
 t = 0       cvp_weapon_pickup_zombie_builds::start()   every Zombies mode: our function goes into the game's empty pickup slot
 t = 0       cvp_mystery_box_wonder_weapons::start()     every Zombies mode: starts the box watch below
+t = 0       cvp_zombie_drops::start()                every Zombies mode: our function goes in the place of the game's before a zombie's loot is rolled (Cursed modes, or the option)
 t ≈ 1 s     cvp_watch_the_box()                 the map's quest has turned the box switch on -> we turn it off (then every 1 s)
 later       cvp_do_next_paradox_stage()         Paradox Junction: a player holds its Wonder Weapon -> its upgrade can start; third special zombie dead -> the workbench upgrades instead of builds
 t ≈ 0.1 s   cvp_hook_loadout_built_callback()   wraps the game's "loadout built" callback
@@ -114,13 +115,16 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_rogue_run_power_on_at_start` | `1` | Setting: 1 = Rogue Run on Ashes starts with all three generators on (needs `level.cvp_rogue_run_no_perk_machines`) |
 | `level.cvp_wunderfizz_round` | `25` | Setting: the round Der Wunderfizz comes in; 0 = the game's own rule |
 | `level.cvp_wunderfizz_perks_out_of_reach` | `100` | Bought perks (plus one per player) that would bring it early. Never 0: the game then stops counting them for the saved match |
+| `level.cvp_zombie_drops_no_equipment` | `1` | Setting: 1 = killed zombies drop no lethals, tacticals and scorestreaks in the Cursed modes, elsewhere with the option |
+| `level.cvp_stopped_drops_to_salvage_percent` | `50` | Setting: how many in 100 of the stopped drops become a salvage pile |
+| `level.cvp_stop_this_drop` | `0` / `1` | 1 = the item that is about to drop is stopped. Written for every item (set in the zombie drops file, read by the Smoke Grenade drops file) |
 | `level.cvp_ultra_box_weapons` | `1` | Setting: 1 = an ultra BO6 gun in the box on the first three maps, with Carry Forward on |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` | `2` | Setting: times the game's own damage of each ultra gun; 2 = about 2.5 times legendary |
 | `level.cvp_ultra_weapon`, `_item_name`, `_gun_name`, `_gun_name_packed`, `_damage` | per map | The map's ultra gun, set by `cvp_choose_gun_for_this_map` |
 | `level.cvp_ultra_roll_function` | function | Our roll, for the test tool |
 | `level.cvp_ashes_map` / `level.cvp_max_seconds_waiting_for_power_quest` / `level.cvp_seconds_until_power_check` | `"zm_sat_firefly"` / `60` / `10` | Ashes of the Damned, how long to wait for its power quest, and when the second power log line comes (set in the power file) |
 | `level.cvp_mode_rogue_run` | `"zm_rb_echo"` | Rogue Run: follows the HUD option, never the armor option |
-| `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD option, never the armor option |
+| `level.cvp_mode_starting_room` | `"zm_rb_startroom"` | Starting Room: follows the HUD and Wunderfizz options, never the armor and zombie drops options |
 | `level.cvp_mode_directed` | `"zm_guided"` | Directed: always the game's own HUD |
 | `level.cvp_mode_standard`, `level.cvp_mode_survival` | `"zm_rb"`, `"zm_rb_survival"` | Standard and Survival: the armor part only with the armor option of CVP OPTIONS |
 | `level.cvp_mode_mister_peeks_mayhem` | `"zm_rb_rh_mod"` | Mister Peeks Mayhem |
@@ -259,6 +263,7 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 |---|---|---|
 | `INIT` | `init` | `INIT mode=zm_rb_r_mod` (every Zombies mode) |
 | `WUNDERFIZZ` | the Wunderfizz file | `WUNDERFIZZ limits, ours: waits=1 round=25 perks=100`, `WUNDERFIZZ is there: round=25 perks bought=6 ...` |
+| `DROPS` | the zombie drops file | `DROPS no lethals, tacticals and scorestreaks from zombies, 50 % of them become salvage`, `DROPS special zombie: killstreak rcxd became salvage`, `DROPS total: 25 stopped, 12 of them became salvage` |
 | `HOOK` | `cvp_hook_add_base_attachments` | `HOOK installed` |
 | `LOADOUT` | `cvp_on_loadout_built` | `... -> pistol=sat_pi_timir melee=sat_me_ballisticknife` |
 | `SPAWN` | `cvp_on_player_spawned` | `SPAWN <name> armed pistol=1 melee=1` |

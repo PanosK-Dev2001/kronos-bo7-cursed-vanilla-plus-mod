@@ -14,6 +14,9 @@
 //  - Modes where the machine does not wait: Survival, Cursed Survival, Mister Peeks Mayhem
 //    and Directed have it from the start. In Survival it is the only perk machine.
 //
+// Cursed always, standard and Starting Room with the option of the CVP OPTIONS page: the rule
+// wunderfizz_waits_for_our_round() in cursed_vanilla_plus_game_mode_rules.gsc.
+//
 // The log says in every Zombies mode which limits the match has, and in which round
 // the machine came.
 //

@@ -20,7 +20,7 @@ function start()
     level.cvp_mode_survival = "zm_rb_survival";
     level.cvp_mode_directed = "zm_guided";    // always the game's own HUD, whatever the options say
     level.cvp_mode_rogue_run = "zm_rb_echo";    // the HUD option counts here too, the armor option never
-    level.cvp_mode_starting_room = "zm_rb_startroom";    // as Rogue Run: the HUD option counts, the armor option never
+    level.cvp_mode_starting_room = "zm_rb_startroom";    // the HUD and Wunderfizz options count here, the armor and zombie drops options never
     level.cvp_zombies_mode_marker = "zm_";    // every Zombies gametype has it (zm_rb is the standard mode); Multiplayer ones do not
 
     level.cvp_gametype = game_utility::getgametype();
@@ -65,15 +65,27 @@ function shows_game_hud()
     return hud_option_decides() && !shows_our_hud();
 }
 
-// Cursed always, standard with the option on. By name, not is_cursed_mode(): Cursed Survival
-// and Mister Peeks Mayhem have Der Wunderfizz from the start and keep it (the user, 2026-12-21).
+// Cursed always, standard and Starting Room (the user, 2026-12-26) with the option on. By name, not
+// is_cursed_mode(): Cursed Survival and Mister Peeks Mayhem have Der Wunderfizz from the start and keep it (the user, 2026-12-21).
 function wunderfizz_waits_for_our_round()
 {
     if ( level.cvp_gametype == level.cvp_mode_cursed )
     {
         return 1;
     }
-    return level.cvp_gametype == level.cvp_mode_standard && option( "cvpwunderfizz" ) == "1";
+    return ( level.cvp_gametype == level.cvp_mode_standard || level.cvp_gametype == level.cvp_mode_starting_room ) && option( "cvpwunderfizz" ) == "1";
+}
+
+// No lethals, tacticals and scorestreaks from killed zombies: always in the Cursed modes, in standard and Survival
+// with the option on. Never in Directed, Rogue Run and Starting Room: the shops of Rogue Run are off and no map has
+// a workbench at spawn, so zombies are the way to get equipment there (the user, 2026-12-26 and 2026-12-27).
+function zombies_drop_no_equipment()
+{
+    if ( is_cursed_mode() )
+    {
+        return 1;
+    }
+    return is_standard_or_survival() && option( "cvpdrops" ) == "1";
 }
 
 // An option of the lobby's CVP OPTIONS page: "1", "0", or "none" when it was never used.

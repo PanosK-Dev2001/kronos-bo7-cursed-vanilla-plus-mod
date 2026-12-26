@@ -39,11 +39,17 @@ Directed never follows them.
 | [No empty GobbleGum slots](../README.md#hud) | Used GobbleGums leave no empty circle. Every theme |
 | [Kill points](../README.md#cvp-options) | Beside your player card, as in Cursed. With the option Off, and always in Directed, the game's own score feed is back in the middle of the screen |
 
-**Option "Wunderfizz - CVP rework in Standard"**: adds standard.
+**Option "Wunderfizz - CVP rework in Standard"**: adds standard and Starting Room.
 
 | Feature | What changes |
 |---|---|
 | [Der Wunderfizz at round 25](../README.md#der-wunderfizz-at-round-25) | It comes at round 25 as in BO6, however many perks you buy. In Cursed always; not in Cursed Survival and Mister Peeks Mayhem, where it stands from the start |
+
+**Option "Zombie drops - CVP rework in Standard"**: adds standard and Survival.
+
+| Feature | What changes |
+|---|---|
+| [Zombies drop no equipment](../README.md#zombie-drops) | Killed zombies drop no lethals, tacticals and scorestreaks; half of those drops become salvage. Salvage, armor plates and ammo stay, and so do Vulture Aid, Picky Eater and quest drops. Never in Rogue Run and Starting Room |
 
 ## In every Zombies mode
 
@@ -52,7 +58,7 @@ Directed never follows them.
 | Feature | What changes |
 |---|---|
 | [Power-up GobbleGums](../README.md#gobblegums) | Six GobbleGums drop their power-up in front of you instead of starting it at once |
-| [Smoke Grenade](../README.md#smoke-grenade) | A tactical from loot, the workbench and your loadout: zombies lose track of you in its smoke. With the "Smoked Out" medal |
+| [Smoke Grenade](../README.md#smoke-grenade) | A tactical from loot, the workbench and your loadout: zombies lose track of you in its smoke. Killed zombies give it only where they still drop equipment. With the "Smoked Out" medal |
 | [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build |
 | [BO6 camos and reticles](../README.md#camos-and-reticles-of-bo6-zombie-builds) | BO6 weapons keep the camo and reticle of your Zombie Build |
 | [Wonder Weapons in the Mystery Box](../README.md#wonder-weapons-in-the-mystery-box) | The map's own Wonder Weapon can come out before its quest. In Survival only the Ray Guns, except with Mister Peeks Mayhem |

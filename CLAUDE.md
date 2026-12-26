@@ -10,8 +10,10 @@ Its second option, "HUD - CVP rework in Standard", does the same for our HUD (ar
 on the portrait, ammo in the weapon circle): always in the Cursed modes, in standard, Survival, Rogue Run (2026-12-19) and Starting Room (2026-12-20) only with the option, nowhere
 else. With it Off the GobbleGum slots below are the game's own too (only the START :: EQUIPPED frame fix, the bright numeral boxes and the Pack-a-Punch tier opposite the ammo mod stay), and they get the game's own score feed back, kills in the middle of the screen
 (`src/hud/ui/cursed_vanilla_plus_score_feed_original_post.lua`); with it On Kronos's Cursed-style points stay.
-Its third option, "Wunderfizz - CVP rework in Standard" (2026-12-21), brings Der Wunderfizz at round 25 in standard, as in BO6, however many perks were bought
+Its third option, "Wunderfizz - CVP rework in Standard" (2026-12-21), brings Der Wunderfizz at round 25 in standard and Starting Room (2026-12-26), as in BO6, however many perks were bought
 (`src/machines/cursed_vanilla_plus_wunderfizz_spawn_round.gsc`). Cursed always does this. Never Survival, Cursed Survival, Mister Peeks Mayhem or Directed: the machine stands there from the start.
+Its fourth option, "Zombie drops - CVP rework in Standard" (2026-12-26): killed zombies drop no lethals, tacticals and scorestreaks, half of them become salvage (`src/zombie_drops/cursed_vanilla_plus_zombie_drops.gsc`).
+Always in the Cursed modes, with the option in standard and Survival; never in Directed, Rogue Run and Starting Room (2026-12-27: no workbench at spawn, zombies are the way to equipment). Vulture Aid, Picky Eater, quest drops and relic challenges stay the game's own.
 Directed is always as standard with all options Off, whatever the options say (the user's decision, 2026-12-19).
 The exception, at the user's request: menu fixes (in the folders of `src/menus/`,
 one file per fix) may apply to every Zombies mode. They share their hook code:
@@ -108,7 +110,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 
 1. Edit in this repo (`src/<feature>/`; with both kinds of files: `scripts/` and `ui/`). Name files by the rules in `src/README.md`, "Names" (the user, 2026-12-26): clear without opening the file, a few words, the players' own words. A hash that two or more Lua files use goes in `src/core/ui/shared_game_names.lua` and is written `GAME_NAMES.<label>`; `build.ps1` fills it in. Settings: `src/core/scripts/cursed_vanilla_plus_settings.gsc`; which mode gets what: `src/core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
 2. Deploy to the game: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
-   (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage, division by 0, the map's ultra gun from every spin, odds of its roll, damage per gun, open map: doors, power, Pack-a-Punch), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It runs `build.ps1` first, which
+   (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage, division by 0, the map's ultra gun from every spin, odds of its roll, damage per gun, a count of all drops, open map: doors, power, Pack-a-Punch), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It runs `build.ps1` first, which
    collects `src/` into the flat folders Kronos reads (`build/`, never edit there), and clears the compiled
    cache so Kronos recompiles.
    The game keeps Lua files loaded: it must be closed completely and started again.

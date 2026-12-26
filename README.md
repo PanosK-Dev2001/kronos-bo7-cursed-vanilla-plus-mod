@@ -10,8 +10,9 @@ The normal Cursed modes, with a few improvements:
   With Mister Peeks Mayhem on you also start with your own lethal and tactical.
 - **The Smoke Grenade, in every Zombies mode:** a tactical from loot, the workbench or your loadout. Zombies lose track of you in its smoke.
 - **Start without an armor vest** and buy your way up from level 1.
-- **Der Wunderfizz at round 25,** as in BO6, however many perks you buy. In standard matches it is an option.
-- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, the HUD for Rogue Run and Starting Room, and Der Wunderfizz at round 25 for standard.
+- **Der Wunderfizz at round 25,** as in BO6, however many perks you buy. In standard and Starting Room matches it is an option.
+- **Less clutter on the floor:** killed zombies drop no lethals, tacticals and scorestreaks, only salvage, armor plates and ammo, with a little more salvage. In standard and Survival matches it is an option.
+- **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, the HUD for Rogue Run and Starting Room, Der Wunderfizz at round 25 for standard and Starting Room, and the zombie drops for standard and Survival.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
 - **GobbleGums drop their power-up in front of you, in every Zombies mode,** as in BO6, instead of starting it at once.
 - **Weapons from the ground get your Zombie Build, in every Zombies mode:** a weapon knocked out of
@@ -87,9 +88,21 @@ You spawn with no armor vest and no plates. The armor wallbuy sells one level at
 Der Wunderfizz is the machine that sells every perk. Black Ops 7 brings it at round 20, or as soon as the team has bought 3 perks
 plus one for each player (4 alone, 5 with two players). Here it comes at round 25, as in Black Ops 6, and bought perks don't matter.
 
-- Always in **Cursed**; in **standard** with its option (see [CVP OPTIONS](#cvp-options)). In co-op the host's option counts.
+- Always in **Cursed**; in **standard** and **Starting Room** with its option (see [CVP OPTIONS](#cvp-options)). In co-op the host's option counts.
 - Not in Survival, Cursed Survival, Mister Peeks Mayhem and Directed: there the machine stands from the start, and stays.
 - On Rex Infernus it takes the place of Deadshot Daiquiri, so Deadshot stays until round 25. The boss rush of the super Easter egg still brings the machine at once.
+
+### Zombie drops
+
+Killed zombies leave no lethals, tacticals and scorestreaks on the floor any more. Get them at the workbench, from crystals and from the other loot of the map.
+
+- **Zombies still drop** salvage, armor plates, ammo and, very rarely, a self-revive kit.
+- **A little more salvage:** half of the drops we stop become a normal salvage pile (50), the others leave nothing.
+- **The GobbleGum Dead Drop** still gives more salvage, armor plates and ammo for 5 minutes, but no equipment.
+- **Not changed:** Vulture Aid and its augments (Picky Eater drops the equipment you hold), the extra salvage of a suppressor, quest drops such as Oscar's special Death Machine on Astra Malorum,
+  zombies of boss fights with drops of their own, and the challenges that unlock a relic.
+- Always in **Cursed, Cursed Survival and Mister Peeks Mayhem**; in **standard and Survival** with its option (see [CVP OPTIONS](#cvp-options)). Never in Directed, Rogue Run and Starting Room.
+  In co-op the host's option counts.
 
 ### CVP OPTIONS
 
@@ -100,10 +113,11 @@ stays as you left it after a restart.
 |---|---|
 | HUD - CVP rework in Standard | Standard, Survival, Rogue Run and Starting Room matches also show [our HUD](#hud) (Aetherium theme only), and the points of a kill beside your player card as in Cursed (every theme) |
 | Armor - CVP rework in Standard | Standard and Survival matches also start without armor, with the wall prices 2500, 5000 and 10000 of [Start without armor](#start-without-armor) |
-| Wunderfizz - CVP rework in Standard | In standard matches [Der Wunderfizz comes at round 25](#der-wunderfizz-at-round-25), as in Cursed. Survival never changes |
+| Wunderfizz - CVP rework in Standard | In standard and Starting Room matches [Der Wunderfizz comes at round 25](#der-wunderfizz-at-round-25), as in Cursed. Survival never changes |
+| Zombie drops - CVP rework in Standard | In standard and Survival matches [zombies drop no lethals, tacticals and scorestreaks](#zombie-drops), as in the Cursed modes |
 
-- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor.
-  Directed is always as standard with both options Off.
+- The Cursed modes always start without armor and show our HUD, whatever the options say. Rogue Run and Starting Room follow the HUD option, but always keep their own armor and zombie drops.
+  Directed is always as standard with all options Off.
 - **With the HUD option Off** standard, Survival, Rogue Run and Starting Room have the game's own HUD, empty GobbleGum slots and all. That includes its score feed: a kill shows in the
   middle of the screen. Kronos replaces that feed with the Cursed one; we put it back. Only three fixes
   stay: the place of the START :: EQUIPPED frame, the equally bright I / II / III boxes, and with the Aetherium theme the
@@ -424,7 +438,7 @@ Options:
 | `-Diag` | Also deploys the diagnostic tool (`tools/starting_loadout_diag`) |
 | `-MenuDiag` | Also deploys the menu diagnostic (`tools/loadout_menu_diag`). Never enable it together with the mod |
 | `-ArmorDiag` | Also deploys the armor diagnostic (`tools/armor_wallbuy_diag`). Never enable it together with the mod |
-| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, the damage of every gun, and an open map: all doors, the power and the Pack-a-Punch machine. Switches at the top of its script |
+| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, the damage of every gun, a count of all drops, and an open map: all doors, the power and the Pack-a-Punch machine. Switches at the top of its script |
 | `-UiInspector` | Also deploys the UI inspector (`tools/ui_inspector`), which logs HUD and menu parts. Changes nothing |
 | `-KronosDir "<path>\cod25\kronos"` | Your Kronos install is not at the default `D:\Games\Kronos BO7\cod25\kronos` |
 
@@ -454,7 +468,9 @@ Each setting is at the top of its file:
 | `level.cvp_box_weapon_starts_paradox_upgrade` in the same file | `1` | `0`: on Paradox Junction the upgrade waits until you build the Wonder Weapon, also with one from the box |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
 | `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
-| `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed and in standard with the option; `0`: as in Black Ops 7 |
+| `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed, and in standard and Starting Room with the option; `0`: as in Black Ops 7 |
+| `level.cvp_zombie_drops_no_equipment` in the same file | `1` | `0`: killed zombies drop lethals, tacticals and scorestreaks in every mode, as in Black Ops 7 |
+| `level.cvp_stopped_drops_to_salvage_percent` in the same file | `50` | How many in 100 of the stopped drops become a salvage pile; `0`: none, `100`: all |
 | `level.cvp_ultra_box_weapons` in `src/core/scripts/cursed_vanilla_plus_settings.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2` | Times the game's own damage of each ultra gun; `2` = about 2.5 times its legendary version, `2.5` about 3 times, `1` about 1.2 times |
 | `level.cvp_level_..._vest_price` in `src/armor/scripts/cursed_vanilla_plus_armor_prices.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
@@ -518,7 +534,7 @@ Each setting is at the top of its file:
 | `tools/starting_loadout_diag/` | Diagnostic mod used during development. Changes nothing in-game; logs the loadout, the starting-weapon hand-out and Zombie Builds. Deploy with `.\deploy.ps1 -Diag` |
 | `tools/loadout_menu_diag/` | Diagnostic used to find how the loadout menus work. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -MenuDiag` |
 | `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
-| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. **Open map:** three switches, for all doors open, the power on and the Pack-a-Punch quest done, a few seconds into round 1; it writes what it did to `open_map_<map>.json`. Not in Rogue Run or Starting Room. Deploy with `.\deploy.ps1 -TestTools` |
+| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. **Drops:** counts every item that lands on the ground, by what dropped it and by type, and the kills, to `drops_<mode>.json`; it changes no drop. **Open map:** three switches, for all doors open, the power on and the Pack-a-Punch quest done, a few seconds into round 1; it writes what it did to `open_map_<map>.json`. Not in Rogue Run or Starting Room. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |

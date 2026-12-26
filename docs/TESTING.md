@@ -14,11 +14,12 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Zombie drops](#zombie-drops) | The option with a controller, a relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | not yet |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Saved match, modes that keep their machine, controller, co-op | 38 |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Starting Room, saved match, modes that keep their machine, controller, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
@@ -34,6 +35,37 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
 **Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+
+## Zombie drops
+
+**The problem:** killed zombies leave so many different things on the floor that it gets hard to read.
+
+**The change:** they drop no lethals, tacticals and scorestreaks. Half of those drops become a salvage pile. Always in the Cursed modes; in standard
+and Survival with the option "Zombie drops - CVP rework in Standard". The log has a line `DROPS ...` for the first 25 stopped drops, then totals. The test
+tool (`-TestTools`, switch `level.tt_test_drops`) counts everything that lands on the ground in `test_tools/drops_<mode>.json`.
+
+| Test | Status | Result |
+|---|---|---|
+| Before the change: zombie loot can be told apart from Vulture Aid, Picky Eater, the box and quest items | ✅ | 2026-12-26 (log), Cursed on Paradox Junction to round 20: the mark was on all zombie loot and on nothing else |
+| Cursed: no lethals, tacticals and scorestreaks from normal and special zombies | ✅ | 2026-12-26 (the user and log), Paradox Junction past round 25: 1181 kills, none dropped one |
+| The same match: salvage, armor plates and ammo still fall, special zombies leave their large ammo pack | ✅ | 2026-12-26 (log): 160 salvage, 140 plates, 12 large ammo packs for 12 special zombies |
+| The log: scorestreaks were stopped, about half of the stopped drops became salvage | ✅ | 2026-12-26 (log): four scorestreaks; 20 of the first 50 became salvage |
+| The log names the kind of zombie, no line says "not noted" | ✅ | 2026-12-26 (log), Astra Malorum: all named. In the match before every line said "not noted", the game clears the note on a dead zombie; fixed |
+| Elite zombies: the same, with their large ammo pack | ✅ | 2026-12-26 (log): Oscar's random C4 was stopped, his ammo pack fell |
+| Picky Eater still drops the lethal and tactical you hold; Vulture Aid its ammo and Essence | ✅ | 2026-12-26 (the user and log): 17 Frags and 7 Smoke Grenades; 119 ammo, 164 Essence |
+| Crystals still give lethals and tacticals | ✅ | 2026-12-26 (the user and log) |
+| A gun with a suppressor (normal, Monolithic, Redwell Shade-X): about 3 in 100 kills leave one more salvage pile | ✅ | Redwell Shade-X: 2026-12-26 (log), standard with the option On, without Dead Drop: 10 more piles in 211 kills. The other two not tried |
+| The GobbleGum Dead Drop: more salvage for 5 minutes, no equipment; the log has lines "second roll" | ✅ | 2026-12-26 (the user and log): 18 more plates and most of 40 more salvage piles, no equipment; the one grenade of a second roll became salvage |
+| The option: Off at first, the others as they were; still On after a restart | ✅ | 2026-12-26 (menu log) |
+| The option: fourth row, reached with mouse and with controller | ⬜ | |
+| Standard, option Off: zombies drop equipment | ✅ | 2026-12-26 (the user and log), Totenreich: an Impact Grenade within 9 kills, the log says `DROPS zombies drop what the game gives them` |
+| Standard, option On: they do not | ✅ | 2026-12-26 (log), Paradox Junction: 215 kills, 7 drops stopped, 3 of them became salvage |
+| Starting Room, option On: zombies drop equipment as the game does, the log says `DROPS zombies drop what the game gives them` | ⬜ | Changed on 2026-12-27: until then the option counted there (5 rounds on Ashes of the Damned). No map has a workbench at spawn (the user) |
+| Astra Malorum: Oscar leaves his special Death Machine | ✅ | 2026-12-26 (the user, screenshot and log), and his damaged drone |
+| Astra Malorum: Oscar leaves the trinket of the Bongo side quest | ✅ | 2026-12-26 (log) |
+| Relic challenge "only explosive kills": zombies drop equipment during it, none after it | ⬜ | |
+| Cursed Survival and Mister Peeks Mayhem: it works, and there is a workbench | ⬜ | |
+| Directed and Rogue Run, option On: the log says `DROPS zombies drop what the game gives them` | ⬜ | |
 
 ## Scorestreak box at the lightning
 
@@ -143,7 +175,7 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 
 **The problem:** Der Wunderfizz came at round 20, or much earlier: as soon as you had bought 4 perks alone, 5 with two players.
 
-**The fix:** it comes at round 25, as in BO6, and bought perks don't matter. Always in Cursed; in standard with the option
+**The fix:** it comes at round 25, as in BO6, and bought perks don't matter. Always in Cursed; in standard and (since 2026-12-26) Starting Room with the option
 "Wunderfizz - CVP rework in Standard". Every other mode is left as it is.
 
 Tests marked "test build" use an installed copy set to round 5, so nobody has to play 25 rounds each time.
@@ -162,6 +194,9 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 | Rex Infernus, test build: Deadshot stays until the machine takes its place | ✅ | Cursed: 6 perks bought, came in round 5 (user and log, 2026-12-21) |
 | Rex Infernus: the boss rush before round 25 has its machine | ✅ | Standard, option On: the boss rush brought it in round 1 (user and log, 2026-12-21) |
 | Survival, Cursed Survival, Mister Peeks Mayhem, Directed with the option On: the machine stands from the start | ⬜ | |
+| Starting Room, option On: the log says `WUNDERFIZZ limits, ours: waits=1 round=25` | ⬜ | Not tested at the user's word (2026-12-27): it uses the same limits as standard |
+| Starting Room, option Off: the limits stay the game's (round 20) | ✅ | 2026-12-21 (log) |
+| Rogue Run, option On: the limits stay the game's | ⬜ | |
 | Co-op: the host's option counts | ⬜ | |
 
 ## Paradox Junction Wonder Weapon quest

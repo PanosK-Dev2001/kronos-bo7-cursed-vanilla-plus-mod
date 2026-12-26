@@ -529,6 +529,36 @@ its smoke, icon and count work, and look normal (user). Log: `ignoreme` is 1 in 
 - Drop chance: in the logs up to 2026-12-20, 4 of 20 common tacticals became smoke (about 1 in 4 expected).
 - Test: `tools/test_tools`, switch `level.tt_test_smoke_grenade` (off now), writes `kronos/test_tools/smoke_<mode>.json`.
 
+## What zombies drop
+
+From the public copy of the game's scripts and data (2026-12-26), with one match counted by `tools/test_tools`, switch `level.tt_test_drops`: Cursed, solo,
+Paradox Junction, up to round 20 (`kronos/test_tools/drops_zm_rb_r_mod.json`, read while the match ran: 510 normal, 56 armored and 4 special zombies, no elite one).
+
+- **How a zombie's loot falls:** `loot_drops::on_ai_killed` picks a drop list by the kind of zombie and the round, waits for its turn, and calls `level.var_597f31ee570896c0`
+  ( spawnoptions, players, origin ), self = the zombie. Then it rolls the list. The ammo (`zm_item_ammo::spawn_chance_ammo`) goes the same way, so there are two calls per kill (1140 for 570).
+- **A mark works:** a field we write into `spawnoptions` in that call is there in the callback `item_spawn_begin`. All loot of zombies had it. Vulture Aid, Picky Eater,
+  the Mystery Box, crystals and quest items had none.
+- **At that call everything scripts wrote on the zombie is already gone**, because of the wait: `aicategory` (undefined in all 1140), and a field of our own in the second match (2400 of 2400). `subclass` is
+  still there. In the callback `on_ai_killed` all of it is. `spawnoptions.baseorigin` is the place where the zombie died, stored before the wait.
+- **Item types:** `common_item::function_16e8c106491eeaca( item )` gives text: `lethal`, `tactical`, `armor`, `currency`, `ammo`, `weapon`, `generic` (all seen). Scorestreaks are
+  `killstreak` and self-revive kits `revive` in the data; none fell in this match.
+
+| Killed (rounds 1 to 20) | Plates | Salvage | Lethal / tactical | Expected |
+|---|---|---|---|---|
+| 514 normal and special ones | 17 (3.3 %) | 58 (11.3 %) | 18 (3.5 %) | 3 / 9 / 3 % |
+| 56 armored ones | 32 | 2 | 1 | 40 to 50 / 15 / 5 % |
+
+- Each of the 4 special zombies left its large ammo pack.
+- **Vulture Aid is the biggest source:** bought in round 12, it left 39 ammo packs, 46 Essence and 12 salvage by round 20, and Picky Eater (or the player) 4 Frags. All zombies together left
+  132 items in the whole match, 19 of them equipment.
+- **Suppressor:** the game rolls 3 % for one more salvage pile after the zombie's loot, when the weapon `issilenced()`. There are three: the normal one, the Monolithic Suppressor (`mono_suppressor`)
+  and the Redwell Shade-X Suppressor (`muzzle_hybrid`, the user's); the texts of the last give "Chance to drop extra salvage". Seen in a match with it (standard, option On, 2026-12-26):
+  10 such piles in 211 kills. Our test tool's own `params.sweapon issilenced()` in the callback `on_ai_killed` said no for all of them; why is not known, so the tool also goes by the name of the attachment.
+- **Starting Room on Totenreich has no salvage** (read, not seen): `zm_sat_locust_ltm_startroom.gsc` tells the game to replace every salvage pile by nothing
+  (`common_item::function_f77c7eedea4fc99f`, kept in `level.commonitem.var_60b382bc384e5620`). No other map does. The game looks that up before `item_spawn_begin`, so a pile we put in there would still fall.
+- **Dead Drop (GobbleGum):** for 5 minutes every kill of the player who used it rolls the zombie's drop list a second time (`loot_drops::function_935f8b619d093b69` takes the function that says yes). That
+  roll does not call `level.var_597f31ee570896c0`, so it has no mark. Its script is one of the unnamed ones (`hashed/script/script_3e201e31212eaecb.gsc`).
+
 ## Starting equipment in the Cursed modes
 
 Read in the public `zombie_mode_modifiers.gsc` and `zm_rb_r_mod.gsc`, 2026-12-20:

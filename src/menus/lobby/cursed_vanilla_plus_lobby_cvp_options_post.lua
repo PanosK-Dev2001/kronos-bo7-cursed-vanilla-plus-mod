@@ -40,7 +40,9 @@ do
     { id = "0x6376700000000002", entry = "cvpnoarmor", name = "Armor - CVP rework in Standard",
       description = "Standard and Survival matches start without an armor vest, and the armor wall sells level I, II and III, as in the Cursed modes. The Cursed modes always do this." },
     { id = "0x6376700000000003", entry = "cvpwunderfizz", name = "Wunderfizz - CVP rework in Standard",
-      description = "In standard matches Der Wunderfizz comes at round 25, however many perks you buy, as in Black Ops 6. Off: at round 20, or as soon as enough perks were bought. Cursed always does this. Survival, Directed and Mister Peeks Mayhem have the machine from the start and keep it." },
+      description = "In standard and Starting Room matches Der Wunderfizz comes at round 25, however many perks you buy, as in Black Ops 6. Off: at round 20, or as soon as enough perks were bought. Cursed always does this. Survival, Directed and Mister Peeks Mayhem have the machine from the start and keep it." },
+    { id = "0x6376700000000004", entry = "cvpdrops", name = "Zombie drops - CVP rework in Standard",
+      description = "In standard and Survival matches killed zombies drop no lethals, tacticals and scorestreaks, only salvage, armor plates and ammo, with a little more salvage. Get your equipment at the workbench and from the loot of the map. Picky Eater still drops what you hold. The Cursed modes always do this. Directed, Rogue Run and Starting Room never change." },
   }
   local CHECK_EVERY_MS = 500
   local MAX_CHECKS_TO_OPEN = 10                    -- 5 seconds for the page to open
