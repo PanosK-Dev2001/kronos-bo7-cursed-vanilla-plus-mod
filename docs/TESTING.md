@@ -289,12 +289,14 @@ to upgrading, and parts left on it are gone. Directed is left as it is.
 
 **The problem:** in Rogue Run everything should come from the rewards. The game switches the perk machines
 off once, but they switched themselves on again when their area got power, so you could buy perks.
+After our fix some machines still showed a box with "needs power", others none (2026-12-28).
 
-**The fix:** the mod switches such a machine off again. Only the trash can and the map's traps sell something.
+**The fix:** the mod closes such a machine again, now with the game's own function, so none shows a box. Only the trash can and the map's traps sell something.
 
 | Test | Status | Result |
 |---|---|---|
 | Ashes of the Damned: no perk machine sells | ✅ | Confirmed (user, 2026-12-20) |
+| Ashes of the Damned: no perk machine shows a box | ✅ | 2026-12-28 (the user, on the call; log: 9 machines closed again) |
 | The other maps: no perk machine sells | ⬜ | |
 | Traps and the trash can still sell | ⬜ | |
 | Co-op | ⬜ | |

@@ -905,6 +905,9 @@ and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying
 **Tests in feature folders (2026-12-28, asked by the user).** The 33 tests stood side by side in `tests/`. Now they are in the folders of `src/` (`tests/menus/lobby/`, `tests/hud/`...),
 and `check.ps1` finds a test in the wrong folder. The tests themselves did not change.
 
+**Perk machines in Rogue Run (2026-12-28, found by the user).** Some showed a box with "needs power", others nothing. We only took the power away from a machine that came back on; the game also makes it unusable.
+Now we call the game's own function, which does both.
+
 ## 2026-12-28: no Warzone under GAMES (branch `fix/hq-only-black-ops-7`)
 
 The user: opening Warzone crashes the client, so only Black Ops 7 should stand under GAMES; ALL GAMES keeps Warzone for the day it works offline.
