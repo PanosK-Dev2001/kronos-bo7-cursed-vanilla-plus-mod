@@ -1457,6 +1457,54 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
 - The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
   Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
 
+## The rewards box at map selection (2026-12-28)
+
+From the game itself, with `tools/reward_table_reader`: the user selected every map of every mode, solo.
+
+- **No box when a card has 0 rewards.** The game finds rewards by the card's playlist number, in the table `CSV[0x1122c352f5918515]` (145 rows). Intel goes by the card's name instead.
+- **Kronos's own cards** (numbers from 1000000000) are in no row. 0 rewards, so no box: all 12 of Rogue Run, all 6 of Starting Room, all 8 of Cursed Survival, and 5 of Survival
+  (Ashwood, Mars, Nuked, Eidskallen Lighthouse, Tenshu). Also Dead Ops Arcade 4 casual, a card of the game itself.
+- **With a box:** Standard and Directed 2 (Astra Malorum 3), the other three Survival maps 3, Cursed 4 (Astra Malorum 5, Rex Infernus 1), Dead Ops Arcade 4 solo and hardcore 1.
+- **Columns of a row:** 0 number of the challenge, 1 its name, 2 playlist numbers with `|` between them, 3 title, 4 description, 5 place in the box, 6 goal, 7 item you get, 8 probably XP.
+- **The official playlist numbers** for the cards of Kronos. Any one of a row will do; three rewards each:
+
+| Mode | Map or difficulty | Playlists | Challenges `sat_pc_zm_...` |
+|---|---|---|---|
+| Survival | Ashwood | 455, 456, 457 | `survival_ashwood` |
+| | Mars | 301, 303 | `survival_mars` |
+| | Nuked | 594, 595, 596 | `survival_future` |
+| | Eidskallen Lighthouse | 658, 659, 660 | `survival_lighthouse` |
+| | Tenshu | 724, 725, 726 | `survival_castle` |
+| Cursed Survival | Farm | 515, 516, 517, 722 | `r_mod_survival_farm` |
+| | Exit 115 | 491, 492, 493, 721 | `r_mod_survival_exit115` |
+| | Launchpad | 512, 513, 514, 720 | `r_mod_survival_launchpad` |
+| | Ashwood | 506, 507, 508, 718 | `r_mod_survival_ashwood` |
+| | Mars | 509, 510, 511, 719 | `r_mod_survival_mars_temple` |
+| | Nuked | 685, 686, 687, 717 | `r_mod_survival_future` |
+| | Eidskallen Lighthouse | 699, 700, 701, 716 | `r_mod_survival_lighthouse` |
+| | Tenshu | 727, 728, 729, 730 | `r_mod_survival_castle` |
+| Starting Room | Ashes of the Damned | 533, 534, 535 | `firefly_startroom` |
+| | Astra Malorum | 530, 531, 532 | `ruby_startroom` |
+| | Paradox Junction | 527, 528, 529 | `mantis_startroom` |
+| | Totenreich | 524, 525, 526 | `locust_startroom` |
+| | Kowakujo | 521, 522, 523 | `hornet_startroom` |
+| | Rex Infernus | 518, 519, 520 | `scarab_startroom` |
+| Rogue Run | Ashes of the Damned, Target: Luci, Mal and Mo | 663 to 665, 666 to 668, 669 to 671 | `echo_firefly_one`, `_two`, `_three`. In this order: the texts fit the cards (the user, 2026-12-28) |
+| | All Targets | 672, 673, 674 | `echo_firefly_all` |
+| | Endurance | 675, 676, 677 | `echo_firefly_infinite` |
+| | Astra Malorum Casual, Normal, Hardcore | 788 to 790, 801 to 803, 798 to 800 | `echo_ruby_casual`, `_normal`, `_hard` |
+| | Paradox Junction Casual, Hardcore | 824 to 826, 830 to 832 | `echo_mantis_casual`, `_hard` |
+| | Kowakujo Casual, Hardcore | 838 to 840, 841 to 843 | `echo_hornet_casual`, `_hard` |
+
+- **Eight Rogue Run rewards are its permanent upgrades,** the same number that our `rogue_run_all_upgrades` gives in every match. All on Ashes of the Damned: Wonder Weapon, Aether Tools, Permanent 4th,
+  Pack-a-Punch Crystals, Augments, Uncommon and Rare Starting Pistol, Armor Upgrades. The others are GobbleGums and cosmetics.
+- **Kronos counts none of these challenges** (kind 603 is not in its `challenges.tsv`), only Intel.
+- **Which table:** in Zombies the game looks in this one only when the card says `isZMSurvivalPlaylist`. Otherwise it looks in the table of the quests. So a stand-in card needs both: the official number and that answer.
+- **Our box for Rogue Run** (`map_rewards_box`) is built on this. In the game (2026-12-28): 3 rewards on all 12 cards, completed.
+- **The Debug Options page has one group:** Kronos builds the page from its own rows and those of the game's first group, and drops the rest. New rows show only at the end of that first group.
+- **A category there:** the widget `0x2ccf0c2ee9a439c8` draws the settings. Its `UpdateOptions( player, groups, ... )` gets the finished groups, after Kronos, and draws a heading above each group from its name. It gets the same tables again when the player comes back to a page, so give it new ones.
+- **Copy a settings table of the game only once.** Going through it with `pairs` works for the game's own table, but a copy that kept its behaviour (metatable) stops with an error of the game. So change the first copy.
+
 ## Ultra guns in the Mystery Box (2026-12-21)
 
 From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_damage.gsc`, then checked in the game

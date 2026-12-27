@@ -12,7 +12,7 @@ Dates are when it was decided. Files are named without `cursed_vanilla_plus_` an
 - **Multiplayer matches** are never touched.
 - **Menu and HUD fixes may work in every Zombies mode**, at the user's request. One file per fix, in `src/menus/`; the hooks they share are in `menu_fixes_loader`
   (see [`src/core/README.md`](../src/core/README.md)).
-- **Nothing is written into the player's save** to make something look unlocked: Intel, Rogue Run upgrades and Survival challenges only show as done.
+- **Nothing is written into the player's save** to make something look unlocked: Intel, Rogue Run upgrades and the rewards at map selection only show as done.
 - Which mode is which is decided in one file: `src/core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
 
 ## The four options of the CVP OPTIONS page
@@ -31,6 +31,25 @@ In the Zombies lobby, all Off at first (`lobby_cvp_options`). The Cursed modes a
 - **HUD option On:** Kronos's Cursed-style points stay.
 - **Zombie drops:** Vulture Aid, Picky Eater, quest drops and relic challenges stay the game's own.
 - **Files:** the armor option starts `src/armor/`, the Wunderfizz one `wunderfizz_spawn_round`, the zombie drops one `zombie_drops`, the HUD one the files of `src/hud/`.
+
+## The CVP Unlocks
+
+Two switches in a category of their own, CVP UNLOCKS, at the end of the settings' Debug Options (`debug_options_page`, saved by `lobby_cvp_options`), decided 2026-12-28. Rogue Run stands first. Both **On** at first.
+
+| Switch | On | Off |
+|---|---|---|
+| **Intel** | All Intel open in the menus and shown as completed, none on the maps | Your own progress in the menus, and the Intel you have not found is on the maps again |
+| **Rogue Run Rewards** | You own the eight permanent upgrades, and the rewards show as completed | No upgrades from us, and the rewards show as not completed. Kronos does not count them, so they can't be earned |
+
+- **Rogue Run Rewards has a third choice, Custom** (the user, 2026-12-28, after the game's HUD Widget Visibility): Show More has a switch per permanent upgrade. Mix them and the choice goes to Custom by itself; all on or all off, and it is On or Off again.
+  With Custom, the rewards that are no permanent upgrade (GobbleGums, on the other maps everything) still show as completed.
+- **During a match** the Debug Options are open too. A match reads the switches once, at its start, so a change counts from the next match. Only the Intel menu follows at once.
+- **The Intel switch is called "Unlock Zombies Intel"** (the user, 2026-12-28).
+
+The rewards box at map selection (`map_rewards_box`, 2026-12-28):
+
+- **Shown in Rogue Run,** where Kronos has none. **No box in Survival, Cursed Survival and Starting Room:** we have nothing to unlock there. Standard, Directed and Cursed as before.
+- **We don't track the Rogue Run rewards:** nothing counts them (tested: round 5 reached, the reward stayed empty), and we don't count them ourselves or hand them out. You choose what is unlocked.
 
 ## Only in the Cursed modes
 
@@ -52,7 +71,7 @@ In the Zombies lobby, all Off at first (`lobby_cvp_options`). The Cursed modes a
 | An ultra rarity BO6 gun in the box on the first three maps: Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum, Galil's Wrath (Krig C) on Paradox Junction. About 2.5 times legendary damage, and not better than the Wonder Weapon. Only with Kronos's Carry Forward on. In standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room; never in Survival or Cursed Survival | 2026-12-21, damage 2026-12-22 | `mystery_box_ultra_guns`, `ultra_gun_names` |
 | Power-up GobbleGums drop in front of you | 2026-12-17 | `gobblegum_power_up_drops` |
 | The Smoke Grenade: drops, workbench, loadout, medal | 2026-12-20 | `src/smoke_grenade/` |
-| No intel lies on the maps | 2026-12-20 | `intel_remove_from_maps` |
+| No intel lies on the maps, while the Intel switch is On | 2026-12-20, switch 2026-12-28 | `intel_remove_from_maps` |
 
 ### HUD
 
@@ -73,14 +92,14 @@ In the Zombies lobby, all Off at first (`lobby_cvp_options`). The Cursed modes a
 | BO7 and BO6 tabs on the weapon lists and the operator screen | 2026-12-17 | `weapon_tabs`, `operator_tabs` |
 | The order of the operator screen is the user's own: keep it, see [OPERATOR_ORDER.md](OPERATOR_ORDER.md) | 2026-12-17 | `operator_order` |
 | LT53 Kazimir last in the tactical list | 2026-12-20 | `tactical_order` |
-| All Zombies Intel open. Menu only: never write it into the save | 2026-12-20 | `intel_unlocked_in_menus` |
+| All Zombies Intel open, while the Intel switch is On. Menu only: never write it into the save | 2026-12-20, switch 2026-12-28 | `intel_unlocked_in_menus` |
 | Hidden menu parts, such as the XP tokens | | `menu_hide_parts` |
 
 ## Only in Rogue Run
 
 | Feature | Decided | File |
 |---|---|---|
-| Every player owns the eight permanent upgrades from the first match. Nothing is saved | 2026-12-19 | `rogue_run_all_upgrades` |
+| Every player owns the eight permanent upgrades from the first match, while the Rogue Run switch is On. Nothing is saved | 2026-12-19, switch 2026-12-28 | `rogue_run_all_upgrades` |
 | Nothing is for sale but the map's traps and the trash can: a perk machine that switches itself on again is switched off | 2026-12-20 | `rogue_run_disable_perk_machines` |
 | Ashes of the Damned starts with the power on, its power quest done | 2026-12-20 | `rogue_run_power_on` |
 

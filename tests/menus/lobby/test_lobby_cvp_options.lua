@@ -137,6 +137,63 @@ change(3, 2); check("Wunderfizz On alone, armor kept", value(3) == 2 and value(1
 change(3, 1); check("Wunderfizz Off again", value(3) == 1 and dvars[dname(39)] == "cvpwunderfizz=0;" and builds() == before); dvars[dname(39)] = ""
 check("zombie drops Off at first", value(4) == 1); change(4, 2); check("zombie drops On alone, the others kept", value(4) == 2 and value(3) == 1 and value(1) == 2 and dvars[dname(39)] == "cvpdrops=1;")
 change(4, 1); check("zombie drops Off again", value(4) == 1 and dvars[dname(39)] == "cvpdrops=0;" and builds() == before); dvars[dname(39)] = ""
+-- the CVP unlocks: rows for the debug options page, on until turned off
+do
+  local unlocks = CursedVanillaPlusOptions.unlock_rows(); local ROW_ID, READ, CHANGE = key"0x7228576e3216368b", key"0x7ce4fd9430e80cea", key"0x6568640b035a56df"
+  local function unlock(n) return OPTIONS[ALLOWED](unlocks[n][ROW_ID], 0) end
+  check("two unlocks", #unlocks == 2 and unlock(1).name == "Unlock Rogue Run Rewards" and unlock(2).name == "Unlock Zombies Intel" and OPTIONS[ROW](unlocks[2][ROW_ID]).name == unlock(2).name)
+  check("On at first, and as their default", unlock(1)[READ](0) == 2 and unlock(2)[READ](0) == 2 and unlock(1)[key"0x1230e315819fab00"] == 2 and row(1)[key"0x1230e315819fab00"] == 1)
+  local is_on = CursedVanillaPlusOptions.is_on
+  check("other files can ask", is_on("cvpintel") and is_on("cvproguerun") and not is_on("cvphud") and not is_on("nothing"))
+  unlock(2)[CHANGE](0, 1); check("Intel Off alone, at once for other files", unlock(2)[READ](0) == 1 and not is_on("cvpintel") and is_on("cvproguerun") and dvars[dname(39)] == "cvpintel=0;")
+  unlock(1)[CHANGE](0, 1); check("Rogue Run Off", not is_on("cvproguerun")); unlock(2)[CHANGE](0, 2); check("Intel On again", is_on("cvpintel") and dvars[dname(39)] == "cvpintel=1;" and builds() == before)
+  unlock(1)[CHANGE](0, 2); dvars[dname(39)] = ""
+  local group = CursedVanillaPlusOptions.new_group("HEADING", unlocks); check("a group has a heading and rows", group[NAME] == "HEADING" and group[LIST] == unlocks)
+  for i = 38, 0, -1 do dvars[dname(i)] = dvars[dname(i)]:gsub("cvproguerun=%d;", "") end
+end
+-- Unlock Rogue Run Rewards: Off, On or Custom, with a switch per reward under Show More
+do
+  local ROW_ID, READ, CHANGE, KIND = key"0x7228576e3216368b", key"0x7ce4fd9430e80cea", key"0x6568640b035a56df", key"0xa79439ef7bfa9c2d"
+  local SHOW_MORE, READ_AGAIN = key"0x80ce7405f2d5f2aa", key"0xb31d4cb9ba875453"
+  local rows = CursedVanillaPlusOptions.unlock_rows_with_show_more()
+  local children = rows[1][LIST]
+  check("Show More on the Rogue Run row only, with eight switches", #rows == 2 and rows[1][SHOW_MORE] == true and #children == 8 and rows[2][LIST] == nil and rows[2][SHOW_MORE] == nil)
+  local plain_rows = CursedVanillaPlusOptions.unlock_rows(); check("without Show More: the same two rows", plain_rows[1][ROW_ID] == rows[1][ROW_ID] and plain_rows[1][LIST] == nil)
+  local function data(row) return OPTIONS[ALLOWED](row[ROW_ID], 0) end
+  local main = data(rows[1])
+  check("a choice of Off, On, Custom", main[KIND] == "Dropdown" and table.concat(main[key"0x4bc513f856980a8a"], " ") == "Off On Custom" and data(children[1])[KIND] == "ToggleButton")
+  -- the rows on the screen: each shows a value, and setting one calls our function, as in the game
+  local on_screen, events = {}, 0
+  local function screen_row(row)
+    local widget = { id = row[ROW_ID], _currentValue = data(row)[READ](0) }
+    function widget.set(value) widget._currentValue = value; data(row)[CHANGE](0, value) end
+    function widget.processEvent(_, event) events = events + 1; assert(event.name == READ_AGAIN and event.controllerIndex == 0 and events < 100); widget.set(data(row)[READ](0)) end
+    on_screen[#on_screen + 1] = widget; return widget
+  end
+  local choice, switch = screen_row(rows[1]), {}
+  for place, row in ipairs(children) do switch[place] = screen_row(row) end
+  on_screen[#on_screen + 1] = { id = asset"0x5", processEvent = function() error("not our row") end }
+  local menu = {}; OPTIONS.Menu = { GetOptionWidgets = function(m) assert(m == menu); return on_screen end }
+  CursedVanillaPlusOptions.settings_window = { GetCurrentMenu = function() return menu end }
+  local function shown() local t = {}; for place = 1, 8 do t[place] = switch[place]._currentValue - 1 end return ({ "Off", "On", "Custom" })[choice._currentValue] .. " " .. table.concat(t) end
+  local function saved(entry) for i = 0, 39 do local v = (";" .. dvars[dname(i)]):match(";" .. entry .. "=([^;]*);"); if v then return v end end end
+  local unlocked = CursedVanillaPlusOptions.is_reward_unlocked
+  check("never touched: On, all switches on", shown() == "On 11111111" and unlocked("wonder weapons") and unlocked(nil))
+  switch[6].set(1)
+  check("one switch off: Custom by itself", shown() == "Custom 11111011" and saved("cvproguerun") == "2" and saved("cvproguemix") == "1,1,1,1,1,0,1,1")
+  check("the box can ask per reward", not unlocked("wonder weapons") and unlocked("aether tools") and unlocked(nil))
+  choice.set(1); check("Off: all switches off", shown() == "Off 00000000" and saved("cvproguerun") == "0" and not unlocked("aether tools") and not unlocked(nil))
+  choice.set(3); check("Custom: the last mix is back", shown() == "Custom 11111011")
+  choice.set(2); check("On: all switches on", shown() == "On 11111111" and saved("cvproguerun") == "1" and saved("cvproguemix") == "1,1,1,1,1,0,1,1")
+  choice.set(1); switch[2].set(2); check("from Off, one switch on: Custom with only that one", shown() == "Custom 01000000" and saved("cvproguemix") == "0,1,0,0,0,0,0,0")
+  switch[2].set(1); check("the last one off: Off by itself", shown() == "Off 00000000" and saved("cvproguerun") == "0")
+  for place = 1, 8 do switch[place].set(2) end; check("all switched on: On by itself", shown() == "On 11111111" and saved("cvproguerun") == "1")
+  check("the builds are untouched", builds() == before)
+  OPTIONS.Menu.GetOptionWidgets = function() return {} end; switch[1].set(1); check("Show More closed: still saved", data(rows[1])[READ](0) == 3)
+  CursedVanillaPlusOptions.settings_window = nil; data(children[1])[CHANGE](0, 2); check("no window: still saved", data(rows[1])[READ](0) == 2)
+  for i = 0, 39 do dvars[dname(i)] = dvars[dname(i)]:gsub("cvprogue%w+=[%d,]*;", "") end
+  tick()
+end
 -- the game starts again: the settings are empty (or not there) until Kronos has read its file
 for _, absent in ipairs({ "", false }) do
   local file = {}; for i = 0, 39 do file[i] = dvars[dname(i)]; dvars[dname(i)] = absent or nil end

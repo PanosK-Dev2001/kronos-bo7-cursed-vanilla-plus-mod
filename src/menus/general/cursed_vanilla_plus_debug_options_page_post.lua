@@ -13,6 +13,14 @@
 -- The two rows are found by their name: no other rows of the game's own page have the same name
 -- twice. So this works in every language, and Kronos's settings are never touched.
 --
+-- At the end of the page stands a category of our own, CVP UNLOCKS (2026-12-28): what our mod unlocks, as
+-- switches. What they are, and how they are saved: cursed_vanilla_plus_lobby_cvp_options_post.lua.
+-- This takes two steps, because Kronos makes one group of the whole page and drops every other one:
+--   1. our rows go to the end of the game's first group, which Kronos keeps,
+--   2. the window that draws the settings gets the finished groups. There we take our rows out again
+--      and give them a group with a heading. Should step 2 fail, they still show at the end of the list.
+-- The switches under Show More come in step 2 too: Kronos keeps only the number of a row, not what is in it.
+--
 -- The hook itself is in cursed_vanilla_plus_menu_fixes_loader_post.lua.
 -- Log lines "[cvp] debug options: ..." in cod25\poi_reg.log.
 
@@ -22,6 +30,8 @@ do
   ---------------------------------------------------------------------------
   local PAGE_ICON = "icon_section_patch_notes"     -- the picture of the PATCH NOTES button; nil: leave the white square
   local HIDE_DOUBLE_ROWS = true
+  local ADD_CVP_UNLOCKS = true
+  local CVP_UNLOCKS_HEADING = "CVP UNLOCKS"
 
   ---------------------------------------------------------------------------
   -- Names of the game, all in the table OPTIONS
@@ -33,6 +43,8 @@ do
   local FIELD_LIST = GAME_NAMES.SETTINGS_LIST      -- page: the name of its list. Section, group: what is in it
   local FIELD_LIST_FUNCTION = GAME_NAMES.SETTINGS_LIST_FUNCTION -- page: the name of the OPTIONS function that gives its sections
   local FIELD_ROW_ID = GAME_NAMES.SETTINGS_ROW_ID
+  local FIELD_NAME = GAME_NAMES.NAME                -- of a group: its heading
+  local SETTINGS_WINDOW = "0x2ccf0c2ee9a439c8"     -- the widget that draws the rows; its UpdateOptions( player, groups, ... ) gets them
   local OUR_LIST_FUNCTION = "0x63767000000000fd"   -- a number of our own
   local NAME_NOT_KNOWN = "Unavailable"             -- what the game calls a row without a name
 
@@ -84,6 +96,7 @@ do
   end
 
   -- A copy without those rows. The game's own tables stay as they are: it uses them again.
+  -- Only for the game's own tables: copying a copy stops with an error of the game (2026-12-28).
   local function copy_without(list, unwanted_rows)
     local copy = {}
     for _, entry in ipairs(list) do
@@ -102,17 +115,34 @@ do
     return copy
   end
 
-  local function without_double_rows(sections, player, log_line)
-    local doubles = find_double_rows(sections, player)
-    if next(doubles) == nil then
-      log_line("no double rows found")
-      return sections
+  -- Row id -> name of the rows to leave out. After an error none: the page keeps all its rows.
+  local function rows_to_hide(sections, player, log_line)
+    if not HIDE_DOUBLE_ROWS then return {} end
+    local succeeded, doubles = pcall(find_double_rows, sections, player)
+    if not succeeded then
+      log_line("ERROR hiding the double rows: " .. tostring(doubles))
+      return {}
     end
+    if next(doubles) == nil then log_line("no double rows found") end
     for row_id, name in pairs(doubles) do log_line("row hidden: " .. name .. " (" .. tostring(row_id) .. ")") end
-    return copy_without(sections, doubles)
+    return doubles
   end
 
-  -- The function the page gets: the game's sections, without the double rows.
+  -- Our switches behind the last row of the first group, the only one Kronos keeps.
+  -- our_copy: the copy from copy_without, never the game's own sections.
+  local function add_cvp_unlocks(our_copy, log_line)
+    local shared_options = rawget(_G, "CursedVanillaPlusOptions")
+    local first_group = our_copy[1] and our_copy[1][key(FIELD_LIST)] and our_copy[1][key(FIELD_LIST)][1]
+    local rows = first_group and first_group[key(FIELD_LIST)]
+    if type(shared_options) ~= "table" or shared_options.unlock_rows == nil or rows == nil then
+      log_line("no place for the CVP unlocks")
+      return
+    end
+    for _, row in ipairs(shared_options.unlock_rows()) do rows[#rows + 1] = row end
+    log_line("CVP unlocks added")
+  end
+
+  -- The function the page gets: the game's sections, without the double rows and with our switches.
   local function new_list_function(list_name, games_function, log_line)
     return function(player)
       local options = rawget(_G, "OPTIONS")
@@ -123,10 +153,16 @@ do
         sections = options[key(GET_ROWS)](list_name)
       end
       if type(sections) ~= "table" then return sections end
-      local succeeded, answer = pcall(without_double_rows, sections, player, log_line)
-      if succeeded then return answer end
-      log_line("ERROR hiding the double rows: " .. tostring(answer))
-      return sections
+      local copied, our_copy = pcall(copy_without, sections, rows_to_hide(sections, player, log_line))
+      if not copied then
+        log_line("ERROR copying the page: " .. tostring(our_copy))
+        return sections
+      end
+      if ADD_CVP_UNLOCKS then
+        local succeeded, error_message = pcall(add_cvp_unlocks, our_copy, log_line)
+        if not succeeded then log_line("ERROR adding the CVP unlocks: " .. tostring(error_message)) end
+      end
+      return our_copy
     end
   end
 
@@ -138,9 +174,59 @@ do
       log_line("icon was " .. tostring(page[key(FIELD_ICON)]) .. ", now " .. PAGE_ICON)
       page[key(FIELD_ICON)] = PAGE_ICON
     end
-    if HIDE_DOUBLE_ROWS then
+    if HIDE_DOUBLE_ROWS or ADD_CVP_UNLOCKS then
       options[key(OUR_LIST_FUNCTION)] = new_list_function(page[key(FIELD_LIST)], page[key(FIELD_LIST_FUNCTION)], log_line)
       page[key(FIELD_LIST_FUNCTION)] = key(OUR_LIST_FUNCTION)
+    end
+  end
+
+  ---------------------------------------------------------------------------
+  -- Step 2: the category
+  ---------------------------------------------------------------------------
+  -- The same groups, with our rows in a group of their own behind them. nil when our rows are not on this page.
+  -- New tables only: the screen draws the same groups again when the player comes back to the page.
+  local function with_cvp_category(groups)
+    local shared_options = rawget(_G, "CursedVanillaPlusOptions")
+    if type(groups) ~= "table" or type(shared_options) ~= "table" or shared_options.unlock_rows_with_show_more == nil then return nil end
+    local is_ours = {}
+    for _, row in ipairs(shared_options.unlock_rows()) do is_ours[row[key(FIELD_ROW_ID)]] = true end
+    local new_groups, found_ours = {}, false
+    for place, group in ipairs(groups) do
+      local rows = type(group) == "table" and group[key(FIELD_LIST)] or nil
+      local other_rows, ours_here = {}, 0
+      for _, row in ipairs(type(rows) == "table" and rows or {}) do
+        local row_id = row[key(FIELD_ROW_ID)]
+        if row_id ~= nil and is_ours[row_id] then
+          ours_here = ours_here + 1
+          found_ours = true
+        else
+          other_rows[#other_rows + 1] = row
+        end
+      end
+      new_groups[place] = ours_here > 0 and shared_options.new_group(group[key(FIELD_NAME)], other_rows) or group
+    end
+    if not found_ours then return nil end
+    new_groups[#new_groups + 1] = shared_options.new_group(CVP_UNLOCKS_HEADING, shared_options.unlock_rows_with_show_more())
+    return new_groups
+  end
+
+  -- Each settings window gets our step in front of its own UpdateOptions.
+  local window_fix = { module_name = "MenuBuilder", function_name = "BuildRegisteredType", only_for = SETTINGS_WINDOW }
+  function window_fix.change_answers(answers, log_line)
+    local window = answers[1]
+    local games_update = window ~= nil and window.UpdateOptions
+    if not ADD_CVP_UNLOCKS or type(games_update) ~= "function" then return end
+    window.UpdateOptions = function(this_window, player, groups, ...)
+      local succeeded, new_groups = pcall(with_cvp_category, groups)
+      if not succeeded then
+        log_line("ERROR making the category: " .. tostring(new_groups))
+        new_groups = nil
+      end
+      if new_groups ~= nil then
+        rawget(_G, "CursedVanillaPlusOptions").settings_window = this_window   -- there it finds our rows again
+        log_line("category shown")
+      end
+      return games_update(this_window, player, new_groups or groups, ...)
     end
   end
 
@@ -150,4 +236,5 @@ do
     rawset(_G, "CursedVanillaPlusMenuFixes", fixes)
   end
   fixes["debug options"] = fix
+  fixes["debug options: window"] = window_fix
 end

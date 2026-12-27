@@ -61,6 +61,8 @@ function init()
     // What the player chose on the lobby's CVP OPTIONS page.
     cvp_debug_log_game::add_line( "CVP OPTIONS: armor=" + cvp_game_mode_rules::option( "cvpnoarmor" ) + " hud=" + cvp_game_mode_rules::option( "cvphud" ) + " wunderfizz=" + cvp_game_mode_rules::option( "cvpwunderfizz" ) + " drops=" + cvp_game_mode_rules::option( "cvpdrops" ) );
 
+    cvp_debug_log_game::add_line( "CVP UNLOCKS: intel=" + cvp_game_mode_rules::option( "cvpintel" ) + " rogue_run=" + cvp_game_mode_rules::option( "cvproguerun" ) + " rogue_run_mix=" + cvp_game_mode_rules::option( "cvproguemix" ) );
+
     cvp_start_in_every_zombies_mode();
     if ( level.cvp_gametype == level.cvp_mode_rogue_run )
     {
@@ -100,8 +102,11 @@ function private cvp_start_in_every_zombies_mode()
     cvp_smoke_grenade_drops::start();
     cvp_smoke_grenade_workbench::start();
     cvp_smoke_grenade_medal::start();
-    // No Zombies Intel on the maps (the user, 2026-12-20).
-    cvp_intel_remove_from_maps::start();
+    // No Zombies Intel on the maps (the user, 2026-12-20), unless the player turned its unlock off (the user, 2026-12-28).
+    if ( cvp_game_mode_rules::is_intel_unlocked() )
+    {
+        cvp_intel_remove_from_maps::start();
+    }
     // Der Wunderfizz at round 25 in Cursed, and in standard and Starting Room with its option
     // (the user, 2026-12-21 and 2026-12-26). In every other mode it only writes the log.
     cvp_wunderfizz_spawn_round::start( cvp_game_mode_rules::wunderfizz_waits_for_our_round() );
@@ -111,7 +116,11 @@ function private cvp_start_in_every_zombies_mode()
 
 function private cvp_start_in_rogue_run()
 {
-    cvp_rogue_run_all_upgrades::start();     // every permanent upgrade (the user, 2026-12-19)
+    // Every permanent upgrade (the user, 2026-12-19), unless the player turned that unlock off (the user, 2026-12-28).
+    if ( cvp_game_mode_rules::are_rogue_run_rewards_unlocked() )
+    {
+        cvp_rogue_run_all_upgrades::start();
+    }
     cvp_rogue_run_disable_perk_machines::start();    // no perk machines to buy from (the user, 2026-12-20)
     cvp_rogue_run_power_on::start();       // the power on at the start on Ashes of the Damned (the user, 2026-12-20)
 }
