@@ -1,8 +1,10 @@
--- Cursed Vanilla Plus: only GAMES on the home page of Call of Duty HQ (2026-12-26).
+-- Cursed Vanilla Plus: only GAMES on the home page of Call of Duty HQ (2026-12-26), and there only
+-- Black Ops 7 (2026-12-28).
 --
 -- THE PAGE you see with the back arrow of the Black Ops 7 menu has three parts: FEATURED (a wide
 -- tile, Black Ops 7 again), GAMES (Black Ops 7 and Warzone) and LAST PLAYED. Only GAMES stays,
--- in the middle of the screen.
+-- in the middle of the screen, with the one tile of Black Ops 7: opening Warzone crashes the
+-- Kronos client. The tab ALL GAMES is left alone and still has Warzone.
 --
 -- HOW (public copy of the menu scripts, 2026-12-26): the page can do without the other two by itself.
 -- We only give it the answers for that, so it closes the gaps, and sets the first selected tile and
@@ -11,6 +13,8 @@
 --   FEATURED      its tile has a width in columns. With 0 the page leaves it out.
 --                 We write the 0 right after the page filled its list of games, not sooner: that list
 --                 starts with the second place of the page when FEATURED has a width, else with the first.
+--   WARZONE       a tile in GAMES has a width in columns too, and the page builds no tile with 0.
+--                 Every tile that is not Black Ops 7 gets 0. When Black Ops 7 is not in the list, all stay.
 --   GAMES         then stands at the left. After the page is built we put it in the middle. It is
 --                 tied to the middle, so it stays there when the page changes its width later.
 --
@@ -28,6 +32,7 @@ do
   -- Settings. The page is 1920 wide and 1080 high.
   ---------------------------------------------------------------------------
   local GAMES_TOP = 290                  -- top of the title GAMES; the game's own place is 190
+  local ONLY_BLACK_OPS_7 = true          -- false: Warzone gets its tile back
 
   ---------------------------------------------------------------------------
   -- Names in the game (hashes)
@@ -37,6 +42,10 @@ do
   -- _DataSources[...][...][...]: what the FEATURED tile shows; its field COLUMNS is its width.
   local FEATURED_DATA = { "0xc464c94184cfc50d", "0x925d4aabdb3d77da", "0xca30f9448d48152a" }
   local COLUMNS = "0x6911f8de1f27bf19"
+  -- Which game a tile is for: a short text, "SAT" for Black Ops 7 and "WZ2" for Warzone.
+  local GAME_OF_TILE = "0x41c171b52673603c"
+  local GAME_SHORT_NAMES = "0x8cc5027069723fd2"      -- PLAY_MENU: game -> its short text
+  local BLACK_OPS_7 = "0x3d9794c2cbefd496"           -- the key of Black Ops 7 in there
   -- Parts of the page
   local GAMES = "0xe5455e63f6681c93"                 -- GamesContainer: the title GAMES and the tiles
   local OTHER_PARTS = {                              -- for the log only
@@ -67,7 +76,7 @@ do
   end
 
   ---------------------------------------------------------------------------
-  -- The three fixes
+  -- The four fixes
   ---------------------------------------------------------------------------
   local fixes = rawget(_G, "CursedVanillaPlusMenuFixes")
   if type(fixes) ~= "table" then
@@ -94,6 +103,32 @@ do
       for _, name in ipairs(FEATURED_DATA) do featured = featured[name_hash(name)] end
       featured[name_hash(COLUMNS)]:SetValue(player, 0)
       log_line("left out")
+    end,
+  }
+
+  fixes["hq home only black ops 7"] = {
+    module_name = "CODHQ",
+    function_hash = FILL_LIST_OF_GAMES,
+    change_answers = function(_, log_line, player, list)
+      if not ONLY_BLACK_OPS_7 then return end
+      local black_ops_7 = rawget(_G, "PLAY_MENU")[name_hash(GAME_SHORT_NAMES)][name_hash(BLACK_OPS_7)]
+      local other_tiles, other_games, black_ops_7_found = {}, {}, false
+      for position = 1, list[name_hash(GAME_NAMES.COUNT)]:GetValue(player) or 0 do
+        local tile = list[position]
+        local game = tile[name_hash(GAME_OF_TILE)]:GetValue(player)
+        if game == black_ops_7 then
+          black_ops_7_found = true
+        else
+          other_tiles[#other_tiles + 1] = tile
+          other_games[#other_games + 1] = tostring(game)
+        end
+      end
+      if not black_ops_7_found then
+        log_line("no Black Ops 7 in the list, all games stay: " .. table.concat(other_games, ", "))
+        return
+      end
+      for _, tile in ipairs(other_tiles) do tile[name_hash(COLUMNS)]:SetValue(player, 0) end
+      log_line("left out: " .. (#other_games > 0 and table.concat(other_games, ", ") or "nothing, no other game there"))
     end,
   }
 

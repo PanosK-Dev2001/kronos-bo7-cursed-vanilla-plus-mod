@@ -394,8 +394,8 @@ File: `src/menus/general/cursed_vanilla_plus_debug_options_page_post.lua`.
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
 told to start in Multiplayer or Warzone. File: `src/menus/general/cursed_vanilla_plus_boot_into_bo7_post.lua`.
 
-**Only the games in Call of Duty HQ.** Its home page has no FEATURED and no LAST PLAYED tile any more. The two
-games stand in the middle of the screen. File: `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua`.
+**Only the games in Call of Duty HQ.** Its home page has no FEATURED and no LAST PLAYED tile any more.
+Black Ops 7 stands alone in the middle of the screen: opening Warzone crashes the Kronos client. It is still under ALL GAMES. File: `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua`.
 The tabs STORE and BATTLE PASS are gone, also from the side panel there (`src/menus/general/cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua`), and so are the season
 at the top left and the arrow at the right edge (in `HIDDEN_PARTS`, see above). The bumpers go between HOME and ALL GAMES.
 
@@ -518,6 +518,7 @@ Each setting is at the top of its file:
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
 | `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hide_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby, season and arrow in Call of Duty HQ | Menu parts that are hidden. Remove a line to bring one back |
+| `ONLY_BLACK_OPS_7` in `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | `true` | Only Black Ops 7 under GAMES in Call of Duty HQ. `false` brings Warzone back |
 | `GAMES_TOP` in `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | `290` | How far down the games stand on the home page of Call of Duty HQ; the game's own place is 190 |
 | `HIDE_EMPTY_SLOTS` in `src/gobblegums/ui/cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |

@@ -1397,6 +1397,9 @@ From the public copy of the menu scripts (`hash_7077e4678a49d236.lua`, `hash_226
 - **FEATURED** has a width in columns, `_DataSources[0xc464c94184cfc50d][0x925d4aabdb3d77da][0xca30f9448d48152a][0x6911f8de1f27bf19]`. With 0 the
   layout hides it and starts with GAMES; the game's own setting to hide it does the same. The list of games reads the same number: it fills from place 2
   of the page when there is a FEATURED, else from place 1 (then one tile more, and the first one two columns wide). So we write the 0 after that.
+- **The tiles of GAMES** have a width in columns too (the same field); the page builds none for a tile with 0. Field `0x41c171b52673603c` says which game it is, with the
+  short texts of `PLAY_MENU[0x8cc5027069723fd2]`: `SAT` = Black Ops 7, `WZ2` = Warzone. ALL GAMES fills a list of its own. Works (log and the user, 2026-12-28).
+- **The list is filled again without being emptied:** with the back arrow it also held one or two places without a game (`#x00`). They get a width of 0 too, as every tile that is not `SAT`.
 - **LAST PLAYED** is there when `CODHQ[0x465529480b70e020]( player, last game )` says yes. The page has a sequence of its own for "no".
 - **The row of playlists** below GAMES was still on when the page was built at game start (log, 2026-12-27), just before the mod opens Black Ops 7. With the back arrow it was off.
 - **Tabs:** `MAINMENUTABS.Layouts` gives the list for a menu, `MAINMENUTABS.TabData[tab].isHidden` leaves tabs out. For STORE and BATTLE PASS it asks the two functions we answer; `CODHQ[0xf38f6f92773c03f7]`, the list of the side panel, asks the same two.
