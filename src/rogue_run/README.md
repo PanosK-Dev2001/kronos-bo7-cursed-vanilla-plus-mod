@@ -22,7 +22,7 @@ Why the game's own step is not enough: `docs/NOTES.md`, "The shops in Rogue Run"
 | `cvp_switch_off_perk_machines_that_are_on()` | Every normal machine in `level.a_s_perk_machines` that is on: `cvp_switch_off_perk_machine()` and a log line |
 | `cvp_perk_machine_kind( perk_machine_spot )` | `"normal"`, `"Der Wunderfizz"` or `"choice"`: only normal ones are switched off, as in the game's own Paradox Junction fix |
 | `cvp_is_perk_machine_on( perk_machine_spot )` | The machine's `base` part is not `power_off` (all the game checks before selling) |
-| `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), sets `disable_change`, calls the game's `perk_machines::perk_machine_power_off( undefined, 1 )` and puts the map icon on `idle` |
+| `cvp_switch_off_perk_machine( perk_machine_spot )` | Stops the machine's power loop (`<perk>_power_thread_end`), closes it with the game's own `perk_machines::GAME_CLOSE_PERK_MACHINE( spot )` (no power, unusable, no box) and puts the map icon on `idle` |
 | `cvp_part_state( machine, part )` | A scriptable part's state as text, `-` when there is no such part, `none` when its state reads undefined |
 | `cvp_perk_name( perk_machine_spot )` | The perk a machine sells, for the log: the machine's `script_notify`, else the spot's `script_noteworthy` |
 | `cvp_log_shops()`, `cvp_flag_text( flag_name )` | Log only: power flags, the game's no box / ammo crate / Arsenal switches, wallbuy spots with a wall, and every perk machine |

@@ -1037,7 +1037,7 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   Their switches: `level.zm_mode_modifiers.var_7d3d84e96a1a43b5`, `var_3177d46e962e42e5`, `var_e07d21157dd37afb`.
 - **Power switches** are made unusable; traps are reset to buyable.
 - **Perk machines:** once, right after the flag `arsenal_ready`, `zm_rb_echo.gsc` turns off every content feature of type `perk_machine`
-  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`). Der Wunderfizz and perk choice
+  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`, and it makes the machine unusable). Der Wunderfizz and perk choice
   machines are another content type and are not turned off.
 - **Why a machine comes back on:** each machine runs its own power loop (`perk_machines::function_8eaa7adaaea867ff`). It switches the machine on when
   the flag `power_on` is set, or `power_on<script_int>` for a machine of one area. Ashes of the Damned powers its machines at the start
@@ -1045,6 +1045,8 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   quest steps). The loop never reads `disable_change`, so when such a flag comes later the machine is on again, and buying only checks that the `base`
   part is not `power_off`. Seen by the user on Ashes: Juggernog open, Deadshot closed (2026-12-20). The loop ends on the notify `<perk>_power_thread_end`
   on the machine.
+- **The box at a machine:** `power_off` alone shows it with "needs power"; an unusable machine shows none. We only took the power away, so on Ashes 9 machines showed the box and
+  3 did not (found by the user, 2026-12-28). Now we close them with the game's own function.
 - Paradox Junction has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
   skips Der Wunderfizz and the content key `perk_machine_choice_spawn`. The other maps have none.
 - Rewards give perks straight to the player (`zombie_perks::grab_and_use_perk`), never through a machine.
@@ -1397,6 +1399,9 @@ From the public copy of the menu scripts (`hash_7077e4678a49d236.lua`, `hash_226
 - **FEATURED** has a width in columns, `_DataSources[0xc464c94184cfc50d][0x925d4aabdb3d77da][0xca30f9448d48152a][0x6911f8de1f27bf19]`. With 0 the
   layout hides it and starts with GAMES; the game's own setting to hide it does the same. The list of games reads the same number: it fills from place 2
   of the page when there is a FEATURED, else from place 1 (then one tile more, and the first one two columns wide). So we write the 0 after that.
+- **The tiles of GAMES** have a width in columns too (the same field); the page builds none for a tile with 0. Field `0x41c171b52673603c` says which game it is, with the
+  short texts of `PLAY_MENU[0x8cc5027069723fd2]`: `SAT` = Black Ops 7, `WZ2` = Warzone. ALL GAMES fills a list of its own. Works (log and the user, 2026-12-28).
+- **The list is filled again without being emptied:** with the back arrow it also held one or two places without a game (`#x00`). They get a width of 0 too, as every tile that is not `SAT`.
 - **LAST PLAYED** is there when `CODHQ[0x465529480b70e020]( player, last game )` says yes. The page has a sequence of its own for "no".
 - **The row of playlists** below GAMES was still on when the page was built at game start (log, 2026-12-27), just before the mod opens Black Ops 7. With the back arrow it was off.
 - **Tabs:** `MAINMENUTABS.Layouts` gives the list for a menu, `MAINMENUTABS.TabData[tab].isHidden` leaves tabs out. For STORE and BATTLE PASS it asks the two functions we answer; `CODHQ[0xf38f6f92773c03f7]`, the list of the side panel, asks the same two.

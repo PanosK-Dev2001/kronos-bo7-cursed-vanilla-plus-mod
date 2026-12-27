@@ -17,7 +17,6 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | The box in the other modes and with Custom, choosing in the row itself, co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
-| [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
@@ -146,9 +145,17 @@ Also `hq store: hidden`, `hq battle pass: hidden`, `hidden season in Call of Dut
 | The side panel (the button at the top right) has no STORE and no BATTLE PASS either | ✅ | 2026-12-27 (the user: "it works") |
 | No SEASON 1 COMING SOON at the top left | ✅ | 2026-12-27 (the user: "it works", and log) |
 | No arrow at the right edge; right on Warzone does nothing | ✅ | 2026-12-27 (the user: "it works", and log) |
-| Black Ops 7 opens its menu | ⬜ | |
+| Black Ops 7 opens its menu | ✅ | 2026-12-28 (the user) |
 | ALL GAMES and back to HOME: still the same | ✅ | 2026-12-27 (the user: "it works") |
 | Restart the game: it still goes to the Black Ops 7 menu by itself | ✅ | 2026-12-27 (log) |
+
+**Since 2026-12-28 also no Warzone under GAMES** (it crashes the Kronos client). In the log: `[cvp] hq home only black ops 7: left out: WZ2` and `GAMES in the middle, 400 wide`.
+The two rows above that name Warzone are from before that.
+
+| Test | Status | Result |
+|---|---|---|
+| Back from the Black Ops 7 menu: only the tile of Black Ops 7, in the middle | ✅ | 2026-12-28 (the user: "Only Black Ops 7 appears", with mouse and controller; log: `left out: WZ2`, 400 wide) |
+| ALL GAMES still has Warzone (don't open it) | ✅ | 2026-12-28 (the user) |
 
 ## Scorestreak box at the lightning
 
@@ -316,12 +323,14 @@ to upgrading, and parts left on it are gone. Directed is left as it is.
 
 **The problem:** in Rogue Run everything should come from the rewards. The game switches the perk machines
 off once, but they switched themselves on again when their area got power, so you could buy perks.
+After our fix some machines still showed a box with "needs power", others none (2026-12-28).
 
-**The fix:** the mod switches such a machine off again. Only the trash can and the map's traps sell something.
+**The fix:** the mod closes such a machine again, now with the game's own function, so none shows a box. Only the trash can and the map's traps sell something.
 
 | Test | Status | Result |
 |---|---|---|
 | Ashes of the Damned: no perk machine sells | ✅ | Confirmed (user, 2026-12-20) |
+| Ashes of the Damned: no perk machine shows a box | ✅ | 2026-12-28 (the user, on the call; log: 9 machines closed again) |
 | The other maps: no perk machine sells | ⬜ | |
 | Traps and the trash can still sell | ⬜ | |
 | Co-op | ⬜ | |

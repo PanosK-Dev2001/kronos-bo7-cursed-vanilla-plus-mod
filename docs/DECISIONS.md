@@ -109,5 +109,6 @@ The rewards box at map selection (`map_rewards_box`, 2026-12-28):
 |---|---|---|
 | The game starts in the Black Ops 7 menu | | `boot_into_bo7` |
 | Home page of Call of Duty HQ: only GAMES, in the middle. No FEATURED, no LAST PLAYED | 2026-12-26 | `cod_hq_home_only_games` |
+| GAMES there has only Black Ops 7: opening Warzone crashes the Kronos client. ALL GAMES keeps Warzone, for the day it works offline | 2026-12-28 | `cod_hq_home_only_games` |
 | No STORE and BATTLE PASS tabs there, no season text and no arrow to ALL GAMES (hidden menu parts): only the bumpers change the page | 2026-12-27 | `cod_hq_hide_store_and_battle_pass`, `menu_hide_parts` |
 | Tidied Debug Options page of the settings: an icon, no double Combat Roll Camera | 2026-12-20 | `debug_options_page` |
