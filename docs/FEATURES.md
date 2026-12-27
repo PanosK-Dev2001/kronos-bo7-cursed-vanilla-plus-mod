@@ -98,7 +98,7 @@ Directed never follows them.
 | Feature | What changes |
 |---|---|
 | Every permanent upgrade | You own all eight from the first match: the uncommon and rare starting pistol, both extra portals, and Pack-a-Punch crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved |
-| No perk machines | No perk machine can be bought from, as the game means it: one whose power comes on later in the match (Juggernog on Ashes of the Damned) is switched off again. Perks come from the rewards |
+| No perk machines | No perk machine can be bought from, as the game means it: one whose power comes on later in the match (Juggernog on Ashes of the Damned) is closed again and shows no box. Perks come from the rewards |
 | Power on at the start | On Ashes of the Damned all three generators are on from the start, as if the power quest were done, their three power switches flipped. The perk machines stay off |
 
 ## The whole game
