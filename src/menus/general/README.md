@@ -8,7 +8,7 @@ Debug Options page, and menu parts that are hidden.
 | File | Holds |
 |---|---|
 | `cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
-| `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle |
+| `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle with only Black Ops 7 |
 | `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua` | Call of Duty HQ without the tabs STORE and BATTLE PASS, also in its side panel |
 | `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
 | `cursed_vanilla_plus_menu_hide_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
@@ -30,19 +30,21 @@ same), or when the game is told to start in Multiplayer or Warzone. Coming back 
 
 ## Functions: `cursed_vanilla_plus_cod_hq_home_only_games_post.lua`
 
-The home page of Call of Duty HQ (`CODHQHome`, `0x4ee904189cbd65f9`) can leave out FEATURED and LAST PLAYED by itself. Three
+The home page of Call of Duty HQ (`CODHQHome`, `0x4ee904189cbd65f9`) can leave out FEATURED, LAST PLAYED and single games by itself. Four
 menu fixes loader fixes give it the answers for that, so the page sets the selected tile and the controller's way through the tiles itself.
-Offline test: `test_cod_hq_home_only_games.lua` (16 checks).
+Offline test: `test_cod_hq_home_only_games.lua` (19 checks).
 
 | Fix | Game function | Does |
 |---|---|---|
 | `hq home last played` | `CODHQ[0x465529480b70e020]` | `own_answer`: there is no last played game |
 | `hq home featured` | `CODHQ[0xb8c14ceb029e2a6f]`, fills the list of games | Right after it: the width of FEATURED becomes 0 columns, so the page leaves it out. Not sooner: the list starts with another place then. With an empty list FEATURED stays |
+| `hq home only black ops 7` | `CODHQ[0xb8c14ceb029e2a6f]` too | Every tile that is not Black Ops 7 (Warzone) gets a width of 0 columns: the page builds no tile for it. Without Black Ops 7 in the list all stay |
 | `hq home games` | `MenuBuilder.BuildRegisteredType`, only for this page | Puts GAMES in the middle |
 
 | Name | Does |
 |---|---|
 | `GAMES_TOP` | Setting: the top of the title GAMES on the 1080 high page |
+| `ONLY_BLACK_OPS_7` | Setting: `false` brings the tile of Warzone back |
 | `put_games_in_the_middle( page, log_line )` | Ties GAMES to the middle of the page, `GAMES_TOP` from the top. Logs which other parts are still there |
 
 ## Functions: `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua`
