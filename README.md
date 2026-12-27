@@ -452,7 +452,7 @@ This runs the script once without changing any Windows setting. If you have
 allowed local scripts (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`),
 plain `.\deploy.ps1` works too.
 
-**Development loop:** edit in the repo → run `deploy.ps1` → start a Cursed match
+**Development loop:** edit in the repo → run `check.ps1` → run `deploy.ps1` → start a Cursed match
 → check `cod25/kronos/cursed_vanilla_plus/debug_<mode>.json`.
 
 ## Settings
@@ -551,6 +551,8 @@ Each setting is at the top of its file:
 | `openspec/` | Specs of the features, and the archived plans behind them |
 | `CLAUDE.md` | Project guide for AI-assisted development sessions |
 | `build.ps1` | Puts the mod together from `src/`, as Kronos wants it, in `build/` |
+| `check.ps1` | Checks the mod without the game: compiles the scripts, looks for calls to functions that do not exist, runs the Lua tests |
+| `tests/` | The Lua tests, one per menu or HUD file ([how they work](tests/README.md)) |
 | `deploy.ps1` | Builds the mod and copies it into the Kronos mods folder |
 
 ## License

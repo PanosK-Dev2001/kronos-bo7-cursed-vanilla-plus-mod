@@ -68,6 +68,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 | `docs/FEATURES.md` | Every change in one line, by mode. Add a line for each new feature |
 | `docs/OPERATOR_ORDER.md` | The user's own order of the operator select screen (2026-12-17): keep it |
 | `docs/TESTING.md` | What is tested and what still needs a test in the game, one section per feature. Add a section for each new feature or fix, and write in every result |
+| `tests/README.md` | The checks that run without the game, and how a test is built |
 | `docs/game/` | What the game itself does: perks and augments, ammo mods, field upgrades, GobbleGums, Cursed relics and trials, and the main quest and side quests of each map (`quests/`). Start with `WHAT_TOUCHES_WHAT.md` before you change a game mechanic |
 
 ## How we work
@@ -115,17 +116,20 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 ## Workflow
 
 1. Edit in this repo (`src/<feature>/`; with both kinds of files: `scripts/` and `ui/`). Name files by the rules in `src/README.md`, "Names" (the user, 2026-12-26): clear without opening the file, a few words, the players' own words. A hash that two or more Lua files use goes in `src/core/ui/shared_game_names.lua` and is written `GAME_NAMES.<label>`; `build.ps1` fills it in. Settings: `src/core/scripts/cursed_vanilla_plus_settings.gsc`; which mode gets what: `src/core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
-2. Deploy to the game: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
+2. Check it without the game: `powershell -ExecutionPolicy Bypass -File .\check.ps1` (about 20 seconds; the last line must be `ALL CHECKS PASSED`).
+   It builds the mod, compiles every script, checks that every function of ours a script calls exists, and runs the Lua tests (`tests/README.md`). A changed Lua file gets
+   its test changed or added in the same commit.
+3. Deploy to the game: `powershell -ExecutionPolicy Bypass -File .\deploy.ps1`
    (`-Diag` also deploys `tools/starting_loadout_diag`, `-MenuDiag` `tools/loadout_menu_diag`, `-ArmorDiag` `tools/armor_wallbuy_diag`, `-TestTools` `tools/test_tools` (box Wonder Weapons, Ballistic Knife counts, Essence, salvage, division by 0, the map's ultra gun from every spin, odds of its roll, damage per gun, a count of all drops, open map: doors, power, Pack-a-Punch), `-UiInspector` `tools/ui_inspector` (logs HUD and menu parts)). It runs `build.ps1` first, which
    collects `src/` into the flat folders Kronos reads (`build/`, never edit there), and clears the compiled
    cache so Kronos recompiles.
    The game keeps Lua files loaded: it must be closed completely and started again.
-3. User plays a Cursed match (launcher: this mod on, others as the test says).
-4. Read `D:\Games\Kronos BO7\cod25\kronos\cursed_vanilla_plus\debug_<mode>.json`.
+4. User plays a Cursed match (launcher: this mod on, others as the test says).
+5. Read `D:\Games\Kronos BO7\cod25\kronos\cursed_vanilla_plus\debug_<mode>.json`.
    A match resumed from a save has its own file, `debug_<mode>_resumed.json`.
    Only keys `l000` .. `l<count-1>` belong to the last run; older keys can linger.
    Menu part: lines with `[cvp]` in `cod25\poi_reg.log` (rewritten at every game start).
-5. Commit; push only when the user says so.
+6. Commit; push only when the user says so.
 
 ## Paths
 
@@ -154,8 +158,7 @@ On Paradox Junction, holding its Wonder Weapon from the box starts its upgrade; 
 
 ## Tooling notes (this PC)
 
-- Compile check for a script, without the game: copy the `.gsc` to a temp folder and run
-  `"<cod25>\kronos\tools\acts.exe" gscc <name>.gsc -o <name>.out -g bo7 -p bo7 --name custom_scripts/<name>.gsc` there.
+- `check.ps1` uses Kronos's compiler (`<cod25>\kronos\tools\acts.exe gscc`) and the Lua 5.1 of OBS Studio. There is no Python or Node on this PC; Perl works.
 - Files are CRLF in the working copy: scripted edits must handle both line endings.
 - PowerShell 5.1: no `&&`; `robocopy` exit code 1 means success. A commit message
   with quotes gets split into paths: write it to a file and use `git commit -F`.

@@ -873,3 +873,13 @@ without anyone noticing. So `docs/game/` now has them all, and `WHAT_TOUCHES_WHA
   The steps come from written guides, everything marked "(script)" from the game's scripts. The lookup list has a "Quests" line in almost every section.
 - **Useful for us:** the list of equipment that quests need (our zombie drops rework takes it from the zombies), Kowakujo's Coin Purse in the Mystery Box, and the boss rush, which turns down ultra guns.
 - **Pitfall:** the boss scripts hold a test start of the developers that hands out guns, perks and GobbleGums. It looks like part of the fight; look who calls a function before writing it down.
+
+## 2026-12-27: checks in the repo (branch `refactor/checks-and-agent-docs`)
+
+The user asked for a scan: too many names and numbers nobody understands, and is the repo ready for coding agents? The biggest gap was that nobody else could check the mod:
+the Lua tests lay outside the repo, and the scripts were compiled by hand.
+
+- **One command, `check.ps1`:** build, compile all scripts, look for calls to functions of ours that do not exist, run the 33 Lua tests (792 checks).
+- **Why the look for calls:** the compiler accepts a call to a function that is not there. Only the game notices, as a match that does not load. The renaming that comes next makes such mistakes likely.
+- **Proved with mistakes made on purpose:** a syntax error, a wrong name in another script and in the same one, a missing `#using`, a missing bracket in Lua, two maps swapped. All were found.
+- **Left out:** the three tests of `tools/ui_inspector`. They expect settings of the tool that we change at every use, so they failed on `main` too.
