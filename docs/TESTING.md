@@ -14,7 +14,6 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Readable names and numbers](#readable-names-and-numbers) | Everything: one Cursed match, the menus | |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
@@ -36,7 +35,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+**Finished:** [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
 
 ## Readable names and numbers
 
@@ -49,10 +48,10 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 
 | Test | Status | Result |
 |---|---|---|
-| Cursed on Paradox Junction: the match loads; own pistol and melee; no vest, and blue, purple, orange chalk at the armor wall | ⬜ | |
-| The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ⬜ | |
-| The same match: pack a gun, spin the box, the log has no `ERROR` | ⬜ | |
-| Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ⬜ | |
+| Cursed on Paradox Junction: the match loads; own pistol and melee; no vest, and blue, purple, orange chalk at the armor wall | ✅ | 2026-12-27 (the user and log): all 36 scripts compiled new, 1911 and knife with their Zombie Builds, no vest. All three levels bought; the log has levels 1 and 2 and the orange wall, then it was full (200 lines) |
+| The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
+| The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
+| Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
 
 ## Zombie drops
 
