@@ -31,7 +31,7 @@ function start()
     level thread cvp_set_vest_prices();
 }
 
-// level.var_139e91e252a2df0c (hashed name): the game's armor price list, one
+// level.GAME_VEST_PRICES: the game's armor price list, one
 // entry per vest level. The wallbuy reads entry [ vest level + 1 ].costbase.
 // Level 1 is missing there. The other entries come from the game's data, so we
 // put new entries in their place instead of writing into that data. Gold is not in
@@ -39,11 +39,11 @@ function start()
 function private cvp_set_vest_prices()
 {
     level endon( #"game_ended" );
-    for ( second = 0; second < level.cvp_max_seconds_waiting_for_prices && !isdefined( level.var_139e91e252a2df0c ); second++ )
+    for ( second = 0; second < level.cvp_max_seconds_waiting_for_prices && !isdefined( level.GAME_VEST_PRICES ); second++ )
     {
         wait 1;
     }
-    if ( !isdefined( level.var_139e91e252a2df0c ) )
+    if ( !isdefined( level.GAME_VEST_PRICES ) )
     {
         cvp_debug_log_game::add_line( "ARMOR price list never appeared, our prices are not set" );
         return;
@@ -58,7 +58,7 @@ function private cvp_set_vest_prices()
 // game has it, but never more than buying it (level 1 has none: the same price).
 function private cvp_set_vest_price( vest_level, price )
 {
-    game_entry = level.var_139e91e252a2df0c[ vest_level ];
+    game_entry = level.GAME_VEST_PRICES[ vest_level ];
     our_entry = spawnstruct();
     our_entry.armorlevel = vest_level;
     our_entry.costbase = price;
@@ -67,6 +67,6 @@ function private cvp_set_vest_price( vest_level, price )
     {
         our_entry.costrefill = game_entry.costrefill;
     }
-    level.var_139e91e252a2df0c[ vest_level ] = our_entry;
+    level.GAME_VEST_PRICES[ vest_level ] = our_entry;
     cvp_debug_log_game::add_line( "ARMOR level " + vest_level + " costs " + price + ", repair " + our_entry.costrefill + ", the game's price was " + cvp_debug_log_game::to_text( isdefined( game_entry ) ? game_entry.costbase : undefined ) );
 }

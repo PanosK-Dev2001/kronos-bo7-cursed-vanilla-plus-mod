@@ -98,11 +98,14 @@ do
     return nil
   end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   local function call_method(object, method_name, ...)
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 

@@ -41,33 +41,31 @@ function private cvp_on_workbench_purchase( channel, number )
     {
         return;
     }
-    // var_d1b557dbfbe1e196 (hashed name): another list of items than the normal one, for this player or for all.
-    menu_name = self.var_d1b557dbfbe1e196 ?? level.var_d1b557dbfbe1e196 ?? #"crafting_table";
+    // GAME_OTHER_WORKBENCH_LIST: another list of items than the normal one, for this player or for all.
+    menu_name = self.GAME_OTHER_WORKBENCH_LIST ?? level.GAME_OTHER_WORKBENCH_LIST ?? #"crafting_table";
     stun_number = cvp_number_of_stun_grenade( menu_name );
     normal_menu = purchasemenu::get_purchasemenu( #"crafting_table" );
-    // var_6819427fe9874956 (hashed name): the function that sells this item.
-    if ( !isdefined( stun_number ) || !isdefined( normal_menu ) || !isdefined( normal_menu.items[ stun_number ] ) || !isfunction( normal_menu.items[ stun_number ].var_6819427fe9874956 ) )
+    if ( !isdefined( stun_number ) || !isdefined( normal_menu ) || !isdefined( normal_menu.items[ stun_number ] ) || !isfunction( normal_menu.items[ stun_number ].GAME_WORKBENCH_SELL ) )
     {
         cvp_debug_log_game::add_line( "SMOKE workbench: no Stun Grenade here, nothing sold" );
         return;
     }
     item = purchasemenu::create_item_struct( menu_name, stun_number );
     item.itemref = level.cvp_smoke_ref;
-    answer = self [[ normal_menu.items[ stun_number ].var_6819427fe9874956 ]]( item );
+    answer = self [[ normal_menu.items[ stun_number ].GAME_WORKBENCH_SELL ]]( item );
     cvp_debug_log_game::add_line( "SMOKE workbench: price=" + item.cost + " answer=" + ( answer ?? "none" ) );
 
     // From here the same as the game does after a purchase: sound, sparks, and the menu's answer.
-    // The two hashed fields are the sounds for "bought" and "not enough Salvage".
     if ( answer == level.cvp_workbench_bought )
     {
-        if ( isdefined( item.var_9281c8f5b1f3b37a ) )
+        if ( isdefined( item.GAME_SOUND_BOUGHT ) )
         {
-            self playsoundtoplayer( item.var_9281c8f5b1f3b37a, self );
+            self playsoundtoplayer( item.GAME_SOUND_BOUGHT, self );
         }
-        // var_7fac639c5e7fd54 (hashed name): the workbench's model.
-        if ( isdefined( self.crafting_table_active ) && isdefined( self.crafting_table_active.struct ) && isdefined( self.crafting_table_active.struct.var_7fac639c5e7fd54 ) )
+        // GAME_WORKBENCH_MODEL: the workbench's model.
+        if ( isdefined( self.crafting_table_active ) && isdefined( self.crafting_table_active.struct ) && isdefined( self.crafting_table_active.struct.GAME_WORKBENCH_MODEL ) )
         {
-            self.crafting_table_active.struct.var_7fac639c5e7fd54 thread crafting_table::set_crafting_table_vfx( "activate" );
+            self.crafting_table_active.struct.GAME_WORKBENCH_MODEL thread crafting_table::set_crafting_table_vfx( "activate" );
         }
         params = spawnstruct();
         params.item = item;
@@ -75,12 +73,12 @@ function private cvp_on_workbench_purchase( channel, number )
         params.cost = item.cost;
         callback::callback( "on_crafting_item_success", params );
     }
-    else if ( answer == level.cvp_workbench_too_expensive && isdefined( item.var_ac7c10eb14c9d6e0 ) )
+    else if ( answer == level.cvp_workbench_too_expensive && isdefined( item.GAME_SOUND_TOO_EXPENSIVE ) )
     {
-        self playsoundtoplayer( item.var_ac7c10eb14c9d6e0, self );
+        self playsoundtoplayer( item.GAME_SOUND_TOO_EXPENSIVE, self );
     }
-    // function_93f934ea2f1c06f8 (hashed name): tells the menu how it went.
-    purchasemenu::function_93f934ea2f1c06f8( answer );
+    // GAME_TELL_MENU_THE_ANSWER: tells the menu how it went.
+    purchasemenu::GAME_TELL_MENU_THE_ANSWER( answer );
 }
 
 function private cvp_number_of_stun_grenade( menu_name )

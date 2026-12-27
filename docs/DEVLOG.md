@@ -883,3 +883,13 @@ the Lua tests lay outside the repo, and the scripts were compiled by hand.
 - **Why the look for calls:** the compiler accepts a call to a function that is not there. Only the game notices, as a match that does not load. The renaming that comes next makes such mistakes likely.
 - **Proved with mistakes made on purpose:** a syntax error, a wrong name in another script and in the same one, a missing `#using`, a missing bracket in Lua, two maps swapped. All were found.
 - **Left out:** the three tests of `tools/ui_inspector`. They expect settings of the tool that we change at every use, so they failed on `main` too.
+
+**CLAUDE.md and skills.** More than half of `CLAUDE.md` was a history of features. It is now a short guide (commands, where to look, how we work). Which mode gets what, with the user's decisions
+and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying, adding a feature and releasing are skills in `.claude/skills/`: a coding agent reads one only when it needs it.
+
+**Readable names in the scripts.** 89 hashed names of the game stood in the scripts 232 times.
+- GSC can't keep a field or function name in a constant, so the build does it, as it already did for the Lua files: we write `level.GAME_BOX_WEAPON_LIST`, `build.ps1` writes `level.var_54989577c4e434aa`.
+- **Pitfall:** three labels were wrong at first, made from a quick look (`var_f5062c36d13e920c` hides the score feed, not the area names). Every label was then checked against the code that uses it, and the
+  forced results of the box against the public copy of `magicbox.gsc`.
+- **Numbers:** the ones that need explaining became constants. Percentages, screen middles and places in a list stay.
+- **Proof that nothing changed:** the built scripts, with the constants' values put back, are the same as before, line by line. `check.ps1` now also finds a constant that is read but never set.

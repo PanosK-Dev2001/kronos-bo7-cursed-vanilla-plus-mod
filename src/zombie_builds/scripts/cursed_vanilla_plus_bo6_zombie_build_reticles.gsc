@@ -31,9 +31,9 @@ function start()
         return;
     }
     // CONSTANTS (set once here and never changed)
-    level.cvp_bo6_setting_name = "kronos_bo6_zmb";
-    level.cvp_bo6_setting_count = 40;
-    level.cvp_bo6_quick_checks_until = 10000;    // milliseconds of match time: until then 4 checks a second, so the swap comes quickly
+    level.cvp_bo6_quick_checks_until = 10000;    // milliseconds of match time: until then the quick checks, so the swap comes quickly
+    level.cvp_bo6_seconds_between_quick_checks = 0.25;
+    level.cvp_bo6_seconds_between_checks = 1;
 
     level.cvp_bo6_setting_texts = [];       // what we read last, to see a change
     level.cvp_bo6_reticles = [];            // reticle by weapon: [ "t10_sm_p52_lisbon_mp" ]
@@ -124,11 +124,11 @@ function private cvp_keep_reticles_on_builds()
         cvp_put_reticles_on_all_players();
         if ( gettime() < level.cvp_bo6_quick_checks_until )
         {
-            wait 0.25;
+            wait level.cvp_bo6_seconds_between_quick_checks;
         }
         else
         {
-            wait 1;
+            wait level.cvp_bo6_seconds_between_checks;
         }
     }
 }
@@ -263,10 +263,10 @@ function private cvp_swap_starting_weapon()
     }
     self setweaponammoclip( self.cvp_starting_weapon_new, self.cvp_clip_ammo );
     self setweaponammostock( self.cvp_starting_weapon_new, self.cvp_stock_ammo );
-    // #"hash_e546039029657cd5" (hashed name): the game's "give this weapon a rarity"
-    if ( isdefined( self.cvp_starting_rarity ) && self.cvp_starting_rarity > 0 && utility::issharedfuncdefined( #"zombie", #"hash_e546039029657cd5" ) )
+    // #"GAME_GIVE_RARITY": the game's "give this weapon a rarity"
+    if ( isdefined( self.cvp_starting_rarity ) && self.cvp_starting_rarity > 0 && utility::issharedfuncdefined( #"zombie", #"GAME_GIVE_RARITY" ) )
     {
-        self utility::callsharedfunc( #"zombie", #"hash_e546039029657cd5", self.cvp_starting_weapon_new, self.cvp_starting_rarity );
+        self utility::callsharedfunc( #"zombie", #"GAME_GIVE_RARITY", self.cvp_starting_weapon_new, self.cvp_starting_rarity );
     }
     // primaryweaponobj: the game's note of your first weapon (statistics)
     if ( isdefined( self.primaryweaponobj ) && self.primaryweaponobj == self.cvp_starting_weapon )
@@ -289,11 +289,11 @@ function private cvp_reason_not_to_swap( old_weapon, new_weapon )
         return "already your build";
     }
     // A resumed match: an ultra gun from the box has no attachments and must stay so
-    // (cursed_vanilla_plus_mystery_box_ultra_guns.gsc). 5 = ultra, only from the box.
+    // (cursed_vanilla_plus_mystery_box_ultra_guns.gsc).
     if ( utility::issharedfuncdefined( #"zombie", #"GetPlayerWeaponRarity" ) )
     {
         rarity = self utility::callsharedfunc( #"zombie", #"GetPlayerWeaponRarity", old_weapon );
-        if ( isdefined( rarity ) && rarity >= 5 )
+        if ( isdefined( rarity ) && rarity >= level.cvp_rarity_ultra )
         {
             return "ultra rarity, from the box";
         }

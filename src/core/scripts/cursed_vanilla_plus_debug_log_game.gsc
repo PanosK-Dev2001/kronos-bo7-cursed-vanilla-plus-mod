@@ -19,6 +19,7 @@ function start_if_enabled()
     // CONSTANTS
     level.cvp_debug_store = "cursed_vanilla_plus";    // folder under cod25/kronos/
     level.cvp_debug_max_lines = 200;
+    level.cvp_frames_to_look_for_saved_match = 18;    // nearly a second
 
     level.cvp_log_lines = [];
     level.cvp_log_has_unsaved_lines = 0;
@@ -36,14 +37,14 @@ function start_if_enabled()
 // The game says it is loading a save only early in the match, so ask during the whole first second.
 function private notice_saved_match()
 {
-    for ( tries = 0; tries < 18; tries++ )
+    for ( tries = 0; tries < level.cvp_frames_to_look_for_saved_match; tries++ )
     {
         if ( cvp_game_mode_rules::is_loading_saved_round() )
         {
             level.cvp_log_file = "debug_" + level.cvp_gametype + "_resumed";
             return;
         }
-        wait 0.05;
+        wait level.cvp_seconds_per_script_frame;
     }
 }
 

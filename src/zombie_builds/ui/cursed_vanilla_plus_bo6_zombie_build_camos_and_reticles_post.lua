@@ -28,6 +28,7 @@ do
   local CHECK_EVERY_MS = 2000
   local SETTING_NAME = "kronos_bo6_zmb"
   local SETTING_COUNT = 40
+  local BO6_WEAPON_PREFIX = "t10_"       -- the name of every BO6 weapon starts with it
   local SETTING_SIZE = 900               -- the same as Kronos's
   local MAX_LOG_LINES = 120
 
@@ -132,7 +133,7 @@ do
   -- Puts the right camo or reticle in a build; true when something changed.
   local function fix_part(build, part)
     local place = tonumber(build.values[build.weapon .. "@i"])
-    if build.weapon:sub(1, 4) ~= "t10_" or place == nil then return false end
+    if build.weapon:sub(1, #BO6_WEAPON_PREFIX) ~= BO6_WEAPON_PREFIX or place == nil then return false end
     local succeeded, value = pcall(read_saved_build, build.weapon, place, part)
     if not succeeded then
       log_once("ERROR with " .. build.weapon .. ": " .. tostring(value))

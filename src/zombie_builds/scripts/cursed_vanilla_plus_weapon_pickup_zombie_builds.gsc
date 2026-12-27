@@ -6,7 +6,7 @@
 // How (public copy of the game's scripts, common_item_weapon.gsc):
 //  - Every pickup of a weapon runs item_weapon::function_5be1bc100827adc7 on the
 //    player. Before the weapon is given, it asks the shared function
-//    "favorite_builds" / hash_b2236b923c23b575 ( item, weapon ) and goes on with
+//    "favorite_builds" / GAME_WHICH_WEAPON_TO_PICK_UP ( item, weapon ) and goes on with
 //    the item and weapon it gets back. Nobody in the game fills that slot.
 //  - Pack-a-Punch level, ammo mod and ammo are put on the weapon after that,
 //    from the item.
@@ -52,8 +52,8 @@ function start()
 
     level.cvp_pickups_logged = 0;
     // Another mod may have filled the slot before us: we call its function first.
-    level.cvp_earlier_pickup_function = utility::getsharedfunc( #"favorite_builds", #"hash_b2236b923c23b575" );
-    utility::registersharedfunc( #"favorite_builds", #"hash_b2236b923c23b575", &cvp_on_weapon_pickup );
+    level.cvp_earlier_pickup_function = utility::getsharedfunc( #"favorite_builds", #"GAME_WHICH_WEAPON_TO_PICK_UP" );
+    utility::registersharedfunc( #"favorite_builds", #"GAME_WHICH_WEAPON_TO_PICK_UP", &cvp_on_weapon_pickup );
     cvp_debug_log_game::add_line( "PICKUP hook installed, slot was empty=" + !isfunction( level.cvp_earlier_pickup_function ) );
 }
 
@@ -99,7 +99,7 @@ function private cvp_on_weapon_pickup( item, weapon )
     }
     else
     {
-        built_weapon = self weaponmetadata::function_c68204eff69ed046( weapon.basename );
+        built_weapon = self weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD( weapon.basename );
     }
     if ( !isweapon( built_weapon ) || isnullweapon( built_weapon ) || built_weapon.basename != weapon.basename )
     {
@@ -145,10 +145,10 @@ function private cvp_reason_to_leave_alone( item, weapon )
     {
         return "Ruby relic weapon";
     }
-    // item.var_6828becb300b1c44 (hashed name): what the game knows of a weapon that
+    // item.GAME_ITEM_GUN_NOTES: what the game knows of a weapon that
     // was dropped (box knock-outs too). A weapon without it was put there fresh by
     // a script (a quest, a wallbuy), which may remember that exact weapon.
-    if ( !isdefined( item.var_6828becb300b1c44 ) )
+    if ( !isdefined( item.GAME_ITEM_GUN_NOTES ) )
     {
         return "not a dropped weapon";
     }
@@ -156,13 +156,13 @@ function private cvp_reason_to_leave_alone( item, weapon )
     {
         return "from the Pack-a-Punch machine";
     }
-    if ( istrue( item.var_b9ee5f4f2da11ed6 ) )
+    if ( istrue( item.GAME_IS_CAROUSEL_WEAPON ) )
     {
         return "carousel weapon";
     }
     // A Pack-a-Punched weapon carries Pack-a-Punch parts of its own (the 1911's
     // explosive rounds): it was yours already, so it stays as it is.
-    if ( isdefined( item.var_951c89546ec50477 ) && item.var_951c89546ec50477 > 0 )
+    if ( isdefined( item.GAME_PAP_LEVEL ) && item.GAME_PAP_LEVEL > 0 )
     {
         return "Pack-a-Punched";
     }
@@ -190,9 +190,9 @@ function private cvp_has_easter_egg_charm( weapon )
 }
 
 // One line per pickup: what the weapon on the ground carries.
-//   item.var_951c89546ec50477: its Pack-a-Punch level (hashed name)
-//   item.var_6828becb300b1c44: what the game knows of a dropped weapon (hashed name)
-//   item.var_b9ee5f4f2da11ed6: set by the Cursed script for a carousel weapon (hashed name)
+//   item.GAME_PAP_LEVEL: its Pack-a-Punch level
+//   item.GAME_ITEM_GUN_NOTES: what the game knows of a dropped weapon
+//   item.GAME_IS_CAROUSEL_WEAPON: set by the Cursed script for a carousel weapon
 function private cvp_log_pickup( item, weapon )
 {
     has_build = isdefined( self.favoriteweapons ) && isarray( self.favoriteweapons ) && isdefined( self.favoriteweapons[ weapon.basename ] );
@@ -213,9 +213,9 @@ function private cvp_log_pickup( item, weapon )
         charm = weapon.charmscriptbundle.charmref;
     }
     rarity = undefined;
-    if ( isdefined( item.var_6828becb300b1c44 ) )
+    if ( isdefined( item.GAME_ITEM_GUN_NOTES ) )
     {
-        rarity = item.var_6828becb300b1c44.rarity;
+        rarity = item.GAME_ITEM_GUN_NOTES.rarity;
     }
     cvp_debug_log_game::add_line( "PICKUP " + cvp_debug_log_game::to_text( weapon.basename )
         + " build=" + has_build
@@ -223,14 +223,14 @@ function private cvp_log_pickup( item, weapon )
         + " build_camo=" + cvp_value_text( build_camo )
         + " attachments=" + cvp_debug_log_game::list_to_text( weapon.attachments )
         + " source=" + cvp_value_text( item.pickup_source )
-        + " pap(item)=" + cvp_value_text( item.var_951c89546ec50477 )
+        + " pap(item)=" + cvp_value_text( item.GAME_PAP_LEVEL )
         + " pap(weapon)=" + cvp_value_text( pap_in_weapon )
         + " rarity=" + cvp_value_text( rarity )
         + " ammo_mod=" + cvp_value_text( item.ammomod_name )
         + " charm=" + cvp_value_text( charm )
         + " quest=" + istrue( item.from_quest )
-        + " carousel=" + istrue( item.var_b9ee5f4f2da11ed6 )
-        + " dropped_info=" + isdefined( item.var_6828becb300b1c44 ) );
+        + " carousel=" + istrue( item.GAME_IS_CAROUSEL_WEAPON )
+        + " dropped_info=" + isdefined( item.GAME_ITEM_GUN_NOTES ) );
 }
 
 // A value for the log. Only text and numbers are written out: turning a hashed

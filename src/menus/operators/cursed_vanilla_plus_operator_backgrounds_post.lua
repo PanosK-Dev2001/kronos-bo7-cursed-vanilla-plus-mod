@@ -37,6 +37,9 @@ do
   -- this gives the crew's purple, about 116, 68, 120 of 255 on the screen.
   local PLAIN_BACKGROUND_COLOR = { r = 0.29, g = 0.15, b = 0.30 }
 
+  -- The place of the operator's picture, the whole tile: four anchors, then left, right, top, bottom.
+  local PICTURE_PLACE = { 0, 0, 1, 0, 1, -1, -125, 0 }
+
   ---------------------------------------------------------------------------
   -- Names of the game
   ---------------------------------------------------------------------------
@@ -60,8 +63,7 @@ do
     if tile.cvp_plain_background == nil then
       local background = LUI.UIImage.new()
       background:SetRGB(PLAIN_BACKGROUND_COLOR)
-      -- The same place as the picture: the whole tile.
-      background:SetAnchorsAndPosition(0, 0, 1, 0, 1, -1, -125, 0)
+      background:SetAnchorsAndPosition(unpack(PICTURE_PLACE))
       background:addElementBefore(tile[key(PICTURE)])
       tile.cvp_plain_background = background
     end

@@ -63,6 +63,12 @@ do
   -- of its picture: this part of the picture's height. Measured in a screenshot of the
   -- purple lightning.
   local EFFECT_ABOVE_MIDDLE = 0.03
+  -- The places of the parts in the game's own files: half the width, then the top and the bottom.
+  local NAME_BOX = { half_width = 98, top = 2, bottom = 28 }
+  local THEME_PICTURE_BOX = { half_width = 456, top = -48, bottom = 80 }
+  local THEME_PICTURE_HALF_HEIGHT = 64
+  local NAME_VISIBLE = 0.9               -- how solid the name is, as in the game
+  local STILL_MOVING = 0.5               -- moved more than this since the last check: wait
   local MAX_PARTS = 100                  -- safety stop when going through the parts
   local MAX_LOG_LINES = 60
 
@@ -116,12 +122,15 @@ do
     return nil
   end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   -- object:method(...), or nothing when that fails.
   local function call_method(object, method_name, ...)
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -243,15 +252,15 @@ do
   ---------------------------------------------------------------------------
   -- An item is something we move and show: the name or a theme picture. Its box
   -- is counted from the middle, as the game does (see the anchors).
-  -- game_box is the item's own place in the game: half its width, its top, its bottom.
-  local function new_item(title, widget, top_anchor, bottom_anchor, half_width, top, bottom, visible, game_box)
+  -- box is where we want it, game_box its own place in the game.
+  local function new_item(title, widget, top_anchor, bottom_anchor, box, visible, game_box)
     local game_alpha = call_method(widget, "GetAlpha")
     if type(game_alpha) ~= "number" or game_alpha == 0 then game_alpha = visible end
     return {
       title = title, widget = widget,
       game_box = game_box, game_alpha = game_alpha,
       top_anchor = top_anchor, bottom_anchor = bottom_anchor,
-      half_width = half_width, top = top, bottom = bottom,
+      half_width = box.half_width, top = box.top, bottom = box.bottom,
       visible = visible,                 -- how solid it is while it shows (1 = fully)
       moved_by = 0,                      -- how far we moved it down (negative: up)
       was_at = nil,                      -- its rectangle before we moved it
@@ -267,12 +276,14 @@ do
     local area_name = get_field(heading, AREA_NAME)
     if area_name == nil then return items end
     -- The boxes are the ones from the game's own files; the pictures get smaller.
-    items[1] = new_item("name", area_name, 1, 0, 98, 2, 28, 0.9, { 98, 2, 28 })
+    items[1] = new_item("name", area_name, 1, 0, NAME_BOX, NAME_VISIBLE, NAME_BOX)
     if THEME_EFFECT_SIZE > 0 then
       for number, field in ipairs({ THEME_PICTURE_1, THEME_PICTURE_2 }) do
         local picture = get_field(compass.widget, field)
         if picture ~= nil then
-          items[#items + 1] = new_item("theme picture " .. number, picture, 0.5, 0.5, 456 * THEME_EFFECT_SIZE, -64 * THEME_EFFECT_SIZE, 64 * THEME_EFFECT_SIZE, 1, { 456, -48, 80 })
+          local half_height = THEME_PICTURE_HALF_HEIGHT * THEME_EFFECT_SIZE
+          local our_box = { half_width = THEME_PICTURE_BOX.half_width * THEME_EFFECT_SIZE, top = -half_height, bottom = half_height }
+          items[#items + 1] = new_item("theme picture " .. number, picture, 0.5, 0.5, our_box, 1, THEME_PICTURE_BOX)
         end
       end
     end
@@ -306,7 +317,7 @@ do
 
     local last_top = item.last_top
     item.last_top = rectangle.top
-    if last_top == nil or math.abs(last_top - rectangle.top) > 0.5 then return end    -- still moving
+    if last_top == nil or math.abs(last_top - rectangle.top) > STILL_MOVING then return end
     local too_low = (rectangle.top + rectangle.bottom) / 2 - wanted_middle(item, rectangle)
     if math.abs(too_low) < SMALL_DIFFERENCE or item.corrections >= MAX_CORRECTIONS then
       item.is_in_place = true
@@ -396,8 +407,8 @@ do
       alphas[#alphas + 1] = name:sub(-4) .. "=" .. string.format("%.2f", part.alpha)    -- the end of its name is enough to tell it apart
     end
     for _, item in ipairs(compass.items or {}) do
-      local half_width, top, bottom = item.game_box[1], item.game_box[2], item.game_box[3]
-      call_method(item.widget, "SetAnchorsAndPosition", 0.5, 0.5, item.top_anchor, item.bottom_anchor, -half_width, half_width, top, bottom)
+      local box = item.game_box
+      call_method(item.widget, "SetAnchorsAndPosition", 0.5, 0.5, item.top_anchor, item.bottom_anchor, -box.half_width, box.half_width, box.top, box.bottom)
       call_method(item.widget, "SetAlpha", item.game_alpha, 0)
     end
     if compass.items ~= nil then

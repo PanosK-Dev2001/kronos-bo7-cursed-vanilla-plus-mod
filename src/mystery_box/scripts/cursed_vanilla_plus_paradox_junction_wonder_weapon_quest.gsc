@@ -9,7 +9,7 @@
 //     can be found and the weapon can be built at the workbench, as in the game.
 //  2. The third special zombie is dead (the workbench is charged) and nobody built the
 //     weapon: now the workbench must upgrade, not build. Every quest step not done yet is
-//     completed as "skipped" (zm_quest::function_e65609834444650c), the call the game's
+//     completed as "skipped" (zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED), the call the game's
 //     save system uses when a match is resumed with the quest done. The steps' own ends
 //     switch building off (which the upgrade's last step waits for) and raise the box's
 //     limit for the weapon from 1 to 4. We then clear away parts left on the workbench.
@@ -95,15 +95,15 @@ function private cvp_look_at_paradox_quest()
 }
 
 // How many special zombies charged the workbench, 0 to 3 (a resumed match gets its number back).
-// level.var_ebfb26f91bd45893 (hashed name): the upgrade quest; .var_1e5d943acb8a2ef8: what
+// level.GAME_PARADOX_UPGRADE_QUEST: the upgrade quest; .GAME_PARADOX_UPGRADE_STEP: what
 // its first step keeps.
 function private cvp_paradox_charges()
 {
-    if ( !isdefined( level.var_ebfb26f91bd45893 ) || !isdefined( level.var_ebfb26f91bd45893.var_1e5d943acb8a2ef8 ) || !isdefined( level.var_ebfb26f91bd45893.var_1e5d943acb8a2ef8.crafting_table_charges ) )
+    if ( !isdefined( level.GAME_PARADOX_UPGRADE_QUEST ) || !isdefined( level.GAME_PARADOX_UPGRADE_QUEST.GAME_PARADOX_UPGRADE_STEP ) || !isdefined( level.GAME_PARADOX_UPGRADE_QUEST.GAME_PARADOX_UPGRADE_STEP.crafting_table_charges ) )
     {
         return 0;
     }
-    return level.var_ebfb26f91bd45893.var_1e5d943acb8a2ef8.crafting_table_charges;
+    return level.GAME_PARADOX_UPGRADE_QUEST.GAME_PARADOX_UPGRADE_STEP.crafting_table_charges;
 }
 
 // Sets level.cvp_paradox_weapon_held, and logs the players' weapons when they changed.
@@ -191,14 +191,14 @@ function private cvp_paradox_weapon_is_being_built()
 }
 
 // The workbench in the future Nuketown, the only one that builds, or undefined.
-// .var_1e5d983acb8a37c4 (hashed name): what the quest's build step keeps.
+// .GAME_PARADOX_BUILD_STEP: what the quest's build step keeps.
 function private cvp_paradox_workbench()
 {
-    if ( !isdefined( level.mantis_ww_quest.var_1e5d983acb8a37c4 ) )
+    if ( !isdefined( level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP ) )
     {
         return undefined;
     }
-    return level.mantis_ww_quest.var_1e5d983acb8a37c4.ww_crafting_table;
+    return level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP.ww_crafting_table;
 }
 
 // Stage 2. Completes every step of the quest not done yet as skipped, as the game does,
@@ -239,7 +239,7 @@ function private cvp_switch_building_off_if_needed()
     cvp_debug_log_game::add_line( "BOX Paradox Junction: all parts were found already, switching building off ourselves" );
     if ( isdefined( workbench.interaction ) )
     {
-        workbench.interaction zm_quest::function_9170db4686f796e2();
+        workbench.interaction zm_quest::GAME_TAKE_PROMPT_AWAY();
     }
     workbench damage::monitordamageend();
     utility::flag_set( "mantis_ww_quest_crafting_table_build_disabled" );
@@ -256,22 +256,22 @@ function private cvp_close_paradox_workbench()
 }
 
 // Takes away the parts that lie on the workbench, as the game does when it builds.
-// .var_6afd41378ae2cf21 (hashed name): the parts shown on it.
+// .GAME_PARADOX_PARTS_ON_WORKBENCH: the parts shown on it.
 function private cvp_remove_parts_on_workbench()
 {
-    if ( !isdefined( level.mantis_ww_quest.var_1e5d983acb8a37c4 ) || !isdefined( level.mantis_ww_quest.var_1e5d983acb8a37c4.var_6afd41378ae2cf21 ) )
+    if ( !isdefined( level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP ) || !isdefined( level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP.GAME_PARADOX_PARTS_ON_WORKBENCH ) )
     {
         return;
     }
-    cvp_debug_log_game::add_line( "BOX Paradox Junction: parts cleared from the workbench=" + level.mantis_ww_quest.var_1e5d983acb8a37c4.var_6afd41378ae2cf21.size );
-    foreach ( part in level.mantis_ww_quest.var_1e5d983acb8a37c4.var_6afd41378ae2cf21 )
+    cvp_debug_log_game::add_line( "BOX Paradox Junction: parts cleared from the workbench=" + level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP.GAME_PARADOX_PARTS_ON_WORKBENCH.size );
+    foreach ( part in level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP.GAME_PARADOX_PARTS_ON_WORKBENCH )
     {
         if ( isdefined( part ) )
         {
             part freescriptable();
         }
     }
-    level.mantis_ww_quest.var_1e5d983acb8a37c4.var_6afd41378ae2cf21 = [];
+    level.mantis_ww_quest.GAME_PARADOX_BUILD_STEP.GAME_PARADOX_PARTS_ON_WORKBENCH = [];
 }
 
 // One step: completed as skipped unless it is done already. The quest's own thread then
@@ -283,7 +283,7 @@ function private cvp_skip_paradox_quest_step( step )
         level.cvp_paradox_steps_done_before++;
         return;
     }
-    zm_quest::function_e65609834444650c( step );    // complete it as skipped, as the game does
+    zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED( step );    // complete it as skipped, as the game does
     level.cvp_paradox_steps_skipped++;
 }
 

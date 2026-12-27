@@ -48,9 +48,9 @@ function private cvp_take_over_question()
     }
     utility::registersharedfunc( #"intel", #"get_intel_collected", &cvp_has_intel );
 
-    // level.var_d269a296de42db6b (hashed name): the game's list of places for intel.
-    places = isdefined( level.var_d269a296de42db6b ) ? level.var_d269a296de42db6b.size : 0;
-    level.var_d269a296de42db6b = [];
+    // level.GAME_INTEL_PLACES: the game's list of places for intel.
+    places = isdefined( level.GAME_INTEL_PLACES ) ? level.GAME_INTEL_PLACES.size : 0;
+    level.GAME_INTEL_PLACES = [];
     cvp_debug_log_game::add_line( "INTEL off, places emptied=" + places + ", frames waited=" + level.cvp_frames_waited_for_intel );
 }
 

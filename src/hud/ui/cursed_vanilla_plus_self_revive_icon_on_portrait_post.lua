@@ -47,6 +47,7 @@ do
   local CHECK_EVERY_MS = 50
   local SWITCH_CHECK_EVERY_MS = 200      -- our script's switch and the HUD theme
   local SMALL_DIFFERENCE = 1.5           -- close enough, on a screen of 1920 x 1080
+  local SAME_PLACE = 0.5                 -- a smaller difference than this is none
   local ICON_WIDTH, ICON_HEIGHT = 30, 60 -- the icon's size in the game's own file
   local MAX_CORRECTIONS_IN_A_ROW = 40    -- then we leave the icon where it is
   local MAX_LOG_LINES = 60
@@ -111,12 +112,15 @@ do
     return nil
   end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   -- object:method(...), or nothing when that fails.
   local function call_method(object, method_name, ...)
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -132,8 +136,8 @@ do
   end
 
   local function is_same_rectangle(a, b)
-    return math.abs(a.left - b.left) < 0.5 and math.abs(a.top - b.top) < 0.5
-      and math.abs(a.right - b.right) < 0.5 and math.abs(a.bottom - b.bottom) < 0.5
+    return math.abs(a.left - b.left) < SAME_PLACE and math.abs(a.top - b.top) < SAME_PLACE
+      and math.abs(a.right - b.right) < SAME_PLACE and math.abs(a.bottom - b.bottom) < SAME_PLACE
   end
 
   -- How far the middle of b is from the middle of a, to the right and down.
@@ -222,13 +226,16 @@ do
     call_method(state.icon, "SetScale", place.size - 1, 0)
   end
 
+  -- What a place is made of, in the order SetAnchorsAndPosition wants them.
+  local PLACE_FIELDS = { "leftAnchor", "rightAnchor", "topAnchor", "bottomAnchor", "left", "right", "top", "bottom" }
+
   -- The icon's own place and scale in the game, so we can put it back.
   local function remember_game_place()
     local place = call_method(state.icon, "GetAnchorsAndPosition")
     local game_place = {}
-    -- In the order SetAnchorsAndPosition wants them.
-    for number, name in ipairs({ "leftAnchor", "rightAnchor", "topAnchor", "bottomAnchor", "left", "right", "top", "bottom" }) do
+    for number, name in ipairs(PLACE_FIELDS) do
       game_place[number] = get_field(place, name)
+      game_place[name] = game_place[number]
       if type(game_place[number]) ~= "number" then
         log_line("cannot read the icon's own place (" .. name .. ")")
         return
@@ -243,9 +250,9 @@ do
   local function put_back()
     if state.place == nil then return end
     if state.game_place == nil then return end
-    call_method(state.icon, "SetAnchorsAndPosition", unpack(state.game_place, 1, 8))
+    call_method(state.icon, "SetAnchorsAndPosition", unpack(state.game_place, 1, #PLACE_FIELDS))
     call_method(state.icon, "SetScale", state.game_place.scale, 0)
-    log_line("put back at left " .. state.game_place[5] .. ", top " .. state.game_place[7] .. ", scale " .. state.game_place.scale)
+    log_line("put back at left " .. state.game_place.left .. ", top " .. state.game_place.top .. ", scale " .. state.game_place.scale)
     -- As if the card was just built.
     state.place, state.game_place, state.is_size_known = nil, nil, false
     state.last_rectangles, state.settled_rectangle, state.corrections = nil, nil, 0

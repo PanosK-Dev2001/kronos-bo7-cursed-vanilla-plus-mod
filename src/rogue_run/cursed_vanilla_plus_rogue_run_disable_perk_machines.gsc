@@ -164,20 +164,19 @@ function private cvp_log_shops()
 {
     cvp_debug_log_game::add_line( "ROGUE RUN SHOPS power at start=" + cvp_debug_log_game::to_text( level.vending_machines_powered_on_at_start ) + " flags: power_on=" + cvp_flag_text( "power_on" ) + " power_on1=" + cvp_flag_text( "power_on1" ) + " power_on2=" + cvp_flag_text( "power_on2" ) + " power_on3=" + cvp_flag_text( "power_on3" ) );
 
-    // level.zm_mode_modifiers: the game's mode switches. Hashed names:
-    // var_7d3d84e96a1a43b5 = no Mystery Box, var_3177d46e962e42e5 = no ammo crate, var_e07d21157dd37afb = no Arsenal.
+    // level.zm_mode_modifiers: the game's mode switches.
     if ( isdefined( level.zm_mode_modifiers ) )
     {
-        cvp_debug_log_game::add_line( "ROGUE RUN SHOPS game's switches: no box=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_7d3d84e96a1a43b5 ) + " no ammo crate=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_3177d46e962e42e5 ) + " no Arsenal=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.var_e07d21157dd37afb ) );
+        cvp_debug_log_game::add_line( "ROGUE RUN SHOPS game's switches: no box=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.GAME_MODE_NO_BOX ) + " no ammo crate=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.GAME_MODE_NO_AMMO_CRATE ) + " no Arsenal=" + cvp_debug_log_game::to_text( level.zm_mode_modifiers.GAME_MODE_NO_ARSENAL ) );
     }
 
-    // level.var_caf65b937e9cbfaf (hashed name): every wallbuy spot of the map, weapons and
+    // level.GAME_WALLBUY_SPOTS: every wallbuy spot of the map, weapons and
     // armor. A spot holds wallbuy_scriptable only when a wall was really put there.
     wall_spots = 0;
     walls = 0;
-    if ( isdefined( level.var_caf65b937e9cbfaf ) )
+    if ( isdefined( level.GAME_WALLBUY_SPOTS ) )
     {
-        foreach ( wall_spot in level.var_caf65b937e9cbfaf )
+        foreach ( wall_spot in level.GAME_WALLBUY_SPOTS )
         {
             wall_spots++;
             if ( isdefined( wall_spot.wallbuy_scriptable ) )

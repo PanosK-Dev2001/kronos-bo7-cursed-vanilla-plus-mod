@@ -6,8 +6,8 @@
 
 // In Cursed, Mister Peeks Mayhem is a mode with its own name. In Cursed Survival
 // the mode keeps the Survival name and only the rules change, so we look at a rule.
-// level.gametypebundle: the game's rules of this mode. Hashed name:
-//   var_2a42ba6a1a4e260d   the Pack-a-Punch machine takes your gun and you pick it
+// level.gametypebundle: the game's rules of this mode.
+//   GAME_MACHINE_TAKES_YOUR_GUN   the Pack-a-Punch machine takes your gun and you pick it
 //                          up again: on in Mister Peeks Mayhem, off in the others
 function is_on()
 {
@@ -15,5 +15,5 @@ function is_on()
     {
         return true;
     }
-    return isdefined( level.gametypebundle ) && istrue( level.gametypebundle.var_2a42ba6a1a4e260d );
+    return isdefined( level.gametypebundle ) && istrue( level.gametypebundle.GAME_MACHINE_TAKES_YOUR_GUN );
 }

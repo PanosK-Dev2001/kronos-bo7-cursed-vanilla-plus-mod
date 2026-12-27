@@ -142,10 +142,10 @@ The main file calls only `cvp_armor_main::start()` and, in a standard or Surviva
 |---|---|
 | `player.platecarrierlevel` | Vest level, 0 to 3 |
 | `player.armorhealth`, `player.maxarmorhealth` | Armor points |
-| `player.var_a1faa64d8c07872e` | Owns gold |
-| `level.var_139e91e252a2df0c` | Armor price list, by vest level |
+| `player.GAME_HAS_GOLD_VEST` | Owns gold |
+| `level.GAME_VEST_PRICES` | Armor price list, by vest level |
 | `level.zm_relic_tier` | 1 or more: gold is for sale after level 3 |
-| `level.zm_mode_modifiers.var_2dc492758425fa76` | The gold-only relic is on |
+| `level.zm_mode_modifiers.GAME_MODE_ONLY_GOLD_VEST` | The gold-only relic is on |
 | `ui_armor_current_level` | Vest number the HUD gets; the wall picks its chalk from it |
 | `ui_show_armor_global`, `"toggle_squad_armor"` | The switch and the event behind the HUD plates |
 | the wall's part `"wallbuy"` | Its look: `"universal"` (normal) or `"orange"` |

@@ -5,7 +5,7 @@
 //
 // How (public copy of zm_sat_firefly_pap_quest.gsc and zm_quest.gsc):
 //  - The power quest has three steps. The quest system can complete a step as
-//    "skipped" (zm_quest::function_e65609834444650c), and then runs the step's own end.
+//    "skipped" (zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED), and then runs the step's own end.
 //  - The end of the step "clear the infestation", when skipped, switches all three
 //    generators on at once and without waiting: the power flags power_on1, 2 and 3,
 //    the lights of the areas and the generators' own look.
@@ -38,6 +38,9 @@ function start()
     level.cvp_ashes_map = "zm_sat_firefly";    // Ashes of the Damned
     level.cvp_max_seconds_waiting_for_power_quest = 60;
     level.cvp_seconds_until_power_check = 10;
+    // How the game turns the handle of a power switch down
+    level.cvp_power_handle_turn = ( 0, 0, -90 );
+    level.cvp_power_handle_seconds = 0.35;
 
     if ( level.mapname != level.cvp_ashes_map )
     {
@@ -46,7 +49,7 @@ function start()
     level thread cvp_turn_power_on();
 }
 
-// level.var_759d027eca7a10d1 (hashed name): the Ashes power quest, made when the map's
+// level.GAME_ASHES_POWER_QUEST: the Ashes power quest, made when the map's
 // Pack-a-Punch script starts its quests. Its steps: clear_infestation_setup,
 // clear_infestation, flip_power_switch.
 function private cvp_turn_power_on()
@@ -54,13 +57,13 @@ function private cvp_turn_power_on()
     level endon( #"game_ended" );
     for ( second = 0; second < level.cvp_max_seconds_waiting_for_power_quest; second++ )
     {
-        if ( istrue( level.cvp_rogue_run_perk_machine_checks_running ) && isdefined( level.var_759d027eca7a10d1 ) && isdefined( level.var_759d027eca7a10d1.steps ) )
+        if ( istrue( level.cvp_rogue_run_perk_machine_checks_running ) && isdefined( level.GAME_ASHES_POWER_QUEST ) && isdefined( level.GAME_ASHES_POWER_QUEST.steps ) )
         {
             break;
         }
         wait 1;
     }
-    if ( !isdefined( level.var_759d027eca7a10d1 ) || !isdefined( level.var_759d027eca7a10d1.steps ) )
+    if ( !isdefined( level.GAME_ASHES_POWER_QUEST ) || !isdefined( level.GAME_ASHES_POWER_QUEST.steps ) )
     {
         cvp_debug_log_game::add_line( "ROGUE RUN POWER quest not found, left as it is (perk checks running=" + istrue( level.cvp_rogue_run_perk_machine_checks_running ) + ")" );
         return;
@@ -73,17 +76,17 @@ function private cvp_turn_power_on()
 
     steps_done_before = 0;
     steps_skipped = 0;
-    foreach ( step in level.var_759d027eca7a10d1.steps )
+    foreach ( step in level.GAME_ASHES_POWER_QUEST.steps )
     {
         if ( istrue( step.completed ) )
         {
             steps_done_before++;
             continue;
         }
-        zm_quest::function_e65609834444650c( step );    // complete it as skipped, as the game does
+        zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED( step );    // complete it as skipped, as the game does
         steps_skipped++;
     }
-    cvp_debug_log_game::add_line( "ROGUE RUN POWER quest steps=" + level.var_759d027eca7a10d1.steps.size + ", done before=" + steps_done_before + ", completed now=" + steps_skipped + "; " + cvp_power_text() );
+    cvp_debug_log_game::add_line( "ROGUE RUN POWER quest steps=" + level.GAME_ASHES_POWER_QUEST.steps.size + ", done before=" + steps_done_before + ", completed now=" + steps_skipped + "; " + cvp_power_text() );
 
     wait level.cvp_seconds_until_power_check;
     switches_flipped = cvp_flip_power_switches();
@@ -121,7 +124,7 @@ function private cvp_flip_power_switches()
         {
             if ( isdefined( power_switch.handle_mdl ) )
             {
-                power_switch.handle_mdl rotateto( power_switch.handle_mdl.angles + ( 0, 0, -90 ), 0.35 );
+                power_switch.handle_mdl rotateto( power_switch.handle_mdl.angles + level.cvp_power_handle_turn, level.cvp_power_handle_seconds );
                 power_switch.handle_mdl setscriptablepartstate( "fx", "on" );
                 power_switch.handle_mdl setscriptablepartstate( "base", "hide" );
             }

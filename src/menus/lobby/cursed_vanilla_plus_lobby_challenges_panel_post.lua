@@ -31,6 +31,8 @@ do
   local FAST_CHECKS = 30                                  -- 3 seconds, then slowly
   local MAX_CHANGES = 20                                  -- for each time the page shows; then we leave the box
   local SMALL_DIFFERENCE = 1.5
+  local STANDS_STILL = 0.1                                -- the box moved less than this since the last check
+  local MAX_ROWS = 20                                     -- safety stop when going through the rows
 
   ---------------------------------------------------------------------------
   -- Names in the game (hashes)
@@ -47,11 +49,14 @@ do
 
   local function name_hash(name) return rawget(_G, "CLUA").PushXHash(name) end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   local function call_method(object, method_name, ...)
     local succeeded, method = pcall(function() return object[method_name] end)
     if not succeeded or type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -121,7 +126,7 @@ do
     local scale = (box_rectangle.right - box_rectangle.left) / (place.right - place.left)   -- the screen may scale the menu
     local first_top, last_bottom, count = nil, nil, 0
     local row = call_method(page[name_hash(ROWS)], "getFirstChild")
-    while row ~= nil and count < 20 do
+    while row ~= nil and count < MAX_ROWS do
       local rectangle = measure(row)
       if rectangle ~= nil then
         first_top = math.min(first_top or rectangle.top, rectangle.top)
@@ -157,7 +162,7 @@ do
       if new_height ~= nil and game_height ~= nil then
         new_height = math.min(new_height, game_height)    -- never higher than the game has it
         -- The game slides the box to a new height: wait until it stands still.
-        local is_still = seen_height ~= nil and math.abs(box_height - seen_height) < 0.1
+        local is_still = seen_height ~= nil and math.abs(box_height - seen_height) < STANDS_STILL
         seen_height = box_height
         if is_still and changes < MAX_CHANGES and math.abs(new_height - box_height) > SMALL_DIFFERENCE then
           changes = changes + 1

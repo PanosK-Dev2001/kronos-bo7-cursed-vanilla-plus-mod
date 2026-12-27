@@ -43,6 +43,8 @@ do
   local SELECT_MATCH_HEIGHT = 89                   -- the game's own
   local SPACE_ABOVE_SELECT_MATCH = 47              -- its small decorations start 37 above it
   local SPACE_BELOW_SELECT_MATCH = 30
+  -- The small button right of SELECT MATCH; below_top: from the top of SELECT MATCH to its own.
+  local BESIDE_SELECT_MATCH_PLACE = { left = 540, below_top = 41, width = 133, height = 48 }
   local TEXT_SIZE = 33                             -- the game has 36 on its buttons of 50 high
   local GREY_BUTTON_ALPHA = 0.35                   -- how solid a button is that can't be used now
   -- The panel was at 130. Its title starts about 21 below its top. Its lowest part, the NEXT
@@ -294,7 +296,10 @@ do
         if number > 1 then top = top - SPACE_BETWEEN + SPACE_ABOVE_SELECT_MATCH end
         place_widget(button, MENU_LEFT, top, MENU_WIDTH, SELECT_MATCH_HEIGHT)
         local beside = page[name_hash(BESIDE_SELECT_MATCH)]
-        if beside ~= nil then place_widget(beside, 540, top + 41, 133, 48) end
+        if beside ~= nil then
+          local place = BESIDE_SELECT_MATCH_PLACE
+          place_widget(beside, place.left, top + place.below_top, place.width, place.height)
+        end
         top = top + SELECT_MATCH_HEIGHT + SPACE_BELOW_SELECT_MATCH
       else
         local own_top = OWN_TOP[button.cvp_name]

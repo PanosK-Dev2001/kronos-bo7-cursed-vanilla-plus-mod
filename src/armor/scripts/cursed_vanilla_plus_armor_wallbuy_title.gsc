@@ -24,23 +24,23 @@ function start()
 }
 
 // A new wall takes its text function from one place, the game's shared function
-// "wallbuy_armor" / "hash_eb2053cea864e5ab" (hashed name). We put ours there
+// "wallbuy_armor" / "GAME_ARMOR_WALL_TEXT". We put ours there
 // before any wall exists, so no wall can miss it.
 function private cvp_give_new_walls_our_text()
 {
     level endon( #"game_ended" );
-    for ( frame = 0; frame < level.cvp_max_frames_waiting_for_wall_text && !isfunction( utility::getsharedfunc( #"wallbuy_armor", #"hash_eb2053cea864e5ab" ) ); frame++ )
+    for ( frame = 0; frame < level.cvp_max_frames_waiting_for_wall_text && !isfunction( utility::getsharedfunc( #"wallbuy_armor", #"GAME_ARMOR_WALL_TEXT" ) ); frame++ )
     {
         waitframe();
     }
-    if ( !isfunction( utility::getsharedfunc( #"wallbuy_armor", #"hash_eb2053cea864e5ab" ) ) )
+    if ( !isfunction( utility::getsharedfunc( #"wallbuy_armor", #"GAME_ARMOR_WALL_TEXT" ) ) )
     {
         cvp_debug_log_game::add_line( "ARMOR the game's wall text never appeared" );
         return;
     }
     // Only once: two mods that keep replacing each other would end up calling each other.
-    level.cvp_game_wall_text = utility::getsharedfunc( #"wallbuy_armor", #"hash_eb2053cea864e5ab" );
-    utility::registersharedfunc( #"wallbuy_armor", #"hash_eb2053cea864e5ab", &cvp_wall_text );
+    level.cvp_game_wall_text = utility::getsharedfunc( #"wallbuy_armor", #"GAME_ARMOR_WALL_TEXT" );
+    utility::registersharedfunc( #"wallbuy_armor", #"GAME_ARMOR_WALL_TEXT", &cvp_wall_text );
     cvp_debug_log_game::add_line( "ARMOR new walls get our text, walls so far: " + level.cvp_armor_walls.size );
 }
 

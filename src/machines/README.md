@@ -18,16 +18,16 @@ After the knuckle crack it also could not find the last gun you held (it is in t
 | Function | Line | Does |
 |---|---|---|
 | `start()` | 29 | Called once by `init()`. Registers the game's callback `on_pap_machine_purchase` |
-| `cvp_on_upgrade_bought( params )` | 37 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
-| `cvp_machine_takes_the_gun()` | 55 | The same rule as in the ammo prices: `level.gametypebundle.var_2a42ba6a1a4e260d` |
-| `cvp_take_old_gun( held_gun )` | 61 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
-| `cvp_ask_game_to_take( gun )` | 89 | The same request the machine makes |
-| `cvp_find_gun( gun )` | 100 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
-| `cvp_log_weapons( moment )` | 120 | Log only: every weapon of the player |
-| `cvp_name_other_gun_as_last( sold_gun )` | 134 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
-| `cvp_must_name_other_gun( other_gun )` | 162 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
-| `cvp_last_gun_name()` | 175 | Log only: what the field names now |
-| `cvp_find_other_gun( sold_gun )` | 187 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
+| `cvp_on_upgrade_bought( params )` | 40 | Starts `cvp_name_other_gun_as_last()`. For an alternate version also `cvp_take_old_gun()` |
+| `cvp_machine_takes_the_gun()` | 58 | The same rule as in the ammo prices: `level.gametypebundle.GAME_MACHINE_TAKES_YOUR_GUN` |
+| `cvp_take_old_gun( held_gun )` | 64 | One frame later, if the player still has the gun: asks the game's own function to take it. Still there: takes it directly. Logs the weapons after each step |
+| `cvp_ask_game_to_take( gun )` | 92 | The same request the machine makes |
+| `cvp_find_gun( gun )` | 103 | Looks for the gun in the player's weapon list, in either version. Not with `hasweapon()`, see `NOTES.md` |
+| `cvp_log_weapons( moment )` | 123 | Log only: every weapon of the player |
+| `cvp_name_other_gun_as_last( sold_gun )` | 137 | For 4 s: keeps the last gun held (`self.lastdroppableweaponobj`) set to the other gun, so the game switches to that one. Log lines `PAP SWITCH` |
+| `cvp_must_name_other_gun( other_gun )` | 165 | True during the knuckle crack, when the game writes its bare hands into that field, and when the gun it names is gone |
+| `cvp_last_gun_name()` | 178 | Log only: what the field names now |
+| `cvp_find_other_gun( sold_gun )` | 190 | The first gun that is not the sold one, melee or bare fists. Two guns of the same kind count as the sold one: then the game chooses |
 
 ## Functions: `cursed_vanilla_plus_wunderfizz_spawn_round.gsc`
 

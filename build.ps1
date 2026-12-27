@@ -3,8 +3,9 @@
 #   .\build.ps1 -Zip     also packs it as build\cursed_vanilla_plus.zip
 # In src\ each feature has its own folder. Kronos reads flat folders: every script
 # in scripts\, every menu and HUD file in lua\, every picture in images\. So this only
-# collects the files. One thing it changes: in the menu and HUD files it writes the game's
-# names from src\core\ui\shared_game_names.lua in the place of GAME_NAMES.<label>.
+# collects the files. One thing it changes: it writes the game's own names in the place of our
+# readable labels. Menu and HUD files: GAME_NAMES.<label>, from src\core\ui\shared_game_names.lua.
+# Scripts: GAME_<label>, from src\core\scripts\game_names.gsc.
 param([switch]$Zip)
 $ErrorActionPreference = 'Stop'
 
@@ -13,8 +14,10 @@ $modId = 'cursed_vanilla_plus'
 $target = Join-Path $PSScriptRoot "build\$modId"
 
 $folderOfType = @{ '.gsc' = 'scripts'; '.lua' = 'lua'; '.png' = 'images' }
-$gameNamesFile = Join-Path $source 'core\ui\shared_game_names.lua'    # read by this script, not installed
-$files = @(Get-ChildItem $source -Recurse -File | Where-Object { $folderOfType.ContainsKey($_.Extension) -and $_.FullName -ne $gameNamesFile })
+# Lists of labels: read by this script, not installed
+$gameNamesFile = Join-Path $source 'core\ui\shared_game_names.lua'
+$scriptGameNamesFile = Join-Path $source 'core\scripts\game_names.gsc'
+$files = @(Get-ChildItem $source -Recurse -File | Where-Object { $folderOfType.ContainsKey($_.Extension) -and $_.FullName -notin $gameNamesFile, $scriptGameNamesFile })
 
 # In the game all files of a type share one folder, so a name may exist only once
 $double = @($files | Group-Object Name | Where-Object { $_.Count -gt 1 })
@@ -43,6 +46,36 @@ foreach ($line in [IO.File]::ReadAllLines($gameNamesFile)) {
     }
 }
 
+# The names of the game in the scripts: label -> hash
+$scriptGameNames = @{}
+foreach ($line in [IO.File]::ReadAllLines($scriptGameNamesFile)) {
+    if ($line -cmatch '^\s*(//|$)') { continue }
+    if ($line -cnotmatch '^(GAME_[A-Z0-9_]+)\s*=\s*((?:var|function|hash)_[0-9a-f]+);') {
+        throw "Not a label in game_names.gsc: $line"
+    }
+    if ($scriptGameNames.ContainsKey($Matches[1]) -or $scriptGameNames.ContainsValue($Matches[2])) {
+        throw "Twice in game_names.gsc: $($Matches[1]) or its hash"
+    }
+    $scriptGameNames[$Matches[1]] = $Matches[2]
+}
+
+# The text of a script, with every GAME_<label> replaced by its hash
+function Get-FilledInScript($file) {
+    $text = [IO.File]::ReadAllText($file.FullName)
+    $code = [regex]::Replace($text, '//[^\r\n]*', '')    # a comment may name a hash we do not use
+    $written = [regex]::Match($code, '\b(var|function|hash)_[0-9a-f]{12,16}\b')
+    if ($written.Success) {
+        throw "Give $($written.Value) a label in game_names.gsc, used in $($file.Name)"
+    }
+    return [regex]::Replace($text, '\bGAME_\w+', {
+        param($found)
+        if (-not $scriptGameNames.ContainsKey($found.Value)) {
+            throw "$($found.Value) is not in game_names.gsc, used in $($file.Name)"
+        }
+        return $scriptGameNames[$found.Value]
+    })
+}
+
 # The text of a menu or HUD file, with every GAME_NAMES.<label> replaced by its hash
 function Get-FilledIn($file) {
     $text = [IO.File]::ReadAllText($file.FullName)
@@ -69,6 +102,8 @@ foreach ($file in $files) {
     New-Item -ItemType Directory -Force $folder | Out-Null
     if ($file.Extension -eq '.lua') {
         [IO.File]::WriteAllText((Join-Path $folder $file.Name), (Get-FilledIn $file))    # UTF-8
+    } elseif ($file.Extension -eq '.gsc') {
+        [IO.File]::WriteAllText((Join-Path $folder $file.Name), (Get-FilledInScript $file))
     } else {
         Copy-Item $file.FullName $folder
     }

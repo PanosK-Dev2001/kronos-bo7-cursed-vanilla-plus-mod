@@ -26,6 +26,11 @@
 // Called once by armor_main.
 function start()
 {
+    // The vest numbers the wall draws in these colors, see the top of this file.
+    level.cvp_vest_number_purple = 2;
+    level.cvp_vest_number_gold = 3;    // with the wall's normal look
+    level.cvp_seconds_until_vest_is_taken = 2;    // after round 1 has started
+    level.cvp_seconds_between_wall_checks = 0.25;
     level.cvp_near_wall_distance = 1000;    // about 25 m
     level.cvp_max_looks_per_wall = 30;      // stop changing a wall's look after this many times
     level thread cvp_keep_wall_look_right();
@@ -37,10 +42,10 @@ function send_vest_number_for_wall()
     self endon( #"disconnect" );
     level endon( #"game_ended" );
     level utility::flag_wait( "begin_round_logic" );
-    wait 2;    // after the vest is taken away
+    wait level.cvp_seconds_until_vest_is_taken;
     for ( ;; )
     {
-        wait 0.25;
+        wait level.cvp_seconds_between_wall_checks;
         if ( !isdefined( self.platecarrierlevel ) )
         {
             continue;
@@ -57,9 +62,9 @@ function private cvp_vest_number_near_wall()
 {
     if ( cvp_armor_players_vest_check::is_gold_only_relic_on() )
     {
-        return 3;
+        return level.cvp_vest_number_gold;
     }
-    if ( self.platecarrierlevel < 2 )
+    if ( self.platecarrierlevel < level.cvp_vest_number_purple )
     {
         return self.platecarrierlevel + 1;
     }
@@ -94,12 +99,12 @@ function private cvp_keep_wall_look_right()
 {
     level endon( #"game_ended" );
     level utility::flag_wait( "begin_round_logic" );
-    wait 2;
+    wait level.cvp_seconds_until_vest_is_taken;
     for ( ;; )
     {
         cvp_armor_wallbuys::remember_walls_in_game_list();
         cvp_set_wall_look( cvp_is_orange_needed() ? "orange" : "universal" );
-        wait 0.25;
+        wait level.cvp_seconds_between_wall_checks;
     }
 }
 

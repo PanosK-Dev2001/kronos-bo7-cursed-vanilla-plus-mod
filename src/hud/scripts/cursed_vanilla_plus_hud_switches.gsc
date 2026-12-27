@@ -46,14 +46,14 @@ function start()
 }
 
 // Kills in the middle of the screen again ("+150 Critical Melee Kill").
-// level.var_f5062c36d13e920c (hashed name): 1 turns that text off. The game sets it in
+// level.GAME_SCORE_FEED_OFF: 1 turns that text off. The game sets it in
 // Cursed only; Kronos (cursedpointshud.gscc) sets it in the other modes too, once, in a
 // later step of the match load than ours. So we wait until it has. The other half, the numbers Kronos
 // draws beside the player card: cursed_vanilla_plus_score_feed_original_post.lua.
 function private cvp_bring_back_game_score_feed()
 {
     level.cvp_frames_waited_for_score_feed = 0;
-    while ( !istrue( level.var_f5062c36d13e920c ) )
+    while ( !istrue( level.GAME_SCORE_FEED_OFF ) )
     {
         if ( level.cvp_frames_waited_for_score_feed >= level.cvp_max_frames_waiting_for_game_hook )
         {
@@ -63,6 +63,6 @@ function private cvp_bring_back_game_score_feed()
         level.cvp_frames_waited_for_score_feed++;
         waitframe();
     }
-    level.var_f5062c36d13e920c = 0;
+    level.GAME_SCORE_FEED_OFF = 0;
     cvp_debug_log_game::add_line( "SCORE FEED the game's own is back, frames waited=" + level.cvp_frames_waited_for_score_feed );
 }

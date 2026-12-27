@@ -41,4 +41,14 @@ function set_all()
     // Timings that several files use (set once here and never changed).
     level.cvp_swap_window_seconds = 5;                       // only the first 1911 / knife within 5 s of spawning is swapped
     level.cvp_max_frames_waiting_for_game_hook = 600;        // how long to wait for a function or value of the game to exist
+    level.cvp_seconds_per_script_frame = 0.05;               // the shortest wait of a game script
+
+    // Rarities of a weapon, the game's own numbers (6 is a Wonder Weapon).
+    level.cvp_rarity_legendary = 4;
+    level.cvp_rarity_ultra = 5;
+
+    // Kronos keeps its BO6 Zombie Builds in settings (dvars) called kronos_bo6_zmb, kronos_bo6_zmb1, up to 39.
+    // Our lobby options stand there too.
+    level.cvp_bo6_setting_name = "kronos_bo6_zmb";
+    level.cvp_bo6_setting_count = 40;
 }

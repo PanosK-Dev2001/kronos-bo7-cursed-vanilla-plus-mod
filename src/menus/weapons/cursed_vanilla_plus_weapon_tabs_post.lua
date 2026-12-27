@@ -79,11 +79,14 @@ do
   -- the middle of the tabs (the user, 2026-12-18, both screens).
   local STICK_ICON_RAISE = 4
   local LINE_COLOR = { r = 0.18, g = 0.84, b = 1 }       -- under the chosen tab (red, green, blue, 0 to 1)
+  local LINE_HEIGHT = 3
+  local LINE_INSET = 8                                   -- the line is this much shorter than the tab, on each side
   local CHECK_EVERY_MS = 150
   -- The STATS / MASTERY panel beside the list switches by itself this often while the
   -- tabs are shown, since the right stick switches the tabs there (the user,
   -- 2026-12-17). 0 = never; then the panel stays as it is.
   local SWITCH_PANEL_EVERY_MS = 10000
+  local MAX_PANEL_SWITCHES_IN_LOG = 4
 
   ---------------------------------------------------------------------------
   -- Names of the game
@@ -102,6 +105,7 @@ do
   -- Which view of the picker is open, the game's own value (public copy of
   -- WeaponBaseSelect, 2026-12-18): 1 the weapon list, 2 the builds. The numbers are in
   -- the table WeaponBuildUtils[VIEWS].
+  local VIEWS_OF_ONE_WEAPON = { [2] = true, [3] = true }   -- not the list: a weapon is picked
   local OPEN_VIEW = { GAME_NAMES.WEAPON_MENU_DATA_1, GAME_NAMES.WEAPON_MENU_DATA_2, GAME_NAMES.WEAPON_MENU_DATA_3, "0x8c58f68f1b37dd22", "0xad24d66cac2db1e8" }
   local VIEWS = "0xa8779724e5380640"
   local BUILDS_VIEW = "0x3a6129602c615ff1"
@@ -341,7 +345,7 @@ do
     end)
     local line = LUI.UIImage.new()
     line:SetRGB(LINE_COLOR)
-    line:SetAnchorsAndPosition(0, 1, 0, 1, TABS_LEFT + 8, TABS_LEFT + TAB_PLACE.width - 8, HEADER_PLACE.height - 3, HEADER_PLACE.height)
+    line:SetAnchorsAndPosition(0, 1, 0, 1, TABS_LEFT + LINE_INSET, TABS_LEFT + TAB_PLACE.width - LINE_INSET, HEADER_PLACE.height - LINE_HEIGHT, HEADER_PLACE.height)
     header:addElement(line)
     return { widget = header, stick_icon = stick_icon, tabs = tab_looks, line = line }
   end
@@ -351,8 +355,8 @@ do
       button:SetAlpha(each_tab == tab and 1 or OTHER_TAB_ALPHA)
     end
     local left = tab_left(tab)
-    header.line:SetAnchorsAndPosition(0, 1, 0, 1, left + 8, left + TAB_PLACE.width - 8,
-      HEADER_PLACE.height - 3, HEADER_PLACE.height)
+    header.line:SetAnchorsAndPosition(0, 1, 0, 1, left + LINE_INSET, left + TAB_PLACE.width - LINE_INSET,
+      HEADER_PLACE.height - LINE_HEIGHT, HEADER_PLACE.height)
   end
 
   -- The stick icon only while a gamepad is in use.
@@ -437,7 +441,7 @@ do
   local function opening_tab(picker, state, scoped)
     if TAB_NAMES[scoped.cvp_open_tab] then return scoped.cvp_open_tab, "the remembered tab" end
     local view_read, view = pcall(function() return value_at(OPEN_VIEW):GetValue(state.controller or 0) end)
-    if view_read and (view == 2 or view == 3) and weapons.last_tab then return weapons.last_tab, "back from view " .. view end
+    if view_read and VIEWS_OF_ONE_WEAPON[view] and weapons.last_tab then return weapons.last_tab, "back from view " .. view end
     local tab, name = equipped_tab(picker, state.controller)
     return tab or 1, "equipped: " .. name
   end
@@ -576,7 +580,7 @@ do
     local mastery_value = value_at(MASTERY_PANEL_VALUE)
     if succeeded and shown and mastery_value ~= nil then set_value(controller, mastery_value, mastery) end
     state.panel_switches = (state.panel_switches or 0) + 1
-    if state.panel_switches <= 4 then state.log_line("STATS / MASTERY by itself: " .. (mastery and "MASTERY" or "STATS")) end
+    if state.panel_switches <= MAX_PANEL_SWITCHES_IN_LOG then state.log_line("STATS / MASTERY by itself: " .. (mastery and "MASTERY" or "STATS")) end
   end
 
   -- The RS prompt beside STATS / MASTERY: hidden while the stick switches the tabs

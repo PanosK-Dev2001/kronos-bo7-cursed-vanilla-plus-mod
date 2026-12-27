@@ -7,6 +7,7 @@
 #   2. compiles every game script with Kronos's own compiler
 #   3. checks that every function our scripts call exists, in the same script or another one: the
 #      compiler does not look, so a wrong name would only show up as a match that does not load
+#      The same for level.cvp_ constants that are read but never set
 #   4. runs the Lua tests in tests\ on the built files, with Lua 5.1 out of OBS Studio
 # The last line says whether everything passed; the exit code is 0 only then.
 # It cannot replace a match: what the game itself does is not checked here.
@@ -93,6 +94,19 @@ function Test-Calls($Scripts) {
     return $callsChecked
 }
 
+# A constant that is read but set nowhere (a misspelled name) is undefined in the game. The test
+# tools in tools\ may set one too.
+function Test-FieldsAreSet($Scripts) {
+    $codeOfAll = ($Scripts | ForEach-Object { Get-CodeOnly $_ }) -join "`n"
+    $codeOfTools = (Get-ChildItem (Join-Path $PSScriptRoot "tools") -Recurse -Filter *.gsc | ForEach-Object { Get-CodeOnly $_ }) -join "`n"
+    $set = @{}
+    foreach ($found in [regex]::Matches("$codeOfAll`n$codeOfTools", "\blevel\.(cvp_\w+)(?:\s*\[[^\]]*\])*\s*(?:=(?!=)|\+\+|\+=|-=)")) { $set[$found.Groups[1].Value] = 1 }
+    $read = [regex]::Matches($codeOfAll, "\blevel\.(cvp_\w+)") | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+    foreach ($name in $read) {
+        if (-not $set.ContainsKey($name)) { Add-Problem "level.$name is read, but never set" }
+    }
+}
+
 # ---- 4. Lua tests ----
 function Import-Lua {
     $code = @'
@@ -163,6 +177,7 @@ try {
         Write-Host "Scripts: compiling $($scripts.Count)"
         Test-ScriptsCompile $scripts
         $calls = Test-Calls $scripts
+        Test-FieldsAreSet $scripts
         Write-Host "Scripts: checked $calls calls to functions of ours"
     }
     Import-Lua

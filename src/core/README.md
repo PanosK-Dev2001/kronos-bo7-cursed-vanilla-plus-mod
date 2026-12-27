@@ -13,6 +13,7 @@ and the shared code of the menu fixes. Nothing here changes the game by itself.
 | `scripts/cursed_vanilla_plus_settings.gsc` | Every setting of the game scripts, except the armor and ammo prices (namespace `cvp_settings`) |
 | `ui/cursed_vanilla_plus_debug_log_menu_post.lua` | The debug log of all Lua parts. Changes nothing in the game |
 | `ui/cursed_vanilla_plus_menu_fixes_loader_post.lua` | What all menu fixes share: hooks the game function of each fix |
+| `scripts/game_names.gsc` | The 89 names of the game (hashes) that our scripts use, each with a label and what it is. Not installed: `build.ps1` writes them into the scripts |
 | `ui/shared_game_names.lua` | The 33 names of the game (hashes) that two or more menu and HUD files use. Not installed: `build.ps1` writes them into the files |
 
 ## Functions: `cursed_vanilla_plus_debug_log_game.gsc`
@@ -23,14 +24,14 @@ only used inside this file.
 | Function | Line | Does |
 |---|---|---|
 | `start_if_enabled()` | 17 | Called once by `init()`. Sets the log constants and an empty log; if `level.cvp_debug` is on, registers the Pack-a-Punch callback and starts the saving thread |
-| `add_line( message )` | 51 | Adds `"t<ms> <message>"` to `level.cvp_log_lines` (max 200 lines) |
-| `on_pack_a_punch( params )` | 64 | private. Logs the weapon, PaP level and its attachment list |
-| `log_pack_a_punch_after_callbacks( params )` | 75 | private. One frame later logs the list again, after every PaP callback ran |
-| `save_every_second()` | 87 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `level.cvp_log_file` |
-| `notice_saved_match()` | 37 | private. In the first second: a saved match gets the file `debug_<gametype>_resumed`, so it does not write over the first part's log |
-| `pad_to_three_digits( number )` | 108 | private. `7` → `"007"` (keys sort in order) |
-| `to_text( value )` | 126 | Any value → text (`undefined`, `[array n]`) |
-| `list_to_text( list )` | 140 | Array → `"a,b,c,"`, skipping `"none"` |
+| `add_line( message )` | 52 | Adds `"t<ms> <message>"` to `level.cvp_log_lines` (max 200 lines) |
+| `on_pack_a_punch( params )` | 65 | private. Logs the weapon, PaP level and its attachment list |
+| `log_pack_a_punch_after_callbacks( params )` | 76 | private. One frame later logs the list again, after every PaP callback ran |
+| `save_every_second()` | 88 | private. Every second, if there are unsaved lines: writes `count` and `l000`.. to store `cursed_vanilla_plus`, file `level.cvp_log_file` |
+| `notice_saved_match()` | 38 | private. In the first second: a saved match gets the file `debug_<gametype>_resumed`, so it does not write over the first part's log |
+| `pad_to_three_digits( number )` | 109 | private. `7` → `"007"` (keys sort in order) |
+| `to_text( value )` | 127 | Any value → text (`undefined`, `[array n]`) |
+| `list_to_text( list )` | 141 | Array → `"a,b,c,"`, skipping `"none"` |
 
 ## Functions: `cursed_vanilla_plus_mister_peeks_mayhem_enabled.gsc`
 
@@ -60,7 +61,7 @@ Only answers questions; changes nothing in the game.
 
 | Function | Does |
 |---|---|
-| `set_all()` | Called first by `init()`. Sets every setting, and two waiting times that several files use |
+| `set_all()` | Called first by `init()`. Sets every setting, and the constants that several files use |
 
 What each setting does: the table in the main [README](../../README.md#settings).
 

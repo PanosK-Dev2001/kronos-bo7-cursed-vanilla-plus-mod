@@ -16,7 +16,7 @@
 //     list, so on a hit we then answer with the box's own normal list. Our gun is forced
 //     anyway, so the list itself is not used. At the pickup the XM4 goes on the ground.
 //  2. On a hit we write our item's name into the box's own field for map-only guns,
-//     self.var_3c704de0975a27cf (hashed name), and clear it a frame later. The spin, the
+//     self.GAME_BOX_FORCED_MAP_ONLY_GUN, and clear it a frame later. The spin, the
 //     prompt and the pickup stay the game's.
 //  3. No ultra item exists for these guns, only legendary (rarity 4). As soon as the gun
 //     lies in the box, we change what the item says about it: rarity 5 (ultra). At the
@@ -56,16 +56,7 @@
 // see the design of the OpenSpec change): none lowers a rarity. The bear quest on Ashes of
 // the Damned takes your guns and gives them back with their rarity.
 //
-// Hashed names used here:
-//   level.var_54989577c4e434aa      the box's weapon list; set once the box is ready
-//   self.var_182083fc5337ebe9       the item the box chose
-//   self.var_c472ba9c1811f8cf       1 = this spin is a map-only gun (also on a gun knocked out of the box)
-//   item.var_6828becb300b1c44       the item's notes about its gun: rarity, attachments, camo
-//   level.var_6781718da4f78d1c      the state of the rounds
-//   level.var_f7d8c385fccc43b4      gun name -> function that changes its damage to zombies
-//   level.gametypebundle.var_2a42ba6a1a4e260d   the Pack-a-Punch machine takes your gun (Mister Peeks Mayhem)
-//   spawnoptions.var_8d4f327170228364           the item floats (in the machine), it does not lie on the ground
-//   var_951c89546ec50477            on an item, and in the machine's message: the Pack-a-Punch level
+// The names in capitals (GAME_...) are names of the game: core/scripts/game_names.gsc explains each.
 //
 // Started by the main file, cursed_vanilla_plus.gsc.
 
@@ -87,12 +78,13 @@ function start()
         return;
     }
     // CONSTANTS (set once here and never changed)
-    level.cvp_rarity_ultra = 5;    // the game's number: 4 is legendary, 6 a Wonder Weapon
-    level.cvp_rarity_legendary = 4;
     // Chance per spin in percent, as in the game's box tables with a map-only gun
-    level.cvp_ultra_chance_to_round_15 = 1;
-    level.cvp_ultra_chance_to_round_35 = 2;
-    level.cvp_ultra_chance_later = 3;
+    level.cvp_ultra_early_rounds_end = 15;         // up to and with this round
+    level.cvp_ultra_middle_rounds_end = 35;
+    level.cvp_ultra_chance_early_rounds = 1;
+    level.cvp_ultra_chance_middle_rounds = 2;
+    level.cvp_ultra_chance_later_rounds = 3;
+    level.cvp_seconds_between_box_ready_checks = 0.5;
     level.cvp_ultra_load_checks = 10;              // one a second: is the gun in the game?
     level.cvp_ultra_wait_for_item = 30000;         // milliseconds from the spin until the gun must lie in the box
     level.cvp_ultra_hit_without_rarity = 65536;    // the game's mark on a hit that must not be multiplied by rarity
@@ -150,9 +142,9 @@ function private cvp_choose_gun_for_this_map()
 function private cvp_add_the_gun_to_the_box()
 {
     level endon( #"game_ended" );
-    while ( !isdefined( level.var_54989577c4e434aa ) )
+    while ( !isdefined( level.GAME_BOX_WEAPON_LIST ) )
     {
-        wait 0.5;
+        wait level.cvp_seconds_between_box_ready_checks;
     }
     level.cvp_ultra_checks_done = 0;
     while ( !cvp_gun_is_in_the_game() )
@@ -177,10 +169,10 @@ function private cvp_add_the_gun_to_the_box()
 
     // The pickup asks this shared function which gun to give. Our pickup builds use it too
     // (cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc): we come first and pass the rest on.
-    level.cvp_ultra_earlier_pickup_function = utility::getsharedfunc( #"favorite_builds", #"hash_b2236b923c23b575" );
-    utility::registersharedfunc( #"favorite_builds", #"hash_b2236b923c23b575", &cvp_on_weapon_pickup );
+    level.cvp_ultra_earlier_pickup_function = utility::getsharedfunc( #"favorite_builds", #"GAME_WHICH_WEAPON_TO_PICK_UP" );
+    utility::registersharedfunc( #"favorite_builds", #"GAME_WHICH_WEAPON_TO_PICK_UP", &cvp_on_weapon_pickup );
     // The box's list of functions to ask at every spin
-    magicbox::function_1b154b89e87377fa( &cvp_on_spin );
+    magicbox::GAME_ASK_AT_EVERY_SPIN( &cvp_on_spin );
     level callback::add( #"item_spawn_begin", &cvp_on_item_announced );
     level callback::add( #"item_weapon_drop", &cvp_on_gun_dropped );
     level callback::add( "on_pap_machine_purchase", &cvp_on_upgrade_bought );
@@ -221,27 +213,26 @@ function private cvp_on_spin( player, forced_rarity, is_respin )
     {
         return undefined;
     }
-    self.var_3c704de0975a27cf = level.cvp_ultra_item_name;
+    self.GAME_BOX_FORCED_MAP_ONLY_GUN = level.cvp_ultra_item_name;
     self thread cvp_follow_the_spin( player );
     if ( isdefined( player.cvp_ultra_gun ) )
     {
         cvp_debug_log_game::add_line( "ULTRA spin: a hit with a normal one held, the box may give ours all the same" );
-        return level.var_54989577c4e434aa;
+        return level.GAME_BOX_WEAPON_LIST;
     }
     return undefined;
 }
 
 // A quest, an event or a test already decides this spin. The box reads these fields of its
-// own or of level (all hashed names): any item, Wonder Weapon, scorestreak, tool, map-only
-// gun, equipment.
+// own or of level.
 function private cvp_box_has_forced_item()
 {
-    return isdefined( self.var_a28a6b70b096f4e5 ) || isdefined( level.var_a28a6b70b096f4e5 )
-        || isdefined( self.var_aef038a20b4915b3 ) || isdefined( level.var_aef038a20b4915b3 )
-        || isdefined( self.var_1eb327601c5d083f ) || isdefined( level.var_1eb327601c5d083f )
-        || isdefined( self.var_1d277c93fff5ec4d ) || isdefined( level.var_1d277c93fff5ec4d )
-        || isdefined( self.var_3c704de0975a27cf ) || isdefined( level.var_3c704de0975a27cf )
-        || isdefined( self.var_63e8ca608d91f693 ) || isdefined( level.var_63e8ca608d91f693 );
+    return isdefined( self.GAME_BOX_FORCED_ITEM ) || isdefined( level.GAME_BOX_FORCED_ITEM )
+        || isdefined( self.GAME_BOX_FORCED_WONDER_WEAPON ) || isdefined( level.GAME_BOX_FORCED_WONDER_WEAPON )
+        || isdefined( self.GAME_BOX_FORCED_SCORESTREAK ) || isdefined( level.GAME_BOX_FORCED_SCORESTREAK )
+        || isdefined( self.GAME_BOX_FORCED_TOOL ) || isdefined( level.GAME_BOX_FORCED_TOOL )
+        || isdefined( self.GAME_BOX_FORCED_MAP_ONLY_GUN ) || isdefined( level.GAME_BOX_FORCED_MAP_ONLY_GUN )
+        || isdefined( self.GAME_BOX_FORCED_EQUIPMENT ) || isdefined( level.GAME_BOX_FORCED_EQUIPMENT );
 }
 
 // One roll: 1 = the box gives our gun this spin.
@@ -252,9 +243,9 @@ function private cvp_roll_hits( round )
 
 function private cvp_round_now()
 {
-    if ( isdefined( level.var_6781718da4f78d1c ) && isdefined( level.var_6781718da4f78d1c.roundnumber ) )
+    if ( isdefined( level.GAME_ROUND_STATE ) && isdefined( level.GAME_ROUND_STATE.roundnumber ) )
     {
-        return level.var_6781718da4f78d1c.roundnumber;
+        return level.GAME_ROUND_STATE.roundnumber;
     }
     return 1;
 }
@@ -262,15 +253,15 @@ function private cvp_round_now()
 // In percent.
 function private cvp_chance_for_round( round )
 {
-    if ( round <= 15 )
+    if ( round <= level.cvp_ultra_early_rounds_end )
     {
-        return level.cvp_ultra_chance_to_round_15;
+        return level.cvp_ultra_chance_early_rounds;
     }
-    if ( round <= 35 )
+    if ( round <= level.cvp_ultra_middle_rounds_end )
     {
-        return level.cvp_ultra_chance_to_round_35;
+        return level.cvp_ultra_chance_middle_rounds;
     }
-    return level.cvp_ultra_chance_later;
+    return level.cvp_ultra_chance_later_rounds;
 }
 
 // self = the box. One frame later it has chosen; some seconds later the gun lies in it.
@@ -278,8 +269,8 @@ function private cvp_follow_the_spin( player )
 {
     level endon( #"game_ended" );
     waitframe();
-    self.var_3c704de0975a27cf = undefined;
-    if ( !( self.var_182083fc5337ebe9 === level.cvp_ultra_item ) )
+    self.GAME_BOX_FORCED_MAP_ONLY_GUN = undefined;
+    if ( !( self.GAME_BOX_CHOSEN_ITEM === level.cvp_ultra_item ) )
     {
         cvp_debug_log_game::add_line( "ULTRA spin: a hit, but the box chose something else" );
         return;
@@ -306,7 +297,7 @@ function private cvp_follow_the_spin( player )
 
 function private cvp_gun_lies_in_the_box()
 {
-    if ( !istrue( self.var_c472ba9c1811f8cf ) || !isdefined( self.mdl_current_weapon ) || !isdefined( self.mdl_current_weapon.item ) )
+    if ( !istrue( self.GAME_BOX_IS_MAP_ONLY_GUN ) || !isdefined( self.mdl_current_weapon ) || !isdefined( self.mdl_current_weapon.item ) )
     {
         return 0;
     }
@@ -354,17 +345,17 @@ function private cvp_is_box_with_the_gun()
     {
         return 1;    // a player whose swapped gun we put on the ground
     }
-    if ( istrue( self.var_c472ba9c1811f8cf ) && self.var_182083fc5337ebe9 === level.cvp_ultra_item )
+    if ( istrue( self.GAME_BOX_IS_MAP_ONLY_GUN ) && self.GAME_BOX_CHOSEN_ITEM === level.cvp_ultra_item )
     {
         return 1;
     }
-    return isdefined( self.mdl_current_weapon ) && istrue( self.mdl_current_weapon.var_c472ba9c1811f8cf ) && self.mdl_current_weapon.str_weapon_name === level.cvp_ultra_weapon;
+    return isdefined( self.mdl_current_weapon ) && istrue( self.mdl_current_weapon.GAME_BOX_IS_MAP_ONLY_GUN ) && self.mdl_current_weapon.str_weapon_name === level.cvp_ultra_weapon;
 }
 
 // The plain gun and rarity 5 in the item's notes. player: who gets it (may have left).
 function private cvp_make_item_ultra( item, player, where )
 {
-    notes = item.var_6828becb300b1c44;
+    notes = item.GAME_ITEM_GUN_NOTES;
     if ( !isdefined( notes ) )
     {
         cvp_debug_log_game::add_line( "ULTRA " + where + ": the item has no notes, the gun stays legendary" );
@@ -383,7 +374,7 @@ function private cvp_make_item_ultra( item, player, where )
     notes.variantid = plain_gun.variantid;
     notes.camoref = "camo_none";
     // Full ammo for the plain gun: the build's magazine can be bigger.
-    item.count = common_item::function_598dd39282efb544( weaponclipsize( plain_gun ) );
+    item.count = common_item::GAME_ITEM_COUNT_OF_CLIP( weaponclipsize( plain_gun ) );
     item.weaponstockammo = utility::get_max_stock_ammo( plain_gun );
     if ( isplayer( player ) )
     {
@@ -400,14 +391,14 @@ function private cvp_on_weapon_pickup( item, weapon )
     {
         return self cvp_take_the_gun_from_the_machine( item, weapon );
     }
-    if ( isdefined( item ) && isweapon( weapon ) && weapon.basename == level.cvp_ultra_weapon && isdefined( item.var_6828becb300b1c44 ) )
+    if ( isdefined( item ) && isweapon( weapon ) && weapon.basename == level.cvp_ultra_weapon && isdefined( item.GAME_ITEM_GUN_NOTES ) )
     {
-        if ( item.var_6828becb300b1c44.rarity === level.cvp_rarity_ultra )
+        if ( item.GAME_ITEM_GUN_NOTES.rarity === level.cvp_rarity_ultra )
         {
             cvp_debug_log_game::add_line( "ULTRA pickup: already ultra, stays as it is" );
             return [ item, weapon ];    // from the box, or dropped by a player: never the Zombie Build
         }
-        if ( istrue( item.var_c472ba9c1811f8cf ) )
+        if ( istrue( item.GAME_BOX_IS_MAP_ONLY_GUN ) )
         {
             // Knocked out of the box: the game made a new, legendary item.
             cvp_make_item_ultra( item, self, "knocked out of the box" );
@@ -432,12 +423,12 @@ function private cvp_on_weapon_pickup( item, weapon )
 
 function private cvp_set_the_damage()
 {
-    if ( !isdefined( level.var_f7d8c385fccc43b4 ) )
+    if ( !isdefined( level.GAME_GUN_DAMAGE_FUNCTIONS ) )
     {
-        level.var_f7d8c385fccc43b4 = [];
+        level.GAME_GUN_DAMAGE_FUNCTIONS = [];
     }
-    level.cvp_ultra_earlier_damage_function = level.var_f7d8c385fccc43b4[ level.cvp_ultra_weapon ];
-    level.var_f7d8c385fccc43b4[ level.cvp_ultra_weapon ] = &cvp_damage_of_a_hit;
+    level.cvp_ultra_earlier_damage_function = level.GAME_GUN_DAMAGE_FUNCTIONS[ level.cvp_ultra_weapon ];
+    level.GAME_GUN_DAMAGE_FUNCTIONS[ level.cvp_ultra_weapon ] = &cvp_damage_of_a_hit;
     cvp_debug_log_game::add_line( "ULTRA damage x" + level.cvp_ultra_damage + ", another function before ours=" + isdefined( level.cvp_ultra_earlier_damage_function ) );
 }
 
@@ -457,7 +448,7 @@ function private cvp_damage_of_a_hit( hit )
     {
         return hit.idamage;
     }
-    if ( !( hit.eattacker item_weapon::function_fb81bd2fe070faa6( hit.objweapon ) === level.cvp_rarity_ultra ) )
+    if ( !( hit.eattacker item_weapon::GAME_GET_RARITY( hit.objweapon ) === level.cvp_rarity_ultra ) )
     {
         return hit.idamage;    // a normal XM4 keeps the game's own damage
     }
@@ -481,9 +472,9 @@ function private cvp_watch_the_swap( new_weapon )
     self.cvp_ultra_clip = self getweaponammoclip( self.cvp_ultra_gun );
     self.cvp_ultra_stock = self getweaponammostock( self.cvp_ultra_gun );
     self.cvp_ultra_ammo_mod = undefined;
-    if ( utility::issharedfuncdefined( #"ammo_mod", #"hash_cf1012c4d313de70" ) )
+    if ( utility::issharedfuncdefined( #"ammo_mod", #"GAME_GET_AMMO_MOD" ) )
     {
-        self.cvp_ultra_ammo_mod = self utility::callsharedfunc( #"ammo_mod", #"hash_cf1012c4d313de70", self.cvp_ultra_gun );
+        self.cvp_ultra_ammo_mod = self utility::callsharedfunc( #"ammo_mod", #"GAME_GET_AMMO_MOD", self.cvp_ultra_gun );
     }
     cvp_debug_log_game::add_line( "ULTRA before a swap for " + new_weapon.basename + ": gun=" + cvp_debug_log_game::to_text( self.cvp_ultra_gun.basename )
         + " pap=" + cvp_debug_log_game::to_text( self.cvp_ultra_pap ) + " ammo=" + cvp_debug_log_game::to_text( self.cvp_ultra_clip ) + " / " + cvp_debug_log_game::to_text( self.cvp_ultra_stock )
@@ -511,18 +502,18 @@ function private cvp_drop_the_gun_if_it_is_gone( swapped_at, pap_level, for_the_
     cvp_debug_log_game::add_line( "ULTRA swap: the gun was gone; dropped by the player: made=" + isdefined( self.cvp_ultra_item_dropped ) );
     if ( !isdefined( self.cvp_ultra_item_dropped ) )
     {
-        // function_bc5ff2958b71a708 (hashed name): the options for a fixed place, as the box uses them
-        self cvp_make_the_dropped_gun( common_item::function_bc5ff2958b71a708( self.origin, self.angles ), pap_level );
+        // GAME_OPTIONS_FOR_A_PLACE: the options for a fixed place, as the box uses them
+        self cvp_make_the_dropped_gun( common_item::GAME_OPTIONS_FOR_A_PLACE( self.origin, self.angles ), pap_level );
         cvp_debug_log_game::add_line( "ULTRA swap: at the player's feet: made=" + isdefined( self.cvp_ultra_item_dropped ) );
     }
     if ( !isdefined( self.cvp_ultra_item_dropped ) )
     {
         return;
     }
-    if ( isdefined( self.cvp_ultra_item_dropped.var_6828becb300b1c44 ) )
+    if ( isdefined( self.cvp_ultra_item_dropped.GAME_ITEM_GUN_NOTES ) )
     {
-        self.cvp_ultra_item_dropped.var_6828becb300b1c44.rarity = level.cvp_rarity_ultra;
-        self.cvp_ultra_item_dropped.var_6828becb300b1c44.camoref = "camo_none";
+        self.cvp_ultra_item_dropped.GAME_ITEM_GUN_NOTES.rarity = level.cvp_rarity_ultra;
+        self.cvp_ultra_item_dropped.GAME_ITEM_GUN_NOTES.camoref = "camo_none";
     }
     if ( isdefined( self.cvp_ultra_stock ) )
     {
@@ -546,11 +537,11 @@ function private cvp_make_the_dropped_gun( where, pap_level )
     where.overrideammomod = self.cvp_ultra_ammo_mod;
     if ( isdefined( self.cvp_ultra_clip ) )
     {
-        where.overridecount = common_item::function_598dd39282efb544( self.cvp_ultra_clip );
+        where.overridecount = common_item::GAME_ITEM_COUNT_OF_CLIP( self.cvp_ultra_clip );
     }
     // The game's "make an item from its entry", as the box uses it.
     self.cvp_ultra_we_drop_it = 1;
-    self.cvp_ultra_item_dropped = self common_item::function_61c2c0251e742ffd( level.cvp_ultra_item, undefined, where );
+    self.cvp_ultra_item_dropped = self common_item::GAME_MAKE_ITEM( level.cvp_ultra_item, undefined, where );
     self.cvp_ultra_we_drop_it = undefined;
 }
 
@@ -561,7 +552,7 @@ function private cvp_on_gun_dropped( params )
     {
         return;
     }
-    if ( !isdefined( params.instance.var_6828becb300b1c44 ) || !( params.instance.var_6828becb300b1c44.rarity === level.cvp_rarity_ultra ) )
+    if ( !isdefined( params.instance.GAME_ITEM_GUN_NOTES ) || !( params.instance.GAME_ITEM_GUN_NOTES.rarity === level.cvp_rarity_ultra ) )
     {
         cvp_debug_log_game::add_line( "ULTRA swap: the game dropped a normal one of this type" );
         return;
@@ -587,21 +578,21 @@ function private cvp_on_upgrade_bought( params )
         return;
     }
     self.cvp_ultra_in_machine = undefined;
-    if ( !isdefined( level.gametypebundle ) || !istrue( level.gametypebundle.var_2a42ba6a1a4e260d ) )
+    if ( !isdefined( level.gametypebundle ) || !istrue( level.gametypebundle.GAME_MACHINE_TAKES_YOUR_GUN ) )
     {
         return;    // the game swaps the gun in your hands, that works
     }
-    if ( !( self item_weapon::function_fb81bd2fe070faa6( params.weapon ) === level.cvp_rarity_ultra ) )
+    if ( !( self item_weapon::GAME_GET_RARITY( params.weapon ) === level.cvp_rarity_ultra ) )
     {
         return;    // a normal one
     }
     self.cvp_ultra_in_machine = 1;
-    self.cvp_ultra_machine_level = isdefined( params.var_951c89546ec50477 ) ? params.var_951c89546ec50477 : 1;
+    self.cvp_ultra_machine_level = isdefined( params.GAME_PAP_LEVEL ) ? params.GAME_PAP_LEVEL : 1;
     level.cvp_ultra_machine_player = self;
     // The game's "set rarity"; the 0 = leave the HUD alone. The machine reads it right after this.
-    self item_weapon::function_40e1cbd0e1f47d1a( params.weapon, level.cvp_rarity_legendary, 0 );
+    self item_weapon::GAME_SET_RARITY( params.weapon, level.cvp_rarity_legendary, 0 );
     cvp_debug_log_game::add_line( "ULTRA machine: takes the gun for level " + self.cvp_ultra_machine_level + ", as rarity "
-        + cvp_debug_log_game::to_text( self item_weapon::function_fb81bd2fe070faa6( params.weapon ) ) );
+        + cvp_debug_log_game::to_text( self item_weapon::GAME_GET_RARITY( params.weapon ) ) );
 }
 
 // An item that floats, with our gun in it or with nothing, while our gun is in a machine.
@@ -611,7 +602,7 @@ function private cvp_is_item_of_the_machine( spawnoptions )
     {
         return 0;
     }
-    if ( !istrue( spawnoptions.var_8d4f327170228364 ) || !isweapon( spawnoptions.weapon ) )
+    if ( !istrue( spawnoptions.GAME_ITEM_FLOATS ) || !isweapon( spawnoptions.weapon ) )
     {
         return 0;
     }
@@ -641,9 +632,9 @@ function private cvp_make_machine_item_look_right( spawnoptions )
 // The plain gun, Pack-a-Punched by the game's own function. self = the player.
 function private cvp_packed_gun( pap_level )
 {
-    if ( utility::issharedfuncdefined( #"pack_a_punch", #"hash_902a07dfe723b1db" ) )
+    if ( utility::issharedfuncdefined( #"pack_a_punch", #"GAME_PACK_GUN" ) )
     {
-        self.cvp_ultra_packed_gun = self utility::callsharedfunc( #"pack_a_punch", #"hash_902a07dfe723b1db", level.cvp_ultra_test_gun, pap_level );
+        self.cvp_ultra_packed_gun = self utility::callsharedfunc( #"pack_a_punch", #"GAME_PACK_GUN", level.cvp_ultra_test_gun, pap_level );
         if ( isweapon( self.cvp_ultra_packed_gun ) && !cvp_is_empty_weapon( self.cvp_ultra_packed_gun ) )
         {
             return self.cvp_ultra_packed_gun;
@@ -666,17 +657,17 @@ function private cvp_take_the_gun_from_the_machine( item, weapon )
 {
     self.cvp_ultra_in_machine = undefined;
     cvp_debug_log_game::add_line( "ULTRA machine: picked up, weapon=" + cvp_debug_log_game::to_text( weapon.basename )
-        + " level=" + cvp_debug_log_game::to_text( item.var_951c89546ec50477 ) + " ammo_mod=" + cvp_debug_log_game::to_text( item.ammomod_name ) );
+        + " level=" + cvp_debug_log_game::to_text( item.GAME_PAP_LEVEL ) + " ammo_mod=" + cvp_debug_log_game::to_text( item.ammomod_name ) );
     gun = weapon;
     if ( cvp_is_empty_weapon( weapon ) )
     {
-        if ( !isdefined( item.var_951c89546ec50477 ) || item.var_951c89546ec50477 < 1 )
+        if ( !isdefined( item.GAME_PAP_LEVEL ) || item.GAME_PAP_LEVEL < 1 )
         {
-            item.var_951c89546ec50477 = self.cvp_ultra_machine_level;
+            item.GAME_PAP_LEVEL = self.cvp_ultra_machine_level;
         }
-        gun = self cvp_packed_gun( item.var_951c89546ec50477 );
+        gun = self cvp_packed_gun( item.GAME_PAP_LEVEL );
         item.weaponobj = gun;
-        item.count = common_item::function_598dd39282efb544( weaponclipsize( gun ) );
+        item.count = common_item::GAME_ITEM_COUNT_OF_CLIP( weaponclipsize( gun ) );
         item.weaponstockammo = utility::get_max_stock_ammo( gun );
         // This machine gives a random ammo mod; the empty weapon could not hold it.
         if ( !isdefined( item.ammomod_name ) && utility::issharedfuncdefined( #"ammo_mod", #"get_random_ammo_mod" ) )
@@ -684,12 +675,12 @@ function private cvp_take_the_gun_from_the_machine( item, weapon )
             item.ammomod_name = utility::callsharedfunc( #"ammo_mod", #"get_random_ammo_mod" );
         }
     }
-    if ( isdefined( item.var_6828becb300b1c44 ) )
+    if ( isdefined( item.GAME_ITEM_GUN_NOTES ) )
     {
-        item.var_6828becb300b1c44.rarity = level.cvp_rarity_ultra;
-        item.var_6828becb300b1c44.baseweapon = gun.basename;
-        item.var_6828becb300b1c44.attachments = gun.attachments;
-        item.var_6828becb300b1c44.variantid = gun.variantid;
+        item.GAME_ITEM_GUN_NOTES.rarity = level.cvp_rarity_ultra;
+        item.GAME_ITEM_GUN_NOTES.baseweapon = gun.basename;
+        item.GAME_ITEM_GUN_NOTES.attachments = gun.attachments;
+        item.GAME_ITEM_GUN_NOTES.variantid = gun.variantid;
     }
     return [ item, gun ];
 }
@@ -750,7 +741,7 @@ function private cvp_look_for_the_gun()
     {
         return;
     }
-    self.cvp_ultra_rarity = self item_weapon::function_fb81bd2fe070faa6( self.cvp_ultra_gun );    // the game's "get rarity"
+    self.cvp_ultra_rarity = self item_weapon::GAME_GET_RARITY( self.cvp_ultra_gun );    // the game's "get rarity"
     if ( utility::issharedfuncdefined( #"pack_a_punch", #"get_pap_level" ) )
     {
         self.cvp_ultra_pap = self utility::callsharedfunc( #"pack_a_punch", #"get_pap_level", self.cvp_ultra_gun );

@@ -427,7 +427,7 @@ powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 
 What it does:
 
-- Runs `build.ps1`, which collects the files from the feature folders in `src/` into `build/cursed_vanilla_plus/` and writes the shared names of the game (`src/core/ui/shared_game_names.lua`) into them.
+- Runs `build.ps1`, which collects the files from the feature folders in `src/` into `build/cursed_vanilla_plus/` and writes the names of the game (`src/core/scripts/game_names.gsc`, `src/core/ui/shared_game_names.lua`) into them.
 - Copies `mod.json`, `scripts/*.gsc`, `lua/*.lua` and `images/*.png` (only pictures
   that changed) from there into `cod25/kronos/mods/cursed_vanilla_plus/`.
 - Deletes scripts and Lua files there that the repo no longer has (renamed or removed ones).
@@ -543,13 +543,14 @@ Each setting is at the top of its file:
 | `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. **Drops:** counts every item that lands on the ground, by what dropped it and by type, and the kills, to `drops_<mode>.json`; it changes no drop. **Open map:** three switches, for all doors open, the power on and the Pack-a-Punch quest done, a few seconds into round 1; it writes what it did to `open_map_<map>.json`. Not in Rogue Run or Starting Room. Deploy with `.\deploy.ps1 -TestTools` |
 | `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
+| `docs/DECISIONS.md` | Which mode gets what, and what must stay as it is |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/CODE_GUIDE.md` | What all files share: naming, the timeline of a match, the variables, and the rules the code must keep |
 | `docs/DEVLOG.md` | How the mod was built, and the pitfalls on the way |
 | `docs/OPERATOR_ORDER.md` | The order of the operator screen, BO7 and BO6 |
 | `docs/TESTING.md` | What is tested in the game and what is not yet, by feature |
 | `openspec/` | Specs of the features, and the archived plans behind them |
-| `CLAUDE.md` | Project guide for AI-assisted development sessions |
+| `CLAUDE.md`, `.claude/skills/` | Project guide for coding agents, and their step-by-step instructions: check, deploy and read the logs, add a feature, release |
 | `build.ps1` | Puts the mod together from `src/`, as Kronos wants it, in `build/` |
 | `check.ps1` | Checks the mod without the game: compiles the scripts, looks for calls to functions that do not exist, runs the Lua tests |
 | `tests/` | The Lua tests, one per menu or HUD file ([how they work](tests/README.md)) |
