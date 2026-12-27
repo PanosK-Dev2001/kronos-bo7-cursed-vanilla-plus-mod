@@ -2,7 +2,7 @@
 // mode (the user's decision, 2026-12-16).
 // Cursed has its own box (magicbox_sat_zm_r_mod, named by the Cursed rules),
 // whose weapon list is the standard one plus the Ballistic Knife (public game data). The box
-// reads its weapon list from level.var_54989577c4e434aa (hashed name) at every spin; while
+// reads its weapon list from level.GAME_BOX_WEAPON_LIST at every spin; while
 // the map loads, magicbox.gsc fills it from the box's own list, or else from the standard
 // one: level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist. We copy the
 // standard one in. Checked: no quest needs the Ballistic Knife from the box; the game's
@@ -37,16 +37,16 @@ function private cvp_keep_standard_weapon_list()
         {
             standard_list = level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist;
         }
-        if ( isdefined( standard_list ) && isdefined( level.var_54989577c4e434aa ) )
+        if ( isdefined( standard_list ) && isdefined( level.GAME_BOX_WEAPON_LIST ) )
         {
             if ( !level.cvp_box_weapon_list_checked )
             {
                 level.cvp_box_weapon_list_checked = 1;
-                cvp_debug_log_game::add_line( "BOX weapon list the same as standard=" + ( level.var_54989577c4e434aa == standard_list ) );
+                cvp_debug_log_game::add_line( "BOX weapon list the same as standard=" + ( level.GAME_BOX_WEAPON_LIST == standard_list ) );
             }
-            if ( level.var_54989577c4e434aa != standard_list )
+            if ( level.GAME_BOX_WEAPON_LIST != standard_list )
             {
-                level.var_54989577c4e434aa = standard_list;
+                level.GAME_BOX_WEAPON_LIST = standard_list;
                 cvp_debug_log_game::add_line( "BOX weapon list: the standard one now, no Ballistic Knife" );
             }
         }

@@ -67,6 +67,8 @@ do
   local STICK_ICON_RAISE = 4
   -- Red, green and blue, from 0 to 1.
   local LINE_COLOR = { r = 0.18, g = 0.84, b = 1 }    -- under the chosen tab
+  local LINE_HEIGHT = 3
+  local LINE_INSET = 8                                   -- the line is this much shorter than the tab, on each side
   local CHECK_EVERY_MS = 150
 
   ---------------------------------------------------------------------------
@@ -237,7 +239,7 @@ do
     end)
     local line = LUI.UIImage.new()
     line:SetRGB(LINE_COLOR)
-    line:SetAnchorsAndPosition(0, 1, 0, 1, TABS_LEFT + 8, TABS_LEFT + TAB_PLACE.width - 8, HEADER_PLACE.height - 3, HEADER_PLACE.height)   -- never the whole header
+    line:SetAnchorsAndPosition(0, 1, 0, 1, TABS_LEFT + LINE_INSET, TABS_LEFT + TAB_PLACE.width - LINE_INSET, HEADER_PLACE.height - LINE_HEIGHT, HEADER_PLACE.height)   -- never the whole header
     header:addElement(line)
     return { widget = header, stick_icon = stick_icon, tabs = tab_looks, line = line }
   end
@@ -247,8 +249,8 @@ do
       button:SetAlpha(each_tab == tab and 1 or OTHER_TAB_ALPHA)
     end
     local left = tab_left(tab)
-    header.line:SetAnchorsAndPosition(0, 1, 0, 1, left + 8, left + TAB_PLACE.width - 8,
-      HEADER_PLACE.height - 3, HEADER_PLACE.height)
+    header.line:SetAnchorsAndPosition(0, 1, 0, 1, left + LINE_INSET, left + TAB_PLACE.width - LINE_INSET,
+      HEADER_PLACE.height - LINE_HEIGHT, HEADER_PLACE.height)
   end
 
   -- The stick icon only while a gamepad is in use.

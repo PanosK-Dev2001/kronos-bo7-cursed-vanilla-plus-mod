@@ -75,8 +75,8 @@ function private cvp_mp_name( weapon_name )
 // 1. Remember the loadout picks
 // ---------------------------------------------------------------------
 
-// level.var_1f72e89d9af3c430: the game's "loadout built" callback (hashed name,
-// the real one is unknown). Called at spawn with self = the player and the
+// level.GAME_ON_LOADOUT_BUILT: the game's "loadout built" callback (the
+// label is ours, the real name is unknown). Called at spawn with self = the player and the
 // player's loadout as its argument. Kronos's BO6 loadout script already uses
 // it, so we wrap it: keep the previous function and call it first.
 function private cvp_hook_loadout_built_callback()
@@ -84,15 +84,15 @@ function private cvp_hook_loadout_built_callback()
     // Kronos sets the callback from an autoexec: wait so we wrap its function.
     waitframe();
     waitframe();
-    level.cvp_previous_loadout_built_callback = level.var_1f72e89d9af3c430;
-    level.var_1f72e89d9af3c430 = &cvp_on_loadout_built;
+    level.cvp_previous_loadout_built_callback = level.GAME_ON_LOADOUT_BUILT;
+    level.GAME_ON_LOADOUT_BUILT = &cvp_on_loadout_built;
 }
 
 // Loadout fields used (the game's names):
-//   loadoutPrimary         starting weapon name, e.g. "sat_pi_timir"
-//   loadoutTertiary        melee weapon name, e.g. "sat_me_ballisticknife"
-//   var_94d0f8ea18599de3   the starting weapon, already built (hashed name)
-//   var_9dcef9a8722c3abb   the melee weapon, already built (hashed name)
+//   loadoutPrimary                 starting weapon name, e.g. "sat_pi_timir"
+//   loadoutTertiary                melee weapon name, e.g. "sat_me_ballisticknife"
+//   GAME_LOADOUT_STARTING_WEAPON   the starting weapon, already built
+//   GAME_LOADOUT_MELEE             the melee weapon, already built
 function private cvp_on_loadout_built( loadout_struct )
 {
     previous_callback = level.cvp_previous_loadout_built_callback;
@@ -112,7 +112,7 @@ function private cvp_on_loadout_built( loadout_struct )
     if ( cvp_is_pistol( loadout_struct.loadoutPrimary ) )
     {
         self.cvp_pistol_name = loadout_struct.loadoutPrimary;
-        self.cvp_pistol_loadout_weapon = loadout_struct.var_94d0f8ea18599de3;
+        self.cvp_pistol_loadout_weapon = loadout_struct.GAME_LOADOUT_STARTING_WEAPON;
     }
     else
     {
@@ -123,7 +123,7 @@ function private cvp_on_loadout_built( loadout_struct )
     if ( cvp_is_melee( loadout_struct.loadoutTertiary ) )
     {
         self.cvp_melee_name = loadout_struct.loadoutTertiary;
-        self.cvp_melee_loadout_weapon = loadout_struct.var_9dcef9a8722c3abb;
+        self.cvp_melee_loadout_weapon = loadout_struct.GAME_LOADOUT_MELEE;
     }
     else
     {
@@ -168,11 +168,11 @@ function private cvp_on_player_spawned( params )
     self cvp_starting_lethal_and_tactical::give_after_hand_out();
 }
 
-// level.zm_mode_modifiers.var_a551bdc7e905a4fd (hashed name): true when the
+// level.zm_mode_modifiers.GAME_MODE_FORCES_STARTING_WEAPONS: true when the
 // mode replaces the loadout with forced starting weapons (the 1911 + knife).
 function private cvp_mode_forces_starting_weapons()
 {
-    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.var_a551bdc7e905a4fd );
+    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.GAME_MODE_FORCES_STARTING_WEAPONS );
 }
 
 // If the game's 1911 / knife hand-out never comes, cancel the swap, so a
@@ -287,11 +287,11 @@ function private cvp_swap_weapon( slot, weapon_name, loadout_weapon )
 // Builds the weapon from the player's saved Zombie Build. Also used for weapons picked up
 // from the ground (level.cvp_build_with_zombie_build_function, set by the main file).
 //   self.favoriteweapons[ "<weapon>_mp" ]: the player's saved Zombie Builds.
-//   weaponmetadata::function_c68204eff69ed046( name ) (hashed name): the
+//   weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD( name ): the
 //     game's "build this weapon from my Zombie Build" call; undefined if none.
 function build_with_zombie_build( weapon_mp_name )
 {
-    return self weaponmetadata::function_c68204eff69ed046( weapon_mp_name );
+    return self weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD( weapon_mp_name );
 }
 
 // Defined, really a weapon, and not the game's "no weapon" placeholder.

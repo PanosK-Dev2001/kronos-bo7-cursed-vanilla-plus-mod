@@ -87,6 +87,7 @@ do
   local MAX_KEPT_WIDGETS = 6             -- of each kind; older ones are dropped
   local SMALL_DIFFERENCE = 1.5           -- close enough, on a screen of 1920 x 1080
   local MAX_MOVES_IN_A_ROW = 20          -- then we leave the frame where it is
+  local MAX_CHILDREN = 20                -- safety stop when going through the parts of a widget
   local MAX_LOG_LINES = 200
 
   ---------------------------------------------------------------------------
@@ -146,12 +147,15 @@ do
     return nil
   end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   -- object:method(...), or nothing when that fails.
   local function call_method(object, method_name, ...)
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -183,7 +187,7 @@ do
   -- The widget's children, in order.
   local function children_of(widget)
     local children, child = {}, call_method(widget, "getFirstChild")
-    while child ~= nil and #children < 20 do
+    while child ~= nil and #children < MAX_CHILDREN do
       children[#children + 1] = child
       child = call_method(child, "getNextSibling")
     end

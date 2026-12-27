@@ -33,7 +33,7 @@ are there (about 4 seconds in). Settings: `level.cvp_bo6_build_reticles`, `level
 ## Functions: `cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc`
 
 Every pickup of a weapon runs `item_weapon::function_5be1bc100827adc7` on the player. Before it gives the weapon, it asks
-the shared function `"favorite_builds"` / `hash_b2236b923c23b575` ( item, weapon ) and goes on with the item and weapon it gets
+the shared function `"favorite_builds"` / `GAME_WHICH_WEAPON_TO_PICK_UP` ( item, weapon ) and goes on with the item and weapon it gets
 back. The game leaves that slot empty; we fill it. Pack-a-Punch level, rarity and ammo are put on the weapon after
 that, from the item. A weapon knocked out of the Mystery Box lies there with no camo and random attachments
 (seen in the log), so the player gets their full build instead. In every Zombies mode.

@@ -41,9 +41,9 @@ function private cvp_wait_and_give()
     level endon( #"game_ended" );
 
     self.cvp_hand_out_seen = undefined;
-    for ( waited = 0; waited < level.cvp_swap_window_seconds && !istrue( self.cvp_hand_out_seen ); waited += 0.05 )
+    for ( waited = 0; waited < level.cvp_swap_window_seconds && !istrue( self.cvp_hand_out_seen ); waited += level.cvp_seconds_per_script_frame )
     {
-        wait 0.05;
+        wait level.cvp_seconds_per_script_frame;
     }
     if ( !istrue( self.cvp_hand_out_seen ) )
     {

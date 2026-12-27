@@ -56,7 +56,9 @@ The finished game knows its parts only by a hash, a fixed number made from their
 - **Used by one menu or HUD file:** at the top of that file, beside the code that needs it.
 - **Used by two or more:** in `core/ui/shared_game_names.lua`, and the files write `GAME_NAMES.<label>`. That file is not installed: `build.ps1`
   writes the hash in the place of the label. So it does not matter in which order Kronos loads the files.
-- **In the game scripts** (`var_...`, `function_...`) the hash has to stand in the code itself, with a comment.
+- **Used by a game script:** in `core/scripts/game_names.gsc`, also when only one script uses it, and the script writes the label:
+  `level.GAME_BOX_WEAPON_LIST` for `level.var_54989577c4e434aa`. GSC can't keep such a name in a constant, so `build.ps1` writes it in the place of the label.
+  Not installed either. The tools in `tools/` use the same two lists.
 
 ## How it gets into the game
 
@@ -66,13 +68,14 @@ In the game, a file has no feature folder. That is why:
 
 - Every file name exists only once and starts with `cursed_vanilla_plus`; Lua files end in `_post.lua`.
   The build stops with a message if one does not.
-- `GAME_NAMES.<label>` becomes its hash (see above). The build stops for a label it does not know, and for a shared hash written out in a file.
+- `GAME_NAMES.<label>` (Lua) and `GAME_<label>` (scripts) become their hash (see above). The build stops for a label it does not know, and for a hash written out where it has a label.
 - A script loads another one as `#using custom_scripts\<file name>;`, without its folder.
   Moving a file to another folder never breaks the mod.
 
 ## Adding something
 
 1. Put it in the folder of its feature (`scripts/` or `ui/`, if it has them) and name it by the rules above. A new feature gets a folder of its own.
-2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself. Look in `core/ui/shared_game_names.lua` first for the hashes it needs.
+2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself. Look in `core/ui/shared_game_names.lua` (Lua) or `core/scripts/game_names.gsc` (scripts) first for the hashes it needs.
 3. A setting goes in `core/scripts/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
-4. Explain it in the folder's README, and add it to `docs/FEATURES.md` and `docs/TESTING.md`.
+4. Explain it in the folder's README, and add it to `docs/FEATURES.md`, `docs/DECISIONS.md` (which modes) and `docs/TESTING.md`.
+5. Run `check.ps1`: it compiles everything and runs the tests, without the game.

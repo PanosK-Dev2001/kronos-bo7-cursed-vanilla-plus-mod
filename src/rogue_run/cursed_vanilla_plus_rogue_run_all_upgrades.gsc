@@ -51,16 +51,16 @@ function private cvp_on_player_connect( params )
     cvp_debug_log_game::add_line( "ROGUE RUN upgrades given to " + cvp_debug_log_game::to_text( self.name ) + ", owned=" + self cvp_count_owned_upgrades() );
 }
 
-// self.var_e0b80cc615b06c35 (hashed name): the game's list of upgrades this player owns.
+// self.GAME_UPGRADES_OWNED: the game's list of upgrades this player owns.
 function private cvp_own_all_upgrades()
 {
-    if ( !isdefined( self.var_e0b80cc615b06c35 ) )
+    if ( !isdefined( self.GAME_UPGRADES_OWNED ) )
     {
-        self.var_e0b80cc615b06c35 = [];
+        self.GAME_UPGRADES_OWNED = [];
     }
     foreach ( upgrade in level.cvp_rogue_run_upgrades )
     {
-        self.var_e0b80cc615b06c35[ upgrade ] = 1;
+        self.GAME_UPGRADES_OWNED[ upgrade ] = 1;
     }
 }
 
@@ -69,7 +69,7 @@ function private cvp_count_owned_upgrades()
     owned = 0;
     foreach ( upgrade in level.cvp_rogue_run_upgrades )
     {
-        if ( isdefined( self.var_e0b80cc615b06c35 ) && istrue( self.var_e0b80cc615b06c35[ upgrade ] ) )
+        if ( isdefined( self.GAME_UPGRADES_OWNED ) && istrue( self.GAME_UPGRADES_OWNED[ upgrade ] ) )
         {
             owned++;
         }
@@ -77,12 +77,12 @@ function private cvp_count_owned_upgrades()
     return owned;
 }
 
-// level.var_d0ac5374bbc2b3a0 (hashed name): the game's list of the eight upgrades, each
+// level.GAME_ALL_UPGRADES: the game's list of the eight upgrades, each
 // with its achievement number. The game makes it later in the match load than our start().
 function private cvp_stop_achievement_check()
 {
     level.cvp_frames_waited_for_upgrade_list = 0;
-    while ( !isdefined( level.var_d0ac5374bbc2b3a0 ) )
+    while ( !isdefined( level.GAME_ALL_UPGRADES ) )
     {
         if ( level.cvp_frames_waited_for_upgrade_list >= level.cvp_max_frames_waiting_for_game_hook )
         {
@@ -97,11 +97,11 @@ function private cvp_stop_achievement_check()
 
 function private cvp_clear_achievement_numbers()
 {
-    foreach ( upgrade in level.var_d0ac5374bbc2b3a0 )
+    foreach ( upgrade in level.GAME_ALL_UPGRADES )
     {
         upgrade.achievement_id = 0;
     }
-    cvp_debug_log_game::add_line( "ROGUE RUN achievement check off, upgrades in the game's list=" + level.var_d0ac5374bbc2b3a0.size + ", frames waited=" + level.cvp_frames_waited_for_upgrade_list );
+    cvp_debug_log_game::add_line( "ROGUE RUN achievement check off, upgrades in the game's list=" + level.GAME_ALL_UPGRADES.size + ", frames waited=" + level.cvp_frames_waited_for_upgrade_list );
 }
 
 // For the log only: are they all still owned some time after a spawn?

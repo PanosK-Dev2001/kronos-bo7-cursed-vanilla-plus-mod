@@ -22,7 +22,7 @@ function hide_without_vest()
     level endon( #"game_ended" );
     for ( ;; )
     {
-        wait 0.1;
+        wait level.cvp_seconds_between_vest_checks;
         if ( !isdefined( self.platecarrierlevel ) )
         {
             continue;

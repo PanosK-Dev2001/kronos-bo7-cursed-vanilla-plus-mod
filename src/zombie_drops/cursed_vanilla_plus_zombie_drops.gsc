@@ -7,7 +7,7 @@
 // How the game drops a zombie's loot (public copy of loot_drops.gsc and common_item.gsc,
 // confirmed in a match on 2026-12-26, docs/NOTES.md "What zombies drop"):
 //  1. The zombie dies. The game picks a list of possible drops and waits for its turn.
-//  2. It calls level.var_597f31ee570896c0 (hashed name; "who sees this loot") with the
+//  2. It calls level.GAME_WHO_SEES_ZOMBIE_LOOT ("who sees this loot") with the
 //     spawnoptions, its notes for the coming drop. Nothing but a zombie's loot does that,
 //     so there we write our mark into the spawnoptions.
 //  3. It rolls the list, and tells the callback "item_spawn_begin" what will drop. We see
@@ -68,8 +68,8 @@ function private cvp_on_zombie_killed( params )
     note = spawnstruct();
     note.origin = self.origin;
     note.kind = isdefined( self.aicategory ) ? self.aicategory : "unknown";    // "normal", "special", "elite"
-    // var_50c96a5c56dab386 (hashed name): a function that gives this zombie's own list, set by boss fights and quests.
-    note.has_own_drop_list = isdefined( self.var_50c96a5c56dab386 );
+    // GAME_ZOMBIE_OWN_DROP_LIST: a function that gives this zombie's own list, set by boss fights and quests.
+    note.has_own_drop_list = isdefined( self.GAME_ZOMBIE_OWN_DROP_LIST );
     level.cvp_dead_zombie_notes[ level.cvp_next_dead_zombie_note ] = note;
     level.cvp_next_dead_zombie_note = ( level.cvp_next_dead_zombie_note + 1 ) % level.cvp_max_dead_zombie_notes;
 }
@@ -91,17 +91,17 @@ function private cvp_find_dead_zombie_note( spawnoptions )
 function private cvp_mark_zombie_loot()
 {
     level endon( #"game_ended" );
-    for ( frame = 0; frame < level.cvp_max_frames_waiting_for_game_hook && !isdefined( level.var_597f31ee570896c0 ); frame++ )
+    for ( frame = 0; frame < level.cvp_max_frames_waiting_for_game_hook && !isdefined( level.GAME_WHO_SEES_ZOMBIE_LOOT ); frame++ )
     {
         waitframe();
     }
-    if ( !isdefined( level.var_597f31ee570896c0 ) )
+    if ( !isdefined( level.GAME_WHO_SEES_ZOMBIE_LOOT ) )
     {
         cvp_debug_log_game::add_line( "DROPS ERROR: the game's function was not found, zombies drop what the game gives them" );
         return;
     }
-    level.cvp_game_before_zombie_loot = level.var_597f31ee570896c0;
-    level.var_597f31ee570896c0 = &cvp_before_zombie_loot;
+    level.cvp_game_before_zombie_loot = level.GAME_WHO_SEES_ZOMBIE_LOOT;
+    level.GAME_WHO_SEES_ZOMBIE_LOOT = &cvp_before_zombie_loot;
     cvp_go_first_before_second_rolls();
     cvp_debug_log_game::add_line( "DROPS no lethals, tacticals and scorestreaks from zombies, " + level.cvp_stopped_drops_to_salvage_percent + " % of them become salvage" );
 }
@@ -118,20 +118,20 @@ function private cvp_before_zombie_loot( spawnoptions, players, origin )
     return result;
 }
 
-// level.var_a3ae2cc77a6db23 (hashed name): functions the game asks, one after the other, right after a zombie's
+// level.GAME_ASK_FOR_SECOND_LOOT_ROLL: functions the game asks, one after the other, right after a zombie's
 // loot; for each one that says yes it rolls the list again at once. Dead Drop has the only one. Ours goes
 // first and always says no: it only notes that second rolls may follow in this moment.
 function private cvp_go_first_before_second_rolls()
 {
     functions = [ &cvp_before_second_rolls ];
-    if ( isarray( level.var_a3ae2cc77a6db23 ) )
+    if ( isarray( level.GAME_ASK_FOR_SECOND_LOOT_ROLL ) )
     {
-        foreach ( game_function in level.var_a3ae2cc77a6db23 )
+        foreach ( game_function in level.GAME_ASK_FOR_SECOND_LOOT_ROLL )
         {
             functions[ functions.size ] = game_function;
         }
     }
-    level.var_a3ae2cc77a6db23 = functions;
+    level.GAME_ASK_FOR_SECOND_LOOT_ROLL = functions;
 }
 
 function private cvp_before_second_rolls( params )
@@ -186,7 +186,7 @@ function private cvp_on_item_drop( params )
         return;
     }
     // The item's type as text: "lethal", "armor", "currency" (salvage), "ammo", "revive", ...
-    type = common_item::function_16e8c106491eeaca( item );
+    type = common_item::GAME_GET_ITEM_TYPE( item );
     if ( !isdefined( type ) || !arraycontains( level.cvp_stopped_item_types, type ) )
     {
         return;

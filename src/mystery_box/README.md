@@ -15,8 +15,8 @@ three maps, and in Cursed the same weapon list as in standard.
 
 ## Functions: `cursed_vanilla_plus_mystery_box_wonder_weapons.gsc`
 
-The Mystery Box leaves the map's own Wonder Weapon out while one switch is on, `level.var_20cf5eda0c956d52`
-(set with `magicbox::function_2e49cd8681e36211( 1 or 0 )`): then its Wonder Weapon roll uses the general list (Ray
+The Mystery Box leaves the map's own Wonder Weapon out while one switch is on, `level.GAME_BOX_HIDES_MAP_WONDER_WEAPON`
+(set with `magicbox::GAME_HIDE_MAP_WONDER_WEAPON( 1 or 0 )`): then its Wonder Weapon roll uses the general list (Ray
 Guns) and the spin leaves the map's weapon out. Every map's Wonder Weapon quest turns it on about 1 s into the
 match and off when the quest is done. We turn it off again whenever it is on, with the game's own function. The
 box's limits (how many of a weapon may exist at once) stay the game's: none blocks a map's own weapon. In every
@@ -35,7 +35,7 @@ Mister Peeks Mayhem on (`cvp_mister_peeks_mayhem_enabled::is_on()`, asked every 
 
 In the Cursed modes the box gives the same weapons as in the standard mode. Cursed has its own box,
 whose weapon list is the standard one plus the Ballistic Knife. The box reads its list from
-`level.var_54989577c4e434aa` at every spin; we put the standard list in, `level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist`.
+`level.GAME_BOX_WEAPON_LIST` at every spin; we put the standard list in, `level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist`.
 
 | Function | Does |
 |---|---|
@@ -57,7 +57,7 @@ Holding the map's Wonder Weapon from the box starts its upgrade, in two stages: 
 | `cvp_do_next_paradox_stage()` | Quest done by the game -> stop. Weapon held -> stage 1, sets the flag the upgrade waits for. Three special zombies dead and nobody building -> stage 2 |
 | `cvp_paradox_weapon_is_being_built()` | 1 while stage 2 must wait: the weapon is being built or lies ready, or a player is at the workbench (10 s at most) |
 | `cvp_paradox_workbench()` | The workbench in the future Nuketown, or undefined |
-| `cvp_switch_workbench_to_upgrading()` | Stage 2: completes every step not done yet as skipped (`zm_quest::function_e65609834444650c`, as the game does), then the three functions below, and logs the result |
+| `cvp_switch_workbench_to_upgrading()` | Stage 2: completes every step not done yet as skipped (`zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED`, as the game does), then the three functions below, and logs the result |
 | `cvp_switch_building_off_if_needed()` | When every part was found already the game leaves building on: takes the prompt and the opening away and sets the flag the upgrade's last step waits for |
 | `cvp_close_paradox_workbench()` | Closes the workbench when it was left open |
 | `cvp_remove_parts_on_workbench()` | Takes away the parts that lie on it |

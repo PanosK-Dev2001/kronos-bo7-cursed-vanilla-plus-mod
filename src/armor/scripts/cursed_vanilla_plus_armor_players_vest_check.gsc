@@ -9,10 +9,10 @@ function has_no_vest()
     return isdefined( self.platecarrierlevel ) && int( self.platecarrierlevel ) == 0 && !self has_gold_vest();
 }
 
-// player.var_a1faa64d8c07872e (hashed name): true while the player owns gold.
+// player.GAME_HAS_GOLD_VEST: true while the player owns gold.
 function has_gold_vest()
 {
-    return istrue( self.var_a1faa64d8c07872e );
+    return istrue( self.GAME_HAS_GOLD_VEST );
 }
 
 // No local variable here, only "return" from inside the loop (rule 5 in src/armor/README.md).
@@ -45,9 +45,9 @@ function everybody_has_vest_level( vest_level )
     return level.players.size > 0;
 }
 
-// level.zm_mode_modifiers.var_2dc492758425fa76 (hashed name): true while the
+// level.zm_mode_modifiers.GAME_MODE_ONLY_GOLD_VEST: true while the
 // relic that takes all armor except gold is on.
 function is_gold_only_relic_on()
 {
-    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.var_2dc492758425fa76 );
+    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.GAME_MODE_ONLY_GOLD_VEST );
 }

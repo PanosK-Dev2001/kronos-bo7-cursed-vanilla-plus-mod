@@ -47,10 +47,9 @@ function private cvp_choose_ammo_prices()
 }
 
 // level._ammo_cache_info: the game's settings of the ammo crates, made when the
-// match loads. The price fields have hashed names:
-//   weapon           not upgraded           PaP 1                 PaP 2                 PaP 3                 PaP 4
-//   normal           cost                   var_b73cf47f78dc7922  var_b73cf37f78dc76ef  var_b73cf27f78dc74bc  var_b73cf17f78dc7289
-//   Wonder Weapon    var_cecc0a1d213a5866   var_89de21b8a22ba0e3  var_89de22b8a22ba316  var_89de23b8a22ba549  var_89de24b8a22ba77c
+// match loads. The price fields:
+//   a normal weapon   .cost, then GAME_AMMO_PRICE_PAP_1 to _PAP_4
+//   a Wonder Weapon   GAME_AMMO_PRICE_WONDER_WEAPON, then GAME_AMMO_PRICE_WONDER_WEAPON_PAP_1 to _PAP_4
 function private cvp_set_ammo_prices()
 {
     level endon( #"game_ended" );
@@ -68,16 +67,16 @@ function private cvp_set_ammo_prices()
     cvp_log_ammo_prices( "the game's" );
 
     level._ammo_cache_info.cost = level.cvp_ammo_price_not_upgraded;
-    level._ammo_cache_info.var_b73cf47f78dc7922 = level.cvp_ammo_price_pap_1;
-    level._ammo_cache_info.var_b73cf37f78dc76ef = level.cvp_ammo_price_pap_2;
-    level._ammo_cache_info.var_b73cf27f78dc74bc = level.cvp_ammo_price_pap_3;
-    level._ammo_cache_info.var_b73cf17f78dc7289 = level.cvp_ammo_price_pap_4;
+    level._ammo_cache_info.GAME_AMMO_PRICE_PAP_1 = level.cvp_ammo_price_pap_1;
+    level._ammo_cache_info.GAME_AMMO_PRICE_PAP_2 = level.cvp_ammo_price_pap_2;
+    level._ammo_cache_info.GAME_AMMO_PRICE_PAP_3 = level.cvp_ammo_price_pap_3;
+    level._ammo_cache_info.GAME_AMMO_PRICE_PAP_4 = level.cvp_ammo_price_pap_4;
 
-    level._ammo_cache_info.var_cecc0a1d213a5866 = level.cvp_ammo_price_wonder_weapon;
-    level._ammo_cache_info.var_89de21b8a22ba0e3 = level.cvp_ammo_price_wonder_weapon;
-    level._ammo_cache_info.var_89de22b8a22ba316 = level.cvp_ammo_price_wonder_weapon;
-    level._ammo_cache_info.var_89de23b8a22ba549 = level.cvp_ammo_price_wonder_weapon;
-    level._ammo_cache_info.var_89de24b8a22ba77c = level.cvp_ammo_price_wonder_weapon;
+    level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON = level.cvp_ammo_price_wonder_weapon;
+    level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_1 = level.cvp_ammo_price_wonder_weapon;
+    level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_2 = level.cvp_ammo_price_wonder_weapon;
+    level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_3 = level.cvp_ammo_price_wonder_weapon;
+    level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_4 = level.cvp_ammo_price_wonder_weapon;
 
     cvp_log_ammo_prices( "now" );
 }
@@ -87,14 +86,14 @@ function private cvp_log_ammo_prices( whose )
 {
     cvp_debug_log_game::add_line( "AMMO crate prices, " + whose + ": "
         + cvp_debug_log_game::to_text( level._ammo_cache_info.cost ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_b73cf47f78dc7922 ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_b73cf37f78dc76ef ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_b73cf27f78dc74bc ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_b73cf17f78dc7289 ) );
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_PAP_1 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_PAP_2 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_PAP_3 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_PAP_4 ) );
     cvp_debug_log_game::add_line( "AMMO crate prices of Wonder Weapons, " + whose + ": "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_cecc0a1d213a5866 ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_89de21b8a22ba0e3 ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_89de22b8a22ba316 ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_89de23b8a22ba549 ) + ", "
-        + cvp_debug_log_game::to_text( level._ammo_cache_info.var_89de24b8a22ba77c ) );
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_1 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_2 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_3 ) + ", "
+        + cvp_debug_log_game::to_text( level._ammo_cache_info.GAME_AMMO_PRICE_WONDER_WEAPON_PAP_4 ) );
 }

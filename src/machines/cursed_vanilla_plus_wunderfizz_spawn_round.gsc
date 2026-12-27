@@ -9,7 +9,7 @@
 // we change those two numbers once, before the first round, and the game does the rest.
 //
 // Left alone on purpose:
-//  - level.var_865fa84b8f7cc220 (hashed name), the game's "enough perks bought" mark. The boss
+//  - level.GAME_ENOUGH_PERKS_BOUGHT, the game's "enough perks bought" mark. The boss
 //    rush on Rex Infernus sets it itself to bring the machine at once.
 //  - Modes where the machine does not wait: Survival, Cursed Survival, Mister Peeks Mayhem
 //    and Directed have it from the start. In Survival it is the only perk machine.
@@ -48,20 +48,20 @@ function start( use_our_round )
     level thread cvp_log_when_it_comes();
 }
 
-// level.gametypebundle: the game's rules of this mode. Hashed names:
-//   var_c0e626638c3cdd4c   the machine waits; without it, it is there from the start
-//   var_7910192e66e7774c   the round it comes in (20)
-//   var_d2a7b8fafa40d741   the perks to buy before it comes early, plus one per player (3).
-//                          Never 0: the game then stops counting them for the saved match
+// level.gametypebundle: the game's rules of this mode.
+//   GAME_WUNDERFIZZ_WAITS   the machine waits; without it, it is there from the start
+//   GAME_WUNDERFIZZ_ROUND   the round it comes in (20)
+//   GAME_WUNDERFIZZ_PERKS   the perks to buy before it comes early, plus one per player (3).
+//                           Never 0: the game then stops counting them for the saved match
 function private cvp_set_our_limits()
 {
-    if ( !istrue( level.gametypebundle.var_c0e626638c3cdd4c ) )
+    if ( !istrue( level.gametypebundle.GAME_WUNDERFIZZ_WAITS ) )
     {
         cvp_debug_log_game::add_line( "WUNDERFIZZ does not wait in this mode, nothing changed" );
         return;
     }
-    level.gametypebundle.var_7910192e66e7774c = level.cvp_wunderfizz_round;
-    level.gametypebundle.var_d2a7b8fafa40d741 = level.cvp_wunderfizz_perks_out_of_reach;
+    level.gametypebundle.GAME_WUNDERFIZZ_ROUND = level.cvp_wunderfizz_round;
+    level.gametypebundle.GAME_WUNDERFIZZ_PERKS = level.cvp_wunderfizz_perks_out_of_reach;
     cvp_log_limits( "ours" );
 }
 
@@ -71,7 +71,7 @@ function private cvp_set_our_limits()
 
 function private cvp_log_limits( whose )
 {
-    cvp_debug_log_game::add_line( "WUNDERFIZZ limits, " + whose + ": waits=" + cvp_debug_log_game::to_text( level.gametypebundle.var_c0e626638c3cdd4c ) + " round=" + cvp_debug_log_game::to_text( level.gametypebundle.var_7910192e66e7774c ) + " perks=" + cvp_debug_log_game::to_text( level.gametypebundle.var_d2a7b8fafa40d741 ) );
+    cvp_debug_log_game::add_line( "WUNDERFIZZ limits, " + whose + ": waits=" + cvp_debug_log_game::to_text( level.gametypebundle.GAME_WUNDERFIZZ_WAITS ) + " round=" + cvp_debug_log_game::to_text( level.gametypebundle.GAME_WUNDERFIZZ_ROUND ) + " perks=" + cvp_debug_log_game::to_text( level.gametypebundle.GAME_WUNDERFIZZ_PERKS ) );
 }
 
 // One line when the match has started, with the limits as they are then, and one
@@ -107,16 +107,16 @@ function private cvp_log_new_machines()
             continue;
         }
         perk_machine_spot.cvp_logged_as_there = 1;
-        cvp_debug_log_game::add_line( "WUNDERFIZZ is there: round=" + cvp_round_text() + " perks bought=" + cvp_debug_log_game::to_text( level.var_af8e5ce115d7696f ) + " game's mark for enough perks=" + cvp_debug_log_game::to_text( level.var_865fa84b8f7cc220 ) + " at " + cvp_debug_log_game::to_text( perk_machine_spot.origin ) );
+        cvp_debug_log_game::add_line( "WUNDERFIZZ is there: round=" + cvp_round_text() + " perks bought=" + cvp_debug_log_game::to_text( level.GAME_PERKS_BOUGHT ) + " game's mark for enough perks=" + cvp_debug_log_game::to_text( level.GAME_ENOUGH_PERKS_BOUGHT ) + " at " + cvp_debug_log_game::to_text( perk_machine_spot.origin ) );
     }
 }
 
-// level.var_6781718da4f78d1c (hashed name): the game's state of the rounds.
+// level.GAME_ROUND_STATE: the game's state of the rounds.
 function private cvp_round_text()
 {
-    if ( !isdefined( level.var_6781718da4f78d1c ) )
+    if ( !isdefined( level.GAME_ROUND_STATE ) )
     {
         return "undefined";
     }
-    return cvp_debug_log_game::to_text( level.var_6781718da4f78d1c.roundnumber );
+    return cvp_debug_log_game::to_text( level.GAME_ROUND_STATE.roundnumber );
 }

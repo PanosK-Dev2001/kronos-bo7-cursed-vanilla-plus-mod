@@ -5,10 +5,10 @@
 // How (public copy of the game's scripts, bgb.gsc, bgb_zm.gsc and one file per
 // GobbleGum):
 //  - Each GobbleGum is an entry in level.bgb[ "<name>" ]. Its field
-//    var_eeaed1eb223197cd (hashed name) is the function the game runs on the player
+//    GAME_GUM_USE_FUNCTION is the function the game runs on the player
 //    each time it is used: for Kill Joy, "start Insta-Kill".
 //  - The game still has the drop of Black Ops 6, the shared function
-//    "bgb" / hash_6a2d092be9b7041e (power-up, place, safe), which Reign Drops uses.
+//    "bgb" / GAME_DROP_POWER_UP (power-up, place, safe), which Reign Drops uses.
 //    With no place and "safe" on, it tries a spot about 100 units in front of the
 //    player, then spots nearby, and starts the power-up at once if none is safe.
 //  - We put our own function in the GobbleGum's entry. It calls that drop. The
@@ -57,11 +57,11 @@ function private cvp_keep_power_up_gums_changed()
         + " immolation_liquidation=" + cvp_gum_exists( "immolation_liquidation" ) );
     while ( true )
     {
-        // "bgb" / hash_6a2d092be9b7041e (hashed name): the game's "drop this power-up" function.
+        // "bgb" / GAME_DROP_POWER_UP: the game's "drop this power-up" function.
         // Kept in a level field, never in a local variable (see docs/NOTES.md).
         if ( !isfunction( level.cvp_gum_drop_power_up ) )
         {
-            level.cvp_gum_drop_power_up = utility::getsharedfunc( #"bgb", #"hash_6a2d092be9b7041e" );
+            level.cvp_gum_drop_power_up = utility::getsharedfunc( #"bgb", #"GAME_DROP_POWER_UP" );
         }
         // Without the drop, the GobbleGums stay as the game made them.
         if ( isfunction( level.cvp_gum_drop_power_up ) )
@@ -77,10 +77,10 @@ function private cvp_keep_power_up_gums_changed()
     }
 }
 
-// level.bgb[ name ].var_eeaed1eb223197cd (hashed name): what the GobbleGum does when used.
+// level.bgb[ name ].GAME_GUM_USE_FUNCTION: what the GobbleGum does when used.
 function private cvp_gum_exists( gum_name )
 {
-    return isdefined( level.bgb ) && isdefined( level.bgb[ gum_name ] ) && isfunction( level.bgb[ gum_name ].var_eeaed1eb223197cd );
+    return isdefined( level.bgb ) && isdefined( level.bgb[ gum_name ] ) && isfunction( level.bgb[ gum_name ].GAME_GUM_USE_FUNCTION );
 }
 
 // Keeps the game's use function of the GobbleGum and puts ours in its place, if
@@ -90,11 +90,11 @@ function private cvp_gum_exists( gum_name )
 // leave it alone, so that game keeps working.
 function private cvp_change_gum_if_there( gum_name, our_use )
 {
-    if ( !cvp_gum_exists( gum_name ) || level.bgb[ gum_name ].var_eeaed1eb223197cd == our_use )
+    if ( !cvp_gum_exists( gum_name ) || level.bgb[ gum_name ].GAME_GUM_USE_FUNCTION == our_use )
     {
         return;
     }
-    if ( isdefined( level.cvp_game_gum_use[ gum_name ] ) && level.bgb[ gum_name ].var_eeaed1eb223197cd != level.cvp_game_gum_use[ gum_name ] )
+    if ( isdefined( level.cvp_game_gum_use[ gum_name ] ) && level.bgb[ gum_name ].GAME_GUM_USE_FUNCTION != level.cvp_game_gum_use[ gum_name ] )
     {
         if ( !istrue( level.cvp_gum_left_alone[ gum_name ] ) )
         {
@@ -103,8 +103,8 @@ function private cvp_change_gum_if_there( gum_name, our_use )
         }
         return;
     }
-    level.cvp_game_gum_use[ gum_name ] = level.bgb[ gum_name ].var_eeaed1eb223197cd;
-    level.bgb[ gum_name ].var_eeaed1eb223197cd = our_use;
+    level.cvp_game_gum_use[ gum_name ] = level.bgb[ gum_name ].GAME_GUM_USE_FUNCTION;
+    level.bgb[ gum_name ].GAME_GUM_USE_FUNCTION = our_use;
     cvp_debug_log_game::add_line( "GUMS " + gum_name + " now drops its power-up" );
 }
 

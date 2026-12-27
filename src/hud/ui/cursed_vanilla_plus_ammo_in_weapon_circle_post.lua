@@ -148,11 +148,14 @@ do
     return nil
   end
 
+  -- The most values a method of the game gives back: a rectangle has four.
+  local MAX_RESULTS = 4
+
   local function call_method(object, method_name, ...)
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -280,6 +283,8 @@ do
     entry.tier_moved = opposite_the_ammo_mod
   end
 
+  local function rounded(number) return math.floor(number + 0.5) end
+
   -- Where the panel goes so the numbers' middle is the circle's middle.
   local function ammo_place_in_circle(entry)
     local counter = get_field(get_field(get_field(entry.widget, AMMO_PANEL), AMMO_COUNTER_PANEL), AMMO_COUNTER)
@@ -292,15 +297,15 @@ do
     local numbers_left = RIGHT_CLIP_END - math.max(clip_digits * DIGIT_WIDTH, reserve_digits * RESERVE_DIGIT_WIDTH)
     if left_clip_digits > 0 then numbers_left = LEFT_CLIP_END - left_clip_digits * DIGIT_WIDTH end
     local numbers_middle_x = (numbers_left + RIGHT_CLIP_END) / 2
-    return math.floor(CIRCLE_MIDDLE.x - numbers_middle_x + 0.5), math.floor(CIRCLE_MIDDLE.y - NUMBERS_MIDDLE_Y + 0.5),
+    return rounded(CIRCLE_MIDDLE.x - numbers_middle_x), rounded(CIRCLE_MIDDLE.y - NUMBERS_MIDDLE_Y),
       clip_digits .. clip_read .. "/" .. left_clip_digits .. left_read .. "/" .. reserve_digits .. reserve_read
   end
 
   local function place_fire_mode(entry, under_the_circle)
     local place = FIRE_MODE_PLACE
     if under_the_circle then
-      local left = FIRE_MODE_LEFT
-      place = { left = left, right = left + 100, top = FIRE_MODE_TOP, bottom = FIRE_MODE_TOP + 27 }
+      local width, height = FIRE_MODE_PLACE.right - FIRE_MODE_PLACE.left, FIRE_MODE_PLACE.bottom - FIRE_MODE_PLACE.top
+      place = { left = FIRE_MODE_LEFT, right = FIRE_MODE_LEFT + width, top = FIRE_MODE_TOP, bottom = FIRE_MODE_TOP + height }
     end
     -- The game anchors it to the bottom of the corner (200 high): the same place.
     call_method(get_field(entry.widget, FIRE_MODE), "SetAnchorsAndPosition", 0, 1, 0, 1, place.left, place.right, place.top, place.bottom)

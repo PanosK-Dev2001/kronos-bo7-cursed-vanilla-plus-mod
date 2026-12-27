@@ -60,7 +60,7 @@ function private cvp_take_unearned_vest()
     while ( !level utility::flag( "begin_round_logic" ) )
     {
         self cvp_take_vest_if_unearned();
-        wait 0.1;
+        wait level.cvp_seconds_between_vest_checks;
     }
     wait 1;
     self cvp_take_vest_if_unearned();

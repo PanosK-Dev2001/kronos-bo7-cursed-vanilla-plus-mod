@@ -36,7 +36,7 @@ How the power quest works: `docs/NOTES.md`, "The power quest of Ashes of the Dam
 | Function | Does |
 |---|---|
 | `start()` | Called once by `init()` in Rogue Run; acts if `level.cvp_rogue_run_power_on_at_start` and `level.cvp_rogue_run_no_perk_machines` are 1, and only on Ashes (`level.mapname` `zm_sat_firefly`) |
-| `cvp_turn_power_on()` | Waits up to 60 s for the perk machine checks and the power quest, completes each step not yet done with `zm_quest::function_e65609834444650c( step )`, and logs it; 10 s later flips the switches (`cvp_flip_power_switches()`) and logs again |
+| `cvp_turn_power_on()` | Waits up to 60 s for the perk machine checks and the power quest, completes each step not yet done with `zm_quest::GAME_COMPLETE_STEP_AS_SKIPPED( step )`, and logs it; 10 s later flips the switches (`cvp_flip_power_switches()`) and logs again |
 | `cvp_flip_power_switches()` | For each generator that is on: gives its power switch (`power_switch_sbl`) the end state of the game's own flip: farm and Ashwood handle turned down with its light, switch unusable; lake cabin electrical box `on`; entity flag `on` on every switch. Returns how many it flipped |
 | `cvp_power_text()`, `cvp_flag_text( flag_name )` | Log only: the three area power flags and how many generators are on |
 

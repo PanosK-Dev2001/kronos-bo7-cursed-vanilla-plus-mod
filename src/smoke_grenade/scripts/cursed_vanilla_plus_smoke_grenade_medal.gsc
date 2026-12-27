@@ -17,20 +17,22 @@ function start()
     {
         return;
     }
-    level.cvp_max_frames_waiting_for_medals = 600;    // CONSTANT
+    // CONSTANTS (set once here and never changed)
+    level.cvp_max_frames_waiting_for_medals = 600;
+    level.cvp_smoke_medal_xp = 25;
     level thread cvp_bring_back_smoked_out_medal();
 }
 
 // Gives the game the missing entry of the medal, the same as the one of the "Popcorn" medal
-// with the picture and text of "Smoked Out". Hashed names:
-//   level.var_c03337b0d81a9e27    the medals this mode leaves out
-//   level.var_bbf4f9dff7b0244e    the medals this mode has
-//   function_592cb76dd6724256     reads one entry of the game's medal list
-//   entry.var_bda491f912fe911a    show it on the screen
+// with the picture and text of "Smoked Out".
+//   level.GAME_MEDALS_LEFT_OUT   the medals this mode leaves out
+//   level.GAME_MEDALS            the medals this mode has
+//   GAME_READ_MEDAL_ENTRY        reads one entry of the game's medal list
+//   entry.GAME_SHOW_MEDAL        show it on the screen
 function private cvp_bring_back_smoked_out_medal()
 {
     frames_waited = 0;
-    while ( !istrue( level.var_bbf4f9dff7b0244e[ #"medal_popcorn" ] ) )
+    while ( !istrue( level.GAME_MEDALS[ #"medal_popcorn" ] ) )
     {
         if ( frames_waited >= level.cvp_max_frames_waiting_for_medals )
         {
@@ -40,23 +42,23 @@ function private cvp_bring_back_smoked_out_medal()
         frames_waited++;
         waitframe();
     }
-    if ( istrue( level.var_bbf4f9dff7b0244e[ #"medal_smokedout" ] ) )
+    if ( istrue( level.GAME_MEDALS[ #"medal_smokedout" ] ) )
     {
         cvp_debug_log_game::add_line( "SMOKE medal: the game has it" );
         return;
     }
-    if ( isdefined( level.var_c03337b0d81a9e27 ) )
+    if ( isdefined( level.GAME_MEDALS_LEFT_OUT ) )
     {
-        level.var_c03337b0d81a9e27[ #"medal_smokedout" ] = undefined;
+        level.GAME_MEDALS_LEFT_OUT[ #"medal_smokedout" ] = undefined;
     }
     entry = spawnstruct();
     entry.ref = #"medal_smokedout";
-    entry.xp = 25;
+    entry.xp = level.cvp_smoke_medal_xp;
     entry.isaward = 1;
     entry.forceinit = 1;
     entry.group = #"medal";
     entry.splashbundle = %"splash:scoreevent_splash_zm_smoke_smokedout";
-    entry.var_bda491f912fe911a = 1;
-    events::function_592cb76dd6724256( entry );
-    cvp_debug_log_game::add_line( "SMOKE medal: added, is a medal now=" + istrue( level.var_bbf4f9dff7b0244e[ #"medal_smokedout" ] ) );
+    entry.GAME_SHOW_MEDAL = 1;
+    events::GAME_READ_MEDAL_ENTRY( entry );
+    cvp_debug_log_game::add_line( "SMOKE medal: added, is a medal now=" + istrue( level.GAME_MEDALS[ #"medal_smokedout" ] ) );
 }

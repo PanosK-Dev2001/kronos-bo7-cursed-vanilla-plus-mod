@@ -21,6 +21,7 @@
 // loading a save: the first version did, and never started (2026-12-19, docs/NOTES.md).
 function start()
 {
+    level.cvp_seconds_until_saved_armor_is_there = 3;    // the game gives the armor a few frames after the spawn
     level.cvp_seconds_to_look_for_missing_vests = 120;    // also players who load slowly
     level.cvp_walls_made_before_start = [];
     level callback::add( "on_variant_wallbuy_spawn", &cvp_note_wall );
@@ -40,7 +41,7 @@ function private cvp_watch_for_saved_player_without_vest()
 {
     level endon( #"game_ended" );
     level utility::flag_wait( "begin_round_logic" );
-    wait 3;    // the game gives the armor a few frames after the spawn
+    wait level.cvp_seconds_until_saved_armor_is_there;
     cvp_log_vests_of_players();
     level.cvp_seconds_looked_for_missing_vests = 0;
     while ( level.cvp_seconds_looked_for_missing_vests < level.cvp_seconds_to_look_for_missing_vests )

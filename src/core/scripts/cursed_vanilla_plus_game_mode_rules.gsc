@@ -93,9 +93,9 @@ function zombies_drop_no_equipment()
 // cursed_vanilla_plus_lobby_cvp_options_post.lua.
 function option( name )
 {
-    for ( index = 0; index < 40; index++ )
+    for ( index = 0; index < level.cvp_bo6_setting_count; index++ )
     {
-        setting_name = index == 0 ? "kronos_bo6_zmb" : "kronos_bo6_zmb" + index;
+        setting_name = index == 0 ? level.cvp_bo6_setting_name : level.cvp_bo6_setting_name + index;
         foreach ( entry in strtok( getdvar( setting_name, "" ), ";" ) )
         {
             parts = strtok( entry, "=" );

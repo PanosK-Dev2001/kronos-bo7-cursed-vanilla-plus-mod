@@ -28,6 +28,9 @@
 // Called once by init() in the main file, in the Cursed modes only.
 function start()
 {
+    // CONSTANT: how long we keep naming the other gun after paying. The knuckle crack ends after 2.5 seconds.
+    level.cvp_milliseconds_to_name_other_gun = 4000;
+
     // "on_pap_machine_purchase": the game's callback when a player pays for an
     // upgrade, just before the machine takes the gun.
     level callback::add( "on_pap_machine_purchase", &cvp_on_upgrade_bought );
@@ -49,12 +52,12 @@ function private cvp_on_upgrade_bought( params )
     self thread cvp_take_old_gun( params.weapon );
 }
 
-// level.gametypebundle: the game's rules of this mode. Hashed name:
-//   var_2a42ba6a1a4e260d   the machine takes your gun and you pick it up again.
+// level.gametypebundle: the game's rules of this mode.
+//   GAME_MACHINE_TAKES_YOUR_GUN   the machine takes your gun and you pick it up again.
 //                          Off: the game swaps the gun in your hands, no bug there
 function private cvp_machine_takes_the_gun()
 {
-    return isdefined( level.gametypebundle ) && istrue( level.gametypebundle.var_2a42ba6a1a4e260d );
+    return isdefined( level.gametypebundle ) && istrue( level.gametypebundle.GAME_MACHINE_TAKES_YOUR_GUN );
 }
 
 // held_gun: the alternate version the player held when they paid.
@@ -84,14 +87,14 @@ function private cvp_take_old_gun( held_gun )
     }
 }
 
-// The same request the machine makes. Hashed name:
-//   var_5156a93210ad2807   don't give bare fists for the missing gun
+// The same request the machine makes.
+//   GAME_NO_BARE_FISTS   don't give bare fists for the missing gun
 function private cvp_ask_game_to_take( gun )
 {
     request = spawnstruct();
     request.weapon = gun;
     request.dontdrop = 1;
-    request.var_5156a93210ad2807 = 1;
+    request.GAME_NO_BARE_FISTS = 1;
     self item_weapon::items_weapon_removeweapon( request );
 }
 
@@ -141,7 +144,7 @@ function private cvp_name_other_gun_as_last( sold_gun )
         cvp_debug_log_game::add_line( "PAP SWITCH no other gun, the game chooses" );
         return;
     }
-    end_time = gettime() + 4000;
+    end_time = gettime() + level.cvp_milliseconds_to_name_other_gun;
     while ( gettime() < end_time && self hasweapon( other_gun ) )
     {
         // After the knuckle crack a gun the player chose themselves stays.
@@ -182,8 +185,8 @@ function private cvp_last_gun_name()
 }
 
 // The first gun of the player that is not the sold one, the melee weapon or bare fists,
-// in its normal version. Undefined if there is none. Hashed name:
-//   var_cc1262e66dbb1c79   the player's melee weapon
+// in its normal version. Undefined if there is none.
+//   GAME_MELEE_WEAPON   the player's melee weapon
 function private cvp_find_other_gun( sold_gun )
 {
     other_gun = undefined;
@@ -196,7 +199,7 @@ function private cvp_find_other_gun( sold_gun )
             continue;
         }
         // Our mod swaps the melee weapon at the start, so we also look at its name: "sat_me_...".
-        if ( issubstr( weapon.basename, "_me_" ) || isdefined( self.var_cc1262e66dbb1c79 ) && weapon.basename == self.var_cc1262e66dbb1c79.basename )
+        if ( issubstr( weapon.basename, "_me_" ) || isdefined( self.GAME_MELEE_WEAPON ) && weapon.basename == self.GAME_MELEE_WEAPON.basename )
         {
             continue;
         }

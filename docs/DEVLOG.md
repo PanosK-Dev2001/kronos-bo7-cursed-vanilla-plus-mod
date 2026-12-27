@@ -873,3 +873,34 @@ without anyone noticing. So `docs/game/` now has them all, and `WHAT_TOUCHES_WHA
   The steps come from written guides, everything marked "(script)" from the game's scripts. The lookup list has a "Quests" line in almost every section.
 - **Useful for us:** the list of equipment that quests need (our zombie drops rework takes it from the zombies), Kowakujo's Coin Purse in the Mystery Box, and the boss rush, which turns down ultra guns.
 - **Pitfall:** the boss scripts hold a test start of the developers that hands out guns, perks and GobbleGums. It looks like part of the fight; look who calls a function before writing it down.
+
+## 2026-12-27: checks in the repo (branch `refactor/checks-and-agent-docs`)
+
+The user asked for a scan: too many names and numbers nobody understands, and is the repo ready for coding agents? The biggest gap was that nobody else could check the mod:
+the Lua tests lay outside the repo, and the scripts were compiled by hand.
+
+- **One command, `check.ps1`:** build, compile all scripts, look for calls to functions of ours that do not exist, run the 33 Lua tests (792 checks).
+- **Why the look for calls:** the compiler accepts a call to a function that is not there. Only the game notices, as a match that does not load. The renaming that comes next makes such mistakes likely.
+- **Proved with mistakes made on purpose:** a syntax error, a wrong name in another script and in the same one, a missing `#using`, a missing bracket in Lua, two maps swapped. All were found.
+- **Left out:** the three tests of `tools/ui_inspector`. They expect settings of the tool that we change at every use, so they failed on `main` too.
+
+**CLAUDE.md and skills.** More than half of `CLAUDE.md` was a history of features. It is now a short guide (commands, where to look, how we work). Which mode gets what, with the user's decisions
+and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying, adding a feature and releasing are skills in `.claude/skills/`: a coding agent reads one only when it needs it.
+
+**Readable names in the scripts.** 89 hashed names of the game stood in the scripts 232 times.
+- GSC can't keep a field or function name in a constant, so the build does it, as it already did for the Lua files: we write `level.GAME_BOX_WEAPON_LIST`, `build.ps1` writes `level.var_54989577c4e434aa`.
+- **Pitfall:** three labels were wrong at first, made from a quick look (`var_f5062c36d13e920c` hides the score feed, not the area names). Every label was then checked against the code that uses it, and the
+  forced results of the box against the public copy of `magicbox.gsc`.
+- **Numbers:** the ones that need explaining became constants. Percentages, screen middles and places in a list stay.
+- **Proof that nothing changed:** the built scripts, with the constants' values put back, are the same as before, line by line. `check.ps1` now also finds a constant that is read but never set.
+
+**The tools too (2026-12-28, asked by the user).** `tools/` still had raw hashes in 111 places in its scripts, and nothing checked them.
+- **Same build, same checks:** `build.ps1 -Tools` fills in the labels (29 more, 118 now), `deploy.ps1` installs that, `check.ps1` compiles the tools and looks for wrong names.
+- **`test_tools` split:** eleven tests stood in one script of 1357 lines, with the explanations hundreds of lines above the code. Now each test has a script of its own with its explanation at the top,
+  and `test_tools.gsc` holds only the switches.
+- **`ui_inspector`:** its numbers have names, and its log says `pack_a_punch_level=` where it said `b9be=`.
+- **[tools/README.md](../tools/README.md)** lists every tool and switch, and which three diagnostics are finished.
+- **Proof:** a function by function comparison with the old script, and two of the inspector's tests gave the same results on the old and the new file. The third test has a mistake of its own and could not run.
+
+**Tests in feature folders (2026-12-28, asked by the user).** The 33 tests stood side by side in `tests/`. Now they are in the folders of `src/` (`tests/menus/lobby/`, `tests/hud/`...),
+and `check.ps1` finds a test in the wrong folder. The tests themselves did not change.

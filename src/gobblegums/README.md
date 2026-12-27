@@ -12,8 +12,8 @@ Power-up GobbleGums drop their power-up in front of you, and the fixes of the Go
 ## Functions: `cursed_vanilla_plus_gobblegum_power_up_drops.gsc`
 
 Six GobbleGums start a power-up at once in Black Ops 7. Each GobbleGum is an entry `level.bgb[ "<name>" ]`
-whose field `var_eeaed1eb223197cd` is the function the game runs on the player when it is used. We put our
-own function there; it calls the game's Black Ops 6 drop (the shared function `"bgb"` / `hash_6a2d092be9b7041e`),
+whose field `GAME_GUM_USE_FUNCTION` is the function the game runs on the player when it is used. We put our
+own function there; it calls the game's Black Ops 6 drop (the shared function `"bgb"` / `GAME_DROP_POWER_UP`),
 which puts the power-up on a safe spot in front of the player, or starts it at once if there is none.
 Not every entry exists when the match starts (Who's Keeping Score and Power Keg come about 1 s later), so we
 look every second for the whole match.

@@ -9,7 +9,7 @@
 //     any melee kill (this line comes last, so a critical melee kill is 130 too).
 //     Mission and quest zombies always give 10, traps 10.
 //  2. The amount goes through points::zm_modify_points: Double Points, then the
-//     shared function "zombie" / hash_f2c6034e2393f380 (below: the "points change"
+//     shared function "zombie" / GAME_POINTS_CHANGE (below: the "points change"
 //     function) for a last change. Ours sits there and adds the 20.
 //
 // Our kill callback runs before the game's (log): it notes whether the kill was
@@ -32,6 +32,7 @@ function start()
     level.cvp_cursed_melee_kill_essence = 130;    // what Cursed gives for every melee kill
     level.cvp_melee_macchiato = #"m_mod_closing_argument";    // the game's name of the Melee Macchiato augment
     level.cvp_seconds_between_points_change_checks = 1;
+    level.cvp_max_empty_reads_in_log = 3;
     level.cvp_max_points_change_rewraps = 5;    // a safety cap, see cvp_keep_our_points_change_installed()
 
     // "on_zombie_ai_killed": the game's callback when a zombie dies. self = the zombie.
@@ -76,7 +77,7 @@ function private cvp_on_zombie_killed( kia_params )
         + " ten_point_kind=" + level.cvp_melee_kill_is_ten_point_kind
         + " macchiato=" + player cvp_has_melee_macchiato()
         + " multiplier=" + player cvp_points_multiplier()
-        + " quest_double_melee=" + istrue( player.var_655852b1b8481deb ) );    // Ashes of the Damned quest reward: double Essence for melee kills (hashed name)
+        + " quest_double_melee=" + istrue( player.GAME_QUEST_DOUBLE_MELEE_ESSENCE ) );    // Ashes of the Damned quest reward: double Essence for melee kills
 }
 
 // The kinds of kill the game always pays 10 for in Cursed (mission and quest
@@ -91,7 +92,7 @@ function private cvp_is_ten_point_kind()
     return kill_kind == #"zombie_kia_mission_kill"
         || kill_kind == #"zombie_kia_mission_kill_special"
         || kill_kind == #"zombie_kia_mission_kill_elite"
-        || kill_kind == #"hash_2a7922a73e6eb69";    // a fourth mission kind, name unknown
+        || kill_kind == #"GAME_FOURTH_MISSION_KILL";    // a fourth mission kind, name unknown
 }
 
 // Special, elite and boss zombies have their own amounts (250 and up). The game's
@@ -102,16 +103,16 @@ function private cvp_is_special_elite_or_boss()
     return isdefined( category ) && ( category === "special" || category === "elite" || category === "hvt" || category === "boss" );
 }
 
-// "zombie" / hash_3930894d8d2f0ee6 (hashed name): the game's "does this player have
+// "zombie" / GAME_HAS_AUGMENT: the game's "does this player have
 // this augment" question, the same one its kill callback asks. self = the player.
 // Only for the log: the bonus is already in the amount the game hands us.
 function private cvp_has_melee_macchiato()
 {
-    if ( !utility::issharedfuncdefined( #"zombie", #"hash_3930894d8d2f0ee6" ) )
+    if ( !utility::issharedfuncdefined( #"zombie", #"GAME_HAS_AUGMENT" ) )
     {
         return 0;
     }
-    return istrue( self utility::callsharedfunc( #"zombie", #"hash_3930894d8d2f0ee6", "specialty_m_mod", level.cvp_melee_macchiato ) );
+    return istrue( self utility::callsharedfunc( #"zombie", #"GAME_HAS_AUGMENT", "specialty_m_mod", level.cvp_melee_macchiato ) );
 }
 
 // self.zombie_point_scalar: the player's points multiplier, 2 during Double Points.
@@ -144,7 +145,7 @@ function private cvp_text_if_text( value )
 // The points change function
 // ---------------------------------------------------------------------
 
-// "zombie" / hash_f2c6034e2393f380 (hashed name): the game's last "change the
+// "zombie" / GAME_POINTS_CHANGE: the game's last "change the
 // points" step, see the top of this file. Only one function fits there. The map
 // Ashes of the Damned puts its own there during the match, for one quest, and does
 // not keep the one before. So we check every second: whenever the function there
@@ -163,8 +164,8 @@ function private cvp_keep_our_points_change_installed()
     level.cvp_points_change_empty_reads = 0;
 
     // At the start the place is empty on most maps.
-    level.cvp_earlier_points_change = utility::getsharedfunc( #"zombie", #"hash_f2c6034e2393f380" );
-    utility::registersharedfunc( #"zombie", #"hash_f2c6034e2393f380", &cvp_points_change );
+    level.cvp_earlier_points_change = utility::getsharedfunc( #"zombie", #"GAME_POINTS_CHANGE" );
+    utility::registersharedfunc( #"zombie", #"GAME_POINTS_CHANGE", &cvp_points_change );
     cvp_debug_log_game::add_line( "MELEE points change: ours installed, earlier one there=" + isfunction( level.cvp_earlier_points_change ) );
 
     for ( ;; )
@@ -181,12 +182,12 @@ function private cvp_keep_our_points_change_installed()
 
 function private cvp_put_ours_back_if_replaced()
 {
-    level.cvp_points_change_in_slot = utility::getsharedfunc( #"zombie", #"hash_f2c6034e2393f380" );
+    level.cvp_points_change_in_slot = utility::getsharedfunc( #"zombie", #"GAME_POINTS_CHANGE" );
     if ( !isfunction( level.cvp_points_change_in_slot ) )
     {
         // Read once more: if the slot really holds a function, this read sees it.
-        level.cvp_points_change_in_slot = utility::getsharedfunc( #"zombie", #"hash_f2c6034e2393f380" );
-        if ( isfunction( level.cvp_points_change_in_slot ) && level.cvp_points_change_empty_reads < 3 )
+        level.cvp_points_change_in_slot = utility::getsharedfunc( #"zombie", #"GAME_POINTS_CHANGE" );
+        if ( isfunction( level.cvp_points_change_in_slot ) && level.cvp_points_change_empty_reads < level.cvp_max_empty_reads_in_log )
         {
             level.cvp_points_change_empty_reads++;
             cvp_debug_log_game::add_line( "MELEE points change: the first read was empty, the second was not" );
@@ -198,7 +199,7 @@ function private cvp_put_ours_back_if_replaced()
     }
     level.cvp_points_change_rewraps++;
     level.cvp_earlier_points_change = level.cvp_points_change_in_slot;
-    utility::registersharedfunc( #"zombie", #"hash_f2c6034e2393f380", &cvp_points_change );
+    utility::registersharedfunc( #"zombie", #"GAME_POINTS_CHANGE", &cvp_points_change );
     cvp_debug_log_game::add_line( "MELEE points change: another function took the place, ours is back on top and calls it" );
 }
 

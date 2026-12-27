@@ -14,6 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
@@ -35,7 +36,34 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+**Finished:** [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+
+## Readable names and numbers
+
+**The problem:** the scripts were full of names like `level.var_6781718da4f78d1c` and numbers without a name.
+
+**The change (2026-12-27):** every such name of the game has a label (`src/core/scripts/game_names.gsc`), and the numbers that need explaining are constants. Nothing should play differently.
+
+**Checked without the game (2026-12-27):** `check.ps1` passes. The built scripts were compared with the ones before: the same code, except for the lines that set the new constants.
+In the menu and HUD files a few lines were rewritten; their tests pass, but no test sees the real screen.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed on Paradox Junction: the match loads; own pistol and melee; no vest, and blue, purple, orange chalk at the armor wall | ✅ | 2026-12-27 (the user and log): all 36 scripts compiled new, 1911 and knife with their Zombie Builds, no vest. All three levels bought; the log has levels 1 and 2 and the orange wall, then it was full (200 lines) |
+| The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
+| The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
+| Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Test tools split into files
+
+**The change (2026-12-28):** `tools/test_tools` was one long script. Now each test has its own, and the names of the game have labels. The tests themselves do the same.
+
+**Checked without the game (2026-12-28):** `check.ps1` compiles them, and every function was compared with the old script.
+
+| Test | Status | Result |
+|---|---|---|
+| Deployed with `-TestTools` as the switches stand now, Cursed on Paradox Junction: a lot of Essence and salvage, all doors open, the power on, the Pack-a-Punch machine there, the ultra gun from the box | ⬜ | |
+| The same match: `test_tools/open_map_zm_sat_mantis.json` and `drops_zm_rb_r_mod.json` are written | ⬜ | |
 
 ## Zombie drops
 

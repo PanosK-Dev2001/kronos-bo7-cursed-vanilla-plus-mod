@@ -42,6 +42,7 @@
 function start()
 {
     level.cvp_is_start_without_vest_on = 0;    // 1 once the start without a vest runs
+    level.cvp_seconds_between_vest_checks = 0.1;    // for the HUD plates, and for the starting vest until round 1
 
     // Right now, before the game makes the walls.
     cvp_armor_wallbuys::start();

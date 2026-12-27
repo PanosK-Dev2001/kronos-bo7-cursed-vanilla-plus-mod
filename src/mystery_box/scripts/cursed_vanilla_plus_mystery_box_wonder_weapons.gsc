@@ -3,12 +3,12 @@
 // Weapons (the Ray Gun ...), not the map's own one.
 //
 // How (public copy of the game's scripts, magicbox.gsc):
-//  - One switch decides it: level.var_20cf5eda0c956d52 (hashed name), set with
-//    magicbox::function_2e49cd8681e36211( 1 or 0 ). While it is 1, the box takes
+//  - One switch decides it: level.GAME_BOX_HIDES_MAP_WONDER_WEAPON, set with
+//    magicbox::GAME_HIDE_MAP_WONDER_WEAPON( 1 or 0 ). While it is 1, the box takes
 //    its Wonder Weapon from the general list and leaves the map's one out of the
 //    spinning weapons.
 //  - The box also has a limit per weapon: how many may exist at once,
-//    level.var_8d848b3dc37f33a9[ item ].itemmax (hashed name). At the limit, the
+//    level.GAME_BOX_LIMITS[ item ].itemmax. At the limit, the
 //    box rolls again.
 //
 // Quests and other game scripts that use the switch or the limit (checked
@@ -80,9 +80,9 @@ function private cvp_watch_the_box()
     while ( true )
     {
         switch_now = "not set";
-        if ( isdefined( level.var_20cf5eda0c956d52 ) )
+        if ( isdefined( level.GAME_BOX_HIDES_MAP_WONDER_WEAPON ) )
         {
-            switch_now = "" + istrue( level.var_20cf5eda0c956d52 );
+            switch_now = "" + istrue( level.GAME_BOX_HIDES_MAP_WONDER_WEAPON );
         }
         if ( !isdefined( level.cvp_box_switch_seen ) || level.cvp_box_switch_seen != switch_now )
         {
@@ -97,17 +97,17 @@ function private cvp_watch_the_box()
         }
         if ( level.cvp_box_keep_map_weapon_out )
         {
-            if ( !istrue( level.var_20cf5eda0c956d52 ) )
+            if ( !istrue( level.GAME_BOX_HIDES_MAP_WONDER_WEAPON ) )
             {
-                level magicbox::function_2e49cd8681e36211( 1 );
+                level magicbox::GAME_HIDE_MAP_WONDER_WEAPON( 1 );
                 level.cvp_box_switch_turned_on++;
                 level.cvp_box_switch_seen = "1";
                 cvp_debug_log_game::add_line( "BOX Survival: map's Wonder Weapon kept out, Ray Guns only (time " + level.cvp_box_switch_turned_on + ")" );
             }
         }
-        else if ( istrue( level.var_20cf5eda0c956d52 ) )
+        else if ( istrue( level.GAME_BOX_HIDES_MAP_WONDER_WEAPON ) )
         {
-            level magicbox::function_2e49cd8681e36211( 0 );
+            level magicbox::GAME_HIDE_MAP_WONDER_WEAPON( 0 );
             level.cvp_box_switch_turned_off++;
             level.cvp_box_switch_seen = "0";
             cvp_debug_log_game::add_line( "BOX map's Wonder Weapon shown again (time " + level.cvp_box_switch_turned_off + ")" );
@@ -126,12 +126,12 @@ function private cvp_watch_the_box()
 // so only the six maps' own Wonder Weapons get a name; the others are "other".
 function limits_text()
 {
-    if ( !isdefined( level.var_8d848b3dc37f33a9 ) || !isarray( level.var_8d848b3dc37f33a9 ) )
+    if ( !isdefined( level.GAME_BOX_LIMITS ) || !isarray( level.GAME_BOX_LIMITS ) )
     {
         return "not set";
     }
-    text = level.var_8d848b3dc37f33a9.size + ":";
-    foreach ( item_entry, limit in level.var_8d848b3dc37f33a9 )
+    text = level.GAME_BOX_LIMITS.size + ":";
+    foreach ( item_entry, limit in level.GAME_BOX_LIMITS )
     {
         in_use = 0;
         if ( isdefined( limit.spawneditems ) && isarray( limit.spawneditems ) )

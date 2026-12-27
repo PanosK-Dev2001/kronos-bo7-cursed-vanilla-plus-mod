@@ -32,7 +32,8 @@ every name without knowing the engine.
   the rest in the `start()` of the file that uses them. GSC has no `const` keyword that we've seen
   compile, so this is the substitute: change a value there, nowhere else.
 - **Names we can't change** (the game's, Kronos's, and
-  hashed `var_...` / `function_...` names) always get a comment saying what
+  hashed `var_...` / `function_...` names). A hashed one gets a label, `GAME_...`, in `src/core/scripts/game_names.gsc`:
+  the scripts write the label, and the build fills in the hash. The others get a comment saying what
   they are in plain terms. The tables below list them all.
 - **The Lua files** follow the same rules. Their names are `local`, so they
   need no `cvp_`; constants are `UPPER_CASE` at the top of the file. The list
@@ -136,6 +137,11 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_not_a_melee` | `"fists"` | Never a melee pick |
 | `level.cvp_swap_window_seconds` | `5` | Swap only within this long after spawning |
 | `level.cvp_max_frames_waiting_for_game_hook` | `600` | How long to wait for a function or value of the game to exist (several files use it) |
+| `level.cvp_seconds_per_script_frame` | `0.05` | The shortest wait of a game script |
+| `level.cvp_rarity_legendary`, `level.cvp_rarity_ultra` | `4`, `5` | Rarities of a weapon, the game's own numbers |
+| `level.cvp_bo6_setting_name`, `level.cvp_bo6_setting_count` | `"kronos_bo6_zmb"`, `40` | The settings in which Kronos keeps BO6 Zombie Builds, and our lobby options |
+| `level.cvp_ultra_early_rounds_end`, `level.cvp_ultra_middle_rounds_end` | `15`, `35` | The last rounds with the first and the second chance of the ultra gun (set in the ultra gun file) |
+| `level.cvp_ultra_chance_early_rounds`, `_middle_rounds`, `_later_rounds` | `1`, `2`, `3` | Those chances, in percent per spin (set in the ultra gun file) |
 | `level.cvp_debug_store` | `"cursed_vanilla_plus"` | Debug log folder under `cod25/kronos/` (set in the debug log file) |
 | `level.cvp_debug_max_lines` | `200` | Debug log size cap (set in the debug log file) |
 
@@ -178,47 +184,49 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 
 ### Game names used (can't be renamed)
 
+Names in capitals (`GAME_...`) are our labels for hashed names: `src/core/scripts/game_names.gsc` has all of them, with the hash.
+
 | Name | What it is |
 |---|---|
 | `level.addbaseattachments` | The "add base attachments" hook: called for every weapon build, returns the weapon to use |
-| `level.var_f7d8c385fccc43b4` | Gun name -> function that changes its damage to zombies (the Ray Gun uses it too); our ultra gun's goes in |
-| `self.var_3c704de0975a27cf` | The box's own field for a map-only gun; we write our item into it for one frame |
-| `item.var_6828becb300b1c44` | An item's notes about its gun (rarity, attachments, camo); we write rarity 5 |
-| `level.var_1f72e89d9af3c430` | "Loadout built" callback (`self` = player, arg = loadout struct) |
+| `level.GAME_GUN_DAMAGE_FUNCTIONS` | Gun name -> function that changes its damage to zombies (the Ray Gun uses it too); our ultra gun's goes in |
+| `self.GAME_BOX_FORCED_MAP_ONLY_GUN` | The box's own field for a map-only gun; we write our item into it for one frame |
+| `item.GAME_ITEM_GUN_NOTES` | An item's notes about its gun (rarity, attachments, camo); we write rarity 5 |
+| `level.GAME_ON_LOADOUT_BUILT` | "Loadout built" callback (`self` = player, arg = loadout struct) |
 | `loadoutPrimary`, `loadoutTertiary` | Loadout struct: starting weapon and melee names |
-| `loadout_struct.var_94d0f8ea18599de3` | Loadout's built primary weapon |
-| `loadout_struct.var_9dcef9a8722c3abb` | Loadout's built tertiary (melee) weapon |
-| `level.zm_mode_modifiers.var_a551bdc7e905a4fd` | True when the mode forces the starting weapons |
+| `loadout_struct.GAME_LOADOUT_STARTING_WEAPON` | Loadout's built primary weapon |
+| `loadout_struct.GAME_LOADOUT_MELEE` | Loadout's built tertiary (melee) weapon |
+| `level.zm_mode_modifiers.GAME_MODE_FORCES_STARTING_WEAPONS` | True when the mode forces the starting weapons |
 | `self.favoriteweapons[ "<weapon>_mp" ]` | The player's saved Zombie Builds |
-| `weaponmetadata::function_c68204eff69ed046( name )` | Build `name` from the player's Zombie Build (`undefined` if none) |
+| `weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD( name )` | Build `name` from the player's Zombie Build (`undefined` if none) |
 | `"on_add_pap_attachments"` | Callback run when a weapon is Pack-a-Punched |
 | `"on_zombie_ai_killed"` | Callback when a zombie dies (`self` = the zombie; `eattacker`, `smeansofdeath`). Ours runs before the game's |
-| `"zombie"` / `hash_f2c6034e2393f380` | Shared function: the last change of the points, after Double Points (`self` = player; args: score event info, points) |
-| `"zombie"` / `hash_3930894d8d2f0ee6` | Shared function: does the player have this augment |
+| `"zombie"` / `GAME_POINTS_CHANGE` | Shared function: the last change of the points, after Double Points (`self` = player; args: score event info, points) |
+| `"zombie"` / `GAME_HAS_AUGMENT` | Shared function: does the player have this augment |
 | `self.last_dmg_struct.biscritical`, `.shitloc` | The zombie's last hit: critical (head and neck hits), body part |
 | `self.aicategory`, `self.kiastring` | The zombie's kind (`normal`, `special`, `elite`, `hvt`, `boss`); the kind of kill (a hash; mission kinds pay 10) |
 | `self.zombie_point_scalar` | The player's points multiplier, 2 during Double Points |
-| `self.var_655852b1b8481deb` | Ashes of the Damned bear quest reward: double Essence for melee kills |
-| `level.bgb[ "<name>" ].var_eeaed1eb223197cd` | A GobbleGum's use function (`self` = player, no arguments) |
-| `"bgb"` / `hash_6a2d092be9b7041e` | Shared function: drop a power-up (power-up name, place, safe). No place and safe = in front of the player, or at once |
+| `self.GAME_QUEST_DOUBLE_MELEE_ESSENCE` | Ashes of the Damned bear quest reward: double Essence for melee kills |
+| `level.bgb[ "<name>" ].GAME_GUM_USE_FUNCTION` | A GobbleGum's use function (`self` = player, no arguments) |
+| `"bgb"` / `GAME_DROP_POWER_UP` | Shared function: drop a power-up (power-up name, place, safe). No place and safe = in front of the player, or at once |
 | `"on_gobblegum_activated"` | Callback after a GobbleGum is used (`self` = player, `params.name`) |
-| `"favorite_builds"` / `hash_b2236b923c23b575` | Shared function slot the weapon pickup asks ( item, weapon ) -> `[ item, weapon ]`. Empty in the game |
-| `item.var_6828becb300b1c44` | What the game keeps of a dropped weapon (box knock-outs too); missing on a weapon a script put down |
-| `item.var_951c89546ec50477`, `item.pap_owner` | The item's Pack-a-Punch level; set on a weapon from the Pack-a-Punch machine |
-| `item.from_quest`, `item.var_b9ee5f4f2da11ed6` | Quest weapon; Cursed carousel weapon (set by the Cursed script) |
+| `"favorite_builds"` / `GAME_WHICH_WEAPON_TO_PICK_UP` | Shared function slot the weapon pickup asks ( item, weapon ) -> `[ item, weapon ]`. Empty in the game |
+| `item.GAME_ITEM_GUN_NOTES` | What the game keeps of a dropped weapon (box knock-outs too); missing on a weapon a script put down |
+| `item.GAME_PAP_LEVEL`, `item.pap_owner` | The item's Pack-a-Punch level; set on a weapon from the Pack-a-Punch machine |
+| `item.from_quest`, `item.GAME_IS_CAROUSEL_WEAPON` | Quest weapon; Cursed carousel weapon (set by the Cursed script) |
 | `level.weapon_relic` | Astra Malorum's relic challenge weapon (the item, then its weapon) |
 | `weapon.charmscriptbundle.charmref` | The weapon's charm (`cos_sat_327_beckcat` ...) |
 | `getweaponcamoname( weapon )`, `favoriteweapons[...].camoref` | A weapon's camo; the build's camo |
-| `level.var_20cf5eda0c956d52` | The Mystery Box switch: 1 = the map's own Wonder Weapon is left out (the Wonder Weapon roll uses the general list) |
-| `level.var_54989577c4e434aa` | The box's normal weapon list, read at every spin; set while the map loads from the box's own list (Cursed: `magicbox_sat_zm_r_mod`) or else the standard one |
+| `level.GAME_BOX_HIDES_MAP_WONDER_WEAPON` | The Mystery Box switch: 1 = the map's own Wonder Weapon is left out (the Wonder Weapon roll uses the general list) |
+| `level.GAME_BOX_WEAPON_LIST` | The box's normal weapon list, read at every spin; set while the map loads from the box's own list (Cursed: `magicbox_sat_zm_r_mod`) or else the standard one |
 | `level.weaponmetadata[ "magicbox_settings" ].weaponitemspawnlist` | The standard box weapon list (from the game's weapon data) |
-| `magicbox::function_2e49cd8681e36211( value )` | Sets that switch; the quests use it too |
-| `level.var_8d848b3dc37f33a9[ item ].itemmax`, `.spawneditems` | The box's limit per item, and the copies it put out; at the limit (players holding one count too) the box rolls again from the normal weapons |
+| `magicbox::GAME_HIDE_MAP_WONDER_WEAPON( value )` | Sets that switch; the quests use it too |
+| `level.GAME_BOX_LIMITS[ item ].itemmax`, `.spawneditems` | The box's limit per item, and the copies it put out; at the limit (players holding one count too) the box rolls again from the normal weapons |
 | `itemspawnentry:zm_sat_item_weapon_ww_<map>` | A map's own Wonder Weapon as a box item (Ashes of the Damned, Kowakujo, Totenreich, Paradox Junction, Astra Malorum, Rex Infernus) |
-| `level.gametypebundle.var_c0e626638c3cdd4c` | Rule of the mode: Der Wunderfizz waits. Without it, it stands from the start |
-| `level.gametypebundle.var_7910192e66e7774c` | Rule of the mode: the round it comes in (20) |
-| `level.gametypebundle.var_d2a7b8fafa40d741` | Rule of the mode: bought perks that bring it earlier, plus one per player (3) |
-| `level.var_865fa84b8f7cc220`, `level.var_af8e5ce115d7696f` | Enough perks were bought (the Rex Infernus boss rush sets it too); how many the team bought. Both are saved with the match |
+| `level.gametypebundle.GAME_WUNDERFIZZ_WAITS` | Rule of the mode: Der Wunderfizz waits. Without it, it stands from the start |
+| `level.gametypebundle.GAME_WUNDERFIZZ_ROUND` | Rule of the mode: the round it comes in (20) |
+| `level.gametypebundle.GAME_WUNDERFIZZ_PERKS` | Rule of the mode: bought perks that bring it earlier, plus one per player (3) |
+| `level.GAME_ENOUGH_PERKS_BOUGHT`, `level.GAME_PERKS_BOUGHT` | Enough perks were bought (the Rex Infernus boss rush sets it too); how many the team bought. Both are saved with the match |
 | `level.mapname` | The map, such as `zm_sat_mantis` |
 | `nengine_store_set` / `nengine_store_save` | Kronos's storage functions (our log channel) |
 
