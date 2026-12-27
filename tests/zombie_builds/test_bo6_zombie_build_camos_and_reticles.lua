@@ -1,4 +1,4 @@
--- Offline test for cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua. builds.json beside it: a copy of Kronos's bo6zmb\builds.json.
+-- Offline test for cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua. It reads tests/test_data/bo6_zombie_builds_example.json, in the form of Kronos's bo6zmb\builds.json.
 local out = io.open(OUT_FILE, "w"); local function say(t) out:write(t.."\n") out:flush() end
 local function check(n, ok) say((ok and "PASS " or "FAIL ")..n) end
 local names = {}; local function hash(t) t = t:lower(); names[t] = names[t] or {}; return names[t] end

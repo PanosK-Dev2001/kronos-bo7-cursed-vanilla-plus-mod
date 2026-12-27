@@ -31,6 +31,7 @@ The folders are those of `src/`, without the `ui/` folder inside some of them. S
 | `smoke_grenade/` | The Smoke Grenade in the loadout, the workbench and the medals |
 | `starting_loadout/` | The unlocked loadout slots |
 | `zombie_builds/` | Camos and reticles of BO6 Zombie Builds |
+| `test_data/` | No tests: example files that tests read |
 
 ## How a test works
 
@@ -38,7 +39,7 @@ The folders are those of `src/`, without the `ui/` folder inside some of them. S
 - A test builds a small stand-in for the game: a few widgets, a clock, the settings it needs. Then it loads our file and looks at what
   our file did to them.
 - `check.ps1` gives it `MOD_FILE` (our built file) and `OUT_FILE` (where the results go). Every check writes a line with `PASS` or `FAIL`.
-- `bo6_zombie_builds_example.json` holds BO6 Zombie Builds as Kronos saves them, for the two tests that read them (`menus/lobby/`, `zombie_builds/`).
+- Example files for tests are in `test_data/`; `check.ps1` puts a copy of each beside `OUT_FILE`. `bo6_zombie_builds_example.json` holds BO6 Zombie Builds as Kronos saves them, for the two tests that read them (`menus/lobby/`, `zombie_builds/`).
 
 ## What they cannot tell
 

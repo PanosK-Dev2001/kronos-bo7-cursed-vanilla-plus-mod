@@ -1,4 +1,4 @@
--- Offline test for cursed_vanilla_plus_lobby_cvp_options_post.lua (with the fix runner), on a copy of the user's real builds (builds.json).
+-- Offline test for cursed_vanilla_plus_lobby_cvp_options_post.lua (with the fix runner), on example builds (tests/test_data/bo6_zombie_builds_example.json).
 local out = io.open(OUT_FILE, "w"); local function say(t) out:write(t.."\n") out:flush() end
 local function check(n, ok) say((ok and "PASS " or "FAIL ")..n) end
 local RUNNER = MOD_FILE:gsub("[^\\/]+$", "cursed_vanilla_plus_menu_fixes_loader_post.lua")

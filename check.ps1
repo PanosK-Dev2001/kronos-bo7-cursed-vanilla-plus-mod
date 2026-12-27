@@ -203,7 +203,7 @@ try {
         $syntaxError = [CheckLua]::Syntax($file.FullName)
         if ($syntaxError) { Add-Problem "Lua syntax: $syntaxError" }
     }
-    Copy-Item (Join-Path $PSScriptRoot 'tests\*.json') $workFolder    # the tests look for it beside their results
+    Copy-Item (Join-Path $PSScriptRoot 'tests\test_data\*') $workFolder    # example files: the tests look for them beside their results
     Test-TestFolders $tests
     $passed = Invoke-LuaTests $tests
     Write-Host "Lua: $($luaFiles.Count) files, $($tests.Count) tests, $passed checks passed"
