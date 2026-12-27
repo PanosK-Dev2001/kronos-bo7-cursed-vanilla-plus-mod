@@ -901,3 +901,6 @@ and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying
 - **`ui_inspector`:** its numbers have names, and its log says `pack_a_punch_level=` where it said `b9be=`.
 - **[tools/README.md](../tools/README.md)** lists every tool and switch, and which three diagnostics are finished.
 - **Proof:** a function by function comparison with the old script, and two of the inspector's tests gave the same results on the old and the new file. The third test has a mistake of its own and could not run.
+
+**Tests in feature folders (2026-12-28, asked by the user).** The 33 tests stood side by side in `tests/`. Now they are in the folders of `src/` (`tests/menus/lobby/`, `tests/hud/`...),
+and `check.ps1` finds a test in the wrong folder. The tests themselves did not change.

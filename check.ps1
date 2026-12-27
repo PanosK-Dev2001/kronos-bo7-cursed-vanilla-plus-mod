@@ -8,7 +8,8 @@
 #   3. checks that every function our scripts call exists, in the same script or another one: the
 #      compiler does not look, so a wrong name would only show up as a match that does not load
 #      The same for level.cvp_ constants that are read but never set (level.tt_ in the test tools)
-#   4. runs the Lua tests in tests\ on the built files, with Lua 5.1 out of OBS Studio
+#   4. runs the Lua tests in tests\ on the built files, with Lua 5.1 out of OBS Studio, and checks
+#      that every test is in the folder of its feature, as in src\
 # The last line says whether everything passed; the exit code is 0 only then.
 # It cannot replace a match: what the game itself does is not checked here.
 param(
@@ -142,10 +143,23 @@ public static class CheckLua {
     Add-Type $code.Replace('LUA_DLL', $LuaDll)
 }
 
-# tests\test_<name>.lua tests cursed_vanilla_plus_<name>_post.lua
+# tests\<feature>\test_<name>.lua tests cursed_vanilla_plus_<name>_post.lua, which is in src\<feature>\ or src\<feature>\ui\
 function Get-TestedFile($Test) {
     $name = $Test.BaseName -replace "^test_", ""
     return Join-Path $builtMod "lua\cursed_vanilla_plus_${name}_post.lua"
+}
+
+function Test-TestFolders($Tests) {
+    $testsFolder = Join-Path $PSScriptRoot 'tests'
+    $sourceFolder = Join-Path $PSScriptRoot 'src'
+    foreach ($test in $Tests) {
+        $testedName = Split-Path (Get-TestedFile $test) -Leaf
+        $source = Get-ChildItem $sourceFolder -Recurse -Filter $testedName | Select-Object -First 1
+        if (-not $source) { continue }    # Invoke-LuaTests reports it
+        $feature = $source.DirectoryName.Substring($sourceFolder.Length) -replace '\\ui$', ''
+        $rightFolder = $testsFolder + $feature
+        if ($test.DirectoryName -ne $rightFolder) { Add-Problem "$($test.Name) belongs in tests$feature, like the file it tests" }
+    }
 }
 
 function Invoke-LuaTests($Tests) {
@@ -173,7 +187,7 @@ try {
     $builtTools = @(Get-ChildItem (Join-Path $PSScriptRoot 'tools') -Recurse -Filter 'mod.json' | ForEach-Object { Join-Path $PSScriptRoot "build\$($_.Directory.Name)" })
     $toolScripts = @(Get-ChildItem $builtTools -Recurse -Filter *.gsc)
     $toolLuaFiles = @(Get-ChildItem $builtTools -Recurse -Filter *.lua)
-    $tests = @(Get-ChildItem (Join-Path $PSScriptRoot 'tests') -Filter "test_*$Only*.lua")
+    $tests = @(Get-ChildItem (Join-Path $PSScriptRoot 'tests') -Recurse -Filter "test_*$Only*.lua")
     if (-not $tests) { throw "No test in tests\ has '$Only' in its name" }
 
     if (-not $Only) {
@@ -190,12 +204,14 @@ try {
         if ($syntaxError) { Add-Problem "Lua syntax: $syntaxError" }
     }
     Copy-Item (Join-Path $PSScriptRoot 'tests\*.json') $workFolder    # the tests look for it beside their results
+    Test-TestFolders $tests
     $passed = Invoke-LuaTests $tests
     Write-Host "Lua: $($luaFiles.Count) files, $($tests.Count) tests, $passed checks passed"
     if (-not $Only) {
+        $testNames = @($tests | ForEach-Object { $_.BaseName })
         foreach ($file in $luaFiles) {
             $name = $file.BaseName -replace '^cursed_vanilla_plus_', '' -replace '_post$', ''
-            if (-not (Test-Path (Join-Path $PSScriptRoot "tests\test_$name.lua"))) { Write-Host "  no test yet: $($file.Name)" }
+            if ($testNames -notcontains "test_$name") { Write-Host "  no test yet: $($file.Name)" }
         }
     }
 } finally {

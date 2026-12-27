@@ -11,13 +11,34 @@ It takes about 20 seconds. The last line must be `ALL CHECKS PASSED`. For one fi
 
 It needs Kronos (for its script compiler) and OBS Studio (for its Lua 5.1). Installed somewhere else? See the top of `check.ps1`.
 
+## Where a test is
+
+The folders are those of `src/`, without the `ui/` folder inside some of them. So the test of
+`src/menus/lobby/cursed_vanilla_plus_lobby_button_list_post.lua` is `tests/menus/lobby/test_lobby_button_list.lua`.
+`check.ps1` says so when a test is in the wrong folder.
+
+| Folder | Tests of |
+|---|---|
+| `armor/` | The title of the level 1 vest at the armor wall |
+| `gobblegums/` | The GobbleGum slots on the HUD |
+| `hud/` | The other HUD parts: ammo circle, area name, Mission Tracker, score feed, self-revive icon, slot numeral, and which modes get them |
+| `menus/general/` | Call of Duty HQ, the start in Black Ops 7, the debug options page, hidden menu parts |
+| `menus/intel/` | Intel shown as found, and its reward boxes |
+| `menus/lobby/` | The Zombies lobby: buttons, challenges panel, CVP OPTIONS, player card, order of the maps |
+| `menus/operators/` | Operator tabs, order and backgrounds |
+| `menus/weapons/` | Weapon tabs, camos, order of the tacticals |
+| `mystery_box/` | Names of the ultra guns |
+| `smoke_grenade/` | The Smoke Grenade in the loadout, the workbench and the medals |
+| `starting_loadout/` | The unlocked loadout slots |
+| `zombie_builds/` | Camos and reticles of BO6 Zombie Builds |
+
 ## How a test works
 
-- `test_<name>.lua` tests `cursed_vanilla_plus_<name>_post.lua`. Rename both together: a test without its file fails.
+- `test_<name>.lua` tests `cursed_vanilla_plus_<name>_post.lua`. Rename or move both together: a test without its file fails.
 - A test builds a small stand-in for the game: a few widgets, a clock, the settings it needs. Then it loads our file and looks at what
   our file did to them.
 - `check.ps1` gives it `MOD_FILE` (our built file) and `OUT_FILE` (where the results go). Every check writes a line with `PASS` or `FAIL`.
-- `bo6_zombie_builds_example.json` holds BO6 Zombie Builds as Kronos saves them, for the tests that read them.
+- `bo6_zombie_builds_example.json` holds BO6 Zombie Builds as Kronos saves them, for the two tests that read them (`menus/lobby/`, `zombie_builds/`).
 
 ## What they cannot tell
 

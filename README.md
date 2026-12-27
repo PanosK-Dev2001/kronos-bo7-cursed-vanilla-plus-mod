@@ -549,7 +549,7 @@ Each setting is at the top of its file:
 | `CLAUDE.md`, `.claude/skills/` | Project guide for coding agents, and their step-by-step instructions: check, deploy and read the logs, add a feature, release |
 | `build.ps1` | Puts the mod together from `src/`, as Kronos wants it, in `build/` |
 | `check.ps1` | Checks the mod without the game: compiles the scripts, looks for calls to functions that do not exist, runs the Lua tests |
-| `tests/` | The Lua tests, one per menu or HUD file ([how they work](tests/README.md)) |
+| `tests/` | The Lua tests, one per menu or HUD file, in the same feature folders as `src/` ([how they work](tests/README.md)) |
 | `deploy.ps1` | Builds the mod and copies it into the Kronos mods folder |
 
 ## License
