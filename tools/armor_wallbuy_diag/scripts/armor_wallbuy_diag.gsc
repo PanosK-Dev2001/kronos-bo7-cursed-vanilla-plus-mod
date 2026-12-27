@@ -21,7 +21,8 @@
 // 2 blue, 3 purple.
 //
 // Naming: everything this tool adds starts with awd_ (Armor Wallbuy Diag).
-// Names without it belong to the game.
+// Names in capitals (GAME_...) are our labels for names of the game: src/core/scripts/game_names.gsc.
+// Names without either belong to the game.
 
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -85,46 +86,46 @@ function private awd_is_cursed_mode()
 // Q1: prices
 // ---------------------------------------------------------------------
 
-// level.var_139e91e252a2df0c (hashed name): the game's armor price list, one
+// level.GAME_VEST_PRICES: the game's armor price list, one
 // entry per vest level. The wall buy reads entry [ vest level + 1 ].costbase.
 function private awd_add_level_1_price()
 {
     level endon( #"game_ended" );
-    for ( second = 0; second < level.awd_max_seconds_waiting_for_prices && !isdefined( level.var_139e91e252a2df0c ); second++ )
+    for ( second = 0; second < level.awd_max_seconds_waiting_for_prices && !isdefined( level.GAME_VEST_PRICES ); second++ )
     {
         wait 1;
     }
-    if ( !isdefined( level.var_139e91e252a2df0c ) )
+    if ( !isdefined( level.GAME_VEST_PRICES ) )
     {
         awd_log( "PRICES never appeared" );
         return;
     }
-    // wallbuy::function_3401a0a7b55ffbdb (hashed name): true when one armor wall
+    // wallbuy::GAME_ONE_WALL_SELLS_ALL: true when one armor wall
     // sells every level in turn, false when each level has its own wall.
-    awd_log( "PRICES one_wall_sells_all=" + awd_to_text( wallbuy::function_3401a0a7b55ffbdb() ) );
+    awd_log( "PRICES one_wall_sells_all=" + awd_to_text( wallbuy::GAME_ONE_WALL_SELLS_ALL() ) );
     for ( vest_level = 1; vest_level <= 3; vest_level++ )
     {
-        awd_log( "PRICES level " + vest_level + ": " + awd_describe_price( level.var_139e91e252a2df0c[ vest_level ] ) );
+        awd_log( "PRICES level " + vest_level + ": " + awd_describe_price( level.GAME_VEST_PRICES[ vest_level ] ) );
     }
-    // level.var_1e9e024bcfca2274 (hashed name): the mode's armor values. The
+    // level.GAME_ARMOR_VALUES: the mode's armor values. The
     // three fields are the armor points of a level 1, 2 and 3 vest.
-    armor_values = level.var_1e9e024bcfca2274;
+    armor_values = level.GAME_ARMOR_VALUES;
     if ( isdefined( armor_values ) )
     {
-        awd_log( "ARMOR POINTS level1=" + awd_to_text( armor_values.var_3839236eb9dabdc4 )
-            + " level2=" + awd_to_text( armor_values.var_ba2fc513d06dd9d5 )
-            + " level3=" + awd_to_text( armor_values.var_c02aad60bddb8f16 )
-            + " starting_plates=" + awd_to_text( armor_values.var_794dfc5af7dde3a0 ) );
+        awd_log( "ARMOR POINTS level1=" + awd_to_text( armor_values.GAME_ARMOR_POINTS_LEVEL_1 )
+            + " level2=" + awd_to_text( armor_values.GAME_ARMOR_POINTS_LEVEL_2 )
+            + " level3=" + awd_to_text( armor_values.GAME_ARMOR_POINTS_LEVEL_3 )
+            + " starting_plates=" + awd_to_text( armor_values.GAME_STARTING_PLATES ) );
     }
 
-    if ( !isdefined( level.var_139e91e252a2df0c[ 1 ] ) )
+    if ( !isdefined( level.GAME_VEST_PRICES[ 1 ] ) )
     {
         level_1_price = spawnstruct();
         level_1_price.armorlevel = 1;
         level_1_price.costbase = level.awd_level_1_price;
         level_1_price.costrefill = level.awd_level_1_price;
-        level.var_139e91e252a2df0c[ 1 ] = level_1_price;
-        awd_log( "PRICES added level 1: " + awd_describe_price( level.var_139e91e252a2df0c[ 1 ] ) );
+        level.GAME_VEST_PRICES[ 1 ] = level_1_price;
+        awd_log( "PRICES added level 1: " + awd_describe_price( level.GAME_VEST_PRICES[ 1 ] ) );
     }
 }
 
@@ -201,8 +202,8 @@ function private awd_use_our_hint( armor_wall )
     {
         return;
     }
-    // Shared function "hash_eb2053cea864e5ab" (hashed name): the game's text function.
-    level.awd_previous_hint = utility::getsharedfunc( #"wallbuy_armor", #"hash_eb2053cea864e5ab" );
+    // Shared function "GAME_ARMOR_WALL_TEXT": the game's text function.
+    level.awd_previous_hint = utility::getsharedfunc( #"wallbuy_armor", #"GAME_ARMOR_WALL_TEXT" );
     if ( !isdefined( level.awd_previous_hint ) )
     {
         awd_log( "HINT the game's text function was not found" );
@@ -362,17 +363,17 @@ function private awd_everybody_has_vest_level( vest_level )
     return level.players.size > 0;
 }
 
-// player.var_a1faa64d8c07872e (hashed name): true while the player owns gold.
+// player.GAME_HAS_GOLD_VEST: true while the player owns gold.
 function private awd_has_gold()
 {
-    return istrue( self.var_a1faa64d8c07872e );
+    return istrue( self.GAME_HAS_GOLD_VEST );
 }
 
-// level.zm_mode_modifiers.var_2dc492758425fa76 (hashed name): true while the
+// level.zm_mode_modifiers.GAME_MODE_ONLY_GOLD_VEST: true while the
 // relic that takes all armor except gold is on.
 function private awd_is_gold_only_relic_on()
 {
-    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.var_2dc492758425fa76 );
+    return isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.GAME_MODE_ONLY_GOLD_VEST );
 }
 
 // ---------------------------------------------------------------------
@@ -518,7 +519,7 @@ function private awd_log_armor_changes()
     }
 }
 
-// armor::function_22290101992e4874 (hashed name): how many plates the player carries.
+// armor::GAME_COUNT_PLATES: how many plates the player carries.
 function private awd_describe_armor()
 {
     if ( !isplayer( self ) )
@@ -528,7 +529,7 @@ function private awd_describe_armor()
     return "player=" + awd_to_text( self.name )
         + " vest_level=" + awd_to_text( self.platecarrierlevel )
         + " armor=" + awd_to_text( self.armorhealth ) + "/" + awd_to_text( self.maxarmorhealth )
-        + " plates=" + awd_to_text( self armor::function_22290101992e4874() );
+        + " plates=" + awd_to_text( self armor::GAME_COUNT_PLATES() );
 }
 
 // ---------------------------------------------------------------------

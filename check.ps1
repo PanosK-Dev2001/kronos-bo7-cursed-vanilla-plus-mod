@@ -3,11 +3,11 @@
 #   .\check.ps1 -Only weapon_tabs        only the Lua tests with this in their name
 #   .\check.ps1 -KronosDir "E:\...\kronos" -LuaDll "E:\...\lua51.dll"   other install locations
 # What it does:
-#   1. builds the mod (build.ps1), which also checks file names and GAME_NAMES labels
+#   1. builds the mod and the tools of tools\ (build.ps1), which also checks file names and GAME_NAMES labels
 #   2. compiles every game script with Kronos's own compiler
 #   3. checks that every function our scripts call exists, in the same script or another one: the
 #      compiler does not look, so a wrong name would only show up as a match that does not load
-#      The same for level.cvp_ constants that are read but never set
+#      The same for level.cvp_ constants that are read but never set (level.tt_ in the test tools)
 #   4. runs the Lua tests in tests\ on the built files, with Lua 5.1 out of OBS Studio
 # The last line says whether everything passed; the exit code is 0 only then.
 # It cannot replace a match: what the game itself does is not checked here.
@@ -76,11 +76,11 @@ function Test-Calls($Scripts) {
         }
         # Calls inside the script, and functions handed over with &
         $own = ($scriptOfNamespace.Values | Where-Object { $_.File -eq $script.BaseName }).Functions
-        foreach ($name in ([regex]::Matches($code, "(?<![\w:.])&?(cvp_\w+)\s*\(|&(cvp_\w+)(?!\w|::)") | ForEach-Object { $_.Groups[1].Value + $_.Groups[2].Value } | Sort-Object -Unique)) {
+        foreach ($name in ([regex]::Matches($code, "(?<![\w:.])&?((?:cvp|tt)_\w+)\s*\(|&((?:cvp|tt)_\w+)(?!\w|::)") | ForEach-Object { $_.Groups[1].Value + $_.Groups[2].Value } | Sort-Object -Unique)) {
             $callsChecked++
             if (-not $own.ContainsKey($name)) { Add-Problem "$($script.Name) calls $name, which it does not have" }
         }
-        foreach ($call in ([regex]::Matches($code, '\b(cvp_\w+)::(\w+)') | ForEach-Object { $_.Value } | Sort-Object -Unique)) {
+        foreach ($call in ([regex]::Matches($code, '\b((?:cvp|tt)_\w+)::(\w+)') | ForEach-Object { $_.Value } | Sort-Object -Unique)) {
             $callsChecked++
             $namespace, $function = $call -split '::'
             $target = $scriptOfNamespace[$namespace]
@@ -94,14 +94,13 @@ function Test-Calls($Scripts) {
     return $callsChecked
 }
 
-# A constant that is read but set nowhere (a misspelled name) is undefined in the game. The test
-# tools in tools\ may set one too.
+# A constant that is read but set nowhere (a misspelled name) is undefined in the game. The mod's
+# scripts and the test tools' are checked together: a tool may set a field that the mod reads.
 function Test-FieldsAreSet($Scripts) {
     $codeOfAll = ($Scripts | ForEach-Object { Get-CodeOnly $_ }) -join "`n"
-    $codeOfTools = (Get-ChildItem (Join-Path $PSScriptRoot "tools") -Recurse -Filter *.gsc | ForEach-Object { Get-CodeOnly $_ }) -join "`n"
     $set = @{}
-    foreach ($found in [regex]::Matches("$codeOfAll`n$codeOfTools", "\blevel\.(cvp_\w+)(?:\s*\[[^\]]*\])*\s*(?:=(?!=)|\+\+|\+=|-=)")) { $set[$found.Groups[1].Value] = 1 }
-    $read = [regex]::Matches($codeOfAll, "\blevel\.(cvp_\w+)") | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+    foreach ($found in [regex]::Matches($codeOfAll, "\blevel\.((?:cvp|tt)_\w+)(?:\s*\[[^\]]*\])*\s*(?:=(?!=)|\+\+|\+=|-=)")) { $set[$found.Groups[1].Value] = 1 }
+    $read = [regex]::Matches($codeOfAll, "\blevel\.((?:cvp|tt)_\w+)") | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
     foreach ($name in $read) {
         if (-not $set.ContainsKey($name)) { Add-Problem "level.$name is read, but never set" }
     }
@@ -167,21 +166,26 @@ function Invoke-LuaTests($Tests) {
 }
 
 try {
-    & (Join-Path $PSScriptRoot 'build.ps1')
+    & (Join-Path $PSScriptRoot 'build.ps1') -Tools
     $scripts = @(Get-ChildItem (Join-Path $builtMod 'scripts') -Filter *.gsc)
     $luaFiles = @(Get-ChildItem (Join-Path $builtMod 'lua') -Filter *.lua)
+    # The tools of tools\, built beside the mod
+    $builtTools = @(Get-ChildItem (Join-Path $PSScriptRoot 'tools') -Recurse -Filter 'mod.json' | ForEach-Object { Join-Path $PSScriptRoot "build\$($_.Directory.Name)" })
+    $toolScripts = @(Get-ChildItem $builtTools -Recurse -Filter *.gsc)
+    $toolLuaFiles = @(Get-ChildItem $builtTools -Recurse -Filter *.lua)
     $tests = @(Get-ChildItem (Join-Path $PSScriptRoot 'tests') -Filter "test_*$Only*.lua")
     if (-not $tests) { throw "No test in tests\ has '$Only' in its name" }
 
     if (-not $Only) {
-        Write-Host "Scripts: compiling $($scripts.Count)"
-        Test-ScriptsCompile $scripts
-        $calls = Test-Calls $scripts
-        Test-FieldsAreSet $scripts
+        $allScripts = $scripts + $toolScripts
+        Write-Host "Scripts: compiling $($scripts.Count) of the mod, $($toolScripts.Count) of the tools"
+        Test-ScriptsCompile $allScripts
+        $calls = Test-Calls $allScripts
+        Test-FieldsAreSet $allScripts
         Write-Host "Scripts: checked $calls calls to functions of ours"
     }
     Import-Lua
-    foreach ($file in $luaFiles) {
+    foreach ($file in $luaFiles + $toolLuaFiles) {
         $syntaxError = [CheckLua]::Syntax($file.FullName)
         if ($syntaxError) { Add-Problem "Lua syntax: $syntaxError" }
     }

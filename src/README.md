@@ -58,7 +58,7 @@ The finished game knows its parts only by a hash, a fixed number made from their
   writes the hash in the place of the label. So it does not matter in which order Kronos loads the files.
 - **Used by a game script:** in `core/scripts/game_names.gsc`, also when only one script uses it, and the script writes the label:
   `level.GAME_BOX_WEAPON_LIST` for `level.var_54989577c4e434aa`. GSC can't keep such a name in a constant, so `build.ps1` writes it in the place of the label.
-  Not installed either. The scripts in `tools/` are copied as they are, so there the hash stands in the code, with a comment.
+  Not installed either. The tools in `tools/` use the same two lists.
 
 ## How it gets into the game
 

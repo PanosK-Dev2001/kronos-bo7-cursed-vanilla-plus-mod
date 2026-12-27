@@ -1,12 +1,13 @@
 # Builds the mod as Kronos wants it, from the feature folders in src\.
 #   .\build.ps1          makes build\cursed_vanilla_plus, ready to copy into cod25\kronos\mods
 #   .\build.ps1 -Zip     also packs it as build\cursed_vanilla_plus.zip
+#   .\build.ps1 -Tools   also builds the tool mods of tools\, each in build\<its name>
 # In src\ each feature has its own folder. Kronos reads flat folders: every script
 # in scripts\, every menu and HUD file in lua\, every picture in images\. So this only
 # collects the files. One thing it changes: it writes the game's own names in the place of our
 # readable labels. Menu and HUD files: GAME_NAMES.<label>, from src\core\ui\shared_game_names.lua.
 # Scripts: GAME_<label>, from src\core\scripts\game_names.gsc.
-param([switch]$Zip)
+param([switch]$Zip, [switch]$Tools)
 $ErrorActionPreference = 'Stop'
 
 $source = Join-Path $PSScriptRoot 'src'
@@ -109,6 +110,24 @@ foreach ($file in $files) {
     }
 }
 Write-Host "Built $($files.Count + 1) files -> $target"
+
+# The tool mods already have the folders Kronos wants, so they only get the names filled in
+if ($Tools) {
+    foreach ($toolMod in (Get-ChildItem (Join-Path $PSScriptRoot 'tools') -Recurse -Filter 'mod.json')) {
+        $tool = $toolMod.Directory
+        $toolTarget = Join-Path $PSScriptRoot "build\$($tool.Name)"
+        if (Test-Path $toolTarget) { Remove-Item $toolTarget -Recurse -Force }
+        New-Item -ItemType Directory -Force $toolTarget | Out-Null
+        Copy-Item $toolMod.FullName $toolTarget
+        foreach ($file in (Get-ChildItem $tool.FullName -Recurse -File | Where-Object { $_.Extension -in '.gsc', '.lua' })) {
+            $folder = Join-Path $toolTarget $folderOfType[$file.Extension]
+            New-Item -ItemType Directory -Force $folder | Out-Null
+            $text = if ($file.Extension -eq '.lua') { Get-FilledIn $file } else { Get-FilledInScript $file }
+            [IO.File]::WriteAllText((Join-Path $folder $file.Name), $text)
+        }
+        Write-Host "Built the tool $($tool.Name)"
+    }
+}
 
 if ($Zip) {
     $zipFile = "$target.zip"

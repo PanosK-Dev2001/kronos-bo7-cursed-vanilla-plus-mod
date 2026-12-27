@@ -17,7 +17,7 @@ It also clears the compiled scripts, so Kronos makes new ones. Extra tools, only
 
 | Option | Adds |
 |---|---|
-| `-TestTools` | `tools/test_tools`: Wonder Weapons and ultra guns from the box, Essence, salvage, damage, a count of drops, open map (doors, power, Pack-a-Punch). Switches at the top of its script |
+| `-TestTools` | `tools/test_tools`: Wonder Weapons and ultra guns from the box, Essence, salvage, damage, a count of drops, open map (doors, power, Pack-a-Punch). Switches at the top of `test_tools.gsc`, all explained in `tools/README.md` |
 | `-UiInspector` | `tools/ui_inspector`: logs HUD and menu parts |
 | `-Diag`, `-MenuDiag`, `-ArmorDiag` | Older diagnostics. Never on together with the mod for the last two |
 

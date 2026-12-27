@@ -4,12 +4,13 @@
 #   .\deploy.ps1 -MenuDiag               also deploy the loadout-menu diagnostic (Lua UI mod)
 #   .\deploy.ps1 -ArmorDiag              also deploy the armor wall buy diagnostic (GSC)
 #   .\deploy.ps1 -UiInspector            also deploy the UI inspector (Lua UI mod, logs HUD and menu parts; settings in its file)
-#   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Essence / open map (doors, power, Pack-a-Punch) and more, switches in its script (GSC)
+#   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Essence / open map (doors, power, Pack-a-Punch) and more, switches in test_tools.gsc (GSC)
 #   .\deploy.ps1 -KronosDir "E:\...\kronos"  other install location
 # Copied: mod.json, scripts/*.gsc, lua/*.lua and images/*.png (whichever the mod has).
 # Lua files and scripts in the game that the repo no longer has are deleted there.
 # The old compiled cache is deleted so Kronos rebuilds the scripts on the
 # next launch.
+# What each tool does: tools\README.md
 param(
     [string]$KronosDir = "D:\Games\Kronos BO7\cod25\kronos",
     [switch]$Diag,
@@ -67,22 +68,22 @@ function Copy-Mod([string]$Source, [string]$Id) {
     Write-Host "Deployed $Id -> $dst"
 }
 
-& (Join-Path $PSScriptRoot 'build.ps1')
+& (Join-Path $PSScriptRoot 'build.ps1') -Tools
 Copy-Mod (Join-Path $PSScriptRoot 'build\cursed_vanilla_plus') 'cursed_vanilla_plus'
 if ($Diag) {
-    Copy-Mod (Join-Path $PSScriptRoot 'tools\starting_loadout_diag') 'starting_loadout_diag'
+    Copy-Mod (Join-Path $PSScriptRoot 'build\starting_loadout_diag') 'starting_loadout_diag'
 }
 if ($MenuDiag) {
-    Copy-Mod (Join-Path $PSScriptRoot 'tools\loadout_menu_diag') 'loadout_menu_diag'
+    Copy-Mod (Join-Path $PSScriptRoot 'build\loadout_menu_diag') 'loadout_menu_diag'
 }
 if ($ArmorDiag) {
-    Copy-Mod (Join-Path $PSScriptRoot 'tools\armor_wallbuy_diag') 'armor_wallbuy_diag'
+    Copy-Mod (Join-Path $PSScriptRoot 'build\armor_wallbuy_diag') 'armor_wallbuy_diag'
 }
 if ($UiInspector) {
-    Copy-Mod (Join-Path $PSScriptRoot 'tools\ui_inspector') 'ui_inspector'
+    Copy-Mod (Join-Path $PSScriptRoot 'build\ui_inspector') 'ui_inspector'
 }
 if ($TestTools) {
-    Copy-Mod (Join-Path $PSScriptRoot 'tools\test_tools') 'test_tools'
+    Copy-Mod (Join-Path $PSScriptRoot 'build\test_tools') 'test_tools'
 }
 # The mod's old name. Both copies on at once would do everything twice.
 $oldCopy = Join-Path $modsDir 'cursed_starting_loadout'

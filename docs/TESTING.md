@@ -14,6 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
@@ -52,6 +53,17 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
 | The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
 | Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Test tools split into files
+
+**The change (2026-12-28):** `tools/test_tools` was one long script. Now each test has its own, and the names of the game have labels. The tests themselves do the same.
+
+**Checked without the game (2026-12-28):** `check.ps1` compiles them, and every function was compared with the old script.
+
+| Test | Status | Result |
+|---|---|---|
+| Deployed with `-TestTools` as the switches stand now, Cursed on Paradox Junction: a lot of Essence and salvage, all doors open, the power on, the Pack-a-Punch machine there, the ultra gun from the box | ⬜ | |
+| The same match: `test_tools/open_map_zm_sat_mantis.json` and `drops_zm_rb_r_mod.json` are written | ⬜ | |
 
 ## Zombie drops
 

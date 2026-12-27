@@ -25,6 +25,7 @@ Step by step, in `.claude/skills/`: `check-mod`, `deploy-and-read-logs`, `add-fe
 | `docs/game/` | How the game itself works: perks, augments, GobbleGums, relics, quests. Start with `WHAT_TOUCHES_WHAT.md` |
 | `docs/TESTING.md` | What is tested in the game and what is not. `tests/README.md`: the tests without the game |
 | `docs/FEATURES.md` | Every change in one line, for players |
+| `tools/README.md` | The test tools: which switch does what, and where the results are |
 | `docs/DEVLOG.md` | How we got here, and every pitfall we hit |
 | `openspec/` | Specs per feature, and the archived plans. Larger features start with a plan here |
 

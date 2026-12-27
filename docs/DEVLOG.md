@@ -893,3 +893,11 @@ and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying
   forced results of the box against the public copy of `magicbox.gsc`.
 - **Numbers:** the ones that need explaining became constants. Percentages, screen middles and places in a list stay.
 - **Proof that nothing changed:** the built scripts, with the constants' values put back, are the same as before, line by line. `check.ps1` now also finds a constant that is read but never set.
+
+**The tools too (2026-12-28, asked by the user).** `tools/` still had raw hashes in 111 places in its scripts, and nothing checked them.
+- **Same build, same checks:** `build.ps1 -Tools` fills in the labels (29 more, 118 now), `deploy.ps1` installs that, `check.ps1` compiles the tools and looks for wrong names.
+- **`test_tools` split:** eleven tests stood in one script of 1357 lines, with the explanations hundreds of lines above the code. Now each test has a script of its own with its explanation at the top,
+  and `test_tools.gsc` holds only the switches.
+- **`ui_inspector`:** its numbers have names, and its log says `pack_a_punch_level=` where it said `b9be=`.
+- **[tools/README.md](../tools/README.md)** lists every tool and switch, and which three diagnostics are finished.
+- **Proof:** a function by function comparison with the old script, and two of the inspector's tests gave the same results on the old and the new file. The third test has a mistake of its own and could not run.

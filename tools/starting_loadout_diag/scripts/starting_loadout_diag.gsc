@@ -4,20 +4,21 @@
 // Output: cod25/kronos/sld_diag/report_<mode>.json (keys l000, l001, ... in order).
 //
 // Questions this answers:
-//  Q1. Does the game's "loadout built" callback (level.var_1f72e89d9af3c430,
+//  Q1. Does the game's "loadout built" callback (level.GAME_ON_LOADOUT_BUILT,
 //      the one Kronos's mp_bo6_loadout.gsc uses) fire in Zombies, and what do
 //      the loadout fields hold (primary / secondary / tertiary / melee slot)?
 //  Q2. Which weapons go through the game's "add base attachments" hook
 //      (level.addbaseattachments) at spawn, in which order, and what does
 //      Cursed turn them into?
 //  Q3. Which weapons have a Zombie Build in self.favoriteweapons, and is it the
-//      same array Kronos fills as self.var_9b26c9a8c154627?
+//      same array Kronos fills as self.GAME_KRONOS_ZOMBIE_BUILDS?
 //  Q4. Does the game's "build from my Zombie Build" call
-//      (weaponmetadata::function_c68204eff69ed046) return a build for the
+//      (weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD) return a build for the
 //      weapons picked in the pregame loadout?
 //
 // Naming: everything this tool adds starts with sld_ (Starting Loadout Diag).
-// Names without it belong to the game, Kronos or Cursed Reimagined.
+// Names in capitals (GAME_...) are our labels for names of the game: src/core/scripts/game_names.gsc.
+// Names without either belong to the game, Kronos or Cursed Reimagined.
 
 #using scripts\common\callbacks;
 #using scripts\common\system;
@@ -71,15 +72,15 @@ function private sld_is_cursed_mode()
 // Q1: the game's "loadout built" callback (pass-through wrapper)
 // ---------------------------------------------------------------------
 
-// level.var_1f72e89d9af3c430 (hashed name): called at spawn with self = the
+// level.GAME_ON_LOADOUT_BUILT: called at spawn with self = the
 // player and the player's loadout as its argument.
 function private sld_hook_loadout_built_callback()
 {
     // Kronos sets this from an autoexec; wait so we wrap its function, not the reverse.
     waitframe();
     waitframe();
-    level.sld_previous_loadout_built_callback = level.var_1f72e89d9af3c430;
-    level.var_1f72e89d9af3c430 = &sld_on_loadout_built;
+    level.sld_previous_loadout_built_callback = level.GAME_ON_LOADOUT_BUILT;
+    level.GAME_ON_LOADOUT_BUILT = &sld_on_loadout_built;
     sld_log( "HOOK loadout callback wrapped, previous_defined=" + isdefined( level.sld_previous_loadout_built_callback ) );
 }
 
@@ -113,20 +114,19 @@ function private sld_on_loadout_built( loadout_struct )
     }
 }
 
-// The loadout fields we know. The var_ ones are hashed names for the weapons
-// the loadout already built: var_94d0... primary, var_c817... secondary,
-// var_9dce... tertiary (melee).
+// The loadout fields we know. The ones in capitals hold the weapons the loadout already built.
+// Tertiary is the melee weapon.
 function private sld_describe_loadout( loadout_struct )
 {
     return " primary=" + sld_to_text( loadout_struct.loadoutPrimary )
         + " pVariant=" + sld_to_text( loadout_struct.loadoutPrimaryVariantID )
         + " pAtt=[" + sld_list_to_text( loadout_struct.loadoutPrimaryAttachments ) + "]"
-        + " pObj=" + sld_weapon_name( loadout_struct.var_94d0f8ea18599de3 )
+        + " pObj=" + sld_weapon_name( loadout_struct.GAME_LOADOUT_STARTING_WEAPON )
         + " | secondary=" + sld_to_text( loadout_struct.loadoutSecondary )
         + " sVariant=" + sld_to_text( loadout_struct.loadoutSecondaryVariantID )
-        + " sObj=" + sld_weapon_name( loadout_struct.var_c817e40959fa971b )
+        + " sObj=" + sld_weapon_name( loadout_struct.GAME_LOADOUT_SECOND_WEAPON )
         + " | tertiary=" + sld_to_text( loadout_struct.loadoutTertiary )
-        + " tObj=" + sld_weapon_name( loadout_struct.var_9dcef9a8722c3abb )
+        + " tObj=" + sld_weapon_name( loadout_struct.GAME_LOADOUT_MELEE )
         + " | meleeSlot=" + sld_to_text( loadout_struct.loadoutMeleeSlot );
 }
 
@@ -199,10 +199,10 @@ function private sld_on_player_spawned( params )
 function private sld_write_spawn_report()
 {
     self endon( #"disconnect" );
-    // level.zm_mode_modifiers.var_a551bdc7e905a4fd (hashed name): true when the
+    // level.zm_mode_modifiers.GAME_MODE_FORCES_STARTING_WEAPONS: true when the
     // mode forces the starting weapons. level.builds_pap: Cursed Reimagined's
     // "Zombie Builds = PaP" option.
-    starting_override_active = isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.var_a551bdc7e905a4fd );
+    starting_override_active = isdefined( level.zm_mode_modifiers ) && istrue( level.zm_mode_modifiers.GAME_MODE_FORCES_STARTING_WEAPONS );
     sld_log( "SPAWN " + sld_describe_owner( self ) + " starting_override_active=" + starting_override_active + " cursed_builds_pap=" + istrue( level.builds_pap ) );
     self iprintlnbold( "[SLD diag] active, mode " + sld_to_text( level.sld_gametype ) );
     self sld_log_zombie_build_list( "spawn" );
@@ -233,7 +233,7 @@ function private sld_write_spawn_report()
 }
 
 // Logs which weapons have a saved Zombie Build: self.favoriteweapons (the
-// game's array) and self.var_9b26c9a8c154627 (hashed name, the array Kronos's
+// game's array) and self.GAME_KRONOS_ZOMBIE_BUILDS (the array Kronos's
 // zm_bo6_builds.gsc fills).
 function private sld_log_zombie_build_list( label )
 {
@@ -251,10 +251,10 @@ function private sld_log_zombie_build_list( label )
         sld_log( "FAV(" + label + ") " + sld_describe_keys( zombie_builds ) );
     }
 
-    kronos_zombie_builds = self.var_9b26c9a8c154627;
+    kronos_zombie_builds = self.GAME_KRONOS_ZOMBIE_BUILDS;
     if ( !isdefined( kronos_zombie_builds ) )
     {
-        sld_log( "KRONOSFAV(" + label + ") var_9b26c9a8c154627 undefined" );
+        sld_log( "KRONOSFAV(" + label + ") GAME_KRONOS_ZOMBIE_BUILDS undefined" );
     }
     else if ( isarray( kronos_zombie_builds ) )
     {
@@ -293,11 +293,11 @@ function private sld_try_build( label, weapon_name )
     self sld_try_build_one_name( label, weapon_name + "_mp" );
 }
 
-// weaponmetadata::function_c68204eff69ed046 (hashed name): builds the weapon
+// weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD: builds the weapon
 // from the player's Zombie Build, undefined if there is none.
 function private sld_try_build_one_name( label, weapon_name )
 {
-    built_weapon = self weaponmetadata::function_c68204eff69ed046( weapon_name );
+    built_weapon = self weaponmetadata::GAME_BUILD_FROM_ZOMBIE_BUILD( weapon_name );
     if ( !isdefined( built_weapon ) )
     {
         sld_log( "BUILD " + label + " " + weapon_name + " -> undefined (no Zombie Build)" );

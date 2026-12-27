@@ -1,39 +1,35 @@
--- UI Inspector: a test tool, not part of Cursed Vanilla Plus. Changes nothing in
--- the game (except FORCE_GAME_TABS, setting 7, a test switch): it only writes to the log.
+-- UI Inspector: a test tool, not part of Cursed Vanilla Plus. For any HUD or menu change it tells us which
+-- parts of the screen are where, under which name, how see-through, hidden or not.
+-- It only writes to the log, except with FORCE_GAME_TABS (setting 7).
 --
--- For any HUD or menu change: which parts of the screen are where, under which
--- name, how see-through, hidden or not. Set what to look at in SETTINGS below,
--- deploy with .\deploy.ps1 -UiInspector, play, read the log.
--- (Before 2026-12-17 the HUD Numeral Diagnostic, which found why the Roman numeral
--- box III beside the ammo was brighter than I and II.)
+-- How to use it:
+--   1. Set what to look at in SETTINGS below, and turn off what you don't need.
+--   2. Deploy with .\deploy.ps1 -UiInspector, and play.
+--   3. Read the log: cod25\poi_reg.log, the lines that start with "[uii]". The first one says what was on.
+--      The game writes this file anew at every start.
 --
--- The settings below are set for the menus (2026-12-17, BO7 / BO6 tabs): a text snapshot
--- of the whole screen each time another menu comes on top, the built widgets, and the
--- weapon lists. For the ammo corner again: REGION as written below,
--- SNAPSHOT_ON_WEAPON_SWITCH = true, SNAPSHOT_ON_MENU_CHANGE = false, TEXT_PARTS_ONLY = false.
+-- Set now (2026-12-18): the ammo corner of the match HUD. A snapshot of REGION a moment after each weapon
+-- switch, and the built widgets.
+-- For a menu instead: SNAPSHOT_ON_WEAPON_SWITCH = false, SNAPSHOT_ON_MENU_CHANGE = true, TEXT_PARTS_ONLY = true.
 --
--- Ways to look, each with its settings:
---   1. SNAPSHOTS of a part of the screen: every part that is on the screen inside
---      REGION, with its name, place, alpha and colour. Taken a moment after each
---      weapon switch, and/or every few seconds.
---   2. FOLLOWED WIDGETS: name widgets in FOLLOW_WIDGETS, and at every snapshot the
---      inspector logs everything inside them, hidden parts too, wherever they are.
---      This is how to see a part the game hides.
---   3. BUILT WIDGETS: logs the name and place of every widget the game builds, once
---      per name, to find the name of the widget you want to follow.
---   4. MENUS: logs which menu comes on top, and takes a snapshot a moment later.
---      With TEXT_PARTS_ONLY a snapshot lists every part with a text on the whole
---      screen, hidden ones too, with its text.
---   5. WEAPON LISTS: the rows of the weapon picker's grid each time they change, and
---      each weapon list the game reads, with the game code that read it. Read from
---      the places Kronos's own BO6 code uses (cod25\kronos\Assets\Lua\ui\LUIFPSCounter.lua).
---   6. INPUT: the events the menus get (gamepad buttons, sticks, keys), only logged.
--- Set now (2026-12-18) for the ammo corner of the match HUD: a snapshot of REGION a
--- moment after each weapon switch, and the built widgets (the weapon picture in the
--- circle, to be replaced by the ammo count).
+-- Ways to look, each with its settings (same numbers below):
+--   1. SNAPSHOTS of a part of the screen: every part that is on the screen inside REGION, with its name,
+--      place, alpha and colour. A moment after each weapon switch, and\/or every few seconds.
+--   2. FOLLOWED WIDGETS: at every snapshot, everything inside the widgets you name, hidden parts too,
+--      wherever they are. This is how to see a part the game hides.
+--   3. BUILT WIDGETS: the name and place of every widget the game builds, once per name. This is how to
+--      find the name of the widget you want to follow.
+--   4. MENUS: which menu comes on top, and a snapshot a moment later. With TEXT_PARTS_ONLY a snapshot has
+--      every part with a text on the whole screen, hidden ones too, with its text.
+--   5. WEAPON LISTS: the rows of the weapon picker each time they change, and each weapon list the game
+--      reads, with the game code that read it. Read from the places Kronos's own BO6 code uses
+--      (cod25\kronos\Assets\Lua\ui\LUIFPSCounter.lua).
+--   6. INPUT: the events the menus get (gamepad buttons, sticks, keys).
+--   7. GAME TABS: when does the game show its own BO7 \/ BO6 \/ MW3 tabs? Two questions the game asks itself.
 --
--- Log: Kronos's own log, cod25\poi_reg.log (rewritten at every game start).
--- Every line starts with "[uii]".
+-- Words: a widget is one piece of the screen (a button, a text, a picture), and has parts inside it. The
+-- finished game keeps only a hash of most names, a number such as "0x9caf71225181fa24". GAME_NAMES.<label>
+-- is our label for one that the mod uses too: src\core\ui\shared_game_names.lua, filled in by build.ps1.
 
 do
   ---------------------------------------------------------------------------
@@ -56,13 +52,15 @@ do
   --    "0x2d83a37b2e55844a"  GobbleGumPack: the GobbleGum overview
   --    "0x830b559187400e41"  ButtonOperatorSelect: a tile of the operator select screen
   local FOLLOW_WIDGETS = {}
-  -- A snapshot 2 s after a followed widget is built (at most this many times), with the
+  -- A snapshot a moment after a followed widget is built (at most this many times), with the
   -- chain of widgets above the newest one: where it sits on the screen.
   local SNAPSHOTS_AFTER_FOLLOWED_BUILT = 3
+  local WAIT_AFTER_FOLLOWED_MS = 2000
 
   -- 3. Built widgets.
   local LOG_BUILT_WIDGETS = true
   local MAX_BUILT_NAMES = 1500
+  local WAIT_AFTER_BUILT_MS = 1000       -- a new widget gets its place a moment later
 
   -- 4. Menus.
   local SNAPSHOT_ON_MENU_CHANGE = false
@@ -77,6 +75,7 @@ do
   local LOG_WEAPON_GRID = false          -- the picker grid's rows, each time they change
   local LOG_WEAPON_LIST_READS = false    -- each weapon list the game reads, and who read it
   local MAX_LIST_READ_LINES = 120
+  local MAX_CALLERS_SHOWN = 10           -- game code lines per read
 
   -- 6. Input: the events the game hands the menus (button presses, sticks). Each event
   -- name once; gamepad buttons with their fields, each different one once; stick
@@ -84,17 +83,18 @@ do
   local LOG_INPUT = false
   local MAX_INPUT_LINES = 300
   local STICK_LOGGED = 0.5
+  local STICK_MOST = 1.5                 -- a stick gives -1 to 1: a larger number is something else
   local STICK_PAUSE_MS = 300
 
   -- 7. The game's own game tabs (BO7 / BO6 / MW3) on the weapon list and the operator
-  -- screen. The game builds their row only when LOADOUT 0xfb63... answers yes; the
-  -- operator screen fills and filters it only when CONDITIONS 0x65b2... answers yes.
+  -- screen. The game builds their row only when the function TAB_ROW_SWITCH answers yes; the
+  -- operator screen fills and filters it only when PROJECT_FILTER_SWITCH answers yes.
   -- LOG_GAME_TAB_SWITCHES logs both answers (each different one once, with the file
   -- that asked); FORCE_GAME_TABS makes the first say yes everywhere and the second say
   -- yes only to the operator screen's two files.
   local LOG_GAME_TAB_SWITCHES = false
   local FORCE_GAME_TABS = false          -- tested 2026-12-17: breaks both screens, keep off
-  local TAB_ROW_SWITCH = "0xfb636265a05082e6"           -- LOADOUT
+  local TAB_ROW_SWITCH = GAME_NAMES.GAME_TABS_ON        -- LOADOUT
   local PROJECT_FILTER_SWITCH = "0x65b2cac5b9de3065"    -- CONDITIONS
   local OPERATOR_SCREEN_FILES = { "18b681130b27a7ac", "3ba5ac9a640c57e3" }   -- operator grid, SoloOperatorSelect
 
@@ -106,29 +106,40 @@ do
   local MAX_LINES = 9000
   local MAX_NODES = 20000                -- per walk of the UI tree
   local MAX_DEPTH = 60
+  local MAX_CHILDREN = 200               -- per widget
+  local MAX_PARENTS = 20                 -- in the chain of widgets above one
+  local MAX_CHILDREN_COUNTED = 500       -- per widget of that chain
+  local MAX_TEXT_SHOWN = 80              -- characters of a text on the screen
+  local MAX_FIELDS_SHOWN = 30            -- of an input event
+  local MAX_RESULTS = 4                  -- the most values a method of the game gives back: a rectangle has four
+  local MAX_HOOK_TRIES = 240             -- one every CHECK_EVERY_MS: 60 seconds
   local MAX_FOLLOWED_PER_NAME = 4        -- older ones are dropped
-  local NAME_FIELD = "0x08b72e07b55c3ac0"     -- the name a parent knows a part by
+  local NAME_FIELD = GAME_NAMES.ID       -- the name a parent knows a part by
 
-  -- Weapon values read by the game's ammo panel (ZMAmmoCounterPanel), in
-  -- _DataSources[ 0x08f7... ][ 0x95ee... ][ 0x4580... ][ 0xa0b6... ]. Found so far:
-  -- b9be = Pack-a-Punch level, 054c = its numeral picture, f41b = the weapon's slot (0, 1, 2).
+  -- Weapon values read by the game's ammo panel (ZMAmmoCounterPanel). The path: the steps from
+  -- _DataSources to them; the first one is "zm". What we don't know yet is called unknown in the log.
   local WEAPON_VALUE_PATH = { "0x08f73707b5922e00", "0x95ee2f82995715a1", "0x4580fab03b7eb9c0", "0xa0b610205f2c6e01" }
-  local WEAPON_VALUES = { "0xb9be8bf7eb142070", "0x45963cd627ebe312", "0xf41be628ad55d0c0", "0x054c01bb888dcd82",
-    "0x20314bccb6b5cf4c", "0xa6b5d80d724ad25e" }
+  local WEAPON_VALUES = {
+    { name = "pack_a_punch_level", field = "0xb9be8bf7eb142070" },
+    { name = "unknown_1", field = "0x45963cd627ebe312" },
+    { name = "slot", field = "0xf41be628ad55d0c0" },                -- 0, 1 or 2
+    { name = "numeral_picture", field = "0x054c01bb888dcd82" },     -- of the Pack-a-Punch level
+    { name = "unknown_2", field = "0x20314bccb6b5cf4c" },
+    { name = "unknown_3", field = "0xa6b5d80d724ad25e" },
+  }
 
-  -- The weapon picker's grid rows, where Kronos fills in names and pictures of BO6
-  -- weapons: _DataSources[ 0x08a9... ][ 0x41cb... ][ 0xf5e2... ][ 0x8c58... ][ 0x5ecb... ],
-  -- with the number of rows in field b1e5, and row i at [ i ] with the weapon name in 535b.
-  local WEAPON_GRID_PATH = { "0x08a94a07b5502cf8", "0x41cbd901b87fabb6", "0xf5e2f4190ce482de", "0x8c58f68f1b37dd22", "0x5ecb1da7ca511fb8" }
-  local WEAPON_GRID_COUNT = "0xb1e5e28e4479a274"
-  local WEAPON_GRID_ROW_NAME = "0x535bd91b0bf933c4"
-  -- Engine[ f060... ]( name ) gives a game data bundle. A weapon list bundle has a list
-  -- in field 41cb; each entry names a weapon in field 86d6. Kronos adds the BO6 weapons
-  -- to these lists, marked with field 1a8f = true.
+  -- The weapon picker: the steps from _DataSources to its values, and from there to the rows of its
+  -- grid, where Kronos fills in names and pictures of BO6 weapons. Row 5 is at [ 5 ].
+  local WEAPON_PICKER_PATH = { GAME_NAMES.WEAPON_MENU_DATA_1, GAME_NAMES.WEAPON_MENU_DATA_2, GAME_NAMES.WEAPON_MENU_DATA_3, "0x8c58f68f1b37dd22" }
+  local WEAPON_GRID = "0x5ecb1da7ca511fb8"
+  local WEAPON_GRID_COUNT = GAME_NAMES.COUNT
+  local WEAPON_GRID_ROW_NAME = "0x535bd91b0bf933c4"     -- of a row: the weapon's name
+  -- Engine: (name) -> a piece of the game's data. For a weapon list it holds a list of entries.
+  -- Kronos adds the BO6 weapons to these lists.
   local GET_BUNDLE = "0xf06093d047200548"
-  local BUNDLE_LIST = "0x41cbd901b87fabb6"
-  local LIST_ENTRY_WEAPON = "0x86d696ad252f1cb1"
-  local LIST_ENTRY_ADDED = "0x1a8f1706b0f16d97"
+  local BUNDLE_LIST = GAME_NAMES.WEAPON_MENU_DATA_2     -- the same name as that step above
+  local LIST_ENTRY_WEAPON = "0x86d696ad252f1cb1"        -- of an entry: the weapon's name
+  local LIST_ENTRY_ADDED = "0x1a8f1706b0f16d97"         -- of an entry: true when Kronos added it
 
   ---------------------------------------------------------------------------
   -- Helpers
@@ -163,7 +174,7 @@ do
     local method = get_field(object, method_name)
     if type(method) ~= "function" then return nil end
     local results = { pcall(method, object, ...) }
-    if results[1] then return unpack(results, 2, 5) end
+    if results[1] then return unpack(results, 2, 1 + MAX_RESULTS) end
     return nil
   end
 
@@ -192,8 +203,8 @@ do
     local node = rawget(_G, "_DataSources")
     for _, step in ipairs(WEAPON_VALUE_PATH) do node = get_field(node, step) end
     local text = ", values:"
-    for _, field in ipairs(WEAPON_VALUES) do
-      text = text .. " " .. field:sub(3, 6) .. "=" .. tostring(read_value(get_field(node, field)))
+    for _, value in ipairs(WEAPON_VALUES) do
+      text = text .. " " .. value.name .. "=" .. tostring(read_value(get_field(node, value.field)))
     end
     return text
   end
@@ -236,7 +247,7 @@ do
     if TEXT_PARTS_ONLY then
       local text = text_of(part)
       if text == nil then return nil end
-      return part_text(part, depth, rectangle_of(part)) .. ' text="' .. text:sub(1, 80) .. '"'
+      return part_text(part, depth, rectangle_of(part)) .. ' text="' .. text:sub(1, MAX_TEXT_SHOWN) .. '"'
     end
     local rectangle = rectangle_of(part)
     if rectangle == nil then return nil end
@@ -266,7 +277,7 @@ do
       end
       if depth < MAX_DEPTH then
         local children, child = {}, call_method(part, "getFirstChild")
-        while child ~= nil and #children < 200 do
+        while child ~= nil and #children < MAX_CHILDREN do
           children[#children + 1] = child
           child = call_method(child, "getNextSibling")
         end
@@ -279,7 +290,7 @@ do
   ---------------------------------------------------------------------------
   -- Catching widgets when the game builds them (for 2 and 3)
   ---------------------------------------------------------------------------
-  local menu_on_top = "none" -- name of the menu on top, as text (filled by 4)
+  local menu_on_top = "none"                 -- name of the menu on top, as text (filled by 4)
   local newest_followed = nil                -- the followed widget built last
   local waited_after_followed_ms = nil       -- counting towards a snapshot after it was built
   local followed_snapshots = 0
@@ -334,7 +345,7 @@ do
     for position = #waiting_built, 1, -1 do
       local entry = waiting_built[position]
       entry.waited_ms = entry.waited_ms + CHECK_EVERY_MS
-      if entry.waited_ms >= 1000 then
+      if entry.waited_ms >= WAIT_AFTER_BUILT_MS then
         table.remove(waiting_built, position)
         local parent = call_method(entry.widget, "getParent")
         log_line("built " .. entry.name .. " id=" .. tostring(get_field(entry.widget, "id")) .. " " .. rectangle_text(rectangle_of(entry.widget))
@@ -400,9 +411,9 @@ do
   -- The chain of widgets above a widget, up to the root: id, name, place, children.
   log_parents = function(widget)
     local part, depth = call_method(widget, "getParent"), 1
-    while part ~= nil and depth <= 20 do
+    while part ~= nil and depth <= MAX_PARENTS do
       local children, child = 0, call_method(part, "getFirstChild")
-      while child ~= nil and children < 500 do
+      while child ~= nil and children < MAX_CHILDREN_COUNTED do
         children = children + 1
         child = call_method(child, "getNextSibling")
       end
@@ -446,6 +457,13 @@ do
     return "other"
   end
 
+  -- The game's values behind the weapon picker, or nil.
+  local function weapon_picker_values()
+    local values = rawget(_G, "_DataSources")
+    for _, step in ipairs(WEAPON_PICKER_PATH) do values = get_field(values, step) end
+    return values
+  end
+
   local function counts_text(counts)
     return "BO7 " .. counts.BO7 .. ", BO6 " .. counts.BO6 .. ", other " .. counts.other
   end
@@ -453,8 +471,7 @@ do
   -- The grid's rows: logged when they changed since the last check.
   local last_grid_text = nil
   local function log_weapon_grid()
-    local grid = rawget(_G, "_DataSources")
-    for _, step in ipairs(WEAPON_GRID_PATH) do grid = get_field(grid, step) end
+    local grid = get_field(weapon_picker_values(), WEAPON_GRID)
     if grid == nil then return end
     local count = tonumber(read_value(get_field(grid, WEAPON_GRID_COUNT))) or 0
     local names, counts = {}, { BO7 = 0, BO6 = 0, other = 0 }
@@ -479,7 +496,7 @@ do
     for line in tostring(trace):gmatch("[^\n]+") do
       line = line:gsub("^%s+", "")
       local ours = line:find("stack traceback", 1, true) or line:find("ui_inspector", 1, true) or line:find("function 'pcall'", 1, true)
-      if line ~= "" and not ours and #places < 10 then places[#places + 1] = line:sub(1, 90) end
+      if line ~= "" and not ours and #places < MAX_CALLERS_SHOWN then places[#places + 1] = line:sub(1, 90) end
     end
     return table.concat(places, " < ")
   end
@@ -511,7 +528,7 @@ do
   end
 
   -- Our wrapper must sit on top of Kronos's, which adds the BO6 weapons to the lists:
-  -- wait until Kronos wrapped it (its flag __kronosWonderBundleOnce), or 60 s at most.
+  -- wait until Kronos wrapped it (its flag __kronosWonderBundleOnce), but not forever.
   -- The wrapper calls list_reads.log, so a reloaded copy of this file logs with its own.
   list_reads.log = log_list_read
   local hook_tries = 0
@@ -522,11 +539,11 @@ do
     if type(engine) ~= "table" or key == nil then return false end
     local current = engine[key]
     if type(current) ~= "function" then
-      if hook_tries == 240 then log_line("weapon list reads: no bundle function found") end
+      if hook_tries == MAX_HOOK_TRIES then log_line("weapon list reads: no bundle function found") end
       return false
     end
     if current == list_reads.wrapper then return true end
-    if not rawget(_G, "__kronosWonderBundleOnce") and hook_tries < 240 then return false end
+    if not rawget(_G, "__kronosWonderBundleOnce") and hook_tries < MAX_HOOK_TRIES then return false end
     local original = current
     list_reads.wrapper = function(...)
       local results = keep_all_results(original(...))
@@ -550,7 +567,7 @@ do
     rawset(_G, "UiInspectorInput", input)
   end
   local input_lines, input_names, input_buttons = 0, {}, {}
-  local clock_ms, last_stick_ms, last_event = 0, -1000000, nil
+  local clock_ms, last_stick_ms, last_event = 0, -STICK_PAUSE_MS, nil    -- so the first movement counts
 
   -- The plain fields of an event, sorted: "button=left down=true ...".
   local function event_fields(event)
@@ -560,7 +577,7 @@ do
         local kind = type(value)
         if kind == "string" or kind == "number" or kind == "boolean" then
           parts[#parts + 1] = tostring(key) .. "=" .. tostring(value)
-        elseif #parts < 30 then
+        elseif #parts < MAX_FIELDS_SHOWN then
           parts[#parts + 1] = tostring(key) .. ":" .. kind
         end
       end
@@ -574,7 +591,7 @@ do
     local moved = false
     pcall(function()
       for key, value in pairs(event) do
-        if type(value) == "number" and math.abs(value) >= STICK_LOGGED and math.abs(value) <= 1.5
+        if type(value) == "number" and math.abs(value) >= STICK_LOGGED and math.abs(value) <= STICK_MOST
           and not tostring(key):lower():find("controller", 1, true) then moved = true end
       end
     end)
@@ -662,9 +679,8 @@ do
   -- the game turns it off for Zombies. With FORCE_GAME_TABS it is turned on again
   -- for controller 0 whenever it is off. The row also needs the picker mode below
   -- to be the "weapon list" one; both are logged.
-  local WEAPON_TABS_MODEL = { "0x08a94a07b5502cf8", "0x41cbd901b87fabb6", "0xf5e2f4190ce482de", "0x8c58f68f1b37dd22" }
   local SEVERAL_GAMES_FLAG = "0xab55c08417b4a338"
-  local PICKER_MODE = "0xad24d66cac2db1e8"
+  local PICKER_MODE = "0xad24d66cac2db1e8"           -- 1: the weapon list, 2: the builds
   local flag_lines_seen = {}
 
   local function log_flag_once(line)
@@ -674,8 +690,7 @@ do
   end
 
   local function keep_several_games_flag_on()
-    local model = rawget(_G, "_DataSources")
-    for _, name in ipairs(WEAPON_TABS_MODEL) do model = get_field(model, name) end
+    local model = weapon_picker_values()
     local flag, mode = get_field(model, SEVERAL_GAMES_FLAG), get_field(model, PICKER_MODE)
     if flag == nil then return end
     local menu = tostring(menu_on_top)
@@ -712,7 +727,7 @@ do
     if type(original) ~= "function" then return false end
     module[key] = function(...)
       local file = asking_file()
-      local answers = (function(...) return { count = select("#", ...), ... } end)(original(...))
+      local answers = keep_all_results(original(...))
       local forced = FORCE_GAME_TABS and not answers[1] and makes_yes(file)
       if LOG_GAME_TAB_SWITCHES then pcall(log_switch_answer, switch_name, file, answers[1], forced) end
       if forced then answers[1] = true end
@@ -761,7 +776,7 @@ do
       if LOG_GAME_TAB_SWITCHES or FORCE_GAME_TABS then keep_several_games_flag_on() end
       if waited_after_followed_ms ~= nil then
         waited_after_followed_ms = waited_after_followed_ms + CHECK_EVERY_MS
-        if waited_after_followed_ms >= 2000 then
+        if waited_after_followed_ms >= WAIT_AFTER_FOLLOWED_MS then
           waited_after_followed_ms = nil
           followed_snapshots = followed_snapshots + 1
           snapshot("followed widget built")

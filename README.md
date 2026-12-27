@@ -443,7 +443,7 @@ Options:
 | `-Diag` | Also deploys the diagnostic tool (`tools/starting_loadout_diag`) |
 | `-MenuDiag` | Also deploys the menu diagnostic (`tools/loadout_menu_diag`). Never enable it together with the mod |
 | `-ArmorDiag` | Also deploys the armor diagnostic (`tools/armor_wallbuy_diag`). Never enable it together with the mod |
-| `-TestTools` | Also deploys the test tools (`tools/test_tools`): Wonder Weapons from the box, Ballistic Knife counts, 900000 Essence and 50000 salvage, a division by 0 as in the Rex Infernus boss fight, the map's ultra gun from every spin, the odds of its roll, the damage of every gun, a count of all drops, and an open map: all doors, the power and the Pack-a-Punch machine. Switches at the top of its script |
+| `-TestTools` | Also deploys the test tools (`tools/test_tools`): an open map, Essence and salvage, certain guns from the Mystery Box, and counts of damage, drops and odds. [All switches](tools/README.md#test_tools) |
 | `-UiInspector` | Also deploys the UI inspector (`tools/ui_inspector`), which logs HUD and menu parts. Changes nothing |
 | `-KronosDir "<path>\cod25\kronos"` | Your Kronos install is not at the default `D:\Games\Kronos BO7\cod25\kronos` |
 
@@ -537,11 +537,7 @@ Each setting is at the top of its file:
 | Path | What |
 |---|---|
 | `src/` | The mod, one folder per feature. [src/README.md](src/README.md) lists the folders; each has a README of its own |
-| `tools/starting_loadout_diag/` | Diagnostic mod used during development. Changes nothing in-game; logs the loadout, the starting-weapon hand-out and Zombie Builds. Deploy with `.\deploy.ps1 -Diag` |
-| `tools/loadout_menu_diag/` | Diagnostic used to find how the loadout menus work. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -MenuDiag` |
-| `tools/armor_wallbuy_diag/` | Diagnostic used to build the start without armor. Not part of the mod; don't enable both. Deploy with `.\deploy.ps1 -ArmorDiag` |
-| `tools/test_tools/` | Test tools, every Zombies mode, switches at the top of its script (1 = on). Not part of the mod. **Wonder Weapons:** every Mystery Box spin asks for the map's own Wonder Weapon (the box still checks its limit); in Survival (without Mister Peeks Mayhem) every spin is a Wonder Weapon roll. **Ballistic Knife:** a few seconds into a match it rolls the box's weapon lists 3000 times each, as the box does, and writes how many Ballistic Knives came out to `kronos/test_tools/rolls_<mode>.json`. **Essence:** every player gets 900000 Essence when round 1 starts, to check prices. **Salvage:** every player also gets 50000 salvage then, to craft. **Divide by 0:** two minutes into round 1 it divides by 0 once and writes the result to `kronos/test_tools/divide_<mode>.json`. **Ultra gun:** every spin gives the map's ultra gun until you hold it, then a Ray Gun. **Ultra odds:** counts the hits of the ultra gun's roll in 3000 rolls per round, to `odds_<map>.json`. **Damage:** writes each gun's damage per hit and per second, and zombie health, to `damage_<map>.json`. **Drops:** counts every item that lands on the ground, by what dropped it and by type, and the kills, to `drops_<mode>.json`; it changes no drop. **Open map:** three switches, for all doors open, the power on and the Pack-a-Punch quest done, a few seconds into round 1; it writes what it did to `open_map_<map>.json`. Not in Rogue Run or Starting Room. Deploy with `.\deploy.ps1 -TestTools` |
-| `tools/ui_inspector/` | Test tool for HUD and menu work. Changes nothing; writes `[uii]` lines to `cod25/poi_reg.log`. Settings at the top of its file: a part of the screen to log after each weapon switch or every few seconds; widgets to follow, hidden parts too; a list of every widget the game builds. Found why the Roman numeral boxes differ. Deploy with `.\deploy.ps1 -UiInspector` |
+| `tools/` | Small mods that help us test and look inside the game. Not part of the mod. [tools/README.md](tools/README.md) explains each |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
 | `docs/DECISIONS.md` | Which mode gets what, and what must stay as it is |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
