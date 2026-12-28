@@ -477,7 +477,7 @@ fire). `weapon getnoaltweapon()` gives the normal version. The `inventorytype` o
 `items_weapon_removeweapon` with that same weapon did nothing (logs, 2026-12-15). So the weapon we worked out is
 probably not quite the one in the list. `takeweapon()` with the gun taken from `getweaponslistall()` works, and takes both versions.
 
-### White loot outlines in Cursed Survival (open, low priority)
+### White loot outlines in Cursed Survival, Rogue Run and Starting Room (solved 2026-12-28)
 
 Seen by the user on 2026-12-15 (Survival with Mister Peeks Mayhem): loot and mystery box items have a white outline
 instead of their rarity color. Quick look, cause not found:
@@ -485,7 +485,15 @@ instead of their rarity color. Quick look, cause not found:
 - `common_item.gsc` picks a dropped item's state from `level.commonitem.raritydefs`. That list is loaded for every mode
   with an item list, and the Zombies modes in the game data that have one share the same one. So no difference per mode there.
 - `..._magic_box_bunny_rarity_white` in the Mayhem scripts is only a smoke effect.
-- Next step: compare with normal Survival, and with Cursed Survival without any mod.
+- **The cause:** Kronos starts exactly these three modes itself (`source_gametype` `local_zm_rb_r_mod_survival`, `local_zm_rb_echo` and
+  `local_zm_rb_startroom` in its `zm_local_start_post.lua`). Every other mode uses a playlist of the game, with about 50 settings (dvars); the
+  local modes get 2 to 4, and for some others Kronos writes a default.
+- **The setting is `0xf7c13201f7e94b73`:** 1 in the playlists, 0 in a local mode. Proven in two steps with a test tool (2026-12-28): ten missing
+  settings at once gave coloured outlines in Rogue Run, then this one alone gave them in Starting Room, the others logged as untouched.
+  In the public files we found only one reader, the item buttons of the inventory, which look up an item's colours another way when it is on.
+- **Order counts:** Kronos writes its settings about half a second before the start, so ours must come after (`request.written` exists then). A
+  resumed match gets no settings from Kronos at all.
+- **`Engine.ExecNow` is only there under its hash:** `rawget( Engine, "ExecNow" )` finds nothing. Our first test wrote no setting because of that, silently.
 
 ## Smoke Grenade in Zombies
 

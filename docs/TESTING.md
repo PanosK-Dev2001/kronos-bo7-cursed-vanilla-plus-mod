@@ -14,6 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Loot outlines](#loot-outlines) | The fix in the mod itself: all three modes, a resumed match, co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | The box in the other modes and with Custom, choosing in the row itself, co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
@@ -52,6 +53,24 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
 | The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
 | Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Loot outlines
+
+**The problem:** in Cursed Survival, Rogue Run and Starting Room dropped items had a white outline from a distance, not the colour of their rarity.
+
+**What we changed:** Kronos leaves one setting of the game off for these three modes. We turn it on just before the match starts.
+In the log (`poi_reg.log`): `loot outlines: Rogue Run: rarity colors were 0, now 1`.
+
+| Test | Status | Result |
+|---|---|---|
+| Test tool, ten settings at once: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Rogue Run on Ashes of the Damned. The user also saw it in Cursed Survival |
+| Test tool, only the one setting: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Starting Room on Kowakujo |
+| The mod itself, without the tool: Rogue Run | ⬜ | |
+| The mod itself: Cursed Survival | ⬜ | |
+| The mod itself: Starting Room | ⬜ | |
+| A resumed match after a restart of the game | ⬜ | |
+| A second match without a restart in between | ⬜ | |
+| Co-op: the other players' outlines | ⬜ | |
 
 ## Rewards box and CVP Unlocks
 

@@ -94,6 +94,12 @@ Directed never follows them.
 | [CVP Unlocks](../README.md#menus) | Two switches in a category of their own at the end of the Debug Options, On at first: the rewards of Rogue Run (also one by one, under Show More), and Zombies Intel. Off: you play without what we unlock |
 | [Debug Options](../README.md#menus) | Kronos's page in the settings has an icon, and no "Combat Roll Camera" twice at its end |
 
+## In Cursed Survival, Rogue Run and Starting Room
+
+| Feature | What changes |
+|---|---|
+| [Loot outlines](../README.md#loot-outlines) | Dropped items have an outline in their rarity colour from a distance, as in the other modes, instead of a white one |
+
 ## Only in Rogue Run
 
 | Feature | What changes |
