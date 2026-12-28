@@ -904,3 +904,20 @@ and their dates, moved to `docs/DECISIONS.md`. The steps for checking, deploying
 
 **Tests in feature folders (2026-12-28, asked by the user).** The 33 tests stood side by side in `tests/`. Now they are in the folders of `src/` (`tests/menus/lobby/`, `tests/hud/`...),
 and `check.ps1` finds a test in the wrong folder. The tests themselves did not change.
+
+## 2026-12-28: the ammo count hides at a weapon switch (branch `claude/ammo-circle-switch-fade-006307`)
+
+The user saw the ammo count in the weapon circle jump a little at a switch between guns with another number of digits. The centring stays; only the jump had to go.
+
+- **Cause, from old match logs:** the game changes the weapon's name first and the digits about 0.1 second later. So the new gun was first centred for the old gun's digits.
+- **Fix:** at a switch we make the numbers see-through, place them as before, and let them fade in after 0.5 seconds. Only the part with the numbers: the ammo mod icon and the tier don't move, so they stay.
+- **No second timer:** the check we already run every 0.1 second counts the time. A new switch starts the count again, and it runs before everything else, so an error elsewhere cannot leave the ammo hidden.
+- Not yet tested in the game.
+
+**From 10 to 9 while firing (2026-12-28, seen by the user).** The number slid to the middle. Hiding it was no option here, the user said.
+- **Cause:** our check runs every 0.1 second, so the 9 stood right of the middle until the next one.
+- **Fix:** our own function around `setText` of the three ammo numbers, as we already do for the names of the ultra guns. The check stays as a backup.
+- **First test: nothing followed** (log: `following 0 of 3 numbers`). We attached with `rawget` and `rawset`, but a part of the screen is no plain table in the game. The gun names use a plain assignment, now this too.
+  The offline test used plain tables and passed; its numbers now refuse `rawget` as the game's do.
+- **Second test: right with one gun, two slides left with akimbo.** Select fire changes two 1911s to one without a new weapon name, so nothing was hidden. And centring the pair for the left gun's
+  digits moved the right number too, which had not changed. Still to fix.

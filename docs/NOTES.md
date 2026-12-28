@@ -1153,6 +1153,13 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
   switching from a knife to a gun. We also subscribe to
   `DataSources.alwaysLoaded.player.currentWeapon.name` (`SubscribeToModel`, as the game's own
   WeaponImage does) and check at once.
+- **10 to 9 slid (2026-12-28):** the numbers are aligned to the right, and we looked at them only every 0.1 second. So the 9 stood where the last digit of the 10 was until the next check.
+  The game writes each ammo number with `setText` on its own part (public copy of `AmmoCounter`), so we now centre right after that call.
+  Attach with `number.setText = ...`: `rawget` and `rawset` fail on a part of the screen (log, 2026-12-28).
+- **Akimbo pistols held as one keep their weapon name** (log, 2026-12-28): only the left clip number goes, by its `SetVisible`.
+- **The name changes before the numbers** (match logs, seen again 2026-12-28): right after a switch from akimbo pistols the new gun still had their digits
+  (`2/2/3, panel at 82`), and its own one check later (`2/0/3, panel at 46`). That was the visible jump, so the numbers are hidden at a switch.
+  Only `AmmoCounter` is hidden: the panels around it hold the ammo mod and the tier, and by the public game files follow the game's setting for the ammo counter's opacity.
 
 - **The gun's name** beside the corner is a plain text in it, `0x2989878a1c3a5cd1` (the widget `WeaponName` is only for other HUDs). It is
   written with `setText` from `_DataSources` `0x08a25107b54a1a2f` > `0x4580fab03b7eb9c0` > `0xa55a4e6de0bb623a` > `0x455f116bf695c8f6`,
