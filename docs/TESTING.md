@@ -19,6 +19,8 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
+| [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Co-op | 57 |
+| [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Its list below; the user saw no problem while testing the rest | 57 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
@@ -437,6 +439,43 @@ duplicate, reset), every weapon class was there again.
 |---|---|---|
 | Cursed loadout: rename a build, go back to the list: still only pistols | ⬜ | |
 | The same after duplicate and reset | ⬜ | |
+
+## Ammo stays centred while you fire
+
+**The problem:** with less than 10 bullets left in the magazine the number slid to the middle a moment too late.
+
+**The fix (2026-12-28):** we centre in the same moment the game writes the number, instead of at the next check. In the log: `[cvp] ammo in circle: following 3 of 3 numbers` and `centred as the number changed, digits ...`.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed, Aetherium theme: fire from 10 to 9 and on to 0. No slide, and the number never disappears | ✅ | 2026-12-28 (the user on the call, and log), Cursed Survival on Paradox Junction, 1911 held as one pistol. The first version did not attach |
+| Reload: back to two digits without a slide | ✅ | 2026-12-28 (the user on the call: everything works fine; log) |
+| A gun with 100 bullets or more: from 100 to 99 | ✅ | 2026-12-28 (the user on the call, and log): changes at once, no slide. Its place with three digits is fine for the user too |
+| Akimbo guns: fire until both are under 10. Nothing moves | ✅ | 2026-12-28 (the user on the call, and log), standard on Paradox Junction, 1911: same place under 10 and through the reload. The version before moved both numbers |
+| Akimbo guns, select fire to one gun and back: the numbers disappear for a moment, no slide | ✅ | 2026-12-28 (the user on the call), 1911. The version before slid: the weapon's name does not change there. That was with half a second |
+| The same, now 0.25 seconds: still no slide, and is it the right time? | ✅ | 2026-12-28 (the user on the call: everything works fine; log) |
+| The same two with akimbo guns other than the 1911 | ✅ | 2026-12-28 (the user on the call, and log): an akimbo SMG (`sat_sm_bear`), standard on Paradox Junction |
+| Akimbo guns with three digits (101 and 101): in the middle, and nothing moves when it goes down | ✅ | 2026-12-28 (the user on the call, and log): perfect. The version before stood 12 too far right (screenshot) |
+| Co-op: your own ammo count | ⬜ | |
+
+## Ammo hides at a weapon switch
+
+**The problem:** the ammo count is centred in the weapon circle for each gun. After a switch to a gun with another number of digits you saw it jump to the left or right.
+
+**The fix (2026-12-28):** at a switch the numbers disappear for half a second, get their new place, and fade in. Setting: `SECONDS_HIDDEN_AT_SWITCH`. In the log:
+`[cvp] ammo in circle: numbers hidden at the switch to ..., own alpha 1.00` and `numbers back after the switch, alpha 1.00`, each once. Offline: all checks pass.
+
+| Test | Status | Result |
+|---|---|---|
+| Cursed, Aetherium theme: switch between two guns, one of them akimbo. The numbers disappear, come back, and don't jump | ⬜ | |
+| Is half a second right, or longer (up to 1 second)? | ⬜ | |
+| Switch very quickly many times, then wait: the numbers are back | ⬜ | |
+| The ammo mod icon and the Pack-a-Punch tier don't blink | ⬜ | |
+| Gun to melee weapon and back: the melee weapon keeps its icon, the numbers come back with the gun | ⬜ | |
+| Fire, reload, buy ammo: the numbers stay | ⬜ | |
+| Throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are back afterwards | ⬜ | |
+| Go down and get up, or die and respawn: the numbers are back | ⬜ | |
+| Another HUD theme during a match: the game's own ammo count, no hiding | ⬜ | |
 
 ## Operator order
 
