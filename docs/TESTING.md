@@ -14,7 +14,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Loot outlines](#loot-outlines) | The fix in the mod itself: all three modes, a resumed match, co-op | |
+| [Loot outlines](#loot-outlines) | The fix in the mod itself: Rogue Run, Starting Room, a resumed match, co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | The box in the other modes and with Custom, choosing in the row itself, co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
@@ -66,7 +66,7 @@ In the log (`poi_reg.log`): `loot outlines: Rogue Run: rarity colors were 0, now
 | Test tool, ten settings at once: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Rogue Run on Ashes of the Damned. The user also saw it in Cursed Survival |
 | Test tool, only the one setting: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Starting Room on Kowakujo |
 | The mod itself, without the tool: Rogue Run | ⬜ | |
-| The mod itself: Cursed Survival | ⬜ | |
+| The mod itself: Cursed Survival | ✅ | 2026-12-28 (the user on the call, and log), Paradox Junction |
 | The mod itself: Starting Room | ⬜ | |
 | A resumed match after a restart of the game | ⬜ | |
 | A second match without a restart in between | ⬜ | |
