@@ -495,6 +495,29 @@ instead of their rarity color. Quick look, cause not found:
   resumed match gets no settings from Kronos at all.
 - **`Engine.ExecNow` is only there under its hash:** `rawget( Engine, "ExecNow" )` finds nothing. Our first test wrote no setting because of that, silently.
 
+- **The other settings we looked at.** 13 settings (dvars) have the same value in all four playlists and are missing in the three local modes. Nobody knows
+  their real names. The first test set ten of them. Before it, in Rogue Run on Ashes of the Damned (log, 2026-12-28), five already had the playlists' value:
+
+| Setting | In the playlists | In a local mode | Result |
+|---|---|---|---|
+| `0xf7c13201f7e94b73` | 1 | 0, written by Kronos | **The cause** |
+| `0x479863b4738da210` | -240 | 40 | Not needed for the outlines |
+| `0x739bbd49f9779978` | 1 | 0 | Not needed |
+| `0xa1461e779d78662a`, `0xbaab65d95adecc36` | 1 | No value | Not needed |
+| `0x1851db151f127033`, `0x330ea57ea86fcb72`, `0x4f5db955e1b6ee9a`, `0x90e0d6a242bfc176`, `0xa51b2866600a0be5` | 15, 1, 5, 0, 30 | The same | Not needed |
+| `0xc5a3ce6529ef6314` | 1 | 0, written by Kronos | Not in the test |
+| `0x56c1e5374b115ae9` | 0 | 1, written by Kronos | Not in the test |
+| `0x0e4ee199928e3c65` | `sat_lb_events_s1_daisy` (text) | Not looked at | Not in the test |
+
+So if something else is different in Cursed Survival, Rogue Run or Starting Room only, start with the settings above that differ.
+
+**How to test such a setting again.** The test tool is deleted (2026-12-28), its way was:
+1. Wait until Kronos starts a match: the global `LUMEN_ZM_LOCAL_START.request`, with the mode in `request.record.source_gametype`. Act once `request.written` exists.
+2. Send Kronos's own command with `Engine.ExecNow` (found by its hash): `set #x3<hash without 0x> <value>`. Text goes in quotes.
+3. Log the value before and after. The functions that read a setting are in `cursed_vanilla_plus_loot_outline_rarity_colors_post.lua`, which does the same for its one setting.
+4. First set all of them. If that helps, set one alone and only log the others.
+5. A test that sets something for one mode should put the old value back when another mode starts, unless Kronos sets it there itself.
+
 ## Smoke Grenade in Zombies
 
 From the public copy of the game's data (2026-10-17). Tested 2026-12-20 on Paradox Junction, in Cursed and in standard (`zm_rb`): the grenade,
