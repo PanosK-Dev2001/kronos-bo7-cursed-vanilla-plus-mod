@@ -37,4 +37,4 @@ description: Add or change a feature or fix in Cursed Vanilla Plus, from the que
 
 9. **Test in the game:** the `deploy-and-read-logs` skill.
 
-10. Commit. Push and open a pull request only when the user says so.
+10. Commit, push and open the pull request: the `open-pull-request` skill, only when the user says so.

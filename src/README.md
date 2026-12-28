@@ -76,7 +76,7 @@ In the game, a file has no feature folder. That is why:
 ## Adding something
 
 1. Put it in the folder of its feature (`scripts/` or `ui/`, if it has them) and name it by the rules above. A new feature gets a folder of its own.
-2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself. Look in `core/ui/shared_game_names.lua` (Lua) or `core/scripts/game_names.gsc` (scripts) first for the hashes it needs.
-3. A setting goes in `core/scripts/cursed_vanilla_plus_settings.gsc`, a rule about modes in `core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
-4. Explain it in the folder's README, and add it to `docs/FEATURES.md`, `docs/DECISIONS.md` (which modes) and `docs/TESTING.md`.
+2. A new script: add its `#using` line and its `start()` call to `cursed_vanilla_plus.gsc`. A Lua file needs nothing, Kronos runs it by itself. Its parts, as far as it has them, in this order: settings, names of the game, timings, state, helpers, the numbered parts, start and undo. Look in `core/ui/shared_game_names.lua` (Lua) or `core/scripts/game_names.gsc` (scripts) first for the hashes it needs.
+3. An on/off or match setting goes in `core/scripts/cursed_vanilla_plus_settings.gsc`, a setting for the look of a menu or the HUD at the top of its Lua file, a rule about modes in `core/scripts/cursed_vanilla_plus_game_mode_rules.gsc`.
+4. Explain it in the folder's README, and add it to `docs/FEATURES.md`, `docs/DECISIONS.md` (which modes), `docs/TESTING.md`, `docs/DEVLOG.md` and, for players, the main `README.md`.
 5. Run `check.ps1`: it compiles everything and runs the tests, without the game.
