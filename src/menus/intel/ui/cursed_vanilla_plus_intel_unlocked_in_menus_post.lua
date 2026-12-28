@@ -5,6 +5,9 @@
 -- which always says no. We answer yes, so every piece counts as found: it can be opened,
 -- read and played, and the counts are full.
 --
+-- Only while the switch "Unlock Zombies Intel" is on (debug options of the settings; on until the player turns
+-- it off). Off: the game's own answers, so the menus show what the player really found (2026-12-28).
+--
 -- Nothing is saved, and matches do not see this: they read the player's own save (zombieIntel
 -- in the game's zombie_intel script). Keeping the pieces off the maps is a part of its own:
 -- cursed_vanilla_plus_intel_remove_from_maps.gsc.
@@ -15,16 +18,13 @@
 -- The box is in two places, each with three functions of its own: the Intel screen, and the
 -- panel at the bottom right while you choose a map and in the lobby.
 --
--- That panel also has the three challenges of every Survival map, with the same functions. With
--- Kronos's unlock options their rewards are yours already, so they show as complete too, in
--- Zombies only. Any other challenge keeps the game's values.
+-- That panel has other rewards too, with the same functions. Those of Rogue Run and
+-- Survival: cursed_vanilla_plus_map_rewards_box_post.lua. Any other keeps the game's values.
 --
 -- The hook on the game function is in cursed_vanilla_plus_menu_fixes_loader_post.lua.
 
 do
-  local UNLOCK_ALL_INTEL = true
-  local SHOW_REWARDS_AS_UNLOCKED = true
-  local SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE = true
+  local INTEL_SWITCH = "cvpintel"          -- in cursed_vanilla_plus_lobby_cvp_options_post.lua
   local IS_ALL_INTEL_UNLOCKED = "0x22db6014e3035dfc"   -- ZMIntelUtils: () -> false
   -- The reward box. Each function gives back a function( controller ), which the box calls for its value:
   -- complete: true or false (no lock, or the lock), bar: 0 to 1, percentage: text, such as "8%".
@@ -36,10 +36,13 @@ do
     complete = "0x2e14f2a942bbbe52", bar = "0x9a265b103329b52d", percentage = "0xb7b3ba969fa8b7bf" }
   local CHALLENGE_KINDS = "0x63b40d39f4a57bec"           -- PlaylistUtils: kind -> its number
   local KIND_INTEL = "0xfaeaf28f43731257"
-  local KIND_OF_PLAYLIST = "0xad525fbbec8e2a64"          -- in Zombies only the Survival maps have these; Multiplayer uses them too
-  local IS_ZOMBIES = GAME_NAMES.IS_ZOMBIES               -- GameModesUtils: () -> true or false
   local GET_TEXT = "0xaed84c33ec5f01ea"                  -- Engine: (text, values...) -> the text in your language
-  local PERCENT_TEXT, COUNT_TEXT = "0x0a7bcecec1a831b4", "0x4589b9d3130dd7a5"   -- "<number>%" and "<done>/<needed>"
+  local PERCENT_TEXT = "0x0a7bcecec1a831b4"              -- "<number>%"
+
+  local function is_intel_unlocked()
+    local options = rawget(_G, "CursedVanillaPlusOptions")
+    return type(options) ~= "table" or options.is_on == nil or options.is_on(INTEL_SWITCH)
+  end
 
   local fixes = rawget(_G, "CursedVanillaPlusMenuFixes")
   if type(fixes) ~= "table" then
@@ -49,7 +52,7 @@ do
 
   local fix = { module_name = "ZMIntelUtils", function_hash = IS_ALL_INTEL_UNLOCKED }
   function fix.own_answer(log_line)
-    if not UNLOCK_ALL_INTEL then return nil end    -- nil: the game's own answer
+    if not is_intel_unlocked() then return nil end    -- nil: the game's own answer
     log_line("all intel shown as found")
     return true
   end
@@ -66,18 +69,10 @@ do
     return games_text(PERCENT_TEXT, "100")
   end
 
-  -- A Survival challenge has a count there instead: "0/1" becomes "1/1".
-  local function full_count(text)
-    local needed = tonumber(tostring(text):match("/%s*(%d+)%s*$"))
-    if needed == nil then return text end
-    return games_text(COUNT_TEXT, needed, needed)
-  end
-
   -- Each gets the game's own value.
   local function always_true() return true end
   local function full_bar() return 1 end
   local MAP_REWARD = { complete = always_true, bar = full_bar, percentage = full_percentage }
-  local SURVIVAL_CHALLENGE = { complete = always_true, bar = full_bar, percentage = full_count }
 
   -- "full_values_for( controller, ... )": the full values for what the box shows now, or nil for
   -- the game's own. "..." are the sources.
@@ -94,7 +89,7 @@ do
           local succeeded, answer = pcall(function()
             local full_values = full_values_for(controller, unpack(sources, 1, sources.count))
             if full_values == nil then return game_value end
-            log_line((full_values == SURVIVAL_CHALLENGE and "Survival challenge" or "map reward") .. " shown as complete")
+            log_line("map reward shown as complete")
             return full_values[value_name](game_value)
           end)
           if succeeded then return answer end
@@ -108,15 +103,13 @@ do
 
   show_as_complete("intel screen", INTEL_SCREEN, function(controller, challenge_name_source)
     local challenge_name = challenge_name_source:GetValue(controller)
-    if not SHOW_REWARDS_AS_UNLOCKED or challenge_name == nil or challenge_name == "" then return nil end    -- "": no map chosen yet
+    if not is_intel_unlocked() or challenge_name == nil or challenge_name == "" then return nil end    -- "": no map chosen yet
     return MAP_REWARD
   end)
   show_as_complete("map selection", CHALLENGES_PANEL, function(controller, _, _, kind_source)
     local kinds = rawget(_G, "PlaylistUtils")[fix.game_hash("PushXHash", CHALLENGE_KINDS)]
     local kind = kind_source:GetValue(controller)
-    if SHOW_REWARDS_AS_UNLOCKED and kind == kinds[fix.game_hash("PushXHash", KIND_INTEL)] then return MAP_REWARD end
-    if SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE and kind == kinds[fix.game_hash("PushXHash", KIND_OF_PLAYLIST)]
-      and rawget(_G, "GameModesUtils")[fix.game_hash("PushXHash", IS_ZOMBIES)]() then return SURVIVAL_CHALLENGE end
+    if is_intel_unlocked() and kind == kinds[fix.game_hash("PushXHash", KIND_INTEL)] then return MAP_REWARD end
     return nil
   end)
 end

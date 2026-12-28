@@ -5,6 +5,7 @@
 #   .\deploy.ps1 -ArmorDiag              also deploy the armor wall buy diagnostic (GSC)
 #   .\deploy.ps1 -UiInspector            also deploy the UI inspector (Lua UI mod, logs HUD and menu parts; settings in its file)
 #   .\deploy.ps1 -TestTools              also deploy the test tools: Wonder Weapons / Essence / open map (doors, power, Pack-a-Punch) and more, switches in test_tools.gsc (GSC)
+#   .\deploy.ps1 -RewardTable            also deploy the reward table reader (Lua UI mod, logs the rewards of each map)
 #   .\deploy.ps1 -KronosDir "E:\...\kronos"  other install location
 # Copied: mod.json, scripts/*.gsc, lua/*.lua and images/*.png (whichever the mod has).
 # Lua files and scripts in the game that the repo no longer has are deleted there.
@@ -17,7 +18,8 @@ param(
     [switch]$MenuDiag,
     [switch]$ArmorDiag,
     [switch]$TestTools,
-    [switch]$UiInspector
+    [switch]$UiInspector,
+    [switch]$RewardTable
 )
 $ErrorActionPreference = 'Stop'
 
@@ -81,6 +83,9 @@ if ($ArmorDiag) {
 }
 if ($UiInspector) {
     Copy-Mod (Join-Path $PSScriptRoot 'build\ui_inspector') 'ui_inspector'
+}
+if ($RewardTable) {
+    Copy-Mod (Join-Path $PSScriptRoot 'build\reward_table_reader') 'reward_table_reader'
 }
 if ($TestTools) {
     Copy-Mod (Join-Path $PSScriptRoot 'build\test_tools') 'test_tools'

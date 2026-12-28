@@ -1,16 +1,17 @@
 # Lobby menus
 
 The Zombies lobbies: the list of buttons, the CVP OPTIONS page, your player card, the challenges
-panel and the order of the maps.
+panel, the order of the maps and the rewards box beside them.
 
 ## Files
 
 | File | Holds |
 |---|---|
 | `cursed_vanilla_plus_lobby_challenges_panel_post.lua` | Challenges panel of the Zombies lobby and the pause menu: no weekly page, the daily box as high as its rows |
-| `cursed_vanilla_plus_lobby_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does |
+| `cursed_vanilla_plus_lobby_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does. Also saves the CVP Unlocks of the Debug Options page |
 | `cursed_vanilla_plus_lobby_button_list_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel below it, CVP OPTIONS at the bottom left |
 | `cursed_vanilla_plus_map_selection_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
+| `cursed_vanilla_plus_map_rewards_box_post.lua` | The rewards box of a map at map selection: also in Rogue Run, hidden in Survival |
 | `cursed_vanilla_plus_lobby_player_card_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
 
 ## Functions: `cursed_vanilla_plus_lobby_challenges_panel_post.lua`
@@ -33,11 +34,15 @@ Offline test: `test_lobby_challenges_panel.lua` (29 checks).
 Test build of the OpenSpec change `start-without-armor-switch`: the armor option works, the HUD option does nothing yet.
 The page is the game's own settings screen. It asks the `OPTIONS` module for its pages and for the data of each row;
 while our page is open we answer with ours. A new option is one line in `OPTION_ROWS`.
+The CVP Unlocks are in `UNLOCK_ROWS`: the same kind of row, on until turned off (`on_at_first`). They stand on the Debug Options page, not on ours.
+"Unlock Rogue Run Rewards" is a choice of Off, On and Custom. Its switches under Show More are `REWARD_ROWS`: they have no entry of their own, the mix is saved as one, `cvproguemix` ("1,0,1,...").
+The order of `REWARD_ROWS` is also that of the list in `cursed_vanilla_plus_rogue_run_all_upgrades.gsc`: change both together.
 
 | Function | Does |
 |---|---|
 | `find_entry( entry )`, `is_on( option )` | Looks an option up in Kronos's BO6 build settings (`kronos_bo6_zmb`..`39`); `is_on` takes a change that still waits first |
 | `are_settings_loaded()` | True once Kronos has filled its settings, or after 5 seconds in the lobby without any |
+| `shared.is_on( entry )`, `shared.is_reward_unlocked( reward )`, `shared.unlock_rows()`, `shared.unlock_rows_with_show_more()`, `shared.new_group( heading, rows )` | For our other files, in the global table `CursedVanillaPlusOptions`: is this switch or this reward on (kept for half a second), the rows of the CVP Unlocks without and with Show More, and a group with a heading |
 | `remember( option, value )` | Changes only our own entry there, and tells Kronos to read its settings again |
 | `remember_wanted()` | Writes the changes in `shared.wanted` once the settings are loaded; tries again when the game refuses |
 | `log_loaded_options()` | Log, once: what the options were |
@@ -75,6 +80,21 @@ Multiplayer uses `LobbyPlayTab` too, so there we ask the game for the mode. Offl
 | `check_lobby( lobby )` | Timer: the routes, the bumpers, and the tabs of a lobby that was built before our hook |
 
 Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS and CAREER can't be reached with a mouse.
+
+## Functions: `cursed_vanilla_plus_map_rewards_box_post.lua`
+
+The game looks rewards up by a card's playlist number, and Kronos's own cards have numbers the table does not know. The box asks functions of
+`PlaylistUtils` for its values. While one of them runs, the game's list of cards holds a stand-in for Kronos's card, with the official number.
+The table and the numbers: `docs/NOTES.md`, "The rewards box at map selection". Offline test: `test_map_rewards_box.lua` (17 checks).
+
+| Name | Does |
+|---|---|
+| `ROGUE_RUN_PLAYLISTS` | Name of Kronos's card, and one official playlist of the same map and mode |
+| `with_official_playlist( card, playlist )` | The stand-in: the same card with the official number, and "I am a Survival card", because the game looks in this table only for those |
+| `ask_with_official_cards( games_function, player, ... )` | Runs a function of the game while the stand-ins are there. Outside of it everybody sees Kronos's cards |
+| `add_box_value( value_name, function_hash, change_value )` | One value of the box: asked with the stand-ins, then changed by `change_value` if there is one |
+| `add_completed_value( ... )` | The lock, the bar and the count: completed when `is_reward_unlocked( card, page )` says so. `UPGRADES_IN_BOX`: which page shows which permanent upgrade |
+| `count_fix.change_answers( ... )` | How many rewards: 0 in Survival; for our cards the game counts again with the stand-ins |
 
 ## Functions: `cursed_vanilla_plus_map_selection_order_post.lua`
 

@@ -21,7 +21,6 @@ local chosen = { [0] = "ashes", [1] = "" }; local source = { GetValue = function
 local function box(c) return ZMIntelUtils[LOCK](source)(c), ZMIntelUtils[BAR](source)(c), ZMIntelUtils[PERCENT](source)(c) end
 -- the challenges panel: the same three values, for every kind of challenge (3 = intel)
 Engine = { [H("0xaed84c33ec5f01ea")] = function(text, n, of) return text == "A:0x0a7bcecec1a831b4" and n .. " %" or text == "A:0x4589b9d3130dd7a5" and "^5" .. n .. "^7/" .. of or "?" end }
-local zombies = true; GameModesUtils = { [H("0x589367a5b3c4aa7f")] = function() return zombies end }
 local P_LOCK, P_BAR, P_PERCENT = H("0x2e14f2a942bbbe52"), H("0x9a265b103329b52d"), H("0xb7b3ba969fa8b7bf")
 PlaylistUtils = { [H("0x63b40d39f4a57bec")] = { [H("0xfaeaf28f43731257")] = 3, [H("0xad525fbbec8e2a64")] = 1, [H("0x5eaa799418505791")] = 2 },
   [P_LOCK] = function() return function() return false end end, [P_BAR] = function() return function() return 0.2 end end,
@@ -45,10 +44,14 @@ do
 end
 do
   make_panel(); local lock, bar, text = panel_shows(); check("map selection: complete, full bar, 100 also without a percentage", lock == true and bar == 1 and text == "100 %")
-  kind = 1; lock, bar, text = panel_shows(); check("Survival challenge: complete, full bar, 5/5", lock == true and bar == 1 and text == "^55^7/5")
-  zombies = false; lock, bar, text = panel_shows(); check("the same kind in Multiplayer keeps its own values", lock == false and bar == 0.2 and text == "^51^7/5")
-  zombies = true; kind = 2; lock, bar, text = panel_shows(); check("map selection: another challenge keeps its own values", lock == false and bar == 0.2 and text == "^51^7/5")
-  kind = 3; Engine = nil; check("map selection: after an error the game's own value", panel[3](0) == "")
+  kind = 1; lock, bar, text = panel_shows(); check("map selection: a reward of a playlist keeps its own values", lock == false and bar == 0.2 and text == "^51^7/5")
+  kind = 2; lock, bar, text = panel_shows(); check("map selection: another challenge keeps its own values", lock == false and bar == 0.2 and text == "^51^7/5")
+  kind = 3; local intel_on = false; CursedVanillaPlusOptions = { is_on = function(entry) return entry ~= "cvpintel" or intel_on end }
+  lock, bar, text = panel_shows(); check("switch off: the player's own progress at map selection", lock == false and bar == 0.2 and text == "")
+  lock, bar, text = box(0); check("switch off: and on the Intel screen", lock == false and bar == 0.08 and text == "8 %")
+  check("switch off: only the piece that was found", count() == 1)
+  intel_on = true; check("switch on again: all of it", count() == 11 and panel_shows() == true); CursedVanillaPlusOptions = nil
+  Engine = nil; check("map selection: after an error the game's own value", panel[3](0) == "")
 end
 CursedVanillaPlusMenuFixesLoader.stop(); check("after a reload undoes it: the game's answer", count() == 1)
 do local lock, bar, text = box(0); check("after a reload undoes it: the reward's own values", lock == false and bar == 0.08 and text == "8 %") end

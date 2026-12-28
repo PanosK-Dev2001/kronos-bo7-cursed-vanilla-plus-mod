@@ -8,9 +8,10 @@ Small mods and scripts that help us build and test Cursed Vanilla Plus. Players 
 |---|---|---|
 | `test_tools/` | Saves time in a test match: opens the whole map, gives Essence and salvage, makes the Mystery Box give a certain gun. And measures: damage, drops, odds | `.\deploy.ps1 -TestTools` |
 | `ui_inspector/` | For HUD and menu work: logs which parts of the screen are where, and under which name. Changes nothing | `.\deploy.ps1 -UiInspector` |
+| `reward_table_reader/` | For the rewards box at map selection: logs the game's rewards of each map, and every card you select. Changes nothing | `.\deploy.ps1 -RewardTable` |
 | `console_icon/` | For this PC only: gives the "Console Output" window of Kronos its own icon. `install_console_icon.ps1` starts it at every login | see the top of its files |
 
-After deploying, turn the tool on in the Kronos launcher. Both work together with the mod.
+After deploying, turn the tool on in the Kronos launcher. All work together with the mod.
 
 ### test_tools
 
@@ -34,6 +35,12 @@ After deploying, turn the tool on in the Kronos launcher. Both work together wit
 
 **Settings:** at the top of `ui_inspector/lua/ui_inspector_post.lua`, with an explanation of each way to look.
 **Results:** `cod25\poi_reg.log`, the lines that start with `[uii]`.
+
+### reward_table_reader
+
+**How:** open each Zombies mode and select its maps one by one. No match needed.
+**Results:** `cod25\poi_reg.log`, the lines that start with `[rewards]`. What each line means stands at the top of its file.
+The plan it belongs to: `openspec/changes/rewards-box-in-every-mode/`.
 
 ## Finished
 

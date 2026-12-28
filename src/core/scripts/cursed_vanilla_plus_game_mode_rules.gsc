@@ -88,6 +88,31 @@ function zombies_drop_no_equipment()
     return is_standard_or_survival() && option( "cvpdrops" ) == "1";
 }
 
+// The CVP Unlocks, switches in the debug options of the settings (the user, 2026-12-28). Unlike the options below
+// they are on until the player turns them off. The menu keeps both in the same place.
+function is_intel_unlocked()
+{
+    return option( "cvpintel" ) != "0";
+}
+
+// "Unlock Rogue Run Rewards": "0" is Off, "1" On, "2" Custom.
+function are_rogue_run_rewards_unlocked()
+{
+    return option( "cvproguerun" ) != "0";
+}
+
+// One of the eight. place: 0 to 7, in the order of the switches under Show More in the menu. With Custom the menu
+// keeps a list such as "1,0,1,1,0,1,1,1"; without a list all of them are on.
+function is_rogue_run_reward_unlocked( place )
+{
+    if ( option( "cvproguerun" ) != "2" )
+    {
+        return are_rogue_run_rewards_unlocked();
+    }
+    switches = strtok( option( "cvproguemix" ), "," );
+    return !isdefined( switches[ place ] ) || switches[ place ] != "0";
+}
+
 // An option of the lobby's CVP OPTIONS page: "1", "0", or "none" when it was never used.
 // The menu keeps it as an entry "name=value" in the settings of Kronos's BO6 builds:
 // cursed_vanilla_plus_lobby_cvp_options_post.lua.

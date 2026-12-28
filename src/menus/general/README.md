@@ -10,7 +10,7 @@ Debug Options page, and menu parts that are hidden.
 | `cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
 | `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle with only Black Ops 7 |
 | `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua` | Call of Duty HQ without the tabs STORE and BATTLE PASS, also in its side panel |
-| `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
+| `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, no double Combat Roll Camera rows, and the category CVP UNLOCKS at the end |
 | `cursed_vanilla_plus_menu_hide_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 
 ## Functions: `cursed_vanilla_plus_boot_into_bo7_post.lua`
@@ -58,16 +58,20 @@ out to bring one back. The Black Ops 7 menus ask other functions. Offline test: 
 One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
 page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
 wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
-adds its own rows to what our function gives. Offline test: `test_debug_options_page.lua` (13 checks).
+adds its own rows to what our function gives. Offline test: `test_debug_options_page.lua` (23 checks).
 
 | Name | Meaning |
 |---|---|
-| `PAGE_ICON`, `HIDE_DOUBLE_ROWS` | Settings |
+| `PAGE_ICON`, `HIDE_DOUBLE_ROWS`, `ADD_CVP_UNLOCKS` | Settings |
 | `for_each_row( list, use_row )` | Goes through the rows of all sections and groups |
 | `row_name( row_id, player )` | The name on the screen, or nil when the game does not know it yet |
 | `find_double_rows( sections, player )` | The rows whose name another row of the game's own page has too |
 | `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
-| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
+| `rows_to_hide( sections, player, log_line )` | The double rows, or none after an error |
+| `add_cvp_unlocks( our_copy, log_line )` | Step 1: puts our two switches at the end of the first group, the only one Kronos keeps, in the copy that `copy_without` made. Never copy that copy: the game stops with an error. The rows come from `lobby_cvp_options` |
+| `with_cvp_category( groups )` | Step 2: new groups, with our rows under the heading `CVP_UNLOCKS_HEADING`, now with the switches under Show More, which Kronos drops; nil when our rows are not on the page |
+| `window_fix.change_answers( ... )` | Puts step 2 in front of `UpdateOptions` of the window that draws the settings, after Kronos |
+| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows and with our switches. After an error: the game's own |
 
 ## Functions: `cursed_vanilla_plus_menu_hide_parts_post.lua`
 

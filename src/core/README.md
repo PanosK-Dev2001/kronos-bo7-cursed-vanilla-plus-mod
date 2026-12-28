@@ -54,7 +54,9 @@ Only answers questions; changes nothing in the game.
 | `shows_game_hud()` | True in Directed, and in standard, Survival, Rogue Run and Starting Room with the HUD option off |
 | `wunderfizz_waits_for_our_round()` | True in Cursed, and in standard and Starting Room with the option `cvpwunderfizz`. Not in Cursed Survival and Mister Peeks Mayhem |
 | `zombies_drop_no_equipment()` | True in the Cursed modes, and in standard and Survival with the option `cvpdrops`. Never in Directed, Rogue Run and Starting Room |
-| `option( name )` | An option of the CVP OPTIONS page as the match sees it: "1", "0" or "none" |
+| `is_intel_unlocked()`, `are_rogue_run_rewards_unlocked()` | The CVP Unlocks: yes unless the player turned the switch off |
+| `is_rogue_run_reward_unlocked( place )` | One of the eight permanent upgrades, 0 to 7 in the order of the menu: with Custom from the saved mix `cvproguemix` |
+| `option( name )` | An option of the CVP OPTIONS page, or a CVP Unlock, as the match sees it: "1", "0" or "none" |
 | `is_loading_saved_round()` | True while a saved match is being loaded. Asked by the debug log, the starting pistol and melee, and the armor |
 
 ## Functions: `cursed_vanilla_plus_settings.gsc`

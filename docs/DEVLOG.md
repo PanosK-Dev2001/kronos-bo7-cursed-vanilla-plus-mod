@@ -914,3 +914,19 @@ The user: opening Warzone crashes the client, so only Black Ops 7 should stand u
 - **How:** the page builds no tile for a game with a width of 0 columns, as we already used for FEATURED. Right after the game filled its list, every tile that is not `SAT`
   (its short text for Black Ops 7) gets 0. The page then sets the selection and the width itself, and our centring follows it.
 - **Safe side:** when Black Ops 7 is not in the list, nothing is hidden and the log names the games.
+
+## 2026-12-28: the rewards box and the CVP Unlocks (branch `feature/rewards-box-in-every-mode`)
+
+The user missed the box with a map's rewards in Rogue Run: it is in the real game, not in Kronos.
+
+- **Read the table first.** `tools/reward_table_reader` wrote the game's reward table and every card to the log. The rewards were all there; Kronos's cards only have playlist numbers the table does not know.
+- **A stand-in card instead of a box of our own.** Only while a function of the box runs, Kronos's card has the official number. The game does the rest, in its own look and language.
+- **A second lie was needed.** With the right number alone the box stays away: in Zombies the game looks in this table only for Survival cards.
+- **Switches, because "completed" is a claim.** Two in the Debug Options: Intel and Rogue Run Rewards. Off also means off in the match.
+- **No section of our own there, at first.** Kronos makes one list of the whole page and drops every other group, so our switches were its last rows, with "CVP Unlocks" in their names.
+- **First test:** the box was right on all 12 Rogue Run cards. The switches were missing: we copied our own copy of the page, and the game stops with an error there. The test now does the same as the game.
+- **Then a category after all,** asked by the user, as AUDIO DEVICE on the Audio page. Kronos only handles the list; the window that draws it comes after Kronos. There we take our rows out and give them a heading.
+
+**Rogue Run rewards one by one (2026-12-28, asked by the user).** Off, On or Custom, with a switch per reward under Show More, like the game's HUD Widget Visibility.
+- **Show More** is two fields on a row: a mark and the list of rows inside. Kronos copies only the number of each row, so we add them when the window draws the page.
+- **Custom by itself:** a row only knows its own change. An event of the game makes the other rows read their value again; a value that did not change does nothing, or they would call each other forever.

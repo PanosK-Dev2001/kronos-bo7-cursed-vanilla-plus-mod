@@ -87,17 +87,18 @@ Directed never follows them.
 | [BO7 and BO6 tabs](../README.md#menus) | On the weapon lists (with Carry Forward) and the operator screen (with BO6 Operators) |
 | [Camo categories](../README.md#menus) | In our order, the BO6 tile under its own name, Kronos's cut content split into BO7 Cut and BO7 PAP |
 | [Less clutter](../README.md#menus) | No level widget in the top bar, no mode box in the main menu, no XP tokens in the Zombies lobbies, loading screens and pause menu, no challenges in the lobby of a match about to begin |
-| [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved |
+| [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved. Can be switched off: see CVP Unlocks |
 | [Challenges panel](../README.md#menus) | In the Zombies lobby and the pause menu: no weekly page, and no empty space under the daily challenges |
 | [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
-| [Survival challenges](../README.md#menus) | The three challenges of every Survival map show as complete at map selection. Nothing is saved |
+| [Rewards box at map selection](../README.md#menus) | Rogue Run shows what a map has to earn, too. No box in Starting Room, Survival and Cursed Survival |
+| [CVP Unlocks](../README.md#menus) | Two switches in a category of their own at the end of the Debug Options, On at first: the rewards of Rogue Run (also one by one, under Show More), and Zombies Intel. Off: you play without what we unlock |
 | [Debug Options](../README.md#menus) | Kronos's page in the settings has an icon, and no "Combat Roll Camera" twice at its end |
 
 ## Only in Rogue Run
 
 | Feature | What changes |
 |---|---|
-| Every permanent upgrade | You own all eight from the first match: the uncommon and rare starting pistol, both extra portals, and Pack-a-Punch crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved |
+| Every permanent upgrade | You own all eight from the first match: the uncommon and rare starting pistol, both extra portals, and Pack-a-Punch crystals, Aether Tools, armor upgrades and Wonder Weapons among the rewards. Nothing is saved. Can be switched off, all or one by one: CVP Unlocks |
 | No perk machines | No perk machine can be bought from, as the game means it: one whose power comes on later in the match (Juggernog on Ashes of the Damned) is closed again and shows no box. Perks come from the rewards |
 | Power on at the start | On Ashes of the Damned all three generators are on from the start, as if the power quest were done, their three power switches flipped. The perk machines stay off |
 
