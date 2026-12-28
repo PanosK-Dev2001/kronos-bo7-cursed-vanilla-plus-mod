@@ -920,4 +920,5 @@ The user saw the ammo count in the weapon circle jump a little at a switch betwe
 - **First test: nothing followed** (log: `following 0 of 3 numbers`). We attached with `rawget` and `rawset`, but a part of the screen is no plain table in the game. The gun names use a plain assignment, now this too.
   The offline test used plain tables and passed; its numbers now refuse `rawget` as the game's do.
 - **Second test: right with one gun, two slides left with akimbo.** Select fire changes two 1911s to one without a new weapon name, so nothing was hidden. And centring the pair for the left gun's
-  digits moved the right number too, which had not changed. Still to fix.
+  digits moved the right number too, which had not changed. Now select fire counts as a switch (the left number goes or comes), and the pair keeps the place for the most digits the left number had.
+- **Third test: right,** with the 1911 (2026-12-28).

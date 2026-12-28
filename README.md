@@ -285,7 +285,8 @@ With any other theme you get the game's normal HUD. To have them with every them
   mode icons sit under the circle, the ammo mod icon and the Pack-a-Punch tier on its bottom edge. The
   scorestreak box sits at the end of the circle's lightning, with every weapon. Melee weapons keep their
   icon; the Ballistic Knife counts as a gun, since it has ammo. When you switch weapons, the ammo count disappears for
-  half a second and comes back in its new place, so you don't see it jump. While you fire, it stays centred: at 9 bullets the 9 is in the middle at once.
+  half a second and comes back in its new place, so you don't see it jump. While you fire, it stays centred: at 9 bullets the 9 is in the middle at once. Akimbo guns keep one place for both numbers, and
+  switching them to one gun with select fire hides the count for a moment too.
 
 **The Roman numeral boxes** beside the ammo (I, II and, with Mule Kick, III), in every Zombies mode, whatever the HUD option says, and with every
 HUD theme: the box of the weapon in your hands lights up in its rarity colour, equally bright for every slot. The

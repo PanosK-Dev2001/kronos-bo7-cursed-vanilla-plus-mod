@@ -24,9 +24,12 @@
 -- setText, so we step in right after it: the 9 is in the middle from its first moment. With
 -- the check alone it first stood where the last digit of the 10 was (the user, 2026-12-28).
 --
+-- Akimbo keeps one place for the pair instead: moving it for the left gun moved the right number too.
+--
 -- Weapon switch: guns with another number of digits get another place, and the game changes
 -- the numbers a moment after the weapon's name. So at a switch the numbers disappear at
--- once, get their new place while hidden, and fade in again (the user, 2026-12-28).
+-- once, get their new place while hidden, and fade in again (the user, 2026-12-28). The same when
+-- select fire changes akimbo pistols to one pistol or back.
 --
 -- The Pack-a-Punch tier (I, II, III): the game puts it closer to the circle's middle than
 -- the ammo mod icon on the other side. While the corner has the game's look we move only
@@ -118,8 +121,9 @@ do
 
   local state = {
     active = true,
-    widgets = {},          -- { widget, changed, digits, tier_moved, last_weapon, hidden_ammo, followed_numbers }
+    widgets = {},          -- { widget, changed, digits, tier_moved, last_weapon, hidden_ammo, followed_numbers, left_is_shown }
     scorestreaks = {},     -- { widget, moved }
+    most_left_digits = {},   -- akimbo: weapon -> the most digits its left number had
     log_lines = 0,
   }
   rawset(_G, "CursedVanillaPlusAmmoInCircle", state)
@@ -302,6 +306,17 @@ do
 
   local function rounded(number) return math.floor(number + 0.5) end
 
+  -- Akimbo: the pair keeps its place while you fire. Without this, both numbers moved when the
+  -- left gun fell under 10, also the right one, which had not changed (the user, 2026-12-28).
+  -- So the left number counts with the most digits this weapon has shown.
+  local function most_left_digits(entry, digits, read)
+    local weapon = entry.last_weapon or ""
+    local most = state.most_left_digits[weapon] or 0
+    -- Not while hidden: right after a switch the old gun's number can still stand there.
+    if digits > most and read == "" and entry.hidden_ammo == nil then state.most_left_digits[weapon] = digits end
+    return math.max(digits, most)
+  end
+
   -- Where the panel goes so the numbers' middle is the circle's middle.
   local function ammo_place_in_circle(entry)
     local counter = ammo_counter(entry)
@@ -312,60 +327,10 @@ do
     -- them as unread instead of 0, so they do not start far off the middle.
     if clip_digits == 0 then clip_digits, clip_read = DIGITS_WHEN_UNREAD, "?" end
     local numbers_left = RIGHT_CLIP_END - math.max(clip_digits * DIGIT_WIDTH, reserve_digits * RESERVE_DIGIT_WIDTH)
-    if left_clip_digits > 0 then numbers_left = LEFT_CLIP_END - left_clip_digits * DIGIT_WIDTH end
+    if left_clip_digits > 0 then numbers_left = LEFT_CLIP_END - most_left_digits(entry, left_clip_digits, left_read) * DIGIT_WIDTH end
     local numbers_middle_x = (numbers_left + RIGHT_CLIP_END) / 2
     return rounded(CIRCLE_MIDDLE.x - numbers_middle_x), rounded(CIRCLE_MIDDLE.y - NUMBERS_MIDDLE_Y),
       clip_digits .. clip_read .. "/" .. left_clip_digits .. left_read .. "/" .. reserve_digits .. reserve_read
-  end
-
-  ---------------------------------------------------------------------------
-  -- Centre the numbers in the same moment the game writes a new one
-  ---------------------------------------------------------------------------
-  local function centre_numbers_now(entry)
-    if not entry.changed then return end      -- the corner has the game's look
-    local left, top, digits = ammo_place_in_circle(entry)
-    if digits == entry.digits then return end
-    place_ammo_panel(entry, left, top)
-    entry.digits = digits
-    log_line("centred as the number changed, digits " .. digits .. ", panel at " .. left .. "," .. top)
-  end
-
-  -- Puts our function in the place of setText, only on this one number of this corner.
-  local function follow_number(entry, number)
-    local original_set_text = get_field(number, "setText")
-    if type(original_set_text) ~= "function" then log_line("setText of a number not found"); return false end
-    local function our_set_text(...)
-      local results = keep_all_results(original_set_text(...))
-      if state.active then pcall(centre_numbers_now, entry) end
-      return unpack(results, 1, results.count)
-    end
-    -- A plain assignment, no rawset: a part of the screen is not a plain table in the game
-    -- (first test, 2026-12-28: "following 0 of 3 numbers").
-    local succeeded, problem = pcall(function() number.setText = our_set_text end)
-    if not succeeded then log_line("a number cannot be followed: " .. tostring(problem)); return false end
-    entry.followed_numbers[#entry.followed_numbers + 1] = { number = number, original = original_set_text, ours = our_set_text }
-    return true
-  end
-
-  local function follow_numbers(entry)
-    if entry.followed_numbers ~= nil then return end
-    local counter = ammo_counter(entry)
-    if get_field(counter, CLIP) == nil then return end     -- not built yet: the next check tries again
-    entry.followed_numbers = {}
-    local followed_count = 0
-    for _, name in ipairs({ CLIP, LEFT_CLIP, RESERVE }) do
-      if follow_number(entry, get_field(counter, name)) then followed_count = followed_count + 1 end
-    end
-    log_line("following " .. followed_count .. " of 3 numbers")
-  end
-
-  local function stop_following_numbers(entry)
-    for _, followed in ipairs(entry.followed_numbers or {}) do
-      pcall(function()
-        if followed.number.setText == followed.ours then followed.number.setText = followed.original end
-      end)
-    end
-    entry.followed_numbers = nil
   end
 
   local function place_fire_mode(entry, under_the_circle)
@@ -426,6 +391,18 @@ do
     end
   end
 
+  -- The select fire button of akimbo pistols changes between two guns and one. The weapon's
+  -- name stays, only the left number goes or comes, and the numbers need another place. So we
+  -- hide them as at a weapon switch (the user, 2026-12-28).
+  local function hide_when_akimbo_changed(entry)
+    local left_is_shown = digits_of(get_field(ammo_counter(entry), LEFT_CLIP)) > 0
+    local was_shown = entry.left_is_shown
+    entry.left_is_shown = left_is_shown
+    if was_shown == nil or was_shown == left_is_shown then return end
+    if entry.hidden_ammo ~= nil and not entry.hidden_ammo.is_fading_in then return end    -- a weapon switch hides them already
+    hide_ammo_for_a_moment(entry)
+  end
+
   -- Every CHECK_EVERY_MS: keeps the numbers hidden, or lets them come back.
   local function count_down_hidden_ammo(entry)
     local hidden_ammo = entry.hidden_ammo
@@ -460,7 +437,62 @@ do
   end
 
   ---------------------------------------------------------------------------
-  -- 4. Our look or the game's look
+  -- 4. Centre the numbers in the same moment the game writes a new one
+  ---------------------------------------------------------------------------
+  local function centre_numbers_now(entry)
+    if not entry.changed then return end      -- the corner has the game's look
+    local left, top, digits = ammo_place_in_circle(entry)
+    if digits == entry.digits then return end
+    hide_when_akimbo_changed(entry)            -- before the move, so nobody sees it
+    place_ammo_panel(entry, left, top)
+    entry.digits = digits
+    log_line("centred as the number changed, digits " .. digits .. ", panel at " .. left .. "," .. top)
+  end
+
+  -- Puts our function in the place of the game's setText or SetVisible, only on this one number
+  -- of this corner. Ours calls the game's first, then centres.
+  local function follow_number(entry, number, function_name)
+    local original = get_field(number, function_name)
+    if type(original) ~= "function" then log_line(function_name .. " of a number not found"); return false end
+    local function ours(...)
+      local results = keep_all_results(original(...))
+      if state.active then pcall(centre_numbers_now, entry) end
+      return unpack(results, 1, results.count)
+    end
+    -- A plain assignment, no rawset: a part of the screen is not a plain table in the game
+    -- (first test, 2026-12-28: "following 0 of 3 numbers").
+    local succeeded, problem = pcall(function() number[function_name] = ours end)
+    if not succeeded then log_line("a number cannot be followed: " .. tostring(problem)); return false end
+    entry.followed_numbers[#entry.followed_numbers + 1] = { number = number, function_name = function_name, original = original, ours = ours }
+    return true
+  end
+
+  local function follow_numbers(entry)
+    if entry.followed_numbers ~= nil then return end
+    local counter = ammo_counter(entry)
+    if get_field(counter, CLIP) == nil then return end     -- not built yet: the next check tries again
+    entry.followed_numbers = {}
+    local followed_count = 0
+    for _, name in ipairs({ CLIP, LEFT_CLIP, RESERVE }) do
+      if follow_number(entry, get_field(counter, name), "setText") then followed_count = followed_count + 1 end
+    end
+    -- The left number also goes and comes without a new text: two akimbo pistols, or one.
+    local left_followed = follow_number(entry, get_field(counter, LEFT_CLIP), "SetVisible")
+    log_line("following " .. followed_count .. " of 3 numbers, left one shown or not: " .. tostring(left_followed))
+  end
+
+  local function stop_following_numbers(entry)
+    for _, followed in ipairs(entry.followed_numbers or {}) do
+      pcall(function()
+        local name = followed.function_name
+        if followed.number[name] == followed.ours then followed.number[name] = followed.original end
+      end)
+    end
+    entry.followed_numbers = nil
+  end
+
+  ---------------------------------------------------------------------------
+  -- 5. Our look or the game's look
   ---------------------------------------------------------------------------
   local function put_back(entry)
     show_pictures(entry, true)
@@ -484,6 +516,7 @@ do
     end
     follow_numbers(entry)
     if switched then hide_ammo_for_a_moment(entry) end
+    hide_when_akimbo_changed(entry)
     show_pictures(entry, false)
     local left, top, digits = ammo_place_in_circle(entry)
     place_ammo_panel(entry, left, top)

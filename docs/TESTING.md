@@ -18,7 +18,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
-| [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Akimbo, 100 bullets or more | none yet |
+| [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Akimbo guns other than the 1911, 100 bullets or more | none yet |
 | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Everything | none yet |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
@@ -391,8 +391,8 @@ duplicate, reset), every weapon class was there again.
 | Cursed, Aetherium theme: fire from 10 to 9 and on to 0. No slide, and the number never disappears | ✅ | 2026-12-28 (the user on the call, and log), Cursed Survival on Paradox Junction, 1911 held as one pistol. The first version did not attach |
 | Reload: back to two digits without a slide | ⬜ | |
 | A gun with 100 bullets or more: from 100 to 99 | ⬜ | |
-| Akimbo guns: fire until both are under 10. Nothing moves | ❌ | 2026-12-28 (the user on the call, and log): both numbers move when the left gun falls under 10 |
-| Akimbo guns, select fire to one gun and back: the numbers disappear for half a second, no slide | ❌ | 2026-12-28 (the user on the call, and log): they slide, the weapon's name does not change there |
+| Akimbo guns: fire until both are under 10. Nothing moves | ✅ | 2026-12-28 (the user on the call, and log), standard on Paradox Junction, 1911: same place under 10 and through the reload. The version before moved both numbers |
+| Akimbo guns, select fire to one gun and back: the numbers disappear for half a second, no slide | ✅ | 2026-12-28 (the user on the call), 1911. The version before slid: the weapon's name does not change there |
 | The same two with akimbo guns other than the 1911 | ⬜ | |
 
 ## Ammo hides at a weapon switch

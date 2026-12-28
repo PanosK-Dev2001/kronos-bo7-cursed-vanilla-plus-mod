@@ -198,6 +198,35 @@ weapon = "sat_me_knife_mp"; tick(); corner.clip:setText("7")
 check("melee: a new number moves nothing", corner.panel.place[5] == -125)
 corner.clip:setText("30"); weapon = "sat_ar_x_mp"; settle()
 
+-- Akimbo, with any weapon: firing never moves the pair, select fire hides the numbers like a switch
+corner.clip:setText("30"); corner.reserve:setText("120"); weapon = "sat_ar_x_mp"; settle()
+for _, gun in ipairs({ "sat_pi_alcor_mp", "t10_sm_akimbo_test_mp", "sat_sh_akimbo_test_mp+some_attachment" }) do
+  weapon = gun; tick(); corner.left_clip:setText("12"); corner.clip:setText("12"); corner.left_clip:SetVisible(true); settle()
+  check(gun .. ": the pair is centred", corner.panel.place[5] == 82 and numbers.alpha == OWN_ALPHA)
+  corner.clip:setText("9"); check(gun .. ": right gun under 10, nothing moves", corner.panel.place[5] == 82)
+  corner.left_clip:setText("9"); check(gun .. ": left gun under 10, nothing moves", corner.panel.place[5] == 82)
+  tick(); check(gun .. ": ... also not at the next check, and never hidden", corner.panel.place[5] == 82 and numbers.alpha == OWN_ALPHA and numbers.fade_ms == nil)
+  corner.clip:setText("12"); corner.left_clip:setText("12"); tick()
+  check(gun .. ": reload, nothing moves", corner.panel.place[5] == 82 and numbers.fade_ms == nil)
+  corner.left_clip:SetVisible(false)
+  check(gun .. ": select fire to one gun: hidden at once, new place", numbers.alpha == 0 and corner.panel.place[5] == 46)
+  ticks(TICKS_HIDDEN); check(gun .. ": the number is back, same place", numbers.alpha == OWN_ALPHA and corner.panel.place[5] == 46); settle()
+  corner.clip:setText("9"); check(gun .. ": one gun under 10: centred at once, not hidden", corner.panel.place[5] == 36 and numbers.alpha == OWN_ALPHA)
+  corner.clip:setText("12"); corner.left_clip:setText("9"); numbers.fade_ms = nil
+  corner.left_clip:SetVisible(true)
+  check(gun .. ": back to two guns: hidden, the pair's own place", numbers.alpha == 0 and corner.panel.place[5] == 82)
+  settle(); corner.left_clip:SetVisible(false); settle()
+end
+-- The game shows the left number without its SetVisible: the check every 0.1 second sees it too
+corner.left_clip.visible = true; tick()
+check("select fire seen by the check only: hidden", numbers.alpha == 0)
+settle(); corner.left_clip.visible = false; tick(); settle()
+-- A small akimbo gun after a big one: the old gun's two digits do not count for it
+weapon = "sat_pi_alcor_mp"; tick(); corner.left_clip:setText("12"); corner.left_clip:SetVisible(true); settle()
+weapon = "sat_sh_small_akimbo_mp"; subscribers[1](); tick(); corner.left_clip:setText("2"); corner.clip:setText("2"); settle()
+check("akimbo with one digit each: centred for one digit", corner.panel.place[5] == 68)
+corner.left_clip:SetVisible(false); corner.clip:setText("30"); weapon = "sat_ar_x_mp"; settle()
+
 local real_theme_check = CursedVanillaPlusHudChangesAllowed.allows_our_hud
 switch_to("sat_sh_y_mp")
 CursedVanillaPlusHudChangesAllowed.allows_our_hud = function() error("test") end
@@ -225,7 +254,7 @@ check("stop: the numbers are not followed any more", corner.panel.place[5] == -1
 check("stop while hidden: numbers back", numbers.alpha == OWN_ALPHA and new_corner.counter.alpha == 1)
 check("stop: scorestreak box put back", same(streaks.place, 0, 0, 0, 0, 0, 0, 0, 0))
 check("stop: put back", main.visible and corner.panel.place[5] == -125 and tier_place()[5] == 91)
-local followed_all = false; for _, l in ipairs(lines) do if l:find("following 3 of 3 numbers", 1, true) then followed_all = true end end
+local followed_all = false; for _, l in ipairs(lines) do if l:find("following 3 of 3 numbers, left one shown or not: true", 1, true) then followed_all = true end end
 check("all three numbers are followed", followed_all)
 local errors = 0; for _, l in ipairs(lines) do if l:find("ERROR") then errors = errors + 1; say("   " .. l) end end
 check("no errors in the log", errors == 0)

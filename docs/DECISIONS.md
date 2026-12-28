@@ -63,6 +63,7 @@ In the Zombies lobby, all Off at first (`lobby_cvp_options`). The Cursed modes a
 | Places of the ammo count in the weapon circle, confirmed by the user: see [NOTES.md](NOTES.md). Aetherium theme only | 2026-12-18 | `ammo_in_weapon_circle` |
 | The ammo count in the circle hides for a moment at a weapon switch, so its jump to the new place is not seen. The centring stays. Starts at 0.5 seconds; the user tunes it in the game (0.5 to 1) | 2026-12-28 | `ammo_in_weapon_circle` |
 | While you fire (10 to 9) the ammo count is centred at once and never disappears | 2026-12-28 | `ammo_in_weapon_circle` |
+| All akimbo weapons: changing between two guns and one (select fire) hides the ammo count like a weapon switch. While firing, the pair keeps its place | 2026-12-28 | `ammo_in_weapon_circle` |
 | With the Mission Tracker setting Off the quest tracker stays hidden, also after the match-start intro. Never in Directed, where it always stays on | 2026-12-21 | `mission_tracker_hide_when_off` |
 
 ### Menus
