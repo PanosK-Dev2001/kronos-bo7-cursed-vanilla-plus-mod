@@ -24,6 +24,7 @@ Two files lie outside the folders:
 | [`zombie_builds/`](zombie_builds/README.md) | Your saved builds count in more places | Weapons from the ground; camos and reticles of BO6 weapons |
 | [`smoke_grenade/`](smoke_grenade/README.md) | The Smoke Grenade in Zombies | Loot, workbench, loadout menu, medal |
 | [`zombie_drops/`](zombie_drops/README.md) | What killed zombies leave on the ground | No lethals, tacticals and scorestreaks; half of them become salvage |
+| [`loot_outlines/`](loot_outlines/README.md) | The outline of dropped items | Its rarity colour in Cursed Survival, Rogue Run and Starting Room too |
 | [`gobblegums/`](gobblegums/README.md) | GobbleGum changes | Power-ups drop in front of you; the GobbleGum HUD |
 | [`economy/`](economy/README.md) | What you earn and pay in the Cursed modes | Ammo crate prices; 150 Essence for a critical melee kill |
 | [`machines/`](machines/README.md) | The machines on the map | Der Wunderfizz at round 25; the Pack-a-Punch bug fix (no second gun) |

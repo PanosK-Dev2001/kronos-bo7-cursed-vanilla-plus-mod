@@ -14,6 +14,7 @@ The normal Cursed modes, with a few improvements:
 - **Less clutter on the floor:** killed zombies drop no lethals, tacticals and scorestreaks, only salvage, armor plates and ammo, with a little more salvage. In standard and Survival matches it is an option.
 - **CVP OPTIONS in the Zombies lobby:** turn the start without armor and our HUD on for standard and Survival matches too, the HUD for Rogue Run and Starting Room, Der Wunderfizz at round 25 for standard and Starting Room, and the zombie drops for standard and Survival.
 - **Other ammo crate prices,** lower in Mister Peeks Mayhem.
+- **Loot outlines in their rarity colour in Cursed Survival, Rogue Run and Starting Room too:** from a distance they were white there.
 - **GobbleGums drop their power-up in front of you, in every Zombies mode,** as in BO6, instead of starting it at once.
 - **Weapons from the ground get your Zombie Build, in every Zombies mode:** a weapon knocked out of
   the Mystery Box comes with your attachments and camo.
@@ -213,6 +214,11 @@ up gives you your Zombie Build of that weapon: its attachments, camo and everyth
   (they keep their Pack-a-Punch parts, such as the 1911's explosive rounds), weapons from the
   Pack-a-Punch machine, and weapons a quest or challenge puts on the ground (such as the relic pistol
   on Astra Malorum and the Kowakujo Easter egg weapons with their charms).
+
+### Loot outlines
+
+From a distance, a dropped item has an outline in the colour of its rarity. In Cursed Survival, Rogue Run and Starting Room every
+outline was white in Kronos. With this mod they have their colour there too. The other modes always had it.
 
 ### Wonder Weapons in the Mystery Box
 
