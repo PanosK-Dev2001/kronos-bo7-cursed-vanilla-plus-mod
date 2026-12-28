@@ -98,6 +98,12 @@ The rewards box at map selection (`map_rewards_box`, 2026-12-28):
 | All Zombies Intel open, while the Intel switch is On. Menu only: never write it into the save | 2026-12-20, switch 2026-12-28 | `intel_unlocked_in_menus` |
 | Hidden menu parts, such as the XP tokens | | `menu_hide_parts` |
 
+## In Cursed Survival, Rogue Run and Starting Room
+
+| Feature | Decided | File |
+|---|---|---|
+| Dropped items have an outline in their rarity colour, as in every other mode. No option: it is a fix | 2026-12-28 | `loot_outline_rarity_colors` |
+
 ## Only in Rogue Run
 
 | Feature | Decided | File |

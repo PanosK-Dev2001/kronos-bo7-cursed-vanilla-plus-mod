@@ -931,6 +931,16 @@ The user missed the box with a map's rewards in Rogue Run: it is in the real gam
 - **Show More** is two fields on a row: a mark and the list of rows inside. Kronos copies only the number of each row, so we add them when the window draws the page.
 - **Custom by itself:** a row only knows its own change. An event of the game makes the other rows read their value again; a value that did not change does nothing, or they would call each other forever.
 
+## 2026-12-28: loot outlines in their rarity colour (branch `fix/loot-outline-colors`)
+
+White outlines in Cursed Survival, Rogue Run and Starting Room, open since 2026-12-15.
+
+- **A test that proved nothing:** the first tool looked for the game's `ExecNow` by its plain name, found nothing and wrote no setting. The offline test had the plain name too, so it passed.
+  Now the tool logs an error, and the test only has the function under its hash, as the game does.
+- **Ten settings, then one.** All ten missing settings gave the right colours. A second version changed only the main suspect and logged the other nine as untouched, after a
+  restart of the game, because the values of the match before stay.
+- **Not put back afterwards.** The tool did that. In a resumed match Kronos writes no settings, so putting back 0 could have made the outlines white in a mode where they are right.
+
 ## 2026-12-28: the ammo count hides at a weapon switch (branch `claude/ammo-circle-switch-fade-006307`)
 
 The user saw the ammo count in the weapon circle jump a little at a switch between guns with another number of digits. The centring stays; only the jump had to go.
