@@ -112,6 +112,9 @@ GAME_WUNDERFIZZ_PERKS = var_d2a7b8fafa40d741;               // bought perks that
 GAME_ENOUGH_PERKS_BOUGHT = var_865fa84b8f7cc220;            // level: the mark that they were bought; the Rex Infernus boss rush sets it too. Saved with the match
 GAME_PERKS_BOUGHT = var_af8e5ce115d7696f;                   // level: how many the team bought. Saved with the match
 
+// ---- Perk machines ----
+GAME_CLOSE_PERK_MACHINE = function_d3eec0146d52a887;        // perk_machines:: ( spot of the machine ): no power and unusable, so it shows no box. Rogue Run closes them with it
+
 // ---- Drops of zombies ----
 GAME_WHO_SEES_ZOMBIE_LOOT = var_597f31ee570896c0;           // level: function, runs with the spawnoptions of a zombie's drop, and of nothing else
 GAME_ASK_FOR_SECOND_LOOT_ROLL = var_a3ae2cc77a6db23;        // level: functions the game asks right after a zombie's loot; for each that says yes it rolls the list again (Dead Drop)

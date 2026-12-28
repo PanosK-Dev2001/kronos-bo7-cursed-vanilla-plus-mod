@@ -1,0 +1,7 @@
+{
+    "name": "Reward Table Reader",
+    "author": "AmazzingKappa (PanosK-Dev2001)",
+    "version": "0.1",
+    "type": "ui",
+    "description": "Test tool. Changes nothing: writes the game's table with the rewards of each map to the Kronos client log (cod25/poi_reg.log, lines start with [rewards]), and every map card you select, with its playlist number and how many rewards the game finds for it."
+}

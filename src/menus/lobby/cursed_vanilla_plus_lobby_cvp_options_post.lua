@@ -6,6 +6,13 @@
 -- with an on/off row for each option. To add an option, add a line to OPTION_ROWS.
 -- Every option is off until the player turns it on, then remembered.
 --
+-- The CVP UNLOCKS (2026-12-28) are rows of the same kind, in UNLOCK_ROWS. They stand at the end of
+-- the settings' Debug Options, below Kronos's own unlocks: cursed_vanilla_plus_debug_options_page_post.lua
+-- puts them there. They are on until the player turns them off.
+-- "Unlock Rogue Run Rewards" is a choice of Off, On and Custom, with a switch for each reward under Show More
+-- (REWARD_ROWS), as the game's own "HUD Widget Visibility". Change one switch and the choice goes to Custom,
+-- or to On or Off when all of them are. Choose Custom and your last mix is back.
+--
 -- How the page gets there: the settings screen asks the game for its list of pages, and
 -- for the data of each row (name, description, kind, how to read and change it). While
 -- the screen is being built after a press on our button, we add our page to the first
@@ -44,6 +51,43 @@ do
     { id = "0x6376700000000004", entry = "cvpdrops", name = "Zombie drops - CVP rework in Standard",
       description = "In standard and Survival matches killed zombies drop no lethals, tacticals and scorestreaks, only salvage, armor plates and ammo, with a little more salvage. Get your equipment at the workbench and from the loot of the map. Picky Eater still drops what you hold. The Cursed modes always do this. Directed, Rogue Run and Starting Room never change." },
   }
+  local ROGUE_RUN_ROW = { id = "0x6376700000000012", entry = "cvproguerun", name = "Unlock Rogue Run Rewards", on_at_first = true,
+    description = "The eight permanent upgrades of Rogue Run. On: you own them all from the first match, and its rewards show as completed. Off: you start without them, and the rewards show as not completed. Custom: only those you turn on under Show More. Kronos does not count these rewards, so you cannot earn the others. Counts from the next match." }
+  local UNLOCK_ROWS = {
+    ROGUE_RUN_ROW,
+    { id = "0x6376700000000011", entry = "cvpintel", name = "Unlock Zombies Intel", on_at_first = true,
+      description = "All Zombies Intel is open in the menus, shows as completed, and none lies on the maps. Off: the Intel you have not found yet is on the maps, and the menus show your own progress. Counts from the next match." },
+  }
+  -- Under Show More of the Rogue Run row. The order is also the order in the saved mix, which the match reads:
+  -- cursed_vanilla_plus_rogue_run_all_upgrades.gsc has the same list. reward: for the rewards box.
+  local REWARD_ROWS = {
+    { id = "0x6376700000000021", reward = "uncommon starting pistol", name = "Unlock Uncommon Starting Pistol",
+      description = "You start Rogue Run with an uncommon pistol. The rare one takes its place when that is on too." },
+    { id = "0x6376700000000022", reward = "rare starting pistol", name = "Unlock Rare Starting Pistol",
+      description = "You start Rogue Run with a rare pistol." },
+    { id = "0x6376700000000023", reward = "armor upgrades", name = "Unlock Armor Upgrades",
+      description = "Armor upgrades can be among the rewards after a round." },
+    { id = "0x6376700000000024", reward = "pack-a-punch crystals", name = "Unlock Pack-a-Punch Crystals",
+      description = "Pack-a-Punch crystals can be among the rewards after a round." },
+    { id = "0x6376700000000025", reward = "aether tools", name = "Unlock Aether Tools",
+      description = "Aether Tools can be among the rewards after a round." },
+    { id = "0x6376700000000026", reward = "wonder weapons", name = "Unlock Wonder Weapons",
+      description = "Wonder Weapons can be among the rewards after a round." },
+    { id = "0x6376700000000027", reward = "augments", name = "Unlock Augments",
+      description = "One more reward portal after a round, and Augments can be among the rewards." },
+    { id = "0x6376700000000028", reward = "4th reward", name = "Unlock Permanent 4th Reward",
+      description = "One more reward portal after a round." },
+  }
+  -- The mix of the player has no row of its own: "1,0,1,...", a number for each of REWARD_ROWS.
+  local REWARD_MIX = { entry = "cvproguemix", name = "Rogue Run mix" }
+
+  local ALL_ROWS, ALL_SAVED = {}, { REWARD_MIX }   -- what has a row, and what is remembered under an entry
+  for _, rows in ipairs({ OPTION_ROWS, UNLOCK_ROWS, REWARD_ROWS }) do
+    for _, option in ipairs(rows) do
+      ALL_ROWS[#ALL_ROWS + 1] = option
+      if option.entry ~= nil then ALL_SAVED[#ALL_SAVED + 1] = option end
+    end
+  end
   local CHECK_EVERY_MS = 500
   local MAX_CHECKS_TO_OPEN = 10                    -- 5 seconds for the page to open
   local CHECKS_UNTIL_NOTHING_SAVED = 10            -- settings still empty after 5 seconds in the lobby: the player has none
@@ -70,7 +114,10 @@ do
   local FIELD_DESCRIPTION, FIELD_KIND = GAME_NAMES.DESCRIPTION, "0xa79439ef7bfa9c2d"
   local FIELD_CHOICES, FIELD_DEFAULT = "0x4bc513f856980a8a", "0x1230e315819fab00"
   local FIELD_READ, FIELD_CHANGE = "0x7ce4fd9430e80cea", "0x6568640b035a56df"
-  local OFF_CHOICE, ON_CHOICE = 1, 2               -- their places in the choices "Off", "On"
+  local FIELD_SHOW_MORE = "0x80ce7405f2d5f2aa"     -- true: the rows in FIELD_LIST stand under Show More
+  local READ_VALUE_AGAIN = "0xb31d4cb9ba875453"    -- event for a row on the screen: show the value it has now
+  local OFF_CHOICE, ON_CHOICE, CUSTOM_CHOICE = 1, 2, 3   -- their places in the choices "Off", "On", "Custom"
+  local OFF, ON, CUSTOM = "0", "1", "2"            -- how they are remembered
   -- Numbers of our own.
   local OUR_PAGE = "0x63767000000000ff"
   local OUR_LIST_FUNCTION = "0x63767000000000fe"
@@ -83,7 +130,7 @@ do
   local shared = rawget(_G, "CursedVanillaPlusOptions") or {}
   rawset(_G, "CursedVanillaPlusOptions", shared)
   shared.copy = (shared.copy or 0) + 1
-  shared.wanted = shared.wanted or {}              -- changes not written yet: entry -> "1" or "0"
+  shared.wanted = shared.wanted or {}              -- changes not written yet: entry -> its new value
   shared.lobby_checks = 0                          -- how often the timer saw the lobby
   local this_copy = shared.copy
 
@@ -138,9 +185,48 @@ do
   end
 
   -- What the player chose last, also while it still waits to be written.
-  local function is_on(option)
+  local function chosen_value(option)
     local _, _, _, value = find_entry(option.entry)
-    return (shared.wanted[option.entry] or value) == "1"
+    return shared.wanted[option.entry] or value or (option.on_at_first and ON or OFF)
+  end
+  local function is_on(option) return chosen_value(option) == ON end
+
+  -- For each of REWARD_ROWS: does a match get it?
+  local function unlocked_rewards()
+    local choice, mix, unlocked = chosen_value(ROGUE_RUN_ROW), {}, {}
+    for value in chosen_value(REWARD_MIX):gmatch("[^,]+") do mix[#mix + 1] = value end
+    if #mix ~= #REWARD_ROWS then mix = {} end      -- never mixed: all of them
+    for place in ipairs(REWARD_ROWS) do
+      unlocked[place] = choice == ON or (choice == CUSTOM and mix[place] ~= OFF)
+    end
+    return unlocked
+  end
+
+  -- For our other menu files: is this switch on? The Intel screens ask for every piece, so the answer
+  -- is kept until the timer looks again or the player changes a switch.
+  shared.known_answers = {}
+  function shared.is_on(entry)
+    if shared.known_answers[entry] == nil then
+      for _, option in ipairs(ALL_ROWS) do
+        if option.entry == entry then shared.known_answers[entry] = is_on(option) end
+      end
+    end
+    return shared.known_answers[entry] == true
+  end
+
+  -- The same for one reward of Rogue Run, by its name in REWARD_ROWS. nil: any other reward of Rogue Run. Those
+  -- have no switch, so only Off keeps them locked.
+  function shared.is_reward_unlocked(reward)
+    local question = "reward: " .. tostring(reward)
+    if shared.known_answers[question] == nil then
+      local answer = chosen_value(ROGUE_RUN_ROW) ~= OFF
+      local unlocked = unlocked_rewards()
+      for place, row in ipairs(REWARD_ROWS) do
+        if row.reward == reward then answer = unlocked[place] end
+      end
+      shared.known_answers[question] = answer
+    end
+    return shared.known_answers[question]
   end
 
   -- Kronos fills all its settings at once, so one with text in it is enough.
@@ -152,7 +238,7 @@ do
     return false
   end
 
-  -- Changes only our own entry (value: "1" or "0"). A new one goes into the last empty setting.
+  -- Changes only our own entry. A new one goes into the last empty setting.
   local function remember(option, value)
     local entry_text = option.entry .. "=" .. value .. ";"
     local index, before, after = find_entry(option.entry)
@@ -172,7 +258,7 @@ do
   -- Writes the changes that wait. Called at every change and by the timer.
   local function remember_wanted()
     if next(shared.wanted) == nil or not are_settings_loaded() then return end
-    for _, option in ipairs(OPTION_ROWS) do
+    for _, option in ipairs(ALL_SAVED) do
       local value = shared.wanted[option.entry]
       if value ~= nil then
         local written, where = remember(option, value)
@@ -191,7 +277,7 @@ do
   local function log_loaded_options()
     if shared.logged_options or not are_settings_loaded() then return end
     shared.logged_options = true
-    for _, option in ipairs(OPTION_ROWS) do
+    for _, option in ipairs(ALL_SAVED) do
       local index, _, _, value = find_entry(option.entry)
       log_line("settings loaded, " .. option.name .. " was " .. tostring(value)
         .. (index and " (setting " .. index .. ")" or ""))
@@ -224,42 +310,111 @@ do
     return page
   end
 
-  -- The page has one group with all our rows.
-  local function page_groups()
+  local function list_of_rows(options)
     local rows = {}
-    for number, option in ipairs(OPTION_ROWS) do rows[number] = game_table({ [FIELD_ROW_ID] = id_hash(option.id) }) end
+    for number, option in ipairs(options) do rows[number] = game_table({ [FIELD_ROW_ID] = id_hash(option.id) }) end
+    return rows
+  end
+  -- These three are for cursed_vanilla_plus_debug_options_page_post.lua. A group is a heading with its rows.
+  function shared.unlock_rows() return list_of_rows(UNLOCK_ROWS) end
+  function shared.unlock_rows_with_show_more()
+    local rows = list_of_rows(UNLOCK_ROWS)
+    for place, option in ipairs(UNLOCK_ROWS) do
+      if option == ROGUE_RUN_ROW then
+        rows[place] = game_table({ [FIELD_ROW_ID] = id_hash(option.id), [FIELD_SHOW_MORE] = true, [FIELD_LIST] = list_of_rows(REWARD_ROWS) })
+      end
+    end
+    return rows
+  end
+  function shared.new_group(heading, rows) return game_table({ [FIELD_NAME] = heading, [FIELD_LIST] = rows }) end
+
+  -- The page has one group with all its rows.
+  local function page_groups()
+    local rows = list_of_rows(OPTION_ROWS)
     return { game_table({
       [FIELD_NAME] = function() return PAGE_TITLE end,
       [FIELD_LOG_ID] = "cvp_options",
-      [FIELD_LIST] = { game_table({ [FIELD_NAME] = ROWS_HEADING, [FIELD_LIST] = rows }) },
+      [FIELD_LIST] = { shared.new_group(ROWS_HEADING, rows) },
     }) }
   end
 
+  local function option_with_id(id)
+    for _, option in ipairs(ALL_ROWS) do
+      if id == id_hash(option.id) then return option end
+    end
+    return nil
+  end
+
+  -- What the row shows: the place of its choice.
+  local function shown_choice(option)
+    if option == ROGUE_RUN_ROW then
+      local value = chosen_value(option)
+      return value == CUSTOM and CUSTOM_CHOICE or value == OFF and OFF_CHOICE or ON_CHOICE
+    end
+    for place, row in ipairs(REWARD_ROWS) do
+      if row == option then return unlocked_rewards()[place] and ON_CHOICE or OFF_CHOICE end
+    end
+    return is_on(option) and ON_CHOICE or OFF_CHOICE
+  end
+
+  -- The Rogue Run choice and its switches change each other. The rows on the screen only know their own change,
+  -- so we tell the others to read their value again.
+  -- shared.settings_window: set by cursed_vanilla_plus_debug_options_page_post.lua when it draws our rows.
+  local function update_rows_on_screen(player, changed_option)
+    local menu = shared.settings_window ~= nil and shared.settings_window:GetCurrentMenu()
+    if not menu then return end
+    for _, row in ipairs(rawget(_G, "OPTIONS").Menu.GetOptionWidgets(menu)) do
+      local option = row.id ~= nil and option_with_id(row.id)
+      if option and option ~= changed_option and row._currentValue ~= shown_choice(option) then
+        row:processEvent({ name = name_hash(READ_VALUE_AGAIN), controllerIndex = player })
+      end
+    end
+  end
+
+  -- Remembers what a press on the row means. A reward switch has no entry: it changes the mix and the choice.
+  local function want_choice(option, choice)
+    if option == ROGUE_RUN_ROW then
+      shared.wanted[option.entry] = choice == CUSTOM_CHOICE and CUSTOM or choice == ON_CHOICE and ON or OFF
+    elseif option.entry ~= nil then
+      shared.wanted[option.entry] = choice == ON_CHOICE and ON or OFF
+    else
+      local unlocked, mix, count = unlocked_rewards(), {}, 0
+      for place, row in ipairs(REWARD_ROWS) do
+        if row == option then unlocked[place] = choice == ON_CHOICE end
+        mix[place] = unlocked[place] and ON or OFF
+        if unlocked[place] then count = count + 1 end
+      end
+      local all_the_same = count == 0 or count == #REWARD_ROWS
+      if not all_the_same then shared.wanted[REWARD_MIX.entry] = table.concat(mix, ",") end
+      shared.wanted[ROGUE_RUN_ROW.entry] = count == 0 and OFF or all_the_same and ON or CUSTOM
+    end
+  end
+
   local function row_data(option)
+    local is_choice = option == ROGUE_RUN_ROW
+    local choices = is_choice and { "Off", "On", "Custom" } or { "Off", "On" }
     return game_table({
       [FIELD_ID] = id_hash(option.id),
       [FIELD_ROW_ID] = id_hash(option.id),
       [FIELD_NAME] = option.name,
       [FIELD_DESCRIPTION] = option.description,
-      [FIELD_KIND] = "ToggleButton",
-      [FIELD_CHOICES] = { "Off", "On" },
-      [FIELD_DEFAULT] = OFF_CHOICE,
-      [FIELD_READ] = function() return is_on(option) and ON_CHOICE or OFF_CHOICE end,
-      [FIELD_CHANGE] = function(_, choice)
-        local on = choice == ON_CHOICE
-        shared.wanted[option.entry] = on and "1" or "0"
-        log_line(option.name .. " set to " .. (on and "On" or "Off")
+      [FIELD_KIND] = is_choice and "Dropdown" or "ToggleButton",
+      [FIELD_CHOICES] = choices,
+      [FIELD_DEFAULT] = (option.on_at_first or option.reward) and ON_CHOICE or OFF_CHOICE,
+      [FIELD_READ] = function() return shown_choice(option) end,
+      [FIELD_CHANGE] = function(player, choice)
+        if choice == shown_choice(option) then return end   -- nothing new: a row that read its value again
+        want_choice(option, choice)
+        shared.known_answers = {}
+        log_line(option.name .. " set to " .. tostring(choices[choice])
           .. (are_settings_loaded() and "" or ", waiting for the saved settings"))
         remember_wanted()
+        if is_choice or option.reward ~= nil then
+          local succeeded, error_message = pcall(update_rows_on_screen, player, option)
+          if not succeeded then log_line("ERROR updating the rows: " .. tostring(error_message)) end
+        end
       end,
     })
-  end
-
-  local function option_with_id(id)
-    for _, option in ipairs(OPTION_ROWS) do
-      if id == id_hash(option.id) then return option end
-    end
-    return nil
   end
 
   ---------------------------------------------------------------------------
@@ -392,6 +547,7 @@ do
   LUI.GetRoot():addElement(timer)
   local function check_again()
     if shared.copy ~= this_copy then return end
+    shared.known_answers = {}
     local succeeded, error_message = pcall(check_page)
     if not succeeded then log_line("ERROR: " .. tostring(error_message)) end
     if shared.screen ~= nil and shared.screen:getParent() ~= nil then

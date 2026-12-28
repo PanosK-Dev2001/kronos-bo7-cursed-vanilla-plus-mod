@@ -24,7 +24,7 @@ The folders are those of `src/`, without the `ui/` folder inside some of them. S
 | `hud/` | The other HUD parts: ammo circle, area name, Mission Tracker, score feed, self-revive icon, slot numeral, and which modes get them |
 | `menus/general/` | Call of Duty HQ, the start in Black Ops 7, the debug options page, hidden menu parts |
 | `menus/intel/` | Intel shown as found, and its reward boxes |
-| `menus/lobby/` | The Zombies lobby: buttons, challenges panel, CVP OPTIONS, player card, order of the maps |
+| `menus/lobby/` | The Zombies lobby: buttons, challenges panel, CVP OPTIONS, player card, order of the maps, rewards box |
 | `menus/operators/` | Operator tabs, order and backgrounds |
 | `menus/weapons/` | Weapon tabs, camos, order of the tacticals |
 | `mystery_box/` | Names of the ultra guns |

@@ -8,9 +8,9 @@ Debug Options page, and menu parts that are hidden.
 | File | Holds |
 |---|---|
 | `cursed_vanilla_plus_boot_into_bo7_post.lua` | Starts the game in the Black Ops 7 menu instead of Call of Duty HQ (off with Vega Menu on) |
-| `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle |
+| `cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | The home page of Call of Duty HQ: no FEATURED, no LAST PLAYED, and GAMES in the middle with only Black Ops 7 |
 | `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua` | Call of Duty HQ without the tabs STORE and BATTLE PASS, also in its side panel |
-| `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, and no double Combat Roll Camera rows |
+| `cursed_vanilla_plus_debug_options_page_post.lua` | The Debug Options page of the settings: the PATCH NOTES icon, no double Combat Roll Camera rows, and the category CVP UNLOCKS at the end |
 | `cursed_vanilla_plus_menu_hide_parts_post.lua` | Hides the level widget in the menus' top bar, the mode box of the Black Ops 7 main menu and the XP tokens of the Zombies lobby, loading screens and pause menu |
 
 ## Functions: `cursed_vanilla_plus_boot_into_bo7_post.lua`
@@ -30,19 +30,21 @@ same), or when the game is told to start in Multiplayer or Warzone. Coming back 
 
 ## Functions: `cursed_vanilla_plus_cod_hq_home_only_games_post.lua`
 
-The home page of Call of Duty HQ (`CODHQHome`, `0x4ee904189cbd65f9`) can leave out FEATURED and LAST PLAYED by itself. Three
+The home page of Call of Duty HQ (`CODHQHome`, `0x4ee904189cbd65f9`) can leave out FEATURED, LAST PLAYED and single games by itself. Four
 menu fixes loader fixes give it the answers for that, so the page sets the selected tile and the controller's way through the tiles itself.
-Offline test: `test_cod_hq_home_only_games.lua` (16 checks).
+Offline test: `test_cod_hq_home_only_games.lua` (19 checks).
 
 | Fix | Game function | Does |
 |---|---|---|
 | `hq home last played` | `CODHQ[0x465529480b70e020]` | `own_answer`: there is no last played game |
 | `hq home featured` | `CODHQ[0xb8c14ceb029e2a6f]`, fills the list of games | Right after it: the width of FEATURED becomes 0 columns, so the page leaves it out. Not sooner: the list starts with another place then. With an empty list FEATURED stays |
+| `hq home only black ops 7` | `CODHQ[0xb8c14ceb029e2a6f]` too | Every tile that is not Black Ops 7 (Warzone) gets a width of 0 columns: the page builds no tile for it. Without Black Ops 7 in the list all stay |
 | `hq home games` | `MenuBuilder.BuildRegisteredType`, only for this page | Puts GAMES in the middle |
 
 | Name | Does |
 |---|---|
 | `GAMES_TOP` | Setting: the top of the title GAMES on the 1080 high page |
+| `ONLY_BLACK_OPS_7` | Setting: `false` brings the tile of Warzone back |
 | `put_games_in_the_middle( page, log_line )` | Ties GAMES to the middle of the page, `GAMES_TOP` from the top. Logs which other parts are still there |
 
 ## Functions: `cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua`
@@ -56,16 +58,20 @@ out to bring one back. The Black Ops 7 menus ask other functions. Offline test: 
 One fix with only `change_answers`, on `OPTIONS[0xfec7d49c20195a9e]( player, page id )`, which gives a new table for a settings
 page each time. For the page `OPTIONS.TabIds.DEBUG` we fill in the icon and the name of our own function for the rows. Kronos
 wraps the function that asks for the rows, and puts itself back on top of any other wrapper, so we stay below it: it
-adds its own rows to what our function gives. Offline test: `test_debug_options_page.lua` (13 checks).
+adds its own rows to what our function gives. Offline test: `test_debug_options_page.lua` (23 checks).
 
 | Name | Meaning |
 |---|---|
-| `PAGE_ICON`, `HIDE_DOUBLE_ROWS` | Settings |
+| `PAGE_ICON`, `HIDE_DOUBLE_ROWS`, `ADD_CVP_UNLOCKS` | Settings |
 | `for_each_row( list, use_row )` | Goes through the rows of all sections and groups |
 | `row_name( row_id, player )` | The name on the screen, or nil when the game does not know it yet |
 | `find_double_rows( sections, player )` | The rows whose name another row of the game's own page has too |
 | `copy_without( list, unwanted_rows )` | A copy of the sections without those rows; the game's tables stay as they are |
-| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows. After an error: the game's own |
+| `rows_to_hide( sections, player, log_line )` | The double rows, or none after an error |
+| `add_cvp_unlocks( our_copy, log_line )` | Step 1: puts our two switches at the end of the first group, the only one Kronos keeps, in the copy that `copy_without` made. Never copy that copy: the game stops with an error. The rows come from `lobby_cvp_options` |
+| `with_cvp_category( groups )` | Step 2: new groups, with our rows under the heading `CVP_UNLOCKS_HEADING`, now with the switches under Show More, which Kronos drops; nil when our rows are not on the page |
+| `window_fix.change_answers( ... )` | Puts step 2 in front of `UpdateOptions` of the window that draws the settings, after Kronos |
+| `new_list_function( list_name, games_function, log_line )` | The function the page gets: the game's sections without the double rows and with our switches. After an error: the game's own |
 
 ## Functions: `cursed_vanilla_plus_menu_hide_parts_post.lua`
 

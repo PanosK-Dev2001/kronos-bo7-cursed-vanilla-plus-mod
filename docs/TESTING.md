@@ -14,9 +14,9 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | The box in the other modes and with Custom, choosing in the row itself, co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
-| [Only the games in Call of Duty HQ](#only-the-games-in-call-of-duty-hq) | Opening Black Ops 7 from its tile | 49 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
 | [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Akimbo guns other than the 1911, 100 bullets or more | none yet |
 | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Everything | none yet |
@@ -28,7 +28,6 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
 | [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
 | [Mission Tracker setting](#mission-tracker-setting) | Directed | 30 |
-| [Zombies Intel](#zombies-intel) | Survival challenges shown as complete | 32 |
 | [Zombies lobby menu](#zombies-lobby-menu) | CVP OPTIONS with the daily page, a few controller steps, match lobby buttons | 33 |
 | [Full player card in both lobbies](#full-player-card-in-both-lobbies) | Co-op | 37 |
 | [Pistols only after renaming a build](#pistols-only-after-renaming-a-build) | Everything | 33 |
@@ -38,7 +37,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+**Finished:** [Zombies Intel](#zombies-intel) (2026-12-20), [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
 
 ## Readable names and numbers
 
@@ -55,6 +54,40 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
 | The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
 | Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Rewards box and CVP Unlocks
+
+**The problem:** at map selection the box with a map's rewards was missing in Rogue Run, and nothing we unlock could be turned off.
+
+**What we changed:** the box shows there with the game's own rewards, and is hidden in Survival and Cursed Survival. Starting Room stays without one. Two switches under CVP UNLOCKS at the end of the Debug Options,
+"Unlock Rogue Run Rewards" (Off, On or Custom, with a switch per reward under Show More) and "Unlock Zombies Intel", decide whether rewards show as completed, and whether matches have what we unlock.
+In the logs: `rewards box` and `debug options: window: category shown` (menu), `CVP UNLOCKS` (match).
+
+| Test | Status | Result |
+|---|---|---|
+| Rogue Run, all 12 cards: a box with three rewards, completed | ✅ | 2026-12-28 (the user and log): 3 rewards on each card, no errors |
+| Ashes of the Damned, Target Luci, Mal and Mo: the text in the box fits the card | ✅ | 2026-12-28 (the user): they look right |
+| Starting Room: no box | ✅ | 2026-12-28 (log): 0 rewards on all 6 maps |
+| Survival and Cursed Survival: no box, also on Farm, Exit 115 and Launchpad | ⬜ | |
+| Standard, Directed, Cursed: the box as before | ⬜ | |
+| Debug Options: the two switches are there | ✅ | 2026-12-28 (the user). Missing in the first build: our code copied its own copy of the page |
+| They stand under a heading of their own, CVP UNLOCKS, Rogue Run first | ✅ | 2026-12-28 (the user, on the call) |
+| Rogue Run Rewards Off: the box shows empty progress | ✅ | 2026-12-28 (the user, on the call): on every card |
+| Intel Off: the Intel menu and the box show your own progress | ✅ | 2026-12-28 (the user, on the call) |
+| Both switches after a restart of the game: still as you left them | ✅ | 2026-12-28 (log): both loaded as Off |
+| Match with Intel Off: Intel lies on the map | ✅ | 2026-12-28 (the user and log), Paradox Junction: found an audio log and picked it up, Kronos counted it, and it shows in the menus. The try before got stuck on the loading screen with the same switches, so the switch is not the cause |
+| Intel On, then Off again: your own progress is still there | ✅ | 2026-12-28 (the user, on the call; the switching is in the log) |
+| Rogue Run Rewards: Off, On and Custom, and Show More opens eight switches | ✅ | 2026-12-28 (the user, on the call): looks as wanted, works with controller and mouse |
+| Turn one of the eight on or off: the choice goes to Custom by itself, and to Off with the last one | ✅ | 2026-12-28 (log, and the user on the call) |
+| Choose Off, On and Custom in the row itself: the switches follow, and Custom brings the last mix back | ⬜ | |
+| Custom: the box shows only the chosen upgrades as completed (Endurance has the pistols and armor) | ⬜ | The log has the right answers for all 12 cards (2026-12-28). The user has not said how it looks |
+| Rogue Run match with Custom: only the chosen upgrades (log: `ROGUE RUN upgrades of this match`) | ✅ | 2026-12-28 (the user on the call, and log), Ashes of the Damned: rare pistol and the 4th reward. Pack-a-Punch crystals were on but none came up; rewards are random |
+| Change a switch during a match: nothing changes in that match, and the change is kept | ✅ | 2026-12-28 (the user on the call, and log), Rogue Run: Armor Upgrades turned on during the match. No crash, and the new mix was there back in the lobby and in the file of Kronos |
+| Custom after a restart of the game: the same mix | ⬜ | |
+| Rogue Run match with its rewards Off: no rare pistol, no extra portals | ✅ | 2026-12-28 (the user and log), Ashes of the Damned: grey pistol, three portals instead of five, after round 1 only perks, ammo mods and ammo |
+| Rogue Run with its rewards Off, first goal reached (round 5): does the box count it? | ✅ | 2026-12-28 (the user and log): no, it stays empty. Kronos does not have these challenges. Kept as it is |
+| Both On again: a match as before | ⬜ | |
+| Co-op: the switches of the host count | ⬜ | |
 
 ## Test tools split into files
 
@@ -114,9 +147,17 @@ Also `hq store: hidden`, `hq battle pass: hidden`, `hidden season in Call of Dut
 | The side panel (the button at the top right) has no STORE and no BATTLE PASS either | ✅ | 2026-12-27 (the user: "it works") |
 | No SEASON 1 COMING SOON at the top left | ✅ | 2026-12-27 (the user: "it works", and log) |
 | No arrow at the right edge; right on Warzone does nothing | ✅ | 2026-12-27 (the user: "it works", and log) |
-| Black Ops 7 opens its menu | ⬜ | |
+| Black Ops 7 opens its menu | ✅ | 2026-12-28 (the user) |
 | ALL GAMES and back to HOME: still the same | ✅ | 2026-12-27 (the user: "it works") |
 | Restart the game: it still goes to the Black Ops 7 menu by itself | ✅ | 2026-12-27 (log) |
+
+**Since 2026-12-28 also no Warzone under GAMES** (it crashes the Kronos client). In the log: `[cvp] hq home only black ops 7: left out: WZ2` and `GAMES in the middle, 400 wide`.
+The two rows above that name Warzone are from before that.
+
+| Test | Status | Result |
+|---|---|---|
+| Back from the Black Ops 7 menu: only the tile of Black Ops 7, in the middle | ✅ | 2026-12-28 (the user: "Only Black Ops 7 appears", with mouse and controller; log: `left out: WZ2`, 400 wide) |
+| ALL GAMES still has Warzone (don't open it) | ✅ | 2026-12-28 (the user) |
 
 ## Scorestreak box at the lightning
 
@@ -284,12 +325,14 @@ to upgrading, and parts left on it are gone. Directed is left as it is.
 
 **The problem:** in Rogue Run everything should come from the rewards. The game switches the perk machines
 off once, but they switched themselves on again when their area got power, so you could buy perks.
+After our fix some machines still showed a box with "needs power", others none (2026-12-28).
 
-**The fix:** the mod switches such a machine off again. Only the trash can and the map's traps sell something.
+**The fix:** the mod closes such a machine again, now with the game's own function, so none shows a box. Only the trash can and the map's traps sell something.
 
 | Test | Status | Result |
 |---|---|---|
 | Ashes of the Damned: no perk machine sells | ✅ | Confirmed (user, 2026-12-20) |
+| Ashes of the Damned: no perk machine shows a box | ✅ | 2026-12-28 (the user, on the call; log: 9 machines closed again) |
 | The other maps: no perk machine sells | ⬜ | |
 | Traps and the trash can still sell | ⬜ | |
 | Co-op | ⬜ | |
@@ -322,15 +365,13 @@ the start of a match shows it without asking the setting.
 
 ## Zombies Intel
 
-**What we changed:** all Zombies Intel is open in the menus, and none lies on the maps. The three challenges of
-every Survival map show as complete at map selection. This is only what the menus show: nothing is saved, and
-no reward or XP is given.
+**What we changed:** all Zombies Intel is open in the menus, and none lies on the maps. This is only what the menus show: nothing is saved, and
+no reward or XP is given. Since 2026-12-28 it has a switch: [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks).
 
 | Test | Status | Result |
 |---|---|---|
 | Intel counts and reward boxes in the menus | ✅ | Confirmed (user, 2026-12-20) |
 | No intel on the map | ✅ | Confirmed in Mister Peeks Mayhem |
-| Survival maps: the three challenges show as complete | ⬜ | |
 
 ## Zombies lobby menu
 

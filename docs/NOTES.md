@@ -1037,7 +1037,7 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   Their switches: `level.zm_mode_modifiers.var_7d3d84e96a1a43b5`, `var_3177d46e962e42e5`, `var_e07d21157dd37afb`.
 - **Power switches** are made unusable; traps are reset to buyable.
 - **Perk machines:** once, right after the flag `arsenal_ready`, `zm_rb_echo.gsc` turns off every content feature of type `perk_machine`
-  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`). Der Wunderfizz and perk choice
+  (`perk_machines::function_d3eec0146d52a887`: `disable_change` = 1, `perk_machine_power_off( undefined, 1 )`, and it makes the machine unusable). Der Wunderfizz and perk choice
   machines are another content type and are not turned off.
 - **Why a machine comes back on:** each machine runs its own power loop (`perk_machines::function_8eaa7adaaea867ff`). It switches the machine on when
   the flag `power_on` is set, or `power_on<script_int>` for a machine of one area. Ashes of the Damned powers its machines at the start
@@ -1045,6 +1045,8 @@ Not checked in-game yet: the first test logs every shop (`ROGUE RUN SHOPS` lines
   quest steps). The loop never reads `disable_change`, so when such a flag comes later the machine is on again, and buying only checks that the `base`
   part is not `power_off`. Seen by the user on Ashes: Juggernog open, Deadshot closed (2026-12-20). The loop ends on the notify `<perk>_power_thread_end`
   on the machine.
+- **The box at a machine:** `power_off` alone shows it with "needs power"; an unusable machine shows none. We only took the power away, so on Ashes 9 machines showed the box and
+  3 did not (found by the user, 2026-12-28). Now we close them with the game's own function.
 - Paradox Junction has its own fix for machines made later (shared function `perk_machine` / `#hash_5e022045e830ce8b`, called after a machine is made). It
   skips Der Wunderfizz and the content key `perk_machine_choice_spawn`. The other maps have none.
 - Rewards give perks straight to the player (`zombie_perks::grab_and_use_perk`), never through a machine.
@@ -1404,6 +1406,9 @@ From the public copy of the menu scripts (`hash_7077e4678a49d236.lua`, `hash_226
 - **FEATURED** has a width in columns, `_DataSources[0xc464c94184cfc50d][0x925d4aabdb3d77da][0xca30f9448d48152a][0x6911f8de1f27bf19]`. With 0 the
   layout hides it and starts with GAMES; the game's own setting to hide it does the same. The list of games reads the same number: it fills from place 2
   of the page when there is a FEATURED, else from place 1 (then one tile more, and the first one two columns wide). So we write the 0 after that.
+- **The tiles of GAMES** have a width in columns too (the same field); the page builds none for a tile with 0. Field `0x41c171b52673603c` says which game it is, with the
+  short texts of `PLAY_MENU[0x8cc5027069723fd2]`: `SAT` = Black Ops 7, `WZ2` = Warzone. ALL GAMES fills a list of its own. Works (log and the user, 2026-12-28).
+- **The list is filled again without being emptied:** with the back arrow it also held one or two places without a game (`#x00`). They get a width of 0 too, as every tile that is not `SAT`.
 - **LAST PLAYED** is there when `CODHQ[0x465529480b70e020]( player, last game )` says yes. The page has a sequence of its own for "no".
 - **The row of playlists** below GAMES was still on when the page was built at game start (log, 2026-12-27), just before the mod opens Black Ops 7. With the back arrow it was off.
 - **Tabs:** `MAINMENUTABS.Layouts` gives the list for a menu, `MAINMENUTABS.TabData[tab].isHidden` leaves tabs out. For STORE and BATTLE PASS it asks the two functions we answer; `CODHQ[0xf38f6f92773c03f7]`, the list of the side panel, asks the same two.
@@ -1463,6 +1468,54 @@ From the public copy of `zm_armor.gsc`, `zm_save.gsc` and `zm_sat_scarab_boss_fi
   thing they are given says which kind it is, 3 for intel (`PlaylistUtils[0x63b40d39f4a57bec]`). Works (user, 2026-12-20).
 - The three challenges of a Survival map are kind 1 in the same panel. Multiplayer uses kind 1 too, so our fix asks if the mode is
   Zombies. Their third value is a count, the text `0x4589b9d3130dd7a5` (done, needed), not a percentage. Not checked in-game yet.
+
+## The rewards box at map selection (2026-12-28)
+
+From the game itself, with `tools/reward_table_reader`: the user selected every map of every mode, solo.
+
+- **No box when a card has 0 rewards.** The game finds rewards by the card's playlist number, in the table `CSV[0x1122c352f5918515]` (145 rows). Intel goes by the card's name instead.
+- **Kronos's own cards** (numbers from 1000000000) are in no row. 0 rewards, so no box: all 12 of Rogue Run, all 6 of Starting Room, all 8 of Cursed Survival, and 5 of Survival
+  (Ashwood, Mars, Nuked, Eidskallen Lighthouse, Tenshu). Also Dead Ops Arcade 4 casual, a card of the game itself.
+- **With a box:** Standard and Directed 2 (Astra Malorum 3), the other three Survival maps 3, Cursed 4 (Astra Malorum 5, Rex Infernus 1), Dead Ops Arcade 4 solo and hardcore 1.
+- **Columns of a row:** 0 number of the challenge, 1 its name, 2 playlist numbers with `|` between them, 3 title, 4 description, 5 place in the box, 6 goal, 7 item you get, 8 probably XP.
+- **The official playlist numbers** for the cards of Kronos. Any one of a row will do; three rewards each:
+
+| Mode | Map or difficulty | Playlists | Challenges `sat_pc_zm_...` |
+|---|---|---|---|
+| Survival | Ashwood | 455, 456, 457 | `survival_ashwood` |
+| | Mars | 301, 303 | `survival_mars` |
+| | Nuked | 594, 595, 596 | `survival_future` |
+| | Eidskallen Lighthouse | 658, 659, 660 | `survival_lighthouse` |
+| | Tenshu | 724, 725, 726 | `survival_castle` |
+| Cursed Survival | Farm | 515, 516, 517, 722 | `r_mod_survival_farm` |
+| | Exit 115 | 491, 492, 493, 721 | `r_mod_survival_exit115` |
+| | Launchpad | 512, 513, 514, 720 | `r_mod_survival_launchpad` |
+| | Ashwood | 506, 507, 508, 718 | `r_mod_survival_ashwood` |
+| | Mars | 509, 510, 511, 719 | `r_mod_survival_mars_temple` |
+| | Nuked | 685, 686, 687, 717 | `r_mod_survival_future` |
+| | Eidskallen Lighthouse | 699, 700, 701, 716 | `r_mod_survival_lighthouse` |
+| | Tenshu | 727, 728, 729, 730 | `r_mod_survival_castle` |
+| Starting Room | Ashes of the Damned | 533, 534, 535 | `firefly_startroom` |
+| | Astra Malorum | 530, 531, 532 | `ruby_startroom` |
+| | Paradox Junction | 527, 528, 529 | `mantis_startroom` |
+| | Totenreich | 524, 525, 526 | `locust_startroom` |
+| | Kowakujo | 521, 522, 523 | `hornet_startroom` |
+| | Rex Infernus | 518, 519, 520 | `scarab_startroom` |
+| Rogue Run | Ashes of the Damned, Target: Luci, Mal and Mo | 663 to 665, 666 to 668, 669 to 671 | `echo_firefly_one`, `_two`, `_three`. In this order: the texts fit the cards (the user, 2026-12-28) |
+| | All Targets | 672, 673, 674 | `echo_firefly_all` |
+| | Endurance | 675, 676, 677 | `echo_firefly_infinite` |
+| | Astra Malorum Casual, Normal, Hardcore | 788 to 790, 801 to 803, 798 to 800 | `echo_ruby_casual`, `_normal`, `_hard` |
+| | Paradox Junction Casual, Hardcore | 824 to 826, 830 to 832 | `echo_mantis_casual`, `_hard` |
+| | Kowakujo Casual, Hardcore | 838 to 840, 841 to 843 | `echo_hornet_casual`, `_hard` |
+
+- **Eight Rogue Run rewards are its permanent upgrades,** the same number that our `rogue_run_all_upgrades` gives in every match. All on Ashes of the Damned: Wonder Weapon, Aether Tools, Permanent 4th,
+  Pack-a-Punch Crystals, Augments, Uncommon and Rare Starting Pistol, Armor Upgrades. The others are GobbleGums and cosmetics.
+- **Kronos counts none of these challenges** (kind 603 is not in its `challenges.tsv`), only Intel.
+- **Which table:** in Zombies the game looks in this one only when the card says `isZMSurvivalPlaylist`. Otherwise it looks in the table of the quests. So a stand-in card needs both: the official number and that answer.
+- **Our box for Rogue Run** (`map_rewards_box`) is built on this. In the game (2026-12-28): 3 rewards on all 12 cards, completed.
+- **The Debug Options page has one group:** Kronos builds the page from its own rows and those of the game's first group, and drops the rest. New rows show only at the end of that first group.
+- **A category there:** the widget `0x2ccf0c2ee9a439c8` draws the settings. Its `UpdateOptions( player, groups, ... )` gets the finished groups, after Kronos, and draws a heading above each group from its name. It gets the same tables again when the player comes back to a page, so give it new ones.
+- **Copy a settings table of the game only once.** Going through it with `pairs` works for the game's own table, but a copy that kept its behaviour (metatable) stops with an error of the game. So change the first copy.
 
 ## Ultra guns in the Mystery Box (2026-12-21)
 

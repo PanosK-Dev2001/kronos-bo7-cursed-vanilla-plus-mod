@@ -10,8 +10,11 @@
 //    seen on Ashes of the Damned, Juggernog open and Deadshot closed (the user, 2026-12-20).
 //  - Paradox Junction has a fix of its own for machines made later; the other maps have none.
 // What we do, only in Rogue Run: some seconds after the game's own step, every normal
-// perk machine that is on is switched off again the game's own way, and its power
+// perk machine that is on is closed again with the game's own function, and its power
 // loop is stopped so it stays off. Then we keep looking, twice a second.
+// That function also makes the machine unusable, so it shows no box with a price. Until
+// 2026-12-28 we only took the power away: those machines showed "needs power", the
+// others nothing (found by the user).
 // Der Wunderfizz and the perk choice machines are left alone for now: the game does
 // not count them as perk machines here. The log tells us if Rogue Run has any.
 // Rewards are not touched: a perk from a reward is given straight to the player.
@@ -112,8 +115,8 @@ function private cvp_is_perk_machine_on( perk_machine_spot )
 // The game's own way, as Rogue Run does it at the start:
 //  - "<perk>_power_thread_end" stops the machine's power loop (its endon), so a power
 //    flag set later can no longer switch it on. script_notify: the perk the loop runs for.
-//  - disable_change: the game's mark for a machine turned off on purpose.
-//  - perk_machine_power_off( undefined, 1 ): off, its icon greyed, its jingle stopped.
+//  - GAME_CLOSE_PERK_MACHINE: marks it as turned off on purpose, takes its power away, greys its
+//    icon, stops its jingle, and makes it unusable. It is given the spot, not the machine.
 //  - "icon" "idle": the map icon, as Rogue Run leaves it.
 function private cvp_switch_off_perk_machine( perk_machine_spot )
 {
@@ -122,8 +125,7 @@ function private cvp_switch_off_perk_machine( perk_machine_spot )
     {
         machine notify( machine.script_notify + "_power_thread_end" );
     }
-    machine.disable_change = 1;
-    machine perk_machines::perk_machine_power_off( undefined, 1 );
+    perk_machines::GAME_CLOSE_PERK_MACHINE( perk_machine_spot );
     if ( machine getscriptablehaspart( "icon" ) )
     {
         machine setscriptablepartstate( "icon", "idle" );

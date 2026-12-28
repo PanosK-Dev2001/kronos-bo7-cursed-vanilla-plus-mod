@@ -371,9 +371,18 @@ The files are `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua` and `
 the tab pictures are `images/cvp_tab_bo7.png` and `images/cvp_tab_bo6.png`.
 
 **Zombies Intel.** Every audio log, document and artifact is open in the Intel menu. In matches no intel lies on the
-maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, and the
-three challenges of every Survival map show as complete, but only there: no reward or XP is given. Nothing is saved, and with the setting off the pieces you have not found are back. Files: `src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` and
+maps any more, in every Zombies mode. Quests work as always. Each map's reward box shows as unlocked too, but only there: no reward or XP is
+given. Nothing is saved, and with "Unlock Zombies Intel" off the pieces you have not found are back. Files: `src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` and
 `src/menus/intel/scripts/cursed_vanilla_plus_intel_remove_from_maps.gsc`.
+
+**Rewards box at map selection.** The box at the bottom right shows what a map has to earn. In Kronos it is missing in Rogue Run; now it shows
+the game's own rewards there. In Starting Room, Survival and Cursed Survival there is no box: Kronos does not count those rewards, and we have nothing to unlock there.
+File: `src/menus/lobby/cursed_vanilla_plus_map_rewards_box_post.lua`.
+
+**CVP UNLOCKS.** Two switches in a category of their own at the end of the Debug Options in the settings, On at first. They count from the next match.
+- **Intel.** Off: the menus show what you found yourself, and the rest lies on the maps again.
+- **Rogue Run Rewards.** Off: you start Rogue Run without the eight permanent upgrades, and its rewards show as not completed. Kronos does not count them, so they can't be earned.
+  Custom: choose them one by one under Show More, for example no Wonder Weapons but the rare starting pistol. Change one switch and Custom picks itself.
 
 **Top bar and main menu.** The level, prestige and XP widget in the menus' top bar is gone, with a gamepad and
 with mouse and keyboard; the other two groups stay. The mode box at the bottom right of the Black Ops 7 main
@@ -389,15 +398,15 @@ panel. File: `src/menus/lobby/cursed_vanilla_plus_lobby_challenges_panel_post.lu
 File: `src/menus/weapons/cursed_vanilla_plus_tactical_order_post.lua`.
 
 **Debug Options.** Kronos's Debug Options page in the settings has the icon of PATCH NOTES instead of a white square, and
-the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page.
+the two "Combat Roll Camera" rows at its end are gone. The setting itself is still on its own page. Our CVP UNLOCKS have a category of their own at its end.
 File: `src/menus/general/cursed_vanilla_plus_debug_options_page_post.lua`.
 
 **Start in Black Ops 7.** The game starts in Call of Duty HQ; once its start-up popups are done, the mod opens
 Black Ops 7 for you, once per game start. Not with Vega Menu on (it does the same), and not when the game is
 told to start in Multiplayer or Warzone. File: `src/menus/general/cursed_vanilla_plus_boot_into_bo7_post.lua`.
 
-**Only the games in Call of Duty HQ.** Its home page has no FEATURED and no LAST PLAYED tile any more. The two
-games stand in the middle of the screen. File: `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua`.
+**Only the games in Call of Duty HQ.** Its home page has no FEATURED and no LAST PLAYED tile any more.
+Black Ops 7 stands alone in the middle of the screen: opening Warzone crashes the Kronos client. It is still under ALL GAMES. File: `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua`.
 The tabs STORE and BATTLE PASS are gone, also from the side panel there (`src/menus/general/cursed_vanilla_plus_cod_hq_hide_store_and_battle_pass_post.lua`), and so are the season
 at the top left and the arrow at the right edge (in `HIDDEN_PARTS`, see above). The bumpers go between HOME and ALL GAMES.
 
@@ -474,7 +483,7 @@ Each setting is at the top of its file:
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
 | `level.cvp_box_weapon_starts_paradox_upgrade` in the same file | `1` | `0`: on Paradox Junction the upgrade waits until you build the Wonder Weapon, also with one from the box |
 | `level.cvp_box_survival_only_ray_guns` in the same file | `1` | `0`: in Survival the box can give the map's own Wonder Weapon, as in Black Ops 7. With Mister Peeks Mayhem it always can |
-| `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again |
+| `level.cvp_no_intel_on_maps` in the same file | `1` | `0`: the Zombies Intel you have not found lies on the maps again, also with "Unlock Zombies Intel" on |
 | `level.cvp_wunderfizz_round` in the same file | `25` | The round Der Wunderfizz comes in, in Cursed, and in standard and Starting Room with the option; `0`: as in Black Ops 7 |
 | `level.cvp_zombie_drops_no_equipment` in the same file | `1` | `0`: killed zombies drop lethals, tacticals and scorestreaks in every mode, as in Black Ops 7 |
 | `level.cvp_stopped_drops_to_salvage_percent` in the same file | `50` | How many in 100 of the stopped drops become a salvage pile; `0`: none, `100`: all |
@@ -504,9 +513,7 @@ Each setting is at the top of its file:
 | `NAME_STARTS` in `src/menus/weapons/cursed_vanilla_plus_weapon_tabs_post.lua` | `sat_`, `t10_` | How a weapon's game name tells BO7 from BO6 |
 | `SWITCH_PANEL_EVERY_MS` in the same file | `10000` | How often the STATS / MASTERY panel switches by itself while the tabs are shown, in milliseconds; `0` = never |
 | `LOG_WEAPON_LIST` in the same file | `false` | `true` writes each weapon list to the log, weapon by weapon |
-| `UNLOCK_ALL_INTEL` in `src/menus/intel/ui/cursed_vanilla_plus_intel_unlocked_in_menus_post.lua` | `true` | `false` shows only the intel you found |
-| `SHOW_REWARDS_AS_UNLOCKED` in the same file | `true` | `false` shows your real progress in each map's reward box |
-| `SHOW_SURVIVAL_CHALLENGES_AS_COMPLETE` in the same file | `true` | `false` shows your real progress in the challenges of the Survival maps |
+| `HIDE_IN_SURVIVAL` in `src/menus/lobby/cursed_vanilla_plus_map_rewards_box_post.lua` | `true` | `false`: the three Survival maps that have a rewards box in Kronos show it again |
 | `BACKGROUND_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |
@@ -521,6 +528,7 @@ Each setting is at the top of its file:
 | `HIDE_UNLOCKED_ON_BO6` in the same file | `true` | `false` keeps the Unlocked tile on BO6 weapons |
 | `CUT_TILE_NAME_ON_BO6` in the same file | `BO7` | The name of the BO7 Cut tile on a BO6 weapon |
 | `HIDDEN_PARTS` in `src/menus/general/cursed_vanilla_plus_menu_hide_parts_post.lua` | top bar level, main menu mode box, Zombies lobby tokens, challenges of the match lobby, season and arrow in Call of Duty HQ | Menu parts that are hidden. Remove a line to bring one back |
+| `ONLY_BLACK_OPS_7` in `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | `true` | Only Black Ops 7 under GAMES in Call of Duty HQ. `false` brings Warzone back |
 | `GAMES_TOP` in `src/menus/general/cursed_vanilla_plus_cod_hq_home_only_games_post.lua` | `290` | How far down the games stand on the home page of Call of Duty HQ; the game's own place is 190 |
 | `HIDE_EMPTY_SLOTS` in `src/gobblegums/ui/cursed_vanilla_plus_gobblegum_hud_fixes_post.lua` | `true` | `false` shows used GobbleGums as empty circles again |
 | `HIDE_OPEN_PROMPT_WHEN_ALL_EMPTY` in the same file | `true` | `false` keeps the "Open" prompt when all GobbleGum slots are empty |
