@@ -947,4 +947,5 @@ The user saw the ammo count in the weapon circle jump a little at a switch betwe
   The offline test used plain tables and passed; its numbers now refuse `rawget` as the game's do.
 - **Second test: right with one gun, two slides left with akimbo.** Select fire changes two 1911s to one without a new weapon name, so nothing was hidden. And centring the pair for the left gun's
   digits moved the right number too, which had not changed. Now select fire counts as a switch (the left number goes or comes), and the pair keeps the place for the most digits the left number had.
-- **Third test: right,** with the 1911 (2026-12-28).
+- **Third test: right,** with the 1911 (2026-12-28). The user then wanted select fire faster than a weapon switch, because it is the same weapon: 0.25 seconds, a setting of its own.
+- **Three digits stood too far right** (screenshot of the user, akimbo 101 and 101). We count every digit equally wide, but a 1 is less than half as wide as a 0. Akimbo guns with three digits now get the place of two.

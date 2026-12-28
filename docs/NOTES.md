@@ -1158,6 +1158,8 @@ screenshots until the user called them **perfectly centred** (2026-12-18). Keep 
 - **10 to 9 slid (2026-12-28):** the numbers are aligned to the right, and we looked at them only every 0.1 second. So the 9 stood where the last digit of the 10 was until the next check.
   The game writes each ammo number with `setText` on its own part (public copy of `AmmoCounter`), so we now centre right after that call.
   Attach with `number.setText = ...`: `rawget` and `rawset` fail on a part of the screen (log, 2026-12-28).
+- **The digits are not equally wide** (screenshot, 2026-12-28, akimbo 101 and 101): about 23 units for a 0, about 10 for a 1. `DIGIT_WIDTH` (28) is no real width, it fits the middle we chose for two digits.
+  So "101" is hardly wider than "88", and with a full third digit the pair stood 12 too far right.
 - **Akimbo pistols held as one keep their weapon name** (log, 2026-12-28): only the left clip number goes, by its `SetVisible`.
 - **The name changes before the numbers** (match logs, seen again 2026-12-28): right after a switch from akimbo pistols the new gun still had their digits
   (`2/2/3, panel at 82`), and its own one check later (`2/0/3, panel at 46`). That was the visible jump, so the numbers are hidden at a switch.

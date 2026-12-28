@@ -52,6 +52,9 @@ do
   -- and 15 too low; third look: 12 more to the left).
   local CIRCLE_MIDDLE = { x = 222, y = 107 }
   local DIGIT_WIDTH = 28             -- one digit of the clip number
+  -- Akimbo: a left number with three digits gets the place of one with two. It starts with a
+  -- 1, which is narrow: counted as a full digit, "101 101" stood 12 too far right (screenshot, 2026-12-28).
+  local MOST_DIGITS_COUNTED_IN_AKIMBO = 2
   local RESERVE_DIGIT_WIDTH = 12     -- one digit of the reserve number under it
   -- From the top of the panel to the middle of the numbers (clip number and reserve)
   local NUMBERS_MIDDLE_Y = 50
@@ -59,6 +62,9 @@ do
   -- How long the ammo numbers stay away after a weapon switch, so nobody sees them jump to
   -- their new place. Exact to about 0.1 second (CHECK_EVERY_MS). 0 = never hide them.
   local SECONDS_HIDDEN_AT_SWITCH = 0.5
+  -- The same for akimbo guns changed to one gun or back with select fire. Shorter: it is still
+  -- the same weapon (the user, 2026-12-28).
+  local SECONDS_HIDDEN_AT_SELECT_FIRE = 0.25
   local FADE_IN_MS = 150           -- then they come back this softly; 0 = at once
   -- The fire mode icons, under the circle: their widget is 100 wide (the icons sit in its
   -- right part) and 27 high; the screen ends at 229.
@@ -314,7 +320,7 @@ do
     local most = state.most_left_digits[weapon] or 0
     -- Not while hidden: right after a switch the old gun's number can still stand there.
     if digits > most and read == "" and entry.hidden_ammo == nil then state.most_left_digits[weapon] = digits end
-    return math.max(digits, most)
+    return math.min(math.max(digits, most), MOST_DIGITS_COUNTED_IN_AKIMBO)
   end
 
   -- Where the panel goes so the numbers' middle is the circle's middle.
@@ -375,15 +381,15 @@ do
     return last_weapon ~= nil and last_weapon ~= base_name
   end
 
-  local function hide_ammo_for_a_moment(entry)
-    if SECONDS_HIDDEN_AT_SWITCH <= 0 then return end
+  local function hide_ammo_for_a_moment(entry, seconds)
+    if seconds <= 0 then return end
     local counter = ammo_counter(entry)
     local alpha = call_method(counter, "GetAlpha")
     if type(alpha) ~= "number" then return end      -- we could not give it back: leave it alone
     -- Hidden or fading in already: alpha is ours then, so keep the one we noted.
     local hidden_ammo = entry.hidden_ammo or { own_alpha = alpha }
     entry.hidden_ammo = hidden_ammo
-    hidden_ammo.ms_left, hidden_ammo.is_fading_in = SECONDS_HIDDEN_AT_SWITCH * 1000, false
+    hidden_ammo.ms_left, hidden_ammo.is_fading_in = seconds * 1000, false
     call_method(counter, "SetAlpha", 0, 0)          -- 0: at once
     if state.logged_alpha ~= hidden_ammo.own_alpha then
       state.logged_alpha = hidden_ammo.own_alpha
@@ -400,7 +406,11 @@ do
     entry.left_is_shown = left_is_shown
     if was_shown == nil or was_shown == left_is_shown then return end
     if entry.hidden_ammo ~= nil and not entry.hidden_ammo.is_fading_in then return end    -- a weapon switch hides them already
-    hide_ammo_for_a_moment(entry)
+    hide_ammo_for_a_moment(entry, SECONDS_HIDDEN_AT_SELECT_FIRE)
+    if not state.logged_select_fire then
+      state.logged_select_fire = true
+      log_line("numbers hidden at select fire, for " .. SECONDS_HIDDEN_AT_SELECT_FIRE .. " s")
+    end
   end
 
   -- Every CHECK_EVERY_MS: keeps the numbers hidden, or lets them come back.
@@ -515,7 +525,7 @@ do
       return
     end
     follow_numbers(entry)
-    if switched then hide_ammo_for_a_moment(entry) end
+    if switched then hide_ammo_for_a_moment(entry, SECONDS_HIDDEN_AT_SWITCH) end
     hide_when_akimbo_changed(entry)
     show_pictures(entry, false)
     local left, top, digits = ammo_place_in_circle(entry)

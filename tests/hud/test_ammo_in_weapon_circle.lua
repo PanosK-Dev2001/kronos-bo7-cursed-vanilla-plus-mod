@@ -119,6 +119,7 @@ weapon = "sat_ar_x_mp"; tick()
 -- Weapon switch: the ammo numbers (corner.counter) disappear and come back in their new place.
 -- One tick is 100 ms; hidden for 0.5 s is 5 ticks, the last one starts the fade.
 local TICKS_HIDDEN = 5
+local TICKS_HIDDEN_AT_SELECT_FIRE = 3      -- 0.25 s: between 0.2 and 0.3, by where in a check the button falls
 local function ticks(count) for _ = 1, count do tick() end end
 local function switch_to(name) weapon = name; subscribers[1]() end
 local numbers = corner.counter
@@ -210,17 +211,33 @@ for _, gun in ipairs({ "sat_pi_alcor_mp", "t10_sm_akimbo_test_mp", "sat_sh_akimb
   check(gun .. ": reload, nothing moves", corner.panel.place[5] == 82 and numbers.fade_ms == nil)
   corner.left_clip:SetVisible(false)
   check(gun .. ": select fire to one gun: hidden at once, new place", numbers.alpha == 0 and corner.panel.place[5] == 46)
-  ticks(TICKS_HIDDEN); check(gun .. ": the number is back, same place", numbers.alpha == OWN_ALPHA and corner.panel.place[5] == 46); settle()
+  ticks(TICKS_HIDDEN_AT_SELECT_FIRE - 1); check(gun .. ": still hidden just before 0.25 s", numbers.alpha == 0)
+  tick(); check(gun .. ": the number is back, same place", numbers.alpha == OWN_ALPHA and corner.panel.place[5] == 46); settle()
   corner.clip:setText("9"); check(gun .. ": one gun under 10: centred at once, not hidden", corner.panel.place[5] == 36 and numbers.alpha == OWN_ALPHA)
   corner.clip:setText("12"); corner.left_clip:setText("9"); numbers.fade_ms = nil
   corner.left_clip:SetVisible(true)
   check(gun .. ": back to two guns: hidden, the pair's own place", numbers.alpha == 0 and corner.panel.place[5] == 82)
   settle(); corner.left_clip:SetVisible(false); settle()
 end
+-- Akimbo with three digits: the place of two digits, from the first shot to the last
+weapon = "sat_sm_bear_mp"; tick(); corner.left_clip:setText("101"); corner.clip:setText("101"); corner.left_clip:SetVisible(true); settle()
+check("akimbo 101 and 101: the place of two digits", corner.panel.place[5] == 82)
+for _, count in ipairs({ "100", "99", "10", "9", "0", "101" }) do
+  corner.clip:setText(count); corner.left_clip:setText(count); tick()
+  check("akimbo 101 down to " .. count .. ": nothing moves", corner.panel.place[5] == 82)
+end
+corner.left_clip:SetVisible(false); settle()
+check("one gun with 101: its own place, as before", corner.panel.place[5] == 60)
+corner.clip:setText("12"); settle()
 -- The game shows the left number without its SetVisible: the check every 0.1 second sees it too
 corner.left_clip.visible = true; tick()
 check("select fire seen by the check only: hidden", numbers.alpha == 0)
 settle(); corner.left_clip.visible = false; tick(); settle()
+-- A weapon switch keeps its half second, also when the left number comes or goes in it
+weapon = "sat_pi_alcor_mp"; subscribers[1](); corner.left_clip:SetVisible(true); ticks(TICKS_HIDDEN - 1)
+check("switch to an akimbo gun: hidden for the full half second", numbers.alpha == 0)
+tick(); check("... and back after it", numbers.alpha == OWN_ALPHA)
+settle(); corner.left_clip:SetVisible(false); settle()
 -- A small akimbo gun after a big one: the old gun's two digits do not count for it
 weapon = "sat_pi_alcor_mp"; tick(); corner.left_clip:setText("12"); corner.left_clip:SetVisible(true); settle()
 weapon = "sat_sh_small_akimbo_mp"; subscribers[1](); tick(); corner.left_clip:setText("2"); corner.clip:setText("2"); settle()

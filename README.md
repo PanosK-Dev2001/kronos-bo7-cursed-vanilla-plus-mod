@@ -286,7 +286,7 @@ With any other theme you get the game's normal HUD. To have them with every them
   scorestreak box sits at the end of the circle's lightning, with every weapon. Melee weapons keep their
   icon; the Ballistic Knife counts as a gun, since it has ammo. When you switch weapons, the ammo count disappears for
   half a second and comes back in its new place, so you don't see it jump. While you fire, it stays centred: at 9 bullets the 9 is in the middle at once. Akimbo guns keep one place for both numbers, and
-  switching them to one gun with select fire hides the count for a moment too.
+  switching them to one gun with select fire hides the count for a quarter of a second.
 
 **The Roman numeral boxes** beside the ammo (I, II and, with Mule Kick, III), in every Zombies mode, whatever the HUD option says, and with every
 HUD theme: the box of the weapon in your hands lights up in its rarity colour, equally bright for every slot. The
@@ -496,7 +496,7 @@ Each setting is at the top of its file:
 | `AMMO_MOD_MIDDLE`, `PAP_TIER_MIDDLE` in the same file | see the file | Where the ammo mod icon and the Pack-a-Punch tier sit on the circle's edge |
 | `PAP_TIER_MIDDLE_GAME_LOOK` in the same file | `266, 195` | Where the Pack-a-Punch tier sits while the corner has the game's look |
 | `MELEE_WITH_AMMO` in the same file | `ballisticknife` | Melee weapons that show their ammo in the circle instead of their icon |
-| `SECONDS_HIDDEN_AT_SWITCH`, `FADE_IN_MS` in the same file | `0.5`, `150` | How long the ammo count stays hidden after a weapon switch (steps of 0.1 second; `0` = never hidden), and how softly it comes back (1000 = one second) |
+| `SECONDS_HIDDEN_AT_SWITCH`, `SECONDS_HIDDEN_AT_SELECT_FIRE`, `FADE_IN_MS` in the same file | `0.5`, `0.25`, `150` | How long the ammo count stays hidden after a weapon switch, and after select fire with akimbo guns (exact to about 0.1 second; `0` = never hidden), and how softly it comes back (1000 = one second) |
 | `SECONDS_VISIBLE` in `src/hud/ui/cursed_vanilla_plus_area_name_without_compass_post.lua` | `5` | How long the area name stays; `0` = always |
 | `DISTANCE_FROM_TOP` in the same file | `33` | How far the area name is from the top, on a screen 1080 high |
 | `THEME_EFFECT_SIZE` in the same file | `0.75` | Size of the HUD theme's effect behind the area name; `0` = none |

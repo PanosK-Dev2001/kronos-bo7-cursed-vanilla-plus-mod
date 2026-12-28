@@ -31,8 +31,8 @@ With the Aetherium HUD theme, where our HUD shows (`allows_our_hud()`): the weap
 in the circle instead of the gun's picture, the fire mode icons under the circle, and the ammo mod and Pack-a-Punch tier on its edge.
 The scorestreak box (a widget of its own, `StreakList`) moves to the end of the circle's lightning, with every weapon. Melee weapons keep the game's look, except those in `MELEE_WITH_AMMO` (the Ballistic Knife). The
 numbers are centred by their digit count (the game cannot measure text). The places, confirmed by the user, are
-in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_weapon_circle.lua` (98 checks).
-At a weapon switch the numbers disappear for `SECONDS_HIDDEN_AT_SWITCH` (0.5) and fade in again in their new place, so nobody sees them jump. The ammo mod and the tier stay.
+in `docs/NOTES.md`, "The ammo count in the weapon circle". Offline test: `test_ammo_in_weapon_circle.lua` (111 checks).
+At a weapon switch the numbers disappear for `SECONDS_HIDDEN_AT_SWITCH` (0.5) and fade in again in their new place, so nobody sees them jump. When select fire changes akimbo guns to one gun or back, only for `SECONDS_HIDDEN_AT_SELECT_FIRE` (0.25). The ammo mod and the tier stay.
 While the corner has the game's look, only the Pack-a-Punch tier moves, opposite the ammo mod icon (`PAP_TIER_MIDDLE_GAME_LOOK`), in every Zombies mode.
 Log lines: `[cvp] ammo in circle: ...`.
 
@@ -49,13 +49,13 @@ Log lines: `[cvp] ammo in circle: ...`.
 | `place_scorestreak( entry, at_the_lightning )` | The scorestreak box to the lightning's end (`SCORESTREAK_MOVE`), or back |
 | `ammo_place_in_circle( entry )` | Where the numbers go so their middle is the circle's |
 | `follow_numbers( entry )`, `follow_number( entry, number, function_name )` | Our function around `setText` of the three ammo numbers, and around `SetVisible` of the left one: the game changes a number, then we centre at once |
-| `most_left_digits( entry, digits, read )` | Akimbo: the most digits the left number of this weapon had, so the pair keeps its place while you fire |
+| `most_left_digits( entry, digits, read )` | Akimbo: the most digits the left number of this weapon had, so the pair keeps its place while you fire. At most `MOST_DIGITS_COUNTED_IN_AKIMBO` (2) |
 | `hide_when_akimbo_changed( entry )` | Select fire changed two guns to one or back: hides the numbers as at a weapon switch |
 | `centre_numbers_now( entry )` | Moves the panel when the count of digits changed (10 to 9, a reload). Never hides anything |
 | `stop_following_numbers( entry )` | Gives the numbers their own functions back |
 | `ammo_counter( entry )` | The part that holds only the ammo numbers (`AmmoCounter`) |
 | `is_weapon_switch( entry, weapon_name )` | Did another weapon come into the hands? Attachments don't count |
-| `hide_ammo_for_a_moment( entry )` | Notes the numbers' own alpha, hides them and starts the count; a new switch starts it again |
+| `hide_ammo_for_a_moment( entry, seconds )` | Notes the numbers' own alpha, hides them and starts the count; a new switch starts it again |
 | `count_down_hidden_ammo( entry )` | Every 100 ms: keeps them hidden, or lets them fade in when the time is over |
 | `show_ammo_at_once( entry )` | The numbers back without a fade, when the game's look returns |
 | `is_our_theme()` | Is the Aetherium theme on, whatever the match? |

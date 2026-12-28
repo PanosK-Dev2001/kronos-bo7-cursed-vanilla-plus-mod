@@ -18,8 +18,8 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
 | [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
 | [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
-| [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Akimbo guns other than the 1911, 100 bullets or more | none yet |
-| [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Everything | none yet |
+| [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Co-op | 57 |
+| [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Its list below; the user saw no problem while testing the rest | 57 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
@@ -430,11 +430,14 @@ duplicate, reset), every weapon class was there again.
 | Test | Status | Result |
 |---|---|---|
 | Cursed, Aetherium theme: fire from 10 to 9 and on to 0. No slide, and the number never disappears | ✅ | 2026-12-28 (the user on the call, and log), Cursed Survival on Paradox Junction, 1911 held as one pistol. The first version did not attach |
-| Reload: back to two digits without a slide | ⬜ | |
-| A gun with 100 bullets or more: from 100 to 99 | ⬜ | |
+| Reload: back to two digits without a slide | ✅ | 2026-12-28 (the user on the call: everything works fine; log) |
+| A gun with 100 bullets or more: from 100 to 99 | ✅ | 2026-12-28 (the user on the call, and log): changes at once, no slide. Its place with three digits is fine for the user too |
 | Akimbo guns: fire until both are under 10. Nothing moves | ✅ | 2026-12-28 (the user on the call, and log), standard on Paradox Junction, 1911: same place under 10 and through the reload. The version before moved both numbers |
-| Akimbo guns, select fire to one gun and back: the numbers disappear for half a second, no slide | ✅ | 2026-12-28 (the user on the call), 1911. The version before slid: the weapon's name does not change there |
-| The same two with akimbo guns other than the 1911 | ⬜ | |
+| Akimbo guns, select fire to one gun and back: the numbers disappear for a moment, no slide | ✅ | 2026-12-28 (the user on the call), 1911. The version before slid: the weapon's name does not change there. That was with half a second |
+| The same, now 0.25 seconds: still no slide, and is it the right time? | ✅ | 2026-12-28 (the user on the call: everything works fine; log) |
+| The same two with akimbo guns other than the 1911 | ✅ | 2026-12-28 (the user on the call, and log): an akimbo SMG (`sat_sm_bear`), standard on Paradox Junction |
+| Akimbo guns with three digits (101 and 101): in the middle, and nothing moves when it goes down | ✅ | 2026-12-28 (the user on the call, and log): perfect. The version before stood 12 too far right (screenshot) |
+| Co-op: your own ammo count | ⬜ | |
 
 ## Ammo hides at a weapon switch
 
