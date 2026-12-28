@@ -12,7 +12,7 @@ It improves the normal Cursed modes. Four lobby options bring parts of it to oth
 | `powershell -ExecutionPolicy Bypass -File .\deploy.ps1` | Builds the mod and copies it into the game |
 | `powershell -ExecutionPolicy Bypass -File .\build.ps1 -Zip` | Builds `build/cursed_vanilla_plus`, and a zip of it. Never edit in `build/` |
 
-Step by step, in `.claude/skills/`: `check-mod`, `deploy-and-read-logs`, `add-feature`, `release`.
+Step by step, in `.claude/skills/`: `add-feature`, `check-mod`, `deploy-and-read-logs`, `open-pull-request` (with a style review by a sub-agent), `release`.
 
 ## Where to look
 
