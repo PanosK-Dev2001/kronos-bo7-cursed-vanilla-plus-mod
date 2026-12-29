@@ -181,7 +181,7 @@ In the log (`poi_reg.log`): `loot outlines: Rogue Run: rarity colors were 0, now
 
 **The problem:** at map selection the box with a map's rewards was missing in Rogue Run, and nothing we unlock could be turned off.
 
-**What we changed:** the box shows there with the game's own rewards, and is hidden in Survival and Cursed Survival. Starting Room stays without one. Two switches under CVP UNLOCKS at the end of the Debug Options,
+**What we changed:** the box shows there with the game's own rewards, and is hidden in Survival and Cursed Survival. Starting Room stays without one. Astra Malorum has no page CHALLENGES any more. Two switches under CVP UNLOCKS at the end of the Debug Options,
 "Unlock Rogue Run Rewards" (Off, On or Custom, with a switch per reward under Show More) and "Unlock Zombies Intel", decide whether rewards show as completed, and whether matches have what we unlock.
 In the logs: `rewards box` and `debug options: window: category shown` (menu), `CVP UNLOCKS` (match).
 
@@ -191,7 +191,7 @@ In the logs: `rewards box` and `debug options: window: category shown` (menu), `
 | Ashes of the Damned, Target Luci, Mal and Mo: the text in the box fits the card | ✅ | 2026-12-28 (the user): they look right |
 | Starting Room: no box | ✅ | 2026-12-28 (log): 0 rewards on all 6 maps |
 | Survival and Cursed Survival: no box, also on Farm, Exit 115 and Launchpad | ✅ | 2026-12-29 (the user, on the call) |
-| Standard, Directed, Cursed: the box as before | ✅ | 2026-12-29 (the user, on the call). Astra Malorum has a second box, CHALLENGES, in all three: always had it, not ours. Hidden since, see below |
+| Standard, Directed, Cursed: the box as before | ✅ | 2026-12-29 (the user, on the call). Astra Malorum has an extra page, CHALLENGES, in all three: always had it, not ours. Hidden since, see below |
 | Astra Malorum in Standard, Directed and Cursed: no page CHALLENGES, and the Intel page still right | ✅ | 2026-12-29 (the user on the call, and log: 2 rewards instead of 3) |
 | Debug Options: the two switches are there | ✅ | 2026-12-28 (the user). Missing in the first build: our code copied its own copy of the page |
 | They stand under a heading of their own, CVP UNLOCKS, Rogue Run first | ✅ | 2026-12-28 (the user, on the call) |
@@ -578,7 +578,8 @@ duplicate, reset), every weapon class was there again.
 | Gun to melee weapon and back: the melee weapon keeps its icon, the numbers come back with the gun | ✅ | 2026-12-29 (the user, on the call) |
 | Fire, reload, buy ammo: the numbers stay | ✅ | 2026-12-29 (the user, on the call) |
 | Throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are back afterwards | ✅ | 2026-12-29 (the user, on the call): "everything seems fine" |
-| Go down and get up, or die and respawn: the numbers are back | ✅ | 2026-12-29 (the user, on the call): down and up. Respawn not tried |
+| Go down and get up: the numbers are back | ✅ | 2026-12-29 (the user, on the call) |
+| Die and respawn: the numbers are back | ⬜ | |
 | Another HUD theme during a match: the game's own ammo count, no hiding | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Totenreich: the standard theme and back to Aetherium, in the same match. Our HUD put the game's parts back, no errors |
 
 ## Operator order

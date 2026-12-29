@@ -84,7 +84,7 @@ Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS
 ## Functions: `cursed_vanilla_plus_map_rewards_box_post.lua`
 
 The game looks rewards up by a card's playlist number, and Kronos's own cards have numbers the table does not know. The box asks functions of
-`PlaylistUtils` for its values. While one of them runs, the game's list of cards holds a stand-in for Kronos's card, with the official number.
+`PlaylistUtils` for its values. While one of them runs, the game's list of cards holds a stand-in: for Kronos's Rogue Run cards one with the official number, for Astra Malorum one with a number that is in no table.
 The table and the numbers: `docs/NOTES.md`, "The rewards box at map selection". Offline test: `test_map_rewards_box.lua` (23 checks).
 
 | Name | Does |
@@ -92,11 +92,11 @@ The table and the numbers: `docs/NOTES.md`, "The rewards box at map selection". 
 | `ROGUE_RUN_PLAYLISTS` | Name of Kronos's card, and one official playlist of the same map and mode |
 | `with_official_playlist( card, playlist )` | The stand-in: the same card with the official number, and "I am a Survival card", because the game looks in this table only for those |
 | `with_no_playlist( card )` | The stand-in for Astra Malorum in Standard, Directed and Cursed: a number that is in no table, so the box finds no CHALLENGES. Intel goes by the card's name and stays |
-| `card_for_the_box( card )` | Which stand-in a card gets, or nil |
-| `ask_with_official_cards( games_function, player, ... )` | Runs a function of the game while the stand-ins are there. Outside of it everybody sees Kronos's cards |
+| `stand_in_card( card )` | Which stand-in a card gets, or nil |
+| `ask_with_stand_in_cards( games_function, player, ... )` | Runs a function of the game while the stand-ins are there. Outside of it everybody sees Kronos's cards |
 | `add_box_value( value_name, function_hash, change_value )` | One value of the box: asked with the stand-ins, then changed by `change_value` if there is one |
 | `add_completed_value( ... )` | The lock, the bar and the count: completed when `is_reward_unlocked( card, page )` says so. `UPGRADES_IN_BOX`: which page shows which permanent upgrade |
-| `count_fix.change_answers( ... )` | How many rewards: 0 in Survival; for our cards the game counts again with the stand-ins |
+| `count_fix.change_answers( ... )` | How many rewards: 0 in Survival; for every card with a stand-in the game counts again |
 
 ## Functions: `cursed_vanilla_plus_map_selection_order_post.lua`
 

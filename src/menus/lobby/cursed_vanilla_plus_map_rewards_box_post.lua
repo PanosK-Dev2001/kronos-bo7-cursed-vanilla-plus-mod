@@ -66,11 +66,11 @@ do
   ---------------------------------------------------------------------------
   local GET_CARDS = "0x837a1ca9e92f5696"           -- Lobby: (player) -> the cards of the chosen mode
   local COUNT_REWARDS = "0xfd6d763bea2f5597"       -- PlaylistUtils: (player, place of the card) -> how many rewards
-  -- PlaylistUtils: each makes the function the box calls for one of its values. Given to all of them, second
-  -- in the list: the source of the selected card's place. The first is the source of the box's page (1, 2, 3),
+  -- PlaylistUtils: each makes the function the box calls for one of its values. Given to all of them but
+  -- COUNT_PAGES, second in the list: the source of the selected card's place. The first is the source of the box's page (1, 2, 3),
   -- for the lock, the bar and the count.
   local IS_BOX_VISIBLE = "0x1472570feabfa322"
-  local COUNT_PAGES = "0x699a8e44f88833d0"         -- gets only the card's place. The box takes the last page for Intel
+  local COUNT_PAGES = "0x699a8e44f88833d0"         -- gets only that source. The box takes the last page for Intel
   local IS_COMPLETE = "0x2e14f2a942bbbe52"         -- the lock
   local BAR = "0x9a265b103329b52d"                 -- 0 to 1
   local COUNT_TEXT = "0xb7b3ba969fa8b7bf"          -- "0/1"
@@ -125,8 +125,8 @@ do
     return setmetatable({ playlistID = NO_PLAYLIST }, { __index = card })
   end
 
-  -- The card the box gets instead of this one. nil: it gets this one.
-  local function card_for_the_box(card)
+  -- The stand-in for a card while the box asks. nil: the card needs none.
+  local function stand_in_card(card)
     if not card.playlistDataSource then return nil end
     local playlist = official_playlist(card)
     if playlist then return with_official_playlist(card, playlist) end
@@ -142,7 +142,7 @@ do
       if box_functions_running == 0 or type(answers[1]) ~= "table" then return end
       local cards = {}
       for place, card in ipairs(answers[1]) do
-        cards[place] = card_for_the_box(card) or card
+        cards[place] = stand_in_card(card) or card
       end
       answers[1] = cards
     end,
@@ -155,8 +155,8 @@ do
   ---------------------------------------------------------------------------
   -- The values of the box
   ---------------------------------------------------------------------------
-  -- Runs the game's function while the cards have their official numbers. They are back to normal after an error too.
-  local function ask_with_official_cards(games_function, player, ...)
+  -- Runs the game's function while the stand-in cards are in the list. The real cards are back after an error too.
+  local function ask_with_stand_in_cards(games_function, player, ...)
     box_functions_running = box_functions_running + 1
     local succeeded, answer = pcall(games_function, player, ...)
     box_functions_running = box_functions_running - 1
@@ -172,7 +172,7 @@ do
       if type(games_function) ~= "function" then return end
       local function name_hash(name) return fix.game_hash("PushXHash", name) end
       answers[1] = function(player, ...)
-        local value = ask_with_official_cards(games_function, player, ...)
+        local value = ask_with_stand_in_cards(games_function, player, ...)
         if change_value == nil then return value end
         local succeeded, changed = pcall(function()
           local card = selected_card(name_hash, player, place_source:GetValue(player))
@@ -211,8 +211,8 @@ do
     return rawget(_G, "Engine")[game_hash("PushXHash", GET_TEXT)](game_hash("PushXHashAsset", DONE_OF_NEEDED), needed, needed)
   end)
 
-  -- How many pages the box has. Asked directly, not through a source: for the cards we change we ask the game
-  -- a second time, now with the changed card.
+  -- How many rewards the card has. The box takes its number of pages from COUNT_PAGES. Asked directly, not
+  -- through a source: for the cards with a stand-in we ask the game a second time, now with the stand-in.
   local count_fix = { module_name = "PlaylistUtils", function_hash = COUNT_REWARDS }
   function count_fix.change_answers(answers, log_line, player, place)
     if box_functions_running > 0 then return end    -- this is that second time
@@ -222,8 +222,8 @@ do
     if HIDE_IN_SURVIVAL and is_survival(card, player) then
       answers[1] = 0
       log_line("hidden: " .. tostring(card.playlistRef))
-    elseif card_for_the_box(card) ~= nil then
-      answers[1] = ask_with_official_cards(rawget(_G, "PlaylistUtils")[name_hash(COUNT_REWARDS)], player, place)
+    elseif stand_in_card(card) ~= nil then
+      answers[1] = ask_with_stand_in_cards(rawget(_G, "PlaylistUtils")[name_hash(COUNT_REWARDS)], player, place)
       if official_playlist(card) == nil then
         log_line(tostring(card.playlistRef) .. " without the page CHALLENGES, rewards: " .. tostring(answers[1]))
         return

@@ -77,6 +77,7 @@ local survival = at(4)
 check("Survival: hidden", survival.count == 0 and survival.visible == false)
 local unknown = at(5)
 check("a card we do not know: as before", unknown.count == 0 and not unknown.visible and unknown.kind == 3)
+choice_off = false    -- the switches on: a reward of ours would show as completed
 local astra = at(6)
 check("Astra Malorum: the page CHALLENGES is gone, the box stays", astra.count == 2 and astra.visible)
 check("both ways to count the pages agree, so the last one is Intel", PlaylistUtils[PAGES](place_source)(0) == 2)
