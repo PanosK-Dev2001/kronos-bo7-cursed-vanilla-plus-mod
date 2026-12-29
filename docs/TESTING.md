@@ -15,7 +15,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Box weapons on the ground](#box-weapons-on-the-ground) | A BO7 weapon, a weapon without a build, co-op | |
+| [Box weapons on the ground](#box-weapons-on-the-ground) | A weapon without a build, co-op | |
 | [Loot outlines](#loot-outlines) | Co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | Co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
@@ -25,7 +25,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Respawn | 57 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
 | [Your other gun after packing](#your-other-gun-after-packing) | Akimbo held as one pistol with a second gun, another mode | 45 |
-| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
+| [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the normal machine with the ultra Krig C, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
 | [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Saved match, modes that keep their machine, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
 | [Rogue Run without shops](#rogue-run-without-shops) | Maps other than Ashes of the Damned and Kowakujo, co-op | 28 |
@@ -115,15 +115,15 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 
 | Step | Status | Feature |
 |---|---|---|
-| Cursed on Paradox Junction: Essence and salvage, open doors, power, Pack-a-Punch and the ultra gun are there, and `test_tools/open_map_zm_sat_mantis.json` and `test_tools/drops_zm_rb_r_mod.json` are written | ⬜ | [Test tools](#test-tools-split-into-files) |
+| Cursed on Paradox Junction: Essence and salvage, open doors, power, Pack-a-Punch and the ultra gun are there, and `test_tools/open_map_zm_sat_mantis.json` and `test_tools/drops_zm_rb_r_mod.json` are written | ✅ | [Test tools](#test-tools-split-into-files) |
 | Ashes of the Damned: the Commando's critical hits are about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks). It looks right in the box and on the ground | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Mister Peeks Mayhem: pack the Commando on Ashes of the Damned and Unbalanced on Astra Malorum: both come back, still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Mister Peeks Mayhem on Paradox Junction: a normal, legendary Krig C from the machine stays legendary | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
-| Normal machine: pack Unbalanced and the ultra Krig C. The gun stays in the hands and is still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
+| Normal machine: pack the ultra Krig C. The gun stays in the hands and is still ultra (Unbalanced: done) | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
 | Mister Peeks Mayhem: pack an akimbo 1911 held as one pistol: you hold the other gun, and there is no second 1911 | ⬜ | [Your other gun after packing](#your-other-gun-after-packing) |
-| Any of the first three maps, `tt_test_ultra_odds` on: about 90, 120 and 150 hits in 3000 rolls | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Any of the first three maps, `tt_test_ultra_odds` on: about 90, 120 and 150 hits in 3000 rolls | ✅ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | The box set to BO6 guns only: the ultra gun still comes | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
-| Any mode, melee the box: a BO7 weapon with a build lies there with it. A weapon without a build drops as before | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
+| Any mode, melee the box: a weapon without a build drops as before (a BO7 weapon with a build: done) | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
 ### Session 6: co-op
 
@@ -174,7 +174,7 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | Melee the box: the weapon on the ground looks as it did in the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: on the ground with the camo and attachments of the build |
 | Pick it up: still your build, with the rarity of the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: the same camo and attachments at the pickup, rarity 1 |
 | An ultra gun you have a Zombie Build for: plain on the ground, and ultra after the pickup | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Astra Malorum with the test tools: Unbalanced, without attachments in the box, on the ground and in the hand, rarity 5. A normal BO6 weapon in the same match dropped with its build |
-| A BO7 weapon with a build: lies there with it | ⬜ | |
+| A BO7 weapon with a build: lies there with it | ✅ | 2026-12-29 (the user, and log), Mister Peeks Mayhem on Paradox Junction: a submachine gun (`sat_sm_bear`), with the camo and attachments of the build at the pickup |
 | A weapon without a Zombie Build: drops as before | ⬜ | |
 | A Wonder Weapon: drops as before | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Astra Malorum: the LGM-1 lay there plain, and got its skin at the pickup. The user has never seen equipment or scorestreaks in the box, so those are not tested |
 | A BO6 weapon with a build (Carry Forward on) | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: four BO6 weapons, among them a normal Maelstrom |
@@ -241,8 +241,8 @@ In the logs: `rewards box` and `debug options: window: category shown` (menu), `
 
 | Test | Status | Result |
 |---|---|---|
-| Deployed with `-TestTools` as the switches stand now, Cursed on Paradox Junction: a lot of Essence and salvage, all doors open, the power on, the Pack-a-Punch machine there, the ultra gun from the box | ⬜ | |
-| The same match: `test_tools/open_map_zm_sat_mantis.json` and `drops_zm_rb_r_mod.json` are written | ⬜ | |
+| Deployed with `-TestTools` as the switches stand now, Cursed on Paradox Junction: a lot of Essence and salvage, all doors open, the power on, the Pack-a-Punch machine there, the ultra gun from the box | ✅ | 2026-12-29 (the user, and log), Mister Peeks Mayhem on Paradox Junction, and Cursed on Astra Malorum |
+| The same match: `test_tools/open_map_zm_sat_mantis.json` and `drops_zm_rb_r_mod.json` are written | ✅ | 2026-12-29: the first on Paradox Junction, the second on Astra Malorum |
 
 ## Zombie drops
 
@@ -385,11 +385,12 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | Mister Peeks Mayhem: Fully Packed on the ultra gun | ✅ | 2026-12-25 (menu log): Lamentation II |
 | Mister Peeks Mayhem: another gun packed while the ultra one is held Pack-a-Punched: ours is still there or on the ground | ✅ | 2026-12-25 (the user and log): the 1911 packed twice, the Krig C stayed. The game shortly switched to the melee weapon, see "The two ways the Pack-a-Punch machine works" in `NOTES.md` |
 | Normal machine (not Mister Peeks Mayhem): the ultra Commando at levels 1, 2 and 3 | ✅ | 2026-12-21 (the user measured its damage at each level) |
-| Normal machine: the ultra Krig C and Unbalanced | ⬜ | Should work the same: the gun is swapped in the hands and our machine fix does nothing there |
+| Normal machine: Unbalanced | ✅ | 2026-12-29 (log), Cursed on Astra Malorum: packed up to level 3. Patch Pending, rarity 5 at level 1 |
+| Normal machine: the ultra Krig C | ⬜ | Should work the same: the gun is swapped in the hands and our machine fix does nothing there |
 | Knocked out of the box: plain, and ultra after the pickup | ✅ | 2026-12-21, build 2 (screenshot and log) |
-| How it looks in the box and on the ground | ⬜ | |
+| How it looks in the box and on the ground | ✅ | 2026-12-29 (the user on the call), Unbalanced on Astra Malorum: right in both, without attachments |
 | Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box. 2026-12-29 (the user on the call, and log), Cursed on Totenreich: three BO7 weapons, each with its Zombie Build |
-| Odds of 3, 4 and 5%: 3000 rolls per round give about 90 (rounds 1 to 15), 120 (16 to 35), 150 (from 36). Switch `tt_test_ultra_odds` | ⬜ | New chances on 2026-12-29 |
+| Odds of 3, 4 and 5%: 3000 rolls per round give about 90 (rounds 1 to 15), 120 (16 to 35), 150 (from 36). Switch `tt_test_ultra_odds` | ✅ | 2026-12-29 (test tool), Paradox Junction: 2.76% (248 of 9000), 3.91% (352 of 9000), 5.30% (318 of 6000) |
 | The same roll with the old odds of 1, 2 and 3% | ✅ | 2026-12-21, build 10, Astra Malorum and Paradox Junction (test tool): 1.04% (187 of 18000), 1.99% (359 of 18000), 2.85% (342 of 12000) |
 | Wonderbar and Crate Power: Wonderbar gives a Wonder Weapon, Crate Power gives the gun Pack-a-Punched (Predator) | ✅ | 2026-12-21, build 10 (the user) |
 | Respin Cycle on the ultra gun: the re-spin gives the same rarity or higher | ✅ | 2026-12-21 (the user): gave a blue gun. The game does the same with a Wonder Weapon from the box (seen by the user without the mod), so left as it is (the user's decision) |
