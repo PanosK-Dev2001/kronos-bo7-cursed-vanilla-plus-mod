@@ -44,7 +44,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 ## Test sessions before the release
 
 The open tests, sorted so that one session needs as few restarts as possible. Sessions 1 to 4 come before the first release, 5 and 6 when there is time, the rest after it.
-**After a session:** mark the step here, and write the result in the section of the feature.
+**After a session:** mark the step here, and write the result in the section of the feature. A step marked "Release" has no section: write its result in the step itself.
 
 | Session | What | When |
 |---|---|---|
@@ -119,7 +119,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 
 | Step | Status | Feature |
 |---|---|---|
-| Cursed on Paradox Junction: Essence and salvage, open doors, power, Pack-a-Punch and the ultra gun are there, and both files are written | ⬜ | [Test tools](#test-tools-split-into-files) |
+| Cursed on Paradox Junction: Essence and salvage, open doors, power, Pack-a-Punch and the ultra gun are there, and `test_tools/open_map_zm_sat_mantis.json` and `test_tools/drops_zm_rb_r_mod.json` are written | ⬜ | [Test tools](#test-tools-split-into-files) |
 | Ashes of the Damned: the Commando's critical hits are about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks). It looks right in the box and on the ground | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Mister Peeks Mayhem: pack the Commando on Ashes of the Damned and Unbalanced on Astra Malorum: both come back, still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Mister Peeks Mayhem on Paradox Junction: a normal, legendary Krig C from the machine stays legendary | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
