@@ -11,7 +11,7 @@ panel, the order of the maps and the rewards box beside them.
 | `cursed_vanilla_plus_lobby_cvp_options_post.lua` | The CVP OPTIONS page, and what its button in the lobby menu does. Also saves the CVP Unlocks of the Debug Options page |
 | `cursed_vanilla_plus_lobby_button_list_post.lua` | The Zombies lobby menu: one list of buttons at the top left instead of the tabs, the challenges panel below it, CVP OPTIONS at the bottom left |
 | `cursed_vanilla_plus_map_selection_order_post.lua` | The order of the maps on the Map Selection screen, in every Zombies mode |
-| `cursed_vanilla_plus_map_rewards_box_post.lua` | The rewards box of a map at map selection: also in Rogue Run, hidden in Survival |
+| `cursed_vanilla_plus_map_rewards_box_post.lua` | The rewards box of a map at map selection: also in Rogue Run, hidden in Survival, and without the page CHALLENGES on Astra Malorum |
 | `cursed_vanilla_plus_lobby_player_card_post.lua` | The player panel of the Zombies lobbies: your level card and calling card showcase instead of "*No details on this player", with your emblem, calling card and online lines |
 
 ## Functions: `cursed_vanilla_plus_lobby_challenges_panel_post.lua`
@@ -84,17 +84,19 @@ Rule to keep: **never hide the tabs without our buttons**, or WEAPONS, OPERATORS
 ## Functions: `cursed_vanilla_plus_map_rewards_box_post.lua`
 
 The game looks rewards up by a card's playlist number, and Kronos's own cards have numbers the table does not know. The box asks functions of
-`PlaylistUtils` for its values. While one of them runs, the game's list of cards holds a stand-in for Kronos's card, with the official number.
-The table and the numbers: `docs/NOTES.md`, "The rewards box at map selection". Offline test: `test_map_rewards_box.lua` (17 checks).
+`PlaylistUtils` for its values. While one of them runs, the game's list of cards holds a stand-in: for Kronos's Rogue Run cards one with the official number, for Astra Malorum one with a number that is in no table.
+The table and the numbers: `docs/NOTES.md`, "The rewards box at map selection". Offline test: `test_map_rewards_box.lua` (23 checks).
 
 | Name | Does |
 |---|---|
 | `ROGUE_RUN_PLAYLISTS` | Name of Kronos's card, and one official playlist of the same map and mode |
 | `with_official_playlist( card, playlist )` | The stand-in: the same card with the official number, and "I am a Survival card", because the game looks in this table only for those |
-| `ask_with_official_cards( games_function, player, ... )` | Runs a function of the game while the stand-ins are there. Outside of it everybody sees Kronos's cards |
+| `with_no_playlist( card )` | The stand-in for Astra Malorum in Standard, Directed and Cursed: a number that is in no table, so the box finds no CHALLENGES. Intel goes by the card's name and stays |
+| `stand_in_card( card )` | Which stand-in a card gets, or nil |
+| `ask_with_stand_in_cards( games_function, player, ... )` | Runs a function of the game while the stand-ins are there. Outside of it everybody sees Kronos's cards |
 | `add_box_value( value_name, function_hash, change_value )` | One value of the box: asked with the stand-ins, then changed by `change_value` if there is one |
 | `add_completed_value( ... )` | The lock, the bar and the count: completed when `is_reward_unlocked( card, page )` says so. `UPGRADES_IN_BOX`: which page shows which permanent upgrade |
-| `count_fix.change_answers( ... )` | How many rewards: 0 in Survival; for our cards the game counts again with the stand-ins |
+| `count_fix.change_answers( ... )` | How many rewards: 0 in Survival; for every card with a stand-in the game counts again |
 
 ## Functions: `cursed_vanilla_plus_map_selection_order_post.lua`
 

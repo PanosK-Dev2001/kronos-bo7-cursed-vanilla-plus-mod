@@ -1547,6 +1547,10 @@ From the game itself, with `tools/reward_table_reader`: the user selected every 
   Pack-a-Punch Crystals, Augments, Uncommon and Rare Starting Pistol, Armor Upgrades. The others are GobbleGums and cosmetics.
 - **Kronos counts none of these challenges** (kind 603 is not in its `challenges.tsv`), only Intel.
 - **Which table:** in Zombies the game looks in this one only when the card says `isZMSurvivalPlaylist`. Otherwise it looks in the table of the quests. So a stand-in card needs both: the official number and that answer.
+- **The page CHALLENGES of Astra Malorum** (2026-12-29, from the public copy of `PlaylistUtils`, and the counts above): Zombies cards that are not Survival use the table of the quests, also by playlist number.
+  In it are 72, 287 and 416, Astra Malorum in Standard, Directed and Cursed. No other map has a row there.
+- **The order of the pages:** first those of kind 4 (the extra ones of Cursed), then the ones from a table, Intel last. The box takes a page for Intel when its number is the total, and the total comes from
+  `PlaylistUtils[0x699a8e44f88833d0]`, not from the function that counts the rewards (`0xfd6d763bea2f5597`). So change both, or Intel turns into a challenge.
 - **Our box for Rogue Run** (`map_rewards_box`) is built on this. In the game (2026-12-28): 3 rewards on all 12 cards, completed.
 - **The Debug Options page has one group:** Kronos builds the page from its own rows and those of the game's first group, and drops the rest. New rows show only at the end of that first group.
 - **A category there:** the widget `0x2ccf0c2ee9a439c8` draws the settings. Its `UpdateOptions( player, groups, ... )` gets the finished groups, after Kronos, and draws a heading above each group from its name. It gets the same tables again when the player comes back to a page, so give it new ones.

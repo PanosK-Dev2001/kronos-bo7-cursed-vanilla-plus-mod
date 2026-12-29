@@ -12,6 +12,7 @@ local function tick() local now = timers; timers = {}; for _, t in ipairs(now) d
 
 -- the game: cards, and rewards per official playlist
 local CARDS, COUNT, VISIBLE = H"0x837a1ca9e92f5696", H"0xfd6d763bea2f5597", H"0x1472570feabfa322"
+local PAGES = H"0x699a8e44f88833d0"
 local COMPLETE, BAR, TEXT, KIND, NAME = H"0x2e14f2a942bbbe52", H"0x9a265b103329b52d", H"0xb7b3ba969fa8b7bf", H"0xdc95b67d76025a42", H"0xe1a6e78321bdcca3"
 local function source(v) return { GetValue = function() return v end } end
 local function card(name, number, survival) return { playlistRef = name, playlistID = number, other = "of " .. name, playlistDataSource = { isZMSurvivalPlaylist = source(survival == true), mapName = source("map of " .. name) } } end
@@ -21,6 +22,7 @@ local cards = {
   card("sat_zm_mantis_starting_room", 1000000003),                -- 3 Starting Room, Paradox Junction
   card("sat_zm_farm", 515, true),                                 -- 4 Survival with an official number
   card("lumen_zm_rogue_card_unknown", 1000000005),                -- 5 a new card of Kronos
+  card("sat_zm_ruby", 72),                                        -- 6 Astra Malorum, Standard: in the table of quests
 }
 local rewards = { [675] = "Uncommon Starting Pistol", [527] = "Armor Gettin'", [515] = "Farm reward" }
 local lists_given = 0
@@ -28,10 +30,11 @@ Lobby = { [CARDS] = function() lists_given = lists_given + 1; return cards end }
 local place, broken = 1, false
 local place_source = { GetValue = function() return place end }
 local function selected() return Lobby[CARDS](0)[place] end
-local function count(c) if c.playlistDataSource.isZMSurvivalPlaylist:GetValue(0) then return rewards[c.playlistID] and 3 or 0 end return c.playlistRef == "sat_zm_mantis" and 2 or 0 end
+local function count(c) if c.playlistDataSource.isZMSurvivalPlaylist:GetValue(0) then return rewards[c.playlistID] and 3 or 0 end return c.playlistRef == "sat_zm_mantis" and 2 or c.playlistRef == "sat_zm_ruby" and (c.playlistID == 72 and 3 or 2) or 0 end
 PlaylistUtils = {
   [COUNT] = function(player, which) return count(Lobby[CARDS](player)[which]) end,
   [VISIBLE] = function(_, where) return function(player) return count(Lobby[CARDS](player)[where:GetValue(player)]) > 0 end end,
+  [PAGES] = function(where) return function(player) return count(Lobby[CARDS](player)[where:GetValue(player)]) end end,
   [KIND] = function() return function() return selected().playlistDataSource.isZMSurvivalPlaylist:GetValue(0) and 1 or 3 end end,
   [NAME] = function() return function() if broken then error("broken") end return rewards[selected().playlistID] or "" end end,
   [COMPLETE] = function() return function() return false end end,
@@ -52,6 +55,7 @@ local function at(which)
   for name, hash in pairs({ visible = VISIBLE, complete = COMPLETE, bar = BAR, text = TEXT, kind = KIND, name = NAME }) do box[name] = PlaylistUtils[hash]({ GetValue = function() return page end }, place_source)(0) end
   return box
 end
+check("before: a third page on Astra Malorum", at(6).count == 3 and PlaylistUtils[PAGES](place_source)(0) == 3)
 check("before: no box in Rogue Run and Starting Room", at(2).count == 0 and at(3).count == 0 and not at(2).visible)
 dofile(MOD_FILE); dofile((MOD_FILE:gsub("[^\\/]+$", "cursed_vanilla_plus_menu_fixes_loader_post.lua"))); tick(); tick()
 
@@ -73,6 +77,12 @@ local survival = at(4)
 check("Survival: hidden", survival.count == 0 and survival.visible == false)
 local unknown = at(5)
 check("a card we do not know: as before", unknown.count == 0 and not unknown.visible and unknown.kind == 3)
+choice_off = false    -- the switches on: a reward of ours would show as completed
+local astra = at(6)
+check("Astra Malorum: the page CHALLENGES is gone, the box stays", astra.count == 2 and astra.visible)
+check("both ways to count the pages agree, so the last one is Intel", PlaylistUtils[PAGES](place_source)(0) == 2)
+check("its rewards are not marked as completed by us", astra.complete == false and astra.bar == 0 and astra.text == "0/5")
+check("outside the box Astra Malorum keeps its number", Lobby[CARDS](0)[6].playlistID == 72)
 place = 2
 check("the other values follow too", PlaylistUtils[H"0x8163a33869cd5674"](source(1), place_source)(0) == 675)
 check("outside the box: Kronos's own card and number", Lobby[CARDS](0) == cards and Lobby[CARDS](0)[2].playlistID == 1000000002)
@@ -86,5 +96,5 @@ CursedVanillaPlusOptions = nil; place = 2
 check("the switches not there yet: completed", PlaylistUtils[COMPLETE](source(1), place_source)(0) == true)
 check("no errors in the log", errors == 0)
 CursedVanillaPlusMenuFixesLoader.stop()
-check("after a reload undoes it: no box", at(2).count == 0 and at(3).count == 0)
+check("after a reload undoes it: no box", at(2).count == 0 and at(3).count == 0 and at(6).count == 3)
 out:close()

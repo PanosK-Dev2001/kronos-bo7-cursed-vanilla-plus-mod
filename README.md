@@ -385,6 +385,7 @@ given. Nothing is saved, and with "Unlock Zombies Intel" off the pieces you have
 
 **Rewards box at map selection.** The box at the bottom right shows what a map has to earn. In Kronos it is missing in Rogue Run; now it shows
 the game's own rewards there. In Starting Room, Survival and Cursed Survival there is no box: Kronos does not count those rewards, and we have nothing to unlock there.
+Astra Malorum had a page CHALLENGES that no other map has; it is gone.
 File: `src/menus/lobby/cursed_vanilla_plus_map_rewards_box_post.lua`.
 
 **CVP UNLOCKS.** Two switches in a category of their own at the end of the Debug Options in the settings, On at first. They count from the next match.
@@ -522,6 +523,7 @@ Each setting is at the top of its file:
 | `SWITCH_PANEL_EVERY_MS` in the same file | `10000` | How often the STATS / MASTERY panel switches by itself while the tabs are shown, in milliseconds; `0` = never |
 | `LOG_WEAPON_LIST` in the same file | `false` | `true` writes each weapon list to the log, weapon by weapon |
 | `HIDE_IN_SURVIVAL` in `src/menus/lobby/cursed_vanilla_plus_map_rewards_box_post.lua` | `true` | `false`: the three Survival maps that have a rewards box in Kronos show it again |
+| `HIDE_CHALLENGES_PAGE` in the same file | `true` | `false` brings the page CHALLENGES of Astra Malorum back |
 | `BACKGROUND_OPERATORS` in `src/menus/operators/cursed_vanilla_plus_operator_backgrounds_post.lua` | THE WARDEN, T.E.D.D. (`crew`) | Operators with a crew background: `crew` (the game's crew image, with its effect) or `plain` (only a colour of ours) |
 | `BACKGROUND_BO6_OPERATORS` in the same file | KLAUS, BRUTUS (`crew`) | The same for BO6 operators, by English name |
 | `PLAIN_BACKGROUND_COLOR` in the same file | crew purple | The colour of the `plain` background, red, green and blue from 0 to 1 |

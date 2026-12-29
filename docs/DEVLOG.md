@@ -969,3 +969,10 @@ Texts, the cover image and the order of the last tests. No script or menu file c
 - **The Library shows only names.** The user looked there for the description and saw none. The launcher reads it only for the list of the Workshop.
 - **Type `script` instead of `ui`:** the mod is mostly gameplay. One value only, and it only sets the tag on the card: 28 mods of that type in the Workshop have Lua files too.
 - **No zip for the Workshop:** it downloads every file of the mod from the GitHub release by itself.
+
+## 2026-12-29: the test sessions, and the page CHALLENGES (branch `fix/astra-malorum-challenges-page`)
+
+- **Seen by the user in test session 4:** the rewards box of Astra Malorum has a page more than every other map.
+- **Cause:** the game looks the map's playlist number up in its table of quests, and only Astra Malorum is in it.
+- **Fix:** while the box asks, the card has a number that is in no table. The stand-in cards for Rogue Run already worked that way.
+- **Pitfall found while reading:** two functions count the pages, and the box takes the last page for Intel. We had wrapped one of them. Both now, or Intel would have shown as a challenge.

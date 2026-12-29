@@ -92,7 +92,7 @@ Directed never follows them.
 | [All Zombies Intel](../README.md#menus) | Every piece is open in the Intel menu, each map's reward shows as unlocked, and no intel lies on the maps any more. Nothing is saved. Can be switched off: see CVP Unlocks |
 | [Challenges panel](../README.md#menus) | In the Zombies lobby and the pause menu: no weekly page, and no empty space under the daily challenges |
 | [Tactical list](../README.md#menus) | The LT53 Kazimir is the last one, below the Cymbal Monkey |
-| [Rewards box at map selection](../README.md#menus) | Rogue Run shows what a map has to earn, too. No box in Starting Room, Survival and Cursed Survival |
+| [Rewards box at map selection](../README.md#menus) | Rogue Run shows what a map has to earn, too. No box in Starting Room, Survival and Cursed Survival. No extra page CHALLENGES on Astra Malorum |
 | [CVP Unlocks](../README.md#menus) | Two switches in a category of their own at the end of the Debug Options, On at first: the rewards of Rogue Run (also one by one, under Show More), and Zombies Intel. Off: you play without what we unlock |
 | [Debug Options](../README.md#menus) | Kronos's page in the settings has an icon, and no "Combat Roll Camera" twice at its end |
 
