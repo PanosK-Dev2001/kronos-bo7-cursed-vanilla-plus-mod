@@ -61,7 +61,7 @@ Directed never follows them.
 |---|---|
 | [Power-up GobbleGums](../README.md#gobblegums) | Six GobbleGums drop their power-up in front of you instead of starting it at once |
 | [Smoke Grenade](../README.md#smoke-grenade) | A tactical from loot, the workbench and your loadout: zombies lose track of you in its smoke. Killed zombies give it only where they still drop equipment. With the "Smoked Out" medal |
-| [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build |
+| [Weapons from the ground](../README.md#weapons-from-the-ground) | A weapon you pick up gets your Zombie Build. One you knock out of the Mystery Box already lies there with it |
 | [BO6 camos and reticles](../README.md#camos-and-reticles-of-bo6-zombie-builds) | BO6 weapons keep the camo and reticle of your Zombie Build |
 | [Wonder Weapons in the Mystery Box](../README.md#wonder-weapons-in-the-mystery-box) | The map's own Wonder Weapon can come out before its quest. In Survival only the Ray Guns, except with Mister Peeks Mayhem |
 | [Ultra guns in the Mystery Box](../README.md#ultra-guns-in-the-mystery-box) | With Carry Forward on: Commando (XM4) on Ashes of the Damned, Unbalanced (Maelstrom) on Astra Malorum, Galil's Wrath (Krig C) on Paradox Junction. Rare, about 2.5 times legendary damage. Not in Survival, Cursed Survival or Rogue Run |

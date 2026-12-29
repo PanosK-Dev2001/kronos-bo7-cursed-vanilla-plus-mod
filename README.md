@@ -208,10 +208,12 @@ one, so a script of ours writes it into the build: `src/zombie_builds/scripts/cu
 
 A weapon on the ground keeps the attachments it lies there with. A weapon knocked out of the Mystery Box
 has random attachments and no camo, even when you have a Zombie Build for it. With this mod, picking it
-up gives you your Zombie Build of that weapon: its attachments, camo and everything else.
+up gives you your Zombie Build of that weapon: its attachments, camo and everything else. A weapon you knock
+out of the box already lies there with your build, as you saw it in the box.
 
 - In **every Zombies mode**, the standard one too. Multiplayer is untouched.
 - Rarity and ammo stay as they were on the ground.
+- In co-op, a weapon from the box shows the build of the player who opened it. Whoever picks it up gets their own build, if they have one for it.
 - Left as they are: weapons you have no Zombie Build for (Wonder Weapons too), Pack-a-Punched weapons
   (they keep their Pack-a-Punch parts, such as the 1911's explosive rounds), weapons from the
   Pack-a-Punch machine, and weapons a quest or challenge puts on the ground (such as the relic pistol
@@ -488,6 +490,7 @@ Each setting is at the top of its file:
 | `level.cvp_critical_melee_kill_essence` in the same file | `150` | Essence for a critical melee kill, before Double Points; `130` is the game's own amount |
 | `level.cvp_power_up_gums_drop_in_front` in the same file | `1` | `0`: GobbleGums start their power-up at once, as in Black Ops 7 |
 | `level.cvp_picked_up_weapons_use_zombie_build` in the same file | `1` | `0`: weapons picked up from the ground stay as they lie there |
+| `level.cvp_box_drops_use_zombie_build` in the same file | `1` | `0`: a weapon you knock out of the Mystery Box lies there with the game's attachments |
 | `level.cvp_box_map_wonder_weapons` in the same file | `1` | `0`: the Mystery Box gives the map's own Wonder Weapon only after its quest, as in Black Ops 7 (and Survival as in Black Ops 7 too) |
 | `level.cvp_box_same_weapons_as_standard` in the same file | `1` | `0`: in Cursed the box also gives the Ballistic Knife, as in Black Ops 7 |
 | `level.cvp_box_weapon_starts_paradox_upgrade` in the same file | `1` | `0`: on Paradox Junction the upgrade waits until you build the Wonder Weapon, also with one from the box |

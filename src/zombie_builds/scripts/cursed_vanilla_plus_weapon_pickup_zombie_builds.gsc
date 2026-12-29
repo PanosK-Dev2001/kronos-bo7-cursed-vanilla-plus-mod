@@ -113,7 +113,7 @@ function private cvp_on_weapon_pickup( item, weapon )
     {
         return [ item, weapon ];    // already your build (your starting weapons, a weapon you dropped)
     }
-    if ( cvp_has_easter_egg_charm( built_weapon ) )
+    if ( has_easter_egg_charm( built_weapon ) )
     {
         if ( may_log )
         {
@@ -166,7 +166,7 @@ function private cvp_reason_to_leave_alone( item, weapon )
     {
         return "Pack-a-Punched";
     }
-    if ( cvp_has_easter_egg_charm( weapon ) )
+    if ( has_easter_egg_charm( weapon ) )
     {
         return "Easter egg charm";
     }
@@ -174,8 +174,8 @@ function private cvp_reason_to_leave_alone( item, weapon )
 }
 
 // The Kowakujo Easter egg "roll" counts weapons with one of these four charms
-// (zm_sat_hornet_ee_roll.gsc).
-function private cvp_has_easter_egg_charm( weapon )
+// (zm_sat_hornet_ee_roll.gsc). Also asked by cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc.
+function has_easter_egg_charm( weapon )
 {
     if ( !isdefined( weapon.charmscriptbundle ) )
     {

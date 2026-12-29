@@ -21,7 +21,7 @@ Two files lie outside the folders:
 | [`armor/`](armor/README.md) | You start without a vest and buy level 1, 2 and 3 | No starting vest, the prices, the wallbuy with its title and chalk, the HUD plates; started by `armor_main` |
 | [`starting_loadout/`](starting_loadout/README.md) | What you hold when a Cursed match begins | Your own pistol and melee; your lethal and tactical (Mister Peeks Mayhem); the Edit Loadout screen before the match |
 | [`mystery_box/`](mystery_box/README.md) | What the Mystery Box can give | The map's Wonder Weapon from the start; the ultra guns, and their names on the screen |
-| [`zombie_builds/`](zombie_builds/README.md) | Your saved builds count in more places | Weapons from the ground; camos and reticles of BO6 weapons |
+| [`zombie_builds/`](zombie_builds/README.md) | Your saved builds count in more places | Weapons from the ground and knocked out of the Mystery Box; camos and reticles of BO6 weapons |
 | [`smoke_grenade/`](smoke_grenade/README.md) | The Smoke Grenade in Zombies | Loot, workbench, loadout menu, medal |
 | [`zombie_drops/`](zombie_drops/README.md) | What killed zombies leave on the ground | No lethals, tacticals and scorestreaks; half of them become salvage |
 | [`loot_outlines/`](loot_outlines/README.md) | The outline of dropped items | Its rarity colour in Cursed Survival, Rogue Run and Starting Room too |

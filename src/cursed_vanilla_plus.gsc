@@ -21,6 +21,7 @@
 #using custom_scripts\cursed_vanilla_plus_armor_main;
 #using custom_scripts\cursed_vanilla_plus_armor_old_saves;
 #using custom_scripts\cursed_vanilla_plus_weapon_pickup_zombie_builds;
+#using custom_scripts\cursed_vanilla_plus_mystery_box_drop_zombie_builds;
 #using custom_scripts\cursed_vanilla_plus_bo6_zombie_build_reticles;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_wonder_weapons;
 #using custom_scripts\cursed_vanilla_plus_mystery_box_standard_weapons;
@@ -84,6 +85,7 @@ function private cvp_start_in_every_zombies_mode()
     // They are built the same way as the starting weapons.
     level.cvp_build_with_zombie_build_function = &cvp_starting_pistol_and_melee::build_with_zombie_build;
     cvp_weapon_pickup_zombie_builds::start();
+    cvp_mystery_box_drop_zombie_builds::start();
     // Your BO6 Zombie Builds keep their reticle (the user, 2026-12-18).
     cvp_bo6_zombie_build_reticles::start();
     // The map's own Wonder Weapon in the Mystery Box from the start (the user's decision, 2026-12-16).

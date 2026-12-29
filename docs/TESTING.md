@@ -15,6 +15,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Box weapons on the ground](#box-weapons-on-the-ground) | Everything | |
 | [Loot outlines](#loot-outlines) | Co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | Co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
@@ -158,6 +159,21 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
 | The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
 | Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Box weapons on the ground
+
+**The problem:** the Mystery Box shows your Zombie Build, but when you melee the box, the weapon lay on the ground with other attachments and no camo.
+
+**What we changed:** it lies there with your build. In the log of the match: `BOX DROP ... -> your build`.
+
+| Test | Status | Result |
+|---|---|---|
+| Melee the box: the weapon on the ground looks as it did in the box | ⬜ | |
+| Pick it up: still your build, with the rarity of the box | ⬜ | |
+| A weapon without a Zombie Build: drops as before | ⬜ | |
+| Equipment, a scorestreak or a Wonder Weapon: drops as before | ⬜ | |
+| A BO6 weapon with a build (Carry Forward on) | ⬜ | |
+| Co-op: another player picks it up and gets their own build | ⬜ | |
 
 ## Loot outlines
 

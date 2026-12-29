@@ -1,6 +1,6 @@
 # Zombie Builds
 
-Where your saved Zombie Builds count: weapons picked up from the ground, and the camos and
+Where your saved Zombie Builds count: weapons picked up from the ground or knocked out of the Mystery Box, and the camos and
 reticles of BO6 weapons.
 
 ## Files
@@ -9,6 +9,7 @@ reticles of BO6 weapons.
 |---|---|
 | `scripts/cursed_vanilla_plus_bo6_zombie_build_reticles.gsc` | Puts the reticle on the player's BO6 Zombie Builds, in every Zombies mode (namespace `cvp_bo6_zombie_build_reticles`), started by `init()` |
 | `scripts/cursed_vanilla_plus_weapon_pickup_zombie_builds.gsc` | Weapons picked up from the ground get the player's full Zombie Build, in every Zombies mode (namespace `cvp_weapon_pickup_zombie_builds`), started by `init()` |
+| `scripts/cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc` | A weapon you knock out of the Mystery Box lies on the ground with your Zombie Build, in every Zombies mode (namespace `cvp_mystery_box_drop_zombie_builds`), started by `init()` |
 | `ui/cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua` | Adds the camo and reticle to the BO6 Zombie Builds Kronos keeps, so BO6 weapons from the box and the ground have them |
 
 ## Functions: `cursed_vanilla_plus_bo6_zombie_build_reticles.gsc`
@@ -43,9 +44,20 @@ that, from the item. A weapon knocked out of the Mystery Box lies there with no 
 | `start()` | 44 | Called once by `init()` in every Zombies mode, if `level.cvp_picked_up_weapons_use_zombie_build` is 1. Keeps a function another mod put in the slot (we call it first), puts ours in, logs it |
 | `cvp_on_weapon_pickup( item, weapon )` | 62 | The slot function (`self` = player). Logs the pickup, asks `cvp_reason_to_leave_alone()`, builds the full build with `level.cvp_build_with_zombie_build_function` (the game's own build call if that is missing), and gives it back unless it could not be made, is already the weapon, or has an Easter egg charm. Always returns `[ item, weapon ]`: the game uses both |
 | `cvp_reason_to_leave_alone( item, weapon )` | 134 | Why a weapon stays as it is: no build (Wonder Weapons have none), quest weapon, Astra Malorum relic weapon, not a dropped weapon (a quest's or a wallbuy's), from the Pack-a-Punch machine, Pack-a-Punched, carousel weapon, Easter egg charm. `undefined` = it may get the build |
-| `cvp_has_easter_egg_charm( weapon )` | 178 | The weapon has one of the four charms the Kowakujo Easter egg "roll" counts |
+| `has_easter_egg_charm( weapon )` | 178 | The weapon has one of the four charms the Kowakujo Easter egg "roll" counts. Also asked by the box drops |
 | `cvp_log_pickup( item, weapon )` | 196 | Log only: one line with what the weapon on the ground carries |
 | `cvp_value_text( value )` | 238 | Text for the log: only text and numbers are written out, never a hashed name |
+
+## Functions: `cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc`
+
+The weapon in the box and the one on the ground are two items of the game. Into the first it puts your build, into the second nothing, so that one got other attachments
+and no camo. Just before the game makes an item it calls `"item_spawn_begin"` with the item's options. We put your build into `spawnoptions.weapon`, as the game does for the box.
+Log lines: `BOX DROP ...`.
+
+| Function | Does |
+|---|---|
+| `start()` | Called once by `init()` in every Zombies mode, if `level.cvp_box_drops_use_zombie_build` is 1. Adds our function to the callback |
+| `cvp_on_item_announced( params )` | `self` = what makes the item. Only for a weapon that the box puts on the ground: builds the Zombie Build of the player who opened the box. Left alone: no build, an ultra gun, an Easter egg charm |
 
 ## Functions: `cursed_vanilla_plus_bo6_zombie_build_camos_and_reticles_post.lua`
 

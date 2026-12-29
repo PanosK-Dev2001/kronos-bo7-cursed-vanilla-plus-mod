@@ -67,3 +67,14 @@ The change SHALL work in every Zombies mode and SHALL NOT change picked-up weapo
 #### Scenario: Multiplayer
 - **WHEN** a player picks up a weapon outside Zombies
 - **THEN** the weapon is the same as without the mod
+
+### Requirement: A weapon knocked out of the Mystery Box lies there with the build
+A weapon that a player knocks out of the Mystery Box SHALL lie on the ground with the Zombie Build of the player who opened the box, with the rarity the box gave it. Weapons without a build, ultra guns and builds with a charm of the Easter egg "roll" SHALL drop as without the mod.
+
+#### Scenario: Weapon with a build
+- **WHEN** a player melees the box while it shows a weapon they have a build for
+- **THEN** the weapon on the ground has the attachments and camo it had in the box
+
+#### Scenario: Weapon without a build
+- **WHEN** a player melees the box while it shows a weapon they have no build for
+- **THEN** the weapon drops as without the mod

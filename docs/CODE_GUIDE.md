@@ -88,6 +88,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_critical_melee_kill_essence` | `150` | Setting: Essence for a critical melee kill, before Double Points |
 | `level.cvp_power_up_gums_drop_in_front` | `1` | Setting: 1 = six GobbleGums drop their power-up in front of you |
 | `level.cvp_picked_up_weapons_use_zombie_build` | `1` | Setting: 1 = a weapon picked up from the ground gets your full Zombie Build (every Zombies mode) |
+| `level.cvp_box_drops_use_zombie_build` | `1` | Setting: 1 = a weapon you knock out of the Mystery Box lies on the ground with your Zombie Build (every Zombies mode) |
 | `level.cvp_box_map_wonder_weapons` | `1` | Setting: 1 = the Mystery Box can give the map's own Wonder Weapon before its quest is done (every Zombies mode) |
 | `level.cvp_box_survival_only_ray_guns` | `1` | Setting: 1 = in Survival the box keeps the map's own Wonder Weapon out (Ray Guns only), not with Mister Peeks Mayhem |
 | `level.cvp_box_same_weapons_as_standard` | `1` | Setting: 1 = in Cursed the box gives the same weapons as in the standard mode (no Ballistic Knife) |
