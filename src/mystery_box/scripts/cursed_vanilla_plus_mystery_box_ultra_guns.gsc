@@ -78,12 +78,10 @@ function start()
         return;
     }
     // CONSTANTS (set once here and never changed)
-    // Chance per spin in percent, as in the game's box tables with a map-only gun
+    // The rounds where the chance per spin changes, as in the game's box tables with a map-only gun. The
+    // chances themselves are settings: level.cvp_ultra_chance_... in cursed_vanilla_plus_settings.gsc.
     level.cvp_ultra_early_rounds_end = 15;         // up to and with this round
     level.cvp_ultra_middle_rounds_end = 35;
-    level.cvp_ultra_chance_early_rounds = 1;
-    level.cvp_ultra_chance_middle_rounds = 2;
-    level.cvp_ultra_chance_later_rounds = 3;
     level.cvp_seconds_between_box_ready_checks = 0.5;
     level.cvp_ultra_load_checks = 10;              // one a second: is the gun in the game?
     level.cvp_ultra_wait_for_item = 30000;         // milliseconds from the spin until the gun must lie in the box

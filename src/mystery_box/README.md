@@ -79,7 +79,7 @@ stands for each of the three guns.
 | `cvp_on_spin( player, forced_rarity, is_respin )` | The box asks it before it chooses: no roll if you carry the gun or something else decides the spin; on a hit it forces our item, and with a normal XM4 held answers with the box's own list |
 | `cvp_box_has_forced_item()` | True when a quest, event or test already decides the spin |
 | `cvp_roll_hits( round )` | One roll against the chance of the round. Also given to the test tool as `level.cvp_ultra_roll_function` |
-| `cvp_round_now()`, `cvp_chance_for_round( round )` | The round, and the chance in percent: 1, 2 or 3 |
+| `cvp_round_now()`, `cvp_chance_for_round( round )` | The round, and the chance in percent: 3, 4 or 5 (settings `level.cvp_ultra_chance_...`) |
 | `cvp_follow_the_spin( player )`, `cvp_gun_lies_in_the_box()` | Clears the forced item a frame later and logs whether the gun lay in the box |
 | `cvp_on_item_announced( params )` | Before the game makes an item of the gun: the plain gun instead of the Zombie Build, and rarity 5 for the prompt |
 | `cvp_is_box_with_the_gun()` | True for the box, a gun knocked out of it, or our own drop |

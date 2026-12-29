@@ -1596,7 +1596,7 @@ From the public copies of `magicbox.gsc`, `common_item_weapon.gsc` and `zombie_d
   damage), asked after rarity, Pack-a-Punch and critical. Flag 65536 on `idflags` = a hit without rarity. Rarity and the
   numbers measured: see "Gun damage by rarity" above.
 - **Odds of the box** (public data, `level.s_magicbox_scaling`): any Wonder Weapon 3% in rounds 1 to 15, 4% to 25, 5% to 30,
-  7% to 35, 10% from 36, shared equally by the Ray Gun, the Ray Gun Mark II and the map's own. Ours: 1, 2, 3%.
+  7% to 35, 10% from 36, shared equally by the Ray Gun, the Ray Gun Mark II and the map's own. Ours: 3, 4, 5% (1, 2, 3% until 2026-12-29).
 - **Carry Forward** is read from Kronos's launcher settings at game start, before any script; `kronos_cfwd` only tells
   if it is on. One file holds all 69 BO6 guns (`global_stream_cfwd_mp.ff`), and Kronos raises the weapon pool from
   1300 to 2000 for it (a match used 815 without, 1424 with). A mod can't load a file of its own.

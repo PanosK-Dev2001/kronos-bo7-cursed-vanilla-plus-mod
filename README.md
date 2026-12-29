@@ -266,8 +266,8 @@ With this mod the first three maps get one too, a Black Ops 6 gun:
   and the box is as in Black Ops 7. Kronos plays Carry Forward matches alone.
 - **Modes:** standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room. Not Survival or Cursed Survival, and
   Rogue Run has no box.
-- **Odds,** per spin: 1% up to round 15, 2% up to round 35, 3% from round 36, about as rare as the map's own Wonder
-  Weapon. No roll while you carry it, or when a GobbleGum (Wonderbar, Respin Cycle) or a quest decides the spin.
+- **Odds,** per spin: 3% up to round 15, 4% up to round 35, 5% from round 36. Up to round 25 that is as often as any
+  Wonder Weapon, later less often. No roll while you carry it, or when a GobbleGum (Wonderbar, Respin Cycle) or a quest decides the spin.
 - **The gun:** red (ultra), with no attachments and no camo, not your Zombie Build. Its own name on the HUD and the
   prompt. It stays ultra through Pack-a-Punch, a swap (it lies on the ground) and being picked up again.
 - **A normal one in your hands:** the box can still give the ultra one, and the normal one goes on the ground.
@@ -500,6 +500,7 @@ Each setting is at the top of its file:
 | `level.cvp_zombie_drops_no_equipment` in the same file | `1` | `0`: killed zombies drop lethals, tacticals and scorestreaks in every mode, as in Black Ops 7 |
 | `level.cvp_stopped_drops_to_salvage_percent` in the same file | `50` | How many in 100 of the stopped drops become a salvage pile; `0`: none, `100`: all |
 | `level.cvp_ultra_box_weapons` in `src/core/scripts/cursed_vanilla_plus_settings.gsc` | `1` | `0`: no ultra gun in the Mystery Box of the first three maps |
+| `level.cvp_ultra_chance_early_rounds`, `_middle_rounds`, `_later_rounds` in the same file | `3`, `4`, `5` | How often a spin gives that ultra gun, in percent: rounds 1 to 15, 16 to 35, and from 36 |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` in the same file | `2` | Times the game's own damage of each ultra gun; `2` = about 2.5 times its legendary version, `2.5` about 3 times, `1` about 1.2 times |
 | `level.cvp_level_..._vest_price` in `src/armor/scripts/cursed_vanilla_plus_armor_prices.gsc` | see Start without armor | Armor prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |
 | `level.cvp_ammo_price_...` in `src/economy/cursed_vanilla_plus_ammo_crate_prices.gsc` | see Ammo crate prices | Ammo prices, one set for Mister Peeks Mayhem and one for the other Cursed modes |

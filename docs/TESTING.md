@@ -121,6 +121,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 | Mister Peeks Mayhem on Paradox Junction: a normal, legendary Krig C from the machine stays legendary | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Normal machine: pack Unbalanced and the ultra Krig C. The gun stays in the hands and is still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
 | Mister Peeks Mayhem: pack an akimbo 1911 held as one pistol: you hold the other gun, and there is no second 1911 | ⬜ | [Your other gun after packing](#your-other-gun-after-packing) |
+| Any of the first three maps, `tt_test_ultra_odds` on: about 90, 120 and 150 hits in 3000 rolls | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | The box set to BO6 guns only: the ultra gun still comes | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
 | Any mode, melee the box: a BO7 weapon with a build lies there with it. A weapon without a build drops as before | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
@@ -388,7 +389,8 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | Knocked out of the box: plain, and ultra after the pickup | ✅ | 2026-12-21, build 2 (screenshot and log) |
 | How it looks in the box and on the ground | ⬜ | |
 | Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box. 2026-12-29 (the user on the call, and log), Cursed on Totenreich: three BO7 weapons, each with its Zombie Build |
-| Odds: 3000 rolls per round give about 30 (rounds 1 to 15), 60 (16 to 35), 90 (from 36) | ✅ | 2026-12-21, build 10, Astra Malorum and Paradox Junction (test tool): 1.04% (187 of 18000), 1.99% (359 of 18000), 2.85% (342 of 12000) |
+| Odds of 3, 4 and 5%: 3000 rolls per round give about 90 (rounds 1 to 15), 120 (16 to 35), 150 (from 36). Switch `tt_test_ultra_odds` | ⬜ | New chances on 2026-12-29 |
+| The same roll with the old odds of 1, 2 and 3% | ✅ | 2026-12-21, build 10, Astra Malorum and Paradox Junction (test tool): 1.04% (187 of 18000), 1.99% (359 of 18000), 2.85% (342 of 12000) |
 | Wonderbar and Crate Power: Wonderbar gives a Wonder Weapon, Crate Power gives the gun Pack-a-Punched (Predator) | ✅ | 2026-12-21, build 10 (the user) |
 | Respin Cycle on the ultra gun: the re-spin gives the same rarity or higher | ✅ | 2026-12-21 (the user): gave a blue gun. The game does the same with a Wonder Weapon from the box (seen by the user without the mod), so left as it is (the user's decision) |
 | Directed, Cursed, Mister Peeks Mayhem and Starting Room: it runs; Survival and Cursed Survival: it does not | ✅ | 2026-12-21, build 10 (the user and logs): Directed on Astra Malorum, Cursed on Ashes of the Damned, Mister Peeks Mayhem and Starting Room on Paradox Junction all gave it; Survival on Ashes of the Damned had no ultra part. Cursed Survival by the user only (its log was not rewritten) |

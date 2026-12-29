@@ -36,15 +36,15 @@ The ultra guns SHALL be in the box in standard, Directed, Cursed, Mister Peeks M
 - **THEN** the map's ultra gun does not come out
 
 ### Requirement: The chance per spin
-A spin SHALL give the ultra gun with a chance of 1% in rounds 1 to 15, 2% in rounds 16 to 35, and 3% from round 36.
+A spin SHALL give the ultra gun with a chance of 3% in rounds 1 to 15, 4% in rounds 16 to 35, and 5% from round 36.
 
 #### Scenario: Early round
 - **WHEN** many spins are made in round 10
-- **THEN** about 1 in 100 gives the ultra gun
+- **THEN** about 3 in 100 give the ultra gun
 
 #### Scenario: Late round
 - **WHEN** many spins are made in round 40
-- **THEN** about 3 in 100 give the ultra gun
+- **THEN** about 5 in 100 give the ultra gun
 
 ### Requirement: GobbleGums for the box keep working
 A GobbleGum that decides what the box gives SHALL win over the ultra gun's chance.
