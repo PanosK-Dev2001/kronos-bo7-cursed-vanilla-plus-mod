@@ -1,7 +1,7 @@
 {
   "name": "Cursed Vanilla Plus",
   "author": "AmazzingKappa (PanosK-Dev2001)",
-  "version": "0.4",
-  "type": "ui",
-  "description": "The Cursed modes, improved: start with your own pistol and melee and their Zombie Builds, start without an armor vest and buy your way up, less clutter on the floor, our own ammo crate prices and a tidier HUD. In other Zombies modes too: the map's Wonder Weapon in the Mystery Box before its quest, the Smoke Grenade, your Zombie Build on weapons from the ground, and cleaner menus. CVP OPTIONS in the Zombies lobby bring more of it to standard and Survival. The HUD changes need the Aetherium theme."
+  "version": "1.0",
+  "type": "script",
+  "description": "Cursed with your own loadout and armor you buy from level 1, plus improved gameplay, menus and HUD, and fixes.\n\nGAMEPLAY: Pistol and melee selection, Wonder Weapons and ultra legacy weapons (Carry Forward) in the box, Smoke Grenade, power-up GobbleGums, Zombie Builds on dropped weapons, Der Wunderfizz, equipment drops, ammo prices, Rogue Run upgrades.\n\nMENUS AND HUD: New lobby, BO7 and BO6 tabs, operators, camos, Intel, new compass, ammo in the weapon circle, CVP OPTIONS.\n\nFIXES: For Black Ops 7 and the Kronos client.\n\nEverything one by one: see the release notes."
 }

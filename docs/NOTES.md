@@ -114,6 +114,8 @@ UI Lua. In-game names are only listed where confirmed.
   the game crashed at the menu and showed "no player data" (2026-12-11), before
   any mod script was compiled. `cod25/poi_reg.log` is the client's own log
   (`cfwd:` lines are Carry Forward, `gsc:` lines the script loader).
+- **The launcher's Workshop texts have fixed sizes** (read in `KronosLauncher.exe`, 2026-12-29): name 127 characters, author 63, version 31, description 599. The rest is cut off.
+  `\n` in a description becomes a real line break; whether the card shows it is not seen yet. The Library shows only the name.
 - Storage API: `nengine_store_set( store, key, value )` /
   `nengine_store_save( store, file )` writes
   `cod25/kronos/<store>/<file>.json`; `nengine_store_load` / `_get` read it.
@@ -125,7 +127,7 @@ UI Lua. In-game names are only listed where confirmed.
 
 Found with `tools/loadout_menu_diag` (2026-12-11 to 2026-12-13, versions 0.1 to 0.22).
 
-- **UI mods:** `mod.json` with `"type": "ui"` and `lua/<name>_post.lua`
+- **UI mods:** `mod.json` with `"type": "ui"` or `"script"` (it only sets the tag in the Workshop) and `lua/<name>_post.lua`
   (name must not clash with a Kronos core Lua file). Kronos runs them in the
   game's menu Lua (LuaJIT). `KRONOS.log(text)` writes to `cod25/poi_reg.log`
   as `k1 mod: <text>`; that log is rewritten at every game start.

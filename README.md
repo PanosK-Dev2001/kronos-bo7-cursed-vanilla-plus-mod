@@ -1,5 +1,7 @@
 # Cursed Vanilla Plus
 
+![Cursed Vanilla Plus: three skulls, the middle one with a crown](docs/images/cursed_vanilla_plus_cover.png)
+
 A Black Ops 7 Zombies mod for the [Kronos](https://github.com/Divity/kronos-data) offline client.
 
 The normal Cursed modes, with a few improvements:

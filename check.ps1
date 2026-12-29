@@ -3,7 +3,8 @@
 #   .\check.ps1 -Only weapon_tabs        only the Lua tests with this in their name
 #   .\check.ps1 -KronosDir "E:\...\kronos" -LuaDll "E:\...\lua51.dll"   other install locations
 # What it does:
-#   1. builds the mod and the tools of tools\ (build.ps1), which also checks file names and GAME_NAMES labels
+#   1. builds the mod and the tools of tools\ (build.ps1), which also checks file names and GAME_NAMES labels,
+#      and checks that the description in mod.json fits in the Workshop
 #   2. compiles every game script with Kronos's own compiler
 #   3. checks that every function our scripts call exists, in the same script or another one: the
 #      compiler does not look, so a wrong name would only show up as a match that does not load
@@ -31,6 +32,14 @@ $problems = New-Object System.Collections.Generic.List[string]
 function Add-Problem([string]$Text) {
     $problems.Add($Text)
     Write-Host "  FAIL $Text" -ForegroundColor Red
+}
+
+# ---- 1. Description ----
+# The Kronos launcher keeps this many characters of a description and cuts off the rest (read in the launcher, 2026-12-29)
+$LONGEST_DESCRIPTION = 599
+function Test-DescriptionFits {
+    $description = ([IO.File]::ReadAllText((Join-Path $builtMod 'mod.json')) | ConvertFrom-Json).description
+    if ($description.Length -gt $LONGEST_DESCRIPTION) { Add-Problem "mod.json: the description has $($description.Length) characters, the Workshop shows $LONGEST_DESCRIPTION" }
 }
 
 # ---- 2. Compile ----
@@ -181,6 +190,7 @@ function Invoke-LuaTests($Tests) {
 
 try {
     & (Join-Path $PSScriptRoot 'build.ps1') -Tools
+    Test-DescriptionFits
     $scripts = @(Get-ChildItem (Join-Path $builtMod 'scripts') -Filter *.gsc)
     $luaFiles = @(Get-ChildItem (Join-Path $builtMod 'lua') -Filter *.lua)
     # The tools of tools\, built beside the mod

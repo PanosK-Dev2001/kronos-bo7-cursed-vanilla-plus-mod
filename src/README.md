@@ -11,7 +11,7 @@ Two files lie outside the folders:
 
 - `cursed_vanilla_plus.gsc`: the start of the mod. It decides what runs in this match, and
   changes nothing itself.
-- `mod.json`: name, version and description for the Kronos launcher.
+- `mod.json`: name, version and description for the Kronos launcher. The description has room for 599 characters.
 
 ## Folders
 

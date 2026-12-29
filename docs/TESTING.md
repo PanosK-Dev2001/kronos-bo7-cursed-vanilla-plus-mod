@@ -2,11 +2,12 @@
 
 What still needs a test in the game, and what already passed. One section per feature: what was
 wrong, what we did, and a table with every test and its result.
+**What to test next:** [the sessions before the release](#test-sessions-before-the-release).
 
 **Marks:** ✅ works · ❌ does not work · ⬜ not tested yet
 
 **After a test:** change the mark, write the result in a few words, and add the date.
-**New feature or fix:** add a section here with its tests (copy the template at the end).
+**New feature or fix:** add a section here with its tests (copy the template at the end), and put each open test in a session.
 **Anything with guns:** test the Pack-a-Punch machine in Mister Peeks Mayhem and in another mode. They work differently, see "The two ways the Pack-a-Punch machine works" in `NOTES.md`.
 When everything in a section is ✅, move its line in the overview to "Finished".
 
@@ -39,6 +40,113 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
 **Finished:** [Zombies Intel](#zombies-intel) (2026-12-20), [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+
+## Test sessions before the release
+
+The open tests, sorted so that one session needs as few restarts as possible. Sessions 1 to 4 come before the first release, 5 and 6 when there is time, the rest after it.
+**After a session:** mark the step here, and write the result in the section of the feature.
+
+| Session | What | When |
+|---|---|---|
+| [1](#session-1-fresh-install-and-one-cursed-match) | Fresh install and one Cursed match | Before the release |
+| [2](#session-2-the-settings-of-another-player) | The settings of another player | Before the release |
+| [3](#session-3-the-other-modes) | The other modes, a few rounds each | Before the release |
+| [4](#session-4-menus) | Menus, no match needed | Before the release |
+| [5](#session-5-guns-and-the-pack-a-punch-machine) | Guns and the Pack-a-Punch machine, with the test tools | If there is time |
+| [6](#session-6-co-op) | Co-op, with a friend | If there is time. Until then the release notes say it is not tested |
+| [Later](#after-the-release) | Rare cases | After the release |
+
+### Session 1: fresh install and one Cursed match
+
+Setup: a new zip (`build.ps1 -Zip`), put into the game by hand as a player would. Aetherium theme, Carry Forward on, the test tools off. Take an akimbo gun along, and a self-revive kit.
+
+| Step | Status | Feature |
+|---|---|---|
+| Delete the old mod folder, unpack the zip into `mods`, turn the mod on in the launcher: the name in the Library is right, our lobby menu is there (the type in `mod.json` is now `script`), and a Cursed match loads | ⬜ | Release |
+| Switch between a normal and an akimbo gun, also very quickly: the ammo numbers disappear, come back in place, and half a second feels right. The ammo mod icon and the Pack-a-Punch tier don't blink | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Gun to melee weapon and back, fire, reload, buy ammo, throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are there afterwards | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Go down and get up with the self-revive kit: the numbers are back. Buy a second kit: its icon is back on the portrait | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch), [Self-revive icon](#self-revive-icon) |
+| With a scorestreak: its box stays in place at every weapon switch, and with the next scorestreak | ⬜ | [Scorestreak box](#scorestreak-box-at-the-lightning) |
+| Buy level 1 or 2 at the armor wall, save, restart the game, continue the match: the vest is as you left it | ⬜ | [Start without an armor vest](#start-without-an-armor-vest) |
+
+### Session 2: the settings of another player
+
+Setup: a HUD theme other than Aetherium, and Carry Forward and BO6 Operators off. Put both back on afterwards.
+
+| Step | Status | Feature |
+|---|---|---|
+| Menus: weapons and operators open without BO7 and BO6 tabs, nothing is empty or broken | ⬜ | Release |
+| Cursed with a pistol that has no Zombie Build: you start with it, and without a vest | ⬜ | Release |
+| The same match: the game's own HUD, compass and ammo count, and nothing hides at a weapon switch | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Change to Aetherium during the match and back: our HUD comes and goes | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Spin the Mystery Box a few times: normal guns, no error in the log | ⬜ | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) |
+
+### Session 3: the other modes
+
+Setup: Aetherium theme. A few rounds each, in one go without restarting the game: that also tests the loot outlines in a second match.
+
+| Step | Status | Feature |
+|---|---|---|
+| Cursed Survival: buy armor at the wall, zombies drop no equipment, and the workbench sells it | ⬜ | [Armor](#start-without-an-armor-vest), [Zombie drops](#zombie-drops) |
+| Mister Peeks Mayhem: zombies drop no equipment, and the workbench sells it. Pack your only gun, then your melee weapon: nothing gets stuck | ⬜ | [Zombie drops](#zombie-drops), [Your other gun after packing](#your-other-gun-after-packing) |
+| Starting Room, HUD option On: our HUD, and coloured loot outlines | ⬜ | [HUD option](#hud-option-in-starting-room), [Loot outlines](#loot-outlines) |
+| Starting Room, HUD option Off: the game's own HUD | ⬜ | [HUD option](#hud-option-in-starting-room) |
+| Starting Room, options for zombie drops and Wunderfizz On: the log has `DROPS zombies drop what the game gives them` and `WUNDERFIZZ limits, ours: waits=1 round=25` | ⬜ | [Zombie drops](#zombie-drops), [Der Wunderfizz](#der-wunderfizz-at-round-25) |
+| Rogue Run on a map other than Ashes of the Damned: no perk machine sells or shows a box, traps and the trash can do, coloured loot outlines | ⬜ | [Rogue Run without shops](#rogue-run-without-shops), [Loot outlines](#loot-outlines) |
+| Rogue Run on Ashes of the Damned: the three power switches look flipped after about 10 seconds | ⬜ | [Rogue Run power](#rogue-run-power-on-ashes) |
+| Continue a saved match of one of these three modes after a restart: the loot outlines are coloured | ⬜ | [Loot outlines](#loot-outlines) |
+| Directed, Mission Tracker Off: the tracker still shows | ⬜ | [Mission Tracker setting](#mission-tracker-setting) |
+
+### Session 4: menus
+
+Setup: no match needed. A controller for the steps that name it.
+
+| Step | Status | Feature |
+|---|---|---|
+| Cursed loadout: rename, duplicate and reset a build, each time back to the list: still only pistols | ⬜ | [Pistols only](#pistols-only-after-renaming-a-build) |
+| Operators: Nick Cage beside Doom Slayer, Hunter Killer last | ⬜ | [Operator order](#operator-order) |
+| Lobby: CVP OPTIONS and the daily challenges page don't overlap. The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
+| Lobby with a controller: Up on the top button stays, Down from CAREER goes to CVP OPTIONS and Up back, Back from CVP OPTIONS selects it again, CAREER opens with its row selected | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
+| Lobby of a match about to begin: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
+| CVP OPTIONS: Wunderfizz is the third row, reached with the controller too | ⬜ | [Der Wunderfizz](#der-wunderfizz-at-round-25) |
+| Rewards box at map selection: there in Standard, Directed and Cursed, not in Survival and Cursed Survival (look at Farm, Exit 115 and Launchpad too) | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| CVP UNLOCKS: choose Off, On and Custom in the row itself, the switches follow. With Custom the box shows only the chosen upgrades as completed. Restart: the same mix | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| Both switches On again: the box and a Rogue Run match are as before | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+
+### Session 5: guns and the Pack-a-Punch machine
+
+Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools off in the launcher.
+
+| Step | Status | Feature |
+|---|---|---|
+| Cursed on Paradox Junction: Essence and salvage, open doors, power, Pack-a-Punch and the ultra gun are there, and both files are written | ⬜ | [Test tools](#test-tools-split-into-files) |
+| Ashes of the Damned: the Commando's critical hits are about 1340 and 11230 (Pack-a-Punch 0 and 3, all perks). It looks right in the box and on the ground | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Mister Peeks Mayhem: pack the Commando on Ashes of the Damned and Unbalanced on Astra Malorum: both come back, still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Mister Peeks Mayhem on Paradox Junction: a normal, legendary Krig C from the machine stays legendary | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Normal machine: pack Unbalanced and the ultra Krig C. The gun stays in the hands and is still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
+| Mister Peeks Mayhem: pack an akimbo 1911 held as one pistol: you hold the other gun, and there is no second 1911 | ⬜ | [Your other gun after packing](#your-other-gun-after-packing) |
+| The box set to BO6 guns only: the ultra gun still comes | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+
+### Session 6: co-op
+
+| Step | Status | Feature |
+|---|---|---|
+| Armor option On at the host: every player starts without a vest and can buy one, also after a respawn | ⬜ | [CVP OPTIONS in co-op](#cvp-options-in-co-op), [Armor](#start-without-an-armor-vest) |
+| HUD option On at the host: do the others see our HUD? Is everybody's own ammo count right? | ⬜ | [CVP OPTIONS in co-op](#cvp-options-in-co-op), [Ammo stays centred](#ammo-stays-centred-while-you-fire) |
+| Wunderfizz option and CVP Unlocks: those of the host count | ⬜ | [Der Wunderfizz](#der-wunderfizz-at-round-25), [Rewards box](#rewards-box-and-cvp-unlocks) |
+| Lobby: a friend's player panel looks right | ⬜ | [Full player card](#full-player-card-in-both-lobbies) |
+| Rogue Run: no perk machine sells to anybody, the power on Ashes of the Damned is on, the others' loot outlines are coloured | ⬜ | [Rogue Run without shops](#rogue-run-without-shops), [Rogue Run power](#rogue-run-power-on-ashes), [Loot outlines](#loot-outlines) |
+| Paradox Junction: a friend builds the Wonder Weapon while you kill the special zombies, and both can upgrade theirs | ⬜ | [Paradox Junction quest](#paradox-junction-wonder-weapon-quest) |
+
+### After the release
+
+Rare cases, and tools that players never get. Their tests stay in the sections below:
+
+- [Zombie drops](#zombie-drops): the relic challenge, and the option On in Directed and Rogue Run.
+- [Der Wunderfizz](#der-wunderfizz-at-round-25): a match saved between round 20 and 24, the modes that keep their machine, and Rogue Run.
+- [Paradox Junction quest](#paradox-junction-wonder-weapon-quest): building a second weapon, the Easter eggs, a saved match, Directed.
+- [Scorestreak box](#scorestreak-box-at-the-lightning): standard with the HUD option Off.
+- [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch): the other maps.
 
 ## Readable names and numbers
 
