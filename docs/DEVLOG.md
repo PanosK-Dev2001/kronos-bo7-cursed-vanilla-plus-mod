@@ -959,3 +959,13 @@ The user saw the ammo count in the weapon circle jump a little at a switch betwe
   digits moved the right number too, which had not changed. Now select fire counts as a switch (the left number goes or comes), and the pair keeps the place for the most digits the left number had.
 - **Third test: right,** with the 1911 (2026-12-28). The user then wanted select fire faster than a weapon switch, because it is the same weapon: 0.25 seconds, a setting of its own.
 - **Three digits stood too far right** (screenshot of the user, akimbo 101 and 101). We count every digit equally wide, but a 1 is less than half as wide as a 0. Akimbo guns with three digits now get the place of two.
+
+## 2026-12-29: getting ready for version 1.0 (branch `docs/release-readme-and-test-sessions`)
+
+Texts, the cover image and the order of the last tests. No script or menu file changed.
+
+- **The description was almost cut off.** The rules of the Workshop name no limit, so it grew to 813 characters. The launcher copies it into a space for 600 characters, the end mark included, so 599 stay.
+  Now it only names the changes, the release notes explain them (`docs/release_notes/1.0.md`), and `check.ps1` counts the characters.
+- **The Library shows only names.** The user looked there for the description and saw none. The launcher reads it only for the list of the Workshop.
+- **Type `script` instead of `ui`:** the mod is mostly gameplay. One value only, and it only sets the tag on the card: 28 mods of that type in the Workshop have Lua files too.
+- **No zip for the Workshop:** it downloads every file of the mod from the GitHub release by itself.

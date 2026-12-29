@@ -1,5 +1,7 @@
 # Cursed Vanilla Plus
 
+![Cursed Vanilla Plus: three skulls, the middle one with a crown](docs/images/cursed_vanilla_plus_cover.png)
+
 A Black Ops 7 Zombies mod for the [Kronos](https://github.com/Divity/kronos-data) offline client.
 
 The normal Cursed modes, with a few improvements:
@@ -556,6 +558,7 @@ Each setting is at the top of its file:
 | `src/` | The mod, one folder per feature. [src/README.md](src/README.md) lists the folders; each has a README of its own |
 | `tools/` | Small mods that help us test and look inside the game. Not part of the mod. [tools/README.md](tools/README.md) explains each |
 | `docs/FEATURES.md` | Every change in one line, grouped by the modes it works in |
+| `docs/release_notes/` | What each version changes, for players. One file per version |
 | `docs/DECISIONS.md` | Which mode gets what, and what must stay as it is |
 | `docs/NOTES.md` | Engine facts: hooks, loadout fields, Zombie Builds, weapon names, test results |
 | `docs/CODE_GUIDE.md` | What all files share: naming, the timeline of a match, the variables, and the rules the code must keep |
@@ -565,7 +568,7 @@ Each setting is at the top of its file:
 | `openspec/` | Specs of the features, and the archived plans behind them |
 | `CLAUDE.md`, `.claude/skills/` | Project guide for coding agents, and their step-by-step instructions: check, deploy and read the logs, add a feature, open a pull request with a style review, release |
 | `build.ps1` | Puts the mod together from `src/`, as Kronos wants it, in `build/` |
-| `check.ps1` | Checks the mod without the game: compiles the scripts, looks for calls to functions that do not exist, runs the Lua tests |
+| `check.ps1` | Checks the mod without the game: compiles the scripts, looks for calls to functions that do not exist, runs the Lua tests, and looks if the description in `mod.json` is too long |
 | `tests/` | The Lua tests, one per menu or HUD file, in the same feature folders as `src/` ([how they work](tests/README.md)) |
 | `deploy.ps1` | Builds the mod and copies it into the Kronos mods folder |
 
