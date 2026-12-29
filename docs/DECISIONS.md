@@ -49,6 +49,7 @@ Two switches in a category of their own, CVP UNLOCKS, at the end of the settings
 The rewards box at map selection (`map_rewards_box`, 2026-12-28):
 
 - **Shown in Rogue Run,** where Kronos has none. **No box in Survival, Cursed Survival and Starting Room:** we have nothing to unlock there. Standard, Directed and Cursed as before.
+- **No page CHALLENGES on Astra Malorum** (the user, 2026-12-29). It is the only map that has one, in Standard, Directed and Cursed. Its other rewards stay.
 - **We don't track the Rogue Run rewards:** nothing counts them (tested: round 5 reached, the reward stayed empty), and we don't count them ourselves or hand them out. You choose what is unlocked.
 
 ## Only in the Cursed modes

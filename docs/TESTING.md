@@ -15,31 +15,25 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Loot outlines](#loot-outlines) | The fix in the mod itself: Rogue Run, Starting Room, a resumed match, co-op | |
-| [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | The box in the other modes and with Custom, choosing in the row itself, co-op | |
+| [Loot outlines](#loot-outlines) | Co-op | |
+| [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | Co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
-| [Zombie drops](#zombie-drops) | A relic challenge, Cursed Survival, Mister Peeks Mayhem, Directed, Rogue Run, Starting Room (skipped at the user's word, 2026-12-27) | 48 |
-| [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | Weapon switches, a second scorestreak, HUD option Off | 44 |
+| [Zombie drops](#zombie-drops) | A relic challenge, Directed, Rogue Run (skipped at the user's word, 2026-12-27) | 48 |
+| [Scorestreak box at the lightning](#scorestreak-box-at-the-lightning) | HUD option Off | 44 |
 | [Ammo stays centred while you fire](#ammo-stays-centred-while-you-fire) | Co-op | 57 |
-| [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Its list below; the user saw no problem while testing the rest | 57 |
+| [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) | Respawn | 57 |
 | [Test tool: open map](#test-tool-open-map-doors-power-pack-a-punch) | Every map except Paradox Junction, Survival, doors only | 44 |
-| [Your other gun after packing](#your-other-gun-after-packing) | Melee weapon, only one gun, akimbo held as one pistol, another mode | 45 |
+| [Your other gun after packing](#your-other-gun-after-packing) | Akimbo held as one pistol with a second gun, another mode | 45 |
 | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) | The Commando at about 2.5 times legendary (x2), the box set to BO6 guns only, the look in the box and on the ground, the Mister Peeks machine with the Commando and Unbalanced | 39, 45 |
-| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Starting Room, saved match, modes that keep their machine, controller, co-op | 38 |
+| [Der Wunderfizz at round 25](#der-wunderfizz-at-round-25) | Saved match, modes that keep their machine, co-op | 38 |
 | [Paradox Junction Wonder Weapon quest](#paradox-junction-wonder-weapon-quest) | Building a second weapon, Easter eggs, saved match, Directed, co-op | 29 |
-| [Rogue Run without shops](#rogue-run-without-shops) | The other maps, co-op | 28 |
-| [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | The three power switches, co-op | 28 |
-| [Mission Tracker setting](#mission-tracker-setting) | Directed | 30 |
-| [Zombies lobby menu](#zombies-lobby-menu) | CVP OPTIONS with the daily page, a few controller steps, match lobby buttons | 33 |
+| [Rogue Run without shops](#rogue-run-without-shops) | Maps other than Ashes of the Damned and Kowakujo, co-op | 28 |
+| [Rogue Run power on Ashes](#rogue-run-power-on-ashes) | Co-op | 28 |
 | [Full player card in both lobbies](#full-player-card-in-both-lobbies) | Co-op | 37 |
-| [Pistols only after renaming a build](#pistols-only-after-renaming-a-build) | Everything | 33 |
-| [Operator order](#operator-order) | Everything | 33 |
-| [HUD option in Starting Room](#hud-option-in-starting-room) | Option On and Off | 34 |
-| [Start without an armor vest](#start-without-an-armor-vest) | Respawn, saved match, Cursed Survival, co-op | merged |
-| [Self-revive icon](#self-revive-icon) | Buying a second one | merged |
+| [Start without an armor vest](#start-without-an-armor-vest) | Respawn, co-op | merged |
 | [CVP OPTIONS in co-op](#cvp-options-in-co-op) | Everything | merged |
 
-**Finished:** [Zombies Intel](#zombies-intel) (2026-12-20), [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
+**Finished:** [Zombies lobby menu](#zombies-lobby-menu) (2026-12-29), [Pistols only after renaming a build](#pistols-only-after-renaming-a-build) (2026-12-29), [Mission Tracker setting](#mission-tracker-setting) (2026-12-29), [HUD option in Starting Room](#hud-option-in-starting-room) (2026-12-29), [Operator order](#operator-order) (2026-12-29), [Self-revive icon](#self-revive-icon) (2026-12-29), [Zombies Intel](#zombies-intel) (2026-12-20), [Readable names and numbers](#readable-names-and-numbers) (2026-12-27), [Without the Cursed Reimagined code](#without-the-cursed-reimagined-code) (2026-12-26), [Files sorted by feature](#files-sorted-by-feature) (2026-12-26).
 
 ## Test sessions before the release
 
@@ -62,12 +56,12 @@ Setup: a new zip (`build.ps1 -Zip`), put into the game by hand as a player would
 
 | Step | Status | Feature |
 |---|---|---|
-| Delete the old mod folder, unpack the zip into `mods`, turn the mod on in the launcher: the name in the Library is right, our lobby menu is there (the type in `mod.json` is now `script`), and a Cursed match loads | ⬜ | Release |
-| Switch between a normal and an akimbo gun, also very quickly: the ammo numbers disappear, come back in place, and half a second feels right. The ammo mod icon and the Pack-a-Punch tier don't blink | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
-| Gun to melee weapon and back, fire, reload, buy ammo, throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are there afterwards | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
-| Go down and get up with the self-revive kit: the numbers are back. Buy a second kit: its icon is back on the portrait | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch), [Self-revive icon](#self-revive-icon) |
-| With a scorestreak: its box stays in place at every weapon switch, and with the next scorestreak | ⬜ | [Scorestreak box](#scorestreak-box-at-the-lightning) |
-| Buy level 1 or 2 at the armor wall, save, restart the game, continue the match: the vest is as you left it | ⬜ | [Start without an armor vest](#start-without-an-armor-vest) |
+| Delete the old mod folder, unpack the zip into `mods`, turn the mod on in the launcher: the name in the Library is right, our lobby menu is there (the type in `mod.json` is now `script`), and a Cursed match loads | ✅ | Release. 2026-12-29 (the user on the call, and log), Cursed on Totenreich: the files are those of the zip, every menu part started, no errors; own 1911 and melee weapon with their Zombie Builds |
+| Switch between a normal and an akimbo gun, also very quickly: the ammo numbers disappear, come back in place, and half a second feels right. The ammo mod icon and the Pack-a-Punch tier don't blink | ✅ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Gun to melee weapon and back, fire, reload, buy ammo, throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are there afterwards | ✅ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Go down and get up with the self-revive kit: the numbers are back. Buy a second kit: its icon is back on the portrait | ✅ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch), [Self-revive icon](#self-revive-icon) |
+| With a scorestreak: its box stays in place at every weapon switch, and with the next scorestreak | ✅ | [Scorestreak box](#scorestreak-box-at-the-lightning) |
+| Buy level 1 or 2 at the armor wall, save, restart the game, continue the match: the vest is as you left it | ✅ | [Start without an armor vest](#start-without-an-armor-vest) |
 
 ### Session 2: the settings of another player
 
@@ -75,11 +69,11 @@ Setup: a HUD theme other than Aetherium, and Carry Forward and BO6 Operators off
 
 | Step | Status | Feature |
 |---|---|---|
-| Menus: weapons and operators open without BO7 and BO6 tabs, nothing is empty or broken | ⬜ | Release |
-| Cursed with a pistol that has no Zombie Build: you start with it, and without a vest | ⬜ | Release |
-| The same match: the game's own HUD, compass and ammo count, and nothing hides at a weapon switch | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
-| Change to Aetherium during the match and back: our HUD comes and goes | ⬜ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
-| Spin the Mystery Box a few times: normal guns, no error in the log | ⬜ | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) |
+| Menus: weapons and operators open without BO7 and BO6 tabs, nothing is empty or broken | ✅ | Release. 2026-12-29 (the user, on the call): only BO7 weapons and operators, primary and melee |
+| Cursed with a pistol that has no Zombie Build: you start with it, and without a vest | ✅ | Release. 2026-12-29 (the user on the call, and log), Cursed on Totenreich: Jäger 45, akimbo as in the loadout (log: `no build for it`, `loadout weapon`), own melee weapon, no vest |
+| The same match: the game's own HUD, compass and ammo count, and nothing hides at a weapon switch | ✅ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Change to Aetherium during the match and back: our HUD comes and goes | ✅ | [Ammo hides at a weapon switch](#ammo-hides-at-a-weapon-switch) |
+| Spin the Mystery Box a few times: normal guns, no error in the log | ✅ | [Ultra gun in the Mystery Box](#ultra-gun-in-the-mystery-box) |
 
 ### Session 3: the other modes
 
@@ -87,15 +81,15 @@ Setup: Aetherium theme. A few rounds each, in one go without restarting the game
 
 | Step | Status | Feature |
 |---|---|---|
-| Cursed Survival: buy armor at the wall, zombies drop no equipment, and the workbench sells it | ⬜ | [Armor](#start-without-an-armor-vest), [Zombie drops](#zombie-drops) |
-| Mister Peeks Mayhem: zombies drop no equipment, and the workbench sells it. Pack your only gun, then your melee weapon: nothing gets stuck | ⬜ | [Zombie drops](#zombie-drops), [Your other gun after packing](#your-other-gun-after-packing) |
-| Starting Room, HUD option On: our HUD, and coloured loot outlines | ⬜ | [HUD option](#hud-option-in-starting-room), [Loot outlines](#loot-outlines) |
-| Starting Room, HUD option Off: the game's own HUD | ⬜ | [HUD option](#hud-option-in-starting-room) |
-| Starting Room, options for zombie drops and Wunderfizz On: the log has `DROPS zombies drop what the game gives them` and `WUNDERFIZZ limits, ours: waits=1 round=25` | ⬜ | [Zombie drops](#zombie-drops), [Der Wunderfizz](#der-wunderfizz-at-round-25) |
-| Rogue Run on a map other than Ashes of the Damned: no perk machine sells or shows a box, traps and the trash can do, coloured loot outlines | ⬜ | [Rogue Run without shops](#rogue-run-without-shops), [Loot outlines](#loot-outlines) |
-| Rogue Run on Ashes of the Damned: the three power switches look flipped after about 10 seconds | ⬜ | [Rogue Run power](#rogue-run-power-on-ashes) |
-| Continue a saved match of one of these three modes after a restart: the loot outlines are coloured | ⬜ | [Loot outlines](#loot-outlines) |
-| Directed, Mission Tracker Off: the tracker still shows | ⬜ | [Mission Tracker setting](#mission-tracker-setting) |
+| Cursed Survival: buy armor at the wall, zombies drop no equipment, and the workbench sells it | ✅ | [Armor](#start-without-an-armor-vest), [Zombie drops](#zombie-drops) |
+| Mister Peeks Mayhem: zombies drop no equipment, and the workbench sells it. Pack your only gun, then your melee weapon: nothing gets stuck | ✅ | [Zombie drops](#zombie-drops), [Your other gun after packing](#your-other-gun-after-packing) |
+| Starting Room, HUD option On: our HUD, and coloured loot outlines | ✅ | [HUD option](#hud-option-in-starting-room), [Loot outlines](#loot-outlines) |
+| Starting Room, HUD option Off: the game's own HUD | ✅ | [HUD option](#hud-option-in-starting-room) |
+| Starting Room, options for zombie drops and Wunderfizz On: the log has `DROPS zombies drop what the game gives them` and `WUNDERFIZZ limits, ours: waits=1 round=25` | ✅ | [Zombie drops](#zombie-drops), [Der Wunderfizz](#der-wunderfizz-at-round-25) |
+| Rogue Run on a map other than Ashes of the Damned: no perk machine sells or shows a box, traps and the trash can do, coloured loot outlines | ✅ | [Rogue Run without shops](#rogue-run-without-shops), [Loot outlines](#loot-outlines) |
+| Rogue Run on Ashes of the Damned: the three power switches look flipped after about 10 seconds | ✅ | [Rogue Run power](#rogue-run-power-on-ashes) |
+| Continue a saved match of one of these three modes after a restart: the loot outlines are coloured | ✅ | [Loot outlines](#loot-outlines) |
+| Directed, Mission Tracker Off: the tracker still shows | ✅ | [Mission Tracker setting](#mission-tracker-setting) |
 
 ### Session 4: menus
 
@@ -103,15 +97,16 @@ Setup: no match needed. A controller for the steps that name it.
 
 | Step | Status | Feature |
 |---|---|---|
-| Cursed loadout: rename, duplicate and reset a build, each time back to the list: still only pistols | ⬜ | [Pistols only](#pistols-only-after-renaming-a-build) |
-| Operators: Nick Cage beside Doom Slayer, Hunter Killer last | ⬜ | [Operator order](#operator-order) |
-| Lobby: CVP OPTIONS and the daily challenges page don't overlap. The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
-| Lobby with a controller: Up on the top button stays, Down from CAREER goes to CVP OPTIONS and Up back, Back from CVP OPTIONS selects it again, CAREER opens with its row selected | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
-| Lobby of a match about to begin: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | [Zombies lobby menu](#zombies-lobby-menu) |
-| CVP OPTIONS: Wunderfizz is the third row, reached with the controller too | ⬜ | [Der Wunderfizz](#der-wunderfizz-at-round-25) |
-| Rewards box at map selection: there in Standard, Directed and Cursed, not in Survival and Cursed Survival (look at Farm, Exit 115 and Launchpad too) | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
-| CVP UNLOCKS: choose Off, On and Custom in the row itself, the switches follow. With Custom the box shows only the chosen upgrades as completed. Restart: the same mix | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
-| Both switches On again: the box and a Rogue Run match are as before | ⬜ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| Cursed loadout: rename, duplicate and reset a build, each time back to the list: still only pistols | ✅ | [Pistols only](#pistols-only-after-renaming-a-build) |
+| Operators: Nick Cage beside Doom Slayer, Hunter Killer last | ✅ | [Operator order](#operator-order) |
+| Lobby: CVP OPTIONS and the daily challenges page don't overlap. The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ✅ | [Zombies lobby menu](#zombies-lobby-menu) |
+| Lobby with a controller: Up on the top button stays, Down from CAREER goes to CVP OPTIONS and Up back, Back from CVP OPTIONS selects it again, CAREER opens with its row selected | ✅ | [Zombies lobby menu](#zombies-lobby-menu) |
+| Lobby of a match about to begin: OPERATORS and CAREER open, WEAPONS is grey | ✅ | [Zombies lobby menu](#zombies-lobby-menu) |
+| CVP OPTIONS: Wunderfizz is the third row, reached with the controller too | ✅ | [Der Wunderfizz](#der-wunderfizz-at-round-25) |
+| Rewards box at map selection: there in Standard, Directed and Cursed, not in Survival and Cursed Survival (look at Farm, Exit 115 and Launchpad too) | ✅ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| Astra Malorum in Standard, Directed and Cursed: no page CHALLENGES any more, the Intel page is still there | ✅ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| CVP UNLOCKS: choose Off, On and Custom in the row itself, the switches follow. With Custom the box shows only the chosen upgrades as completed. Restart: the same mix | ✅ | [Rewards box](#rewards-box-and-cvp-unlocks) |
+| Both switches On again: the box and a Rogue Run match are as before | ✅ | [Rewards box](#rewards-box-and-cvp-unlocks) |
 
 ### Session 5: guns and the Pack-a-Punch machine
 
@@ -175,11 +170,11 @@ In the log (`poi_reg.log`): `loot outlines: Rogue Run: rarity colors were 0, now
 |---|---|---|
 | Test tool, ten settings at once: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Rogue Run on Ashes of the Damned. The user also saw it in Cursed Survival |
 | Test tool, only the one setting: coloured outlines | ✅ | 2026-12-28 (the user on the call, and log), Starting Room on Kowakujo |
-| The mod itself, without the tool: Rogue Run | ⬜ | |
+| The mod itself, without the tool: Rogue Run | ✅ | 2026-12-29 (the user on the call, and log), Kowakujo |
 | The mod itself: Cursed Survival | ✅ | 2026-12-28 (the user on the call, and log), Paradox Junction |
-| The mod itself: Starting Room | ⬜ | |
-| A resumed match after a restart of the game | ⬜ | |
-| A second match without a restart in between | ⬜ | |
+| The mod itself: Starting Room | ✅ | 2026-12-29 (the user on the call, and log), Ashes of the Damned: salvage green, equipment blue |
+| A resumed match after a restart of the game | ✅ | 2026-12-29 (the user on the call, and log), Cursed Survival on the lighthouse map of Totenreich. Rogue Run has no Save & Quit |
+| A second match without a restart in between | ✅ | 2026-12-29 (the user on the call, and log), Ashes of the Damned: after Cursed Survival and Mister Peeks Mayhem |
 | Co-op: the other players' outlines | ⬜ | |
 
 ## Rewards box and CVP Unlocks
@@ -195,8 +190,9 @@ In the logs: `rewards box` and `debug options: window: category shown` (menu), `
 | Rogue Run, all 12 cards: a box with three rewards, completed | ✅ | 2026-12-28 (the user and log): 3 rewards on each card, no errors |
 | Ashes of the Damned, Target Luci, Mal and Mo: the text in the box fits the card | ✅ | 2026-12-28 (the user): they look right |
 | Starting Room: no box | ✅ | 2026-12-28 (log): 0 rewards on all 6 maps |
-| Survival and Cursed Survival: no box, also on Farm, Exit 115 and Launchpad | ⬜ | |
-| Standard, Directed, Cursed: the box as before | ⬜ | |
+| Survival and Cursed Survival: no box, also on Farm, Exit 115 and Launchpad | ✅ | 2026-12-29 (the user, on the call) |
+| Standard, Directed, Cursed: the box as before | ✅ | 2026-12-29 (the user, on the call). Astra Malorum has a second box, CHALLENGES, in all three: always had it, not ours. Hidden since, see below |
+| Astra Malorum in Standard, Directed and Cursed: no page CHALLENGES, and the Intel page still right | ✅ | 2026-12-29 (the user on the call, and log: 2 rewards instead of 3) |
 | Debug Options: the two switches are there | ✅ | 2026-12-28 (the user). Missing in the first build: our code copied its own copy of the page |
 | They stand under a heading of their own, CVP UNLOCKS, Rogue Run first | ✅ | 2026-12-28 (the user, on the call) |
 | Rogue Run Rewards Off: the box shows empty progress | ✅ | 2026-12-28 (the user, on the call): on every card |
@@ -206,14 +202,14 @@ In the logs: `rewards box` and `debug options: window: category shown` (menu), `
 | Intel On, then Off again: your own progress is still there | ✅ | 2026-12-28 (the user, on the call; the switching is in the log) |
 | Rogue Run Rewards: Off, On and Custom, and Show More opens eight switches | ✅ | 2026-12-28 (the user, on the call): looks as wanted, works with controller and mouse |
 | Turn one of the eight on or off: the choice goes to Custom by itself, and to Off with the last one | ✅ | 2026-12-28 (log, and the user on the call) |
-| Choose Off, On and Custom in the row itself: the switches follow, and Custom brings the last mix back | ⬜ | |
-| Custom: the box shows only the chosen upgrades as completed (Endurance has the pistols and armor) | ⬜ | The log has the right answers for all 12 cards (2026-12-28). The user has not said how it looks |
+| Choose Off, On and Custom in the row itself: the switches follow, and Custom brings the last mix back | ✅ | 2026-12-29 (the user, on the call) |
+| Custom: the box shows only the chosen upgrades as completed (Endurance has the pistols and armor) | ✅ | 2026-12-29 (the user, on the call). The log had the right answers for all 12 cards (2026-12-28) |
 | Rogue Run match with Custom: only the chosen upgrades (log: `ROGUE RUN upgrades of this match`) | ✅ | 2026-12-28 (the user on the call, and log), Ashes of the Damned: rare pistol and the 4th reward. Pack-a-Punch crystals were on but none came up; rewards are random |
 | Change a switch during a match: nothing changes in that match, and the change is kept | ✅ | 2026-12-28 (the user on the call, and log), Rogue Run: Armor Upgrades turned on during the match. No crash, and the new mix was there back in the lobby and in the file of Kronos |
-| Custom after a restart of the game: the same mix | ⬜ | |
+| Custom after a restart of the game: the same mix | ✅ | 2026-12-29 (the user, on the call) |
 | Rogue Run match with its rewards Off: no rare pistol, no extra portals | ✅ | 2026-12-28 (the user and log), Ashes of the Damned: grey pistol, three portals instead of five, after round 1 only perks, ammo mods and ammo |
 | Rogue Run with its rewards Off, first goal reached (round 5): does the box count it? | ✅ | 2026-12-28 (the user and log): no, it stays empty. Kronos does not have these challenges. Kept as it is |
-| Both On again: a match as before | ⬜ | |
+| Both On again: a match as before | ✅ | 2026-12-29 (the user on the call, and log), Paradox Junction: blue starting pistol, 8 of 8 upgrades |
 | Co-op: the switches of the host count | ⬜ | |
 
 ## Test tools split into files
@@ -252,11 +248,11 @@ tool (`-TestTools`, switch `level.tt_test_drops`) counts everything that lands o
 | Equipment that quests need can still be found | ✅ | 2026-12-27, not a match: the workbench sells all of it (read in the game's data), and the maps have some lying around, like Molotovs on Totenreich and Stun Grenades on Ashes of the Damned (the user) |
 | Standard, option Off: zombies drop equipment | ✅ | 2026-12-26 (the user and log), Totenreich: an Impact Grenade within 9 kills, the log says `DROPS zombies drop what the game gives them` |
 | Standard, option On: they do not | ✅ | 2026-12-26 (log), Paradox Junction: 215 kills, 7 drops stopped, 3 of them became salvage |
-| Starting Room, option On: zombies drop equipment as the game does, the log says `DROPS zombies drop what the game gives them` | ⬜ | Changed on 2026-12-27: until then the option counted there (5 rounds on Ashes of the Damned). No map has a workbench at spawn (the user) |
+| Starting Room, option On: zombies drop equipment as the game does, the log says `DROPS zombies drop what the game gives them` | ✅ | Changed on 2026-12-27: until then the option counted there (5 rounds on Ashes of the Damned). No map has a workbench at spawn (the user). 2026-12-29 (the user on the call, and log), Ashes of the Damned: Stun Grenades, Molotovs and Hunter Bots |
 | Astra Malorum: Oscar leaves his special Death Machine | ✅ | 2026-12-26 (the user, screenshot and log), and his damaged drone |
 | Astra Malorum: Oscar leaves the trinket of the Bongo side quest | ✅ | 2026-12-26 (log) |
 | Relic challenge "only explosive kills": zombies drop equipment during it, none after it | ⬜ | |
-| Cursed Survival and Mister Peeks Mayhem: it works, and there is a workbench | ⬜ | |
+| Cursed Survival and Mister Peeks Mayhem: it works, and there is a workbench | ✅ | Cursed Survival works: 2026-12-29 (the user on the call, and log), Vandorn Farm. Three pieces of equipment became salvage, the workbench sells lethals and tacticals. Mister Peeks Mayhem on Astra Malorum too, with a Smoke Grenade from the workbench |
 | Directed and Rogue Run, option On: the log says `DROPS zombies drop what the game gives them` | ⬜ | |
 
 ## Only the games in Call of Duty HQ
@@ -297,8 +293,8 @@ tried to place it, but moved another part (the carried bomb or flag icon of Mult
 | Test | Status | Result |
 |---|---|---|
 | Cursed, with a scorestreak: the box is level with the lightning's end, a small gap between them | ✅ | 2026-12-25: "perfect" (the user, screenshot and log), Paradox Junction with Mister Peeks Mayhem |
-| It stays there when you switch guns and to the melee weapon | ⬜ | |
-| Use the scorestreak and get another one: same place | ⬜ | |
+| It stays there when you switch guns and to the melee weapon | ✅ | 2026-12-29 (the user, on the call) |
+| Use the scorestreak and get another one: same place | ✅ | 2026-12-29 (the user, on the call) |
 | Standard with the HUD option Off: the box in the game's place | ⬜ | |
 
 ## Test tool: open map (doors, power, Pack-a-Punch)
@@ -328,9 +324,9 @@ Pack-a-Punch must be off to test a quest.
 |---|---|---|
 | Mister Peeks Mayhem, two guns: pack the 1911, you hold the other gun after the knuckle crack | ✅ | 2026-12-25 (the user and log), second version, twice. First version: the knife once, the Krig C once |
 | Pack the other gun: you hold the 1911 | ✅ | 2026-12-25 (log), first version. The 1911 is first in the game's list, so it came without our fix too |
-| Pack the melee weapon: you hold a gun, and can pick the melee weapon up | ⬜ | |
-| Only one gun: pack it, nothing gets stuck | ⬜ | The game chooses, as before |
-| Akimbo 1911 held as one pistol (select fire): the other gun, and no second 1911 | ⬜ | The older fix in the same file |
+| Pack the melee weapon: you hold a gun, and can pick the melee weapon up | ✅ | 2026-12-29 (the user, on the call), Mister Peeks Mayhem on Astra Malorum |
+| Only one gun: pack it, nothing gets stuck | ✅ | 2026-12-29 (the user on the call, and log), Astra Malorum: the game gave the melee weapon, and the 1911 came back. Also with a second gun: a BO6 shotgun and the map's Wonder Weapon, each time the other one was in the hands |
+| Akimbo 1911 held as one pistol (select fire): the other gun, and no second 1911 | ⬜ | The older fix in the same file. No second 1911: 2026-12-29 (the user on the call, and log), Astra Malorum. With another gun to hold not tried yet |
 | Another mode, normal machine: the gun stays in the hands | ⬜ | Our code does nothing there |
 
 ## Ultra gun in the Mystery Box
@@ -371,7 +367,7 @@ The test tool writes the damage of every gun in `test_tools/damage_<map>.json`.
 | Normal machine: the ultra Krig C and Unbalanced | ⬜ | Should work the same: the gun is swapped in the hands and our machine fix does nothing there |
 | Knocked out of the box: plain, and ultra after the pickup | ✅ | 2026-12-21, build 2 (screenshot and log) |
 | How it looks in the box and on the ground | ⬜ | |
-| Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box |
+| Carry Forward off: the box as before | ✅ | 2026-12-21, standard, Paradox Junction (the user and log): "not in the game (Carry Forward off?)", normal box. 2026-12-29 (the user on the call, and log), Cursed on Totenreich: three BO7 weapons, each with its Zombie Build |
 | Odds: 3000 rolls per round give about 30 (rounds 1 to 15), 60 (16 to 35), 90 (from 36) | ✅ | 2026-12-21, build 10, Astra Malorum and Paradox Junction (test tool): 1.04% (187 of 18000), 1.99% (359 of 18000), 2.85% (342 of 12000) |
 | Wonderbar and Crate Power: Wonderbar gives a Wonder Weapon, Crate Power gives the gun Pack-a-Punched (Predator) | ✅ | 2026-12-21, build 10 (the user) |
 | Respin Cycle on the ultra gun: the re-spin gives the same rarity or higher | ✅ | 2026-12-21 (the user): gave a blue gun. The game does the same with a Wonder Weapon from the box (seen by the user without the mod), so left as it is (the user's decision) |
@@ -404,7 +400,7 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 | Cursed, test build: four perks bought before round 5, and no machine and no sound yet | ✅ | 5 perks bought, nothing came (user and log, Astra Malorum, 2026-12-21) |
 | Cursed, test build: as round 5 begins, sound, effect and machine come together, and it sells perks | ✅ | Came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | The option: still On after the game was closed and started again | ✅ | Menu log, 2026-12-21 |
-| The option: third row, Off at first, the other two as they were; with a controller too | ⬜ | |
+| The option: third row, Off at first, the other two as they were; with a controller too | ✅ | 2026-12-29 (the user, on the call): third of four rows, with a controller |
 | Standard, option Off: four perks bring the machine at once | ✅ | User, 2026-12-21; the next match wrote over its log |
 | Standard, option On, test build: four perks don't, round 5 does | ✅ | 5 perks bought, came in round 5 (user and log, Astra Malorum, 2026-12-21) |
 | Standard, option On, with the real setting: the machine at round 25 | ✅ | Came in round 25 (user and log, Totenreich, 2026-12-21) |
@@ -413,7 +409,7 @@ Tests marked "test build" use an installed copy set to round 5, so nobody has to
 | Rex Infernus, test build: Deadshot stays until the machine takes its place | ✅ | Cursed: 6 perks bought, came in round 5 (user and log, 2026-12-21) |
 | Rex Infernus: the boss rush before round 25 has its machine | ✅ | Standard, option On: the boss rush brought it in round 1 (user and log, 2026-12-21) |
 | Survival, Cursed Survival, Mister Peeks Mayhem, Directed with the option On: the machine stands from the start | ⬜ | |
-| Starting Room, option On: the log says `WUNDERFIZZ limits, ours: waits=1 round=25` | ⬜ | Not tested at the user's word (2026-12-27): it uses the same limits as standard |
+| Starting Room, option On: the log says `WUNDERFIZZ limits, ours: waits=1 round=25` | ✅ | 2026-12-29 (log), Ashes of the Damned |
 | Starting Room, option Off: the limits stay the game's (round 20) | ✅ | 2026-12-21 (log) |
 | Rogue Run, option On: the limits stay the game's | ⬜ | |
 | Co-op: the host's option counts | ⬜ | |
@@ -460,8 +456,8 @@ After our fix some machines still showed a box with "needs power", others none (
 |---|---|---|
 | Ashes of the Damned: no perk machine sells | ✅ | Confirmed (user, 2026-12-20) |
 | Ashes of the Damned: no perk machine shows a box | ✅ | 2026-12-28 (the user, on the call; log: 9 machines closed again) |
-| The other maps: no perk machine sells | ⬜ | |
-| Traps and the trash can still sell | ⬜ | |
+| The other maps: no perk machine sells | ⬜ | Kowakujo works: 2026-12-29 (the user on the call, and log), Kowakujo, 3 of its 12 machines tried, no box either. The remaining maps not tried |
+| Traps and the trash can still sell | ✅ | 2026-12-29 (the user, on the call), Kowakujo |
 | Co-op | ⬜ | |
 
 ## Rogue Run power on Ashes
@@ -474,7 +470,7 @@ the three power switches still looked off and could be used, so the mod now flip
 | Test | Status | Result |
 |---|---|---|
 | All three generators are on from the start | ✅ | 3 of 3 (log, 2026-12-20) |
-| The three power switches look flipped and can't be used, about 10 seconds in | ⬜ | Look closely: the last log (2026-12-21) could not count the flipped switches, so this part may have stopped early |
+| The three power switches look flipped and can't be used, about 10 seconds in | ✅ | The user, on the call of 2026-12-29: saw the switches flipped on in an earlier test of this change, so not looked at again with 1.0 |
 | Co-op | ⬜ | |
 
 ## Mission Tracker setting
@@ -488,7 +484,7 @@ the start of a match shows it without asking the setting.
 |---|---|---|
 | Off: the tracker stays hidden | ✅ | Confirmed (user and log, 2026-12-21) |
 | On again: it comes back; Off again: it hides | ✅ | Confirmed (log, 2026-12-21) |
-| Directed with the setting Off: the tracker still shows | ⬜ | |
+| Directed with the setting Off: the tracker still shows | ✅ | 2026-12-29 (the user on the call, and log), Rex Infernus: `Directed: true, the tracker is left to the game` |
 
 ## Zombies Intel
 
@@ -511,15 +507,15 @@ Since 2026-12-26 (branch `feature/cvp-options-below-challenges`) CVP OPTIONS sta
 |---|---|---|
 | CVP OPTIONS below the challenges: the place, on the camos page | ✅ | Confirmed (user, 2026-12-26). A bigger button was tried too; the user prefers this size |
 | The other buttons of the list still open their pages | ✅ | Confirmed (user, 2026-12-26) |
-| CVP OPTIONS below the challenges: nothing overlaps on the daily page | ⬜ | |
+| CVP OPTIONS below the challenges: nothing overlaps on the daily page | ✅ | 2026-12-29 (the user, on the call), with a controller |
 | CVP OPTIONS opens its page | ✅ | Log, 2026-12-26: opened, and back from it its button was selected |
-| Controller: Down from CAREER goes to CVP OPTIONS, Up goes back to CAREER, Down on CVP OPTIONS stays there | ⬜ | |
+| Controller: Down from CAREER goes to CVP OPTIONS, Up goes back to CAREER, Down on CVP OPTIONS stays there | ✅ | 2026-12-29 (the user, on the call) |
 | The list in the Zombies lobby; Back selects the button you came from | ✅ | Confirmed (user, 2026-12-20) |
-| Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ⬜ | |
-| The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ⬜ | |
-| Controller: Up on the top button stays there | ⬜ | It went to the player name before |
-| Controller: Back from CVP OPTIONS selects CVP OPTIONS | ⬜ | |
-| Controller: CAREER opens with its row selected | ⬜ | |
+| Match lobby: OPERATORS and CAREER open, WEAPONS is grey | ✅ | 2026-12-29 (the user, on the call) |
+| The bumpers do nothing on WEAPONS, OPERATORS and CAREER | ✅ | 2026-12-29 (the user, on the call), with a controller |
+| Controller: Up on the top button stays there | ✅ | 2026-12-29 (the user, on the call). It went to the player name before |
+| Controller: Back from CVP OPTIONS selects CVP OPTIONS | ✅ | 2026-12-29 (the user, on the call) |
+| Controller: CAREER opens with its row selected | ✅ | 2026-12-29 (the user on the call, and log) |
 
 ## Full player card in both lobbies
 
@@ -545,8 +541,8 @@ duplicate, reset), every weapon class was there again.
 
 | Test | Status | Result |
 |---|---|---|
-| Cursed loadout: rename a build, go back to the list: still only pistols | ⬜ | |
-| The same after duplicate and reset | ⬜ | |
+| Cursed loadout: rename a build, go back to the list: still only pistols | ✅ | 2026-12-29 (the user, on the call) |
+| The same after duplicate and reset | ✅ | 2026-12-29 (the user, on the call) |
 
 ## Ammo stays centred while you fire
 
@@ -575,15 +571,15 @@ duplicate, reset), every weapon class was there again.
 
 | Test | Status | Result |
 |---|---|---|
-| Cursed, Aetherium theme: switch between two guns, one of them akimbo. The numbers disappear, come back, and don't jump | ⬜ | |
-| Is half a second right, or longer (up to 1 second)? | ⬜ | |
-| Switch very quickly many times, then wait: the numbers are back | ⬜ | |
-| The ammo mod icon and the Pack-a-Punch tier don't blink | ⬜ | |
-| Gun to melee weapon and back: the melee weapon keeps its icon, the numbers come back with the gun | ⬜ | |
-| Fire, reload, buy ammo: the numbers stay | ⬜ | |
-| Throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are back afterwards | ⬜ | |
-| Go down and get up, or die and respawn: the numbers are back | ⬜ | |
-| Another HUD theme during a match: the game's own ammo count, no hiding | ⬜ | |
+| Cursed, Aetherium theme: switch between two guns, one of them akimbo. The numbers disappear, come back, and don't jump | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Totenreich: 1911 made akimbo by the Pack-a-Punch, and an assault rifle |
+| Is half a second right, or longer (up to 1 second)? | ✅ | 2026-12-29 (the user, on the call): saw the half second and asked for no change |
+| Switch very quickly many times, then wait: the numbers are back | ✅ | 2026-12-29 (the user, on the call) |
+| The ammo mod icon and the Pack-a-Punch tier don't blink | ✅ | 2026-12-29 (the user, on the call): both stay, and change to those of the new weapon |
+| Gun to melee weapon and back: the melee weapon keeps its icon, the numbers come back with the gun | ✅ | 2026-12-29 (the user, on the call) |
+| Fire, reload, buy ammo: the numbers stay | ✅ | 2026-12-29 (the user, on the call) |
+| Throw a grenade, hit with the melee button, drink a perk, use a GobbleGum: the numbers are back afterwards | ✅ | 2026-12-29 (the user, on the call): "everything seems fine" |
+| Go down and get up, or die and respawn: the numbers are back | ✅ | 2026-12-29 (the user, on the call): down and up. Respawn not tried |
+| Another HUD theme during a match: the game's own ammo count, no hiding | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Totenreich: the standard theme and back to Aetherium, in the same match. Our HUD put the game's parts back, no errors |
 
 ## Operator order
 
@@ -591,7 +587,7 @@ duplicate, reset), every weapon class was there again.
 
 | Test | Status | Result |
 |---|---|---|
-| Both are in their new places | ⬜ | |
+| Both are in their new places | ✅ | 2026-12-29 (the user, on the call) |
 
 ## HUD option in Starting Room
 
@@ -600,8 +596,8 @@ The armor option never touches it.
 
 | Test | Status | Result |
 |---|---|---|
-| Option On: our HUD (area name, ammo in the weapon circle) | ⬜ | |
-| Option Off: the game's own HUD | ⬜ | |
+| Option On: our HUD (area name, ammo in the weapon circle) | ✅ | 2026-12-29 (the user on the call, and log), Ashes of the Damned |
+| Option Off: the game's own HUD | ✅ | 2026-12-29 (the user on the call, and log), Kowakujo with the Aetherium theme: the game's compass, gun picture and score feed |
 
 ## Start without an armor vest
 
@@ -612,9 +608,9 @@ Standard and Survival do the same with the option "Armor - CVP rework in Standar
 |---|---|---|
 | Cursed: no vest at the start, buy level 1, 2 and 3 | ✅ | 2500, 5000 and 10000 Essence (log) |
 | Standard and Survival with the option On | ✅ | Confirmed (user and logs, 2026-12-18) |
-| Cursed Survival: buy armor | ⬜ | |
+| Cursed Survival: buy armor | ✅ | 2026-12-29 (the user on the call, and log), Vandorn Farm: no vest at the start, level 1 for 2500 |
 | Die and respawn | ⬜ | |
-| Continue a saved match: your vest is as you left it | ⬜ | |
+| Continue a saved match: your vest is as you left it | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Totenreich: level 3 with full armor after a restart of the game, and the wall sells the next one |
 | Co-op | ⬜ | See CVP OPTIONS in co-op |
 
 ## Self-revive icon
@@ -624,7 +620,7 @@ Standard and Survival do the same with the option "Armor - CVP rework in Standar
 | Test | Status | Result |
 |---|---|---|
 | The icon is on the portrait | ✅ | Confirmed in-game |
-| Use it, then buy a second one: the icon comes back | ⬜ | |
+| Use it, then buy a second one: the icon comes back | ✅ | 2026-12-29 (the user, on the call) |
 
 ## CVP OPTIONS in co-op
 
