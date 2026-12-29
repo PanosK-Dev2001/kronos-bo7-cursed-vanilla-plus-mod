@@ -15,7 +15,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
-| [Box weapons on the ground](#box-weapons-on-the-ground) | Everything | |
+| [Box weapons on the ground](#box-weapons-on-the-ground) | A BO7 weapon, a weapon without a build, other box items, co-op | |
 | [Loot outlines](#loot-outlines) | Co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | Co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
@@ -168,11 +168,12 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 
 | Test | Status | Result |
 |---|---|---|
-| Melee the box: the weapon on the ground looks as it did in the box | ⬜ | |
-| Pick it up: still your build, with the rarity of the box | ⬜ | |
+| Melee the box: the weapon on the ground looks as it did in the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: two weapons, both on the ground with the camo and attachments of the build |
+| Pick it up: still your build, with the rarity of the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: the same camo and attachments at the pickup, rarity 1 |
+| The same with a BO7 weapon | ⬜ | |
 | A weapon without a Zombie Build: drops as before | ⬜ | |
 | Equipment, a scorestreak or a Wonder Weapon: drops as before | ⬜ | |
-| A BO6 weapon with a build (Carry Forward on) | ⬜ | |
+| A BO6 weapon with a build (Carry Forward on) | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: both weapons were BO6 ones, a shotgun and a pistol |
 | Co-op: another player picks it up and gets their own build | ⬜ | |
 
 ## Loot outlines
