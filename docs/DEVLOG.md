@@ -984,3 +984,10 @@ An idea of the user, for version 1.0: in the box you see your Zombie Build, but 
 - **Cause:** the box makes a second item for the ground and gives it no weapon (`spawnoptions.weapon` is empty), so the item script makes one of its own.
 - **Fix:** the callback `"item_spawn_begin"` runs just before any item is made. For a weapon from the box we put the build in there. The ultra guns already used that way.
 - **How we know it is the box's drop:** the item that makes it has `mdl_current_weapon`, a player opened it, and no weapon is chosen yet. The weapon in the box itself always has one.
+
+## 2026-12-29: ultra guns a bit easier to get (branch `feature/ultra-gun-odds`)
+
+The user's decision, after the test on Astra Malorum: 3, 4 and 5% per spin instead of 1, 2 and 3%, in the same rounds (1 to 15, 16 to 35, from 36).
+
+- On average that is 1 in 33, 25 and 20 spins, before 1 in 100, 50 and 33.
+- The three chances moved from the ultra gun script to the settings, because the user may change them again.

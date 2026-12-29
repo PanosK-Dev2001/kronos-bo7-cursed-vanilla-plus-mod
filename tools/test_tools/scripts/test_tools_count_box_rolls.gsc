@@ -171,6 +171,10 @@ function private tt_count_ultra_odds()
         lines[ lines.size ] = "ODDS round " + round + ": " + hits + " hits in " + level.tt_rolls_per_list + " rolls";
         tt_log::save_lines( lines, "odds_" + level.mapname );
     }
-    lines[ lines.size ] = "ODDS expected: about 30 up to round 15, 60 for rounds 16 to 35, 90 from round 36";
+    // The chances are in percent, in cursed_vanilla_plus_settings.gsc.
+    expected_early = level.tt_rolls_per_list * level.cvp_ultra_chance_early_rounds / 100;
+    expected_middle = level.tt_rolls_per_list * level.cvp_ultra_chance_middle_rounds / 100;
+    expected_later = level.tt_rolls_per_list * level.cvp_ultra_chance_later_rounds / 100;
+    lines[ lines.size ] = "ODDS expected: about " + expected_early + " up to round " + level.cvp_ultra_early_rounds_end + ", " + expected_middle + " up to round " + level.cvp_ultra_middle_rounds_end + ", " + expected_later + " after that";
     tt_log::save_lines( lines, "odds_" + level.mapname );
 }

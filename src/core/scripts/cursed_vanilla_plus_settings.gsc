@@ -32,6 +32,11 @@ function set_all()
     level.cvp_zombie_drops_no_equipment = 1;    // 1 = killed zombies drop no lethals, tacticals and scorestreaks in the Cursed modes (standard and Survival: only with the option), 0 = the game's own drops in every mode
     level.cvp_stopped_drops_to_salvage_percent = 50;    // this many in 100 of the drops stopped that way become a salvage pile, the others leave nothing
     level.cvp_ultra_box_weapons = 1;    // 1 = with Carry Forward on, the Mystery Box can give an ultra rarity BO6 gun on Ashes of the Damned, Astra Malorum and Paradox Junction
+    // How often a spin of the Mystery Box gives that gun, in percent (the user's decision, 2026-12-29:
+    // a bit easier to get, but not easy)
+    level.cvp_ultra_chance_early_rounds = 3;    // rounds 1 to 15
+    level.cvp_ultra_chance_middle_rounds = 4;    // rounds 16 to 35
+    level.cvp_ultra_chance_later_rounds = 5;    // from round 36
     // Damage of these guns, times what the game gives them by itself: 2 is about 2.5 times the
     // legendary version (the user's decision, 2026-12-22: stronger than legendary, not better than
     // the Wonder Weapon), 2.5 about 3 times, 1 about 1.2 times.

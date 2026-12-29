@@ -123,6 +123,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_stopped_drops_to_salvage_percent` | `50` | Setting: how many in 100 of the stopped drops become a salvage pile |
 | `level.cvp_stop_this_drop` | `0` / `1` | 1 = the item that is about to drop is stopped. Written for every item (set in the zombie drops file, read by the Smoke Grenade drops file) |
 | `level.cvp_ultra_box_weapons` | `1` | Setting: 1 = an ultra BO6 gun in the box on the first three maps, with Carry Forward on |
+| `level.cvp_ultra_chance_early_rounds`, `_middle_rounds`, `_later_rounds` | `3`, `4`, `5` | Setting: how often a spin gives the ultra gun, in percent: rounds 1 to 15, 16 to 35, and from 36 |
 | `level.cvp_ultra_damage_commando`, `_unbalanced`, `_galils_wrath` | `2` | Setting: times the game's own damage of each ultra gun; 2 = about 2.5 times legendary |
 | `level.cvp_ultra_weapon`, `_item_name`, `_gun_name`, `_gun_name_packed`, `_damage` | per map | The map's ultra gun, set by `cvp_choose_gun_for_this_map` |
 | `level.cvp_ultra_roll_function` | function | Our roll, for the test tool |
@@ -143,8 +144,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_seconds_per_script_frame` | `0.05` | The shortest wait of a game script |
 | `level.cvp_rarity_legendary`, `level.cvp_rarity_ultra` | `4`, `5` | Rarities of a weapon, the game's own numbers |
 | `level.cvp_bo6_setting_name`, `level.cvp_bo6_setting_count` | `"kronos_bo6_zmb"`, `40` | The settings in which Kronos keeps BO6 Zombie Builds, and our lobby options |
-| `level.cvp_ultra_early_rounds_end`, `level.cvp_ultra_middle_rounds_end` | `15`, `35` | The last rounds with the first and the second chance of the ultra gun (set in the ultra gun file) |
-| `level.cvp_ultra_chance_early_rounds`, `_middle_rounds`, `_later_rounds` | `1`, `2`, `3` | Those chances, in percent per spin (set in the ultra gun file) |
+| `level.cvp_ultra_early_rounds_end`, `level.cvp_ultra_middle_rounds_end` | `15`, `35` | The last round with `level.cvp_ultra_chance_early_rounds`, and the last with `level.cvp_ultra_chance_middle_rounds` (set in the ultra gun file) |
 | `level.cvp_debug_store` | `"cursed_vanilla_plus"` | Debug log folder under `cod25/kronos/` (set in the debug log file) |
 | `level.cvp_debug_max_lines` | `200` | Debug log size cap (set in the debug log file) |
 
