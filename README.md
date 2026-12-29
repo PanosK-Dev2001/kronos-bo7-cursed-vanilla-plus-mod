@@ -266,8 +266,9 @@ With this mod the first three maps get one too, a Black Ops 6 gun:
   and the box is as in Black Ops 7. Kronos plays Carry Forward matches alone.
 - **Modes:** standard, Directed, Cursed, Mister Peeks Mayhem and Starting Room. Not Survival or Cursed Survival, and
   Rogue Run has no box.
-- **Odds,** per spin: 3% up to round 15, 4% up to round 35, 5% from round 36. Up to round 25 that is as often as any
-  Wonder Weapon, later less often. No roll while you carry it, or when a GobbleGum (Wonderbar, Respin Cycle) or a quest decides the spin.
+- **Odds,** per spin: 3% up to round 15, 4% up to round 35, 5% from round 36. Up to round 25 that is as often as all
+  Wonder Weapons together, later less often. No roll while you carry it, or when a GobbleGum (Wonderbar, Respin
+  Cycle) or a quest decides the spin.
 - **The gun:** red (ultra), with no attachments and no camo, not your Zombie Build. Its own name on the HUD and the
   prompt. It stays ultra through Pack-a-Punch, a swap (it lies on the ground) and being picked up again.
 - **A normal one in your hands:** the box can still give the ultra one, and the normal one goes on the ground.

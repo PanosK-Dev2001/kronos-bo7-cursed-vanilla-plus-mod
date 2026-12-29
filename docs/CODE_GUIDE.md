@@ -144,7 +144,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_seconds_per_script_frame` | `0.05` | The shortest wait of a game script |
 | `level.cvp_rarity_legendary`, `level.cvp_rarity_ultra` | `4`, `5` | Rarities of a weapon, the game's own numbers |
 | `level.cvp_bo6_setting_name`, `level.cvp_bo6_setting_count` | `"kronos_bo6_zmb"`, `40` | The settings in which Kronos keeps BO6 Zombie Builds, and our lobby options |
-| `level.cvp_ultra_early_rounds_end`, `level.cvp_ultra_middle_rounds_end` | `15`, `35` | The last rounds with the first and the second chance of the ultra gun (set in the ultra gun file) |
+| `level.cvp_ultra_early_rounds_end`, `level.cvp_ultra_middle_rounds_end` | `15`, `35` | The last round with `level.cvp_ultra_chance_early_rounds`, and the last with `level.cvp_ultra_chance_middle_rounds` (set in the ultra gun file) |
 | `level.cvp_debug_store` | `"cursed_vanilla_plus"` | Debug log folder under `cod25/kronos/` (set in the debug log file) |
 | `level.cvp_debug_max_lines` | `200` | Debug log size cap (set in the debug log file) |
 
