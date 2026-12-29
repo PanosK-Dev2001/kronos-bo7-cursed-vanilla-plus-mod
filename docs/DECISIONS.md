@@ -66,6 +66,7 @@ The rewards box at map selection (`map_rewards_box`, 2026-12-28):
 | Feature | Decided | File |
 |---|---|---|
 | Weapons picked up from the ground get the full Zombie Build | 2026-12-15 | `weapon_pickup_zombie_builds` |
+| A weapon you knock out of the Mystery Box lies on the ground with your Zombie Build. Not ultra guns, and not builds with a charm of the Kowakujo Easter egg | 2026-12-29 | `mystery_box_drop_zombie_builds` |
 | Camos and reticles of BO6 Zombie Builds: adds what Kronos leaves out of its own saved BO6 builds. The reticle also needs the script, since Kronos's match script reads no reticle: it is written into the builds, and the starting weapon is swapped some seconds into the match. **Do not rebuild it during loading or test-build every build:** that made matches drop, see [NOTES.md](NOTES.md) | 2026-12-18 | `bo6_zombie_build_camos_and_reticles`, `bo6_zombie_build_reticles` |
 | The map's own Wonder Weapon in the Mystery Box before its quest. In Survival the box gives only the Ray Guns, except with Mister Peeks Mayhem | 2026-12-16 | `mystery_box_wonder_weapons` |
 | Paradox Junction: holding its Wonder Weapon from the box starts its upgrade. A second one can still be built until the upgrade's third special zombie dies, then the workbench only upgrades. Not in Directed | 2026-12-21 | `paradox_junction_wonder_weapon_quest` |

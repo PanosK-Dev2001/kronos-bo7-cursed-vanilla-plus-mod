@@ -1,7 +1,7 @@
 // Cursed Vanilla Plus: weapons picked up from the ground use your Zombie Build.
-// A weapon on the ground keeps the attachments it was dropped with: a weapon
-// knocked out of the Mystery Box, or left by another player, comes with random
-// or someone else's attachments, even when you have a Zombie Build for it.
+// A weapon on the ground keeps the attachments it was dropped with: one that another
+// player dropped, or knocked out of the Mystery Box, has theirs, even when you have
+// a Zombie Build for it.
 //
 // How (public copy of the game's scripts, common_item_weapon.gsc):
 //  - Every pickup of a weapon runs item_weapon::function_5be1bc100827adc7 on the
@@ -25,10 +25,11 @@
 //    crossbow, Z-Tron, Pack-a-Punch, Mule Kick): quest marks, special weapons
 //    with no build, or they read the weapon we give back. Not affected.
 //
-// Seen in a match (2026-12-15): a weapon knocked out of the Mystery Box has
-// no camo and not the build's attachments. Such a weapon now becomes the
-// player's build. Left alone: weapons without a build (Wonder Weapons too),
-// quest and carousel weapons, Pack-a-Punched weapons, Easter egg charms, and
+// Seen in a match (2026-12-15): without the mod, a weapon knocked out of the Mystery Box
+// has no camo and not the build's attachments. Since 2026-12-29 it already lies there with
+// the build of the player who opened the box (cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc).
+// At the pickup, a weapon becomes the build of the player who takes it.
+// Left alone: weapons without a build (Wonder Weapons too), quest and carousel weapons, Pack-a-Punched weapons, Easter egg charms, and
 // any weapon that was not dropped (a map script's weapon, a wallbuy).
 // Every Zombies mode, always the full build (the user's decisions, 2026-12-15).
 //
@@ -113,7 +114,7 @@ function private cvp_on_weapon_pickup( item, weapon )
     {
         return [ item, weapon ];    // already your build (your starting weapons, a weapon you dropped)
     }
-    if ( cvp_has_easter_egg_charm( built_weapon ) )
+    if ( has_easter_egg_charm( built_weapon ) )
     {
         if ( may_log )
         {
@@ -166,7 +167,7 @@ function private cvp_reason_to_leave_alone( item, weapon )
     {
         return "Pack-a-Punched";
     }
-    if ( cvp_has_easter_egg_charm( weapon ) )
+    if ( has_easter_egg_charm( weapon ) )
     {
         return "Easter egg charm";
     }
@@ -174,8 +175,8 @@ function private cvp_reason_to_leave_alone( item, weapon )
 }
 
 // The Kowakujo Easter egg "roll" counts weapons with one of these four charms
-// (zm_sat_hornet_ee_roll.gsc).
-function private cvp_has_easter_egg_charm( weapon )
+// (zm_sat_hornet_ee_roll.gsc). Also asked by cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc.
+function has_easter_egg_charm( weapon )
 {
     if ( !isdefined( weapon.charmscriptbundle ) )
     {

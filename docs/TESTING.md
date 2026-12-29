@@ -15,6 +15,7 @@ When everything in a section is ✅, move its line in the overview to "Finished"
 
 | Feature | Still to test | Pull request |
 |---|---|---|
+| [Box weapons on the ground](#box-weapons-on-the-ground) | A BO7 weapon, a weapon without a build, co-op | |
 | [Loot outlines](#loot-outlines) | Co-op | |
 | [Rewards box and CVP Unlocks](#rewards-box-and-cvp-unlocks) | Co-op | |
 | [Test tools split into files](#test-tools-split-into-files) | Everything: one match with `-TestTools` | 52 |
@@ -121,6 +122,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 | Normal machine: pack Unbalanced and the ultra Krig C. The gun stays in the hands and is still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
 | Mister Peeks Mayhem: pack an akimbo 1911 held as one pistol: you hold the other gun, and there is no second 1911 | ⬜ | [Your other gun after packing](#your-other-gun-after-packing) |
 | The box set to BO6 guns only: the ultra gun still comes | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Any mode, melee the box: a BO7 weapon with a build lies there with it. A weapon without a build drops as before | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
 ### Session 6: co-op
 
@@ -132,6 +134,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 | Lobby: a friend's player panel looks right | ⬜ | [Full player card](#full-player-card-in-both-lobbies) |
 | Rogue Run: no perk machine sells to anybody, the power on Ashes of the Damned is on, the others' loot outlines are coloured | ⬜ | [Rogue Run without shops](#rogue-run-without-shops), [Rogue Run power](#rogue-run-power-on-ashes), [Loot outlines](#loot-outlines) |
 | Paradox Junction: a friend builds the Wonder Weapon while you kill the special zombies, and both can upgrade theirs | ⬜ | [Paradox Junction quest](#paradox-junction-wonder-weapon-quest) |
+| Knock a weapon out of the box, a friend picks it up: they get their own build | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
 ### After the release
 
@@ -158,6 +161,23 @@ In the menu and HUD files a few lines were rewritten; their tests pass, but no t
 | The same match: area name with its effect, ammo and fire mode icons in the weapon circle, self-revive icon on the portrait | ✅ | 2026-12-27 (the user and log): the icon was on the portrait without buying a self-revive |
 | The same match: pack a gun, spin the box, the log has no `ERROR` | ✅ | 2026-12-27 (the user and log): packed the map's Wonder Weapon and an assault rifle, many spins, no error lines from the mod |
 | Menus: Zombies lobby list and challenges panel, the line under the BO7 / BO6 tabs on weapons and operators, the backgrounds of THE WARDEN and T.E.D.D. | ✅ | 2026-12-27 (the user and log) |
+
+## Box weapons on the ground
+
+**The problem:** the Mystery Box shows your Zombie Build, but when you melee the box, the weapon lay on the ground with other attachments and no camo.
+
+**What we changed:** it lies there with your build. In the log of the match: `BOX DROP ... -> your build`.
+
+| Test | Status | Result |
+|---|---|---|
+| Melee the box: the weapon on the ground looks as it did in the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: on the ground with the camo and attachments of the build |
+| Pick it up: still your build, with the rarity of the box | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: the same camo and attachments at the pickup, rarity 1 |
+| An ultra gun you have a Zombie Build for: plain on the ground, and ultra after the pickup | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Astra Malorum with the test tools: Unbalanced, without attachments in the box, on the ground and in the hand, rarity 5. A normal BO6 weapon in the same match dropped with its build |
+| A BO7 weapon with a build: lies there with it | ⬜ | |
+| A weapon without a Zombie Build: drops as before | ⬜ | |
+| A Wonder Weapon: drops as before | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Astra Malorum: the LGM-1 lay there plain, and got its skin at the pickup. The user has never seen equipment or scorestreaks in the box, so those are not tested |
+| A BO6 weapon with a build (Carry Forward on) | ✅ | 2026-12-29 (the user on the call, and log), Cursed on Paradox Junction: four BO6 weapons, among them a normal Maelstrom |
+| Co-op: another player picks it up and gets their own build | ⬜ | |
 
 ## Loot outlines
 

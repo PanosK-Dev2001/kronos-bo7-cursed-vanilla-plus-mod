@@ -976,3 +976,11 @@ Texts, the cover image and the order of the last tests. No script or menu file c
 - **Cause:** the game looks the map's playlist number up in its table of quests, and only Astra Malorum is in it.
 - **Fix:** while the box asks, the card has a number that is in no table. The stand-in cards for Rogue Run already worked that way.
 - **Pitfall found while reading:** two functions count the pages, and the box takes the last page for Intel. We had wrapped one of them. Both now, or Intel would have shown as a challenge.
+
+## 2026-12-29: box weapons lie on the ground with your build (branch `feature/box-drop-zombie-build`)
+
+An idea of the user, for version 1.0: in the box you see your Zombie Build, but knocked out of it the weapon lay there with random attachments.
+
+- **Cause:** the box makes a second item for the ground and gives it no weapon (`spawnoptions.weapon` is empty), so the item script makes one of its own.
+- **Fix:** the callback `"item_spawn_begin"` runs just before any item is made. For a weapon from the box we put the build in there. The ultra guns already used that way.
+- **How we know it is the box's drop:** the item that makes it has `mdl_current_weapon`, a player opened it, and no weapon is chosen yet. The weapon in the box itself always has one.
