@@ -122,6 +122,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 | Normal machine: pack Unbalanced and the ultra Krig C. The gun stays in the hands and is still ultra | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box), [Your other gun after packing](#your-other-gun-after-packing) |
 | Mister Peeks Mayhem: pack an akimbo 1911 held as one pistol: you hold the other gun, and there is no second 1911 | ⬜ | [Your other gun after packing](#your-other-gun-after-packing) |
 | The box set to BO6 guns only: the ultra gun still comes | ⬜ | [Ultra gun](#ultra-gun-in-the-mystery-box) |
+| Any mode, melee the box: a BO7 weapon with a build lies there with it. A weapon without a build, equipment, a scorestreak or a Wonder Weapon drops as before | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
 ### Session 6: co-op
 
@@ -133,6 +134,7 @@ Setup: `deploy.ps1 -TestTools`, Carry Forward on. Afterwards turn the test tools
 | Lobby: a friend's player panel looks right | ⬜ | [Full player card](#full-player-card-in-both-lobbies) |
 | Rogue Run: no perk machine sells to anybody, the power on Ashes of the Damned is on, the others' loot outlines are coloured | ⬜ | [Rogue Run without shops](#rogue-run-without-shops), [Rogue Run power](#rogue-run-power-on-ashes), [Loot outlines](#loot-outlines) |
 | Paradox Junction: a friend builds the Wonder Weapon while you kill the special zombies, and both can upgrade theirs | ⬜ | [Paradox Junction quest](#paradox-junction-wonder-weapon-quest) |
+| Knock a weapon out of the box, a friend picks it up: they get their own build | ⬜ | [Box weapons on the ground](#box-weapons-on-the-ground) |
 
 ### After the release
 

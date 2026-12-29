@@ -45,6 +45,7 @@ every name without knowing the engine.
 t = 0       init()                              settings, mode names, HUD dvars off; Zombies check: debug log, cvp_start_in_every_zombies_mode(); then Rogue Run, the Cursed modes, or the armor option in standard
 t = 0       cvp_starting_pistol_and_melee::start()       Cursed modes: weapon names, spawn callback, the two hook threads below
 t = 0       cvp_weapon_pickup_zombie_builds::start()   every Zombies mode: our function goes into the game's empty pickup slot
+t = 0       cvp_mystery_box_drop_zombie_builds::start()   every Zombies mode: listens for items the game is about to make
 t = 0       cvp_mystery_box_wonder_weapons::start()     every Zombies mode: starts the box watch below
 t = 0       cvp_zombie_drops::start()                every Zombies mode: our function goes in the place of the game's before a zombie's loot is rolled (Cursed modes, or the option)
 t ≈ 1 s     cvp_watch_the_box()                 the map's quest has turned the box switch on -> we turn it off (then every 1 s)
@@ -64,6 +65,7 @@ t ≈ 1 s     cvp_keep_standard_weapon_list()     the box has filled in Cursed's
 later       cvp_on_zombie_killed()              melee kill -> note critical / kind; then the game's callback ->
                 cvp_points_change()             +20 (times Double Points) for a critical melee kill, then the map's function
 later       cvp_drop_power_up()                 a power-up GobbleGum is used -> the game's drop in front of the player
+later       cvp_on_item_announced()             a weapon is knocked out of the Mystery Box -> it lies there with the build of the player who opened the box
 later       cvp_on_weapon_pickup()              a weapon picked up from the ground -> the player's full build, unless it must stay as it is
 t ≈ 1.3 s   cvp_starting_lethal_and_tactical: cvp_wait_and_give()   Mister Peeks Mayhem: two frames after the knife -> your own lethal and tactical
 t = 0       cvp_smoke_grenade_drops, _workbench, _medal::start()   every Zombies mode: listen for loot and workbench purchases, wait for the medal list
@@ -163,7 +165,7 @@ Settings are set in `cvp_settings::set_all()`, mode names in `cvp_game_mode_rule
 | `level.cvp_gum_left_alone[ name ]` | the same | 1 once something else (Z-Tron) changed that GobbleGum after us and we logged it |
 | `level.cvp_gum_drop_power_up` | `cvp_keep_power_up_gums_changed` | The game's drop function. A level field on purpose, see rule 10 |
 | `level.cvp_earlier_pickup_function` | `cvp_weapon_pickup_zombie_builds::start` | A function another mod put in the pickup slot before us (called first), or `undefined` |
-| `level.cvp_build_with_zombie_build_function` | `init` | `cvp_starting_pistol_and_melee::build_with_zombie_build`, for the picked-up weapons file |
+| `level.cvp_build_with_zombie_build_function` | `init` | `cvp_starting_pistol_and_melee::build_with_zombie_build`, for the picked-up weapons file and the box drops file |
 | `level.cvp_pickups_logged` | `cvp_on_weapon_pickup` | Pickups logged so far |
 | `level.cvp_box_switch_seen`, `level.cvp_box_limits_seen` | `cvp_watch_the_box` | The switch and limits as last logged (log only) |
 | `level.cvp_box_weapon_list_checked` | `cvp_keep_standard_weapon_list` | 1 once the box's list was compared with the standard one (log once) |
@@ -247,8 +249,8 @@ Names in capitals (`GAME_...`) are our labels for hashed names: `src/core/script
    unchanged, so the worst case is the normal 1911 / knife.
 7. **Mode gate.** Nothing is installed outside the three Cursed modes. The menu fixes and the
    GobbleGum HUD fixes are the exception: they only touch menus and the HUD, and work everywhere. So are
-   picked-up weapons, the box Wonder Weapons and the power-up GobbleGums (the user's
-   decisions): every Zombies mode, never Multiplayer (`cvp_game_mode_rules::is_zombies_mode()`).
+   picked-up weapons, weapons knocked out of the box, the box Wonder Weapons and the power-up
+   GobbleGums (the user's decisions): every Zombies mode, never Multiplayer (`cvp_game_mode_rules::is_zombies_mode()`).
 8. **Never lose the map's points change function.** Never store ours as the earlier one, and never act on
     an empty read of the slot. Keep what you read from the slot in a `level.` field, not in a local variable
     (one read as "not a function" while the slot held ours), and never name a variable `function_...`
@@ -284,5 +286,6 @@ The messages are the same as in v0.1, so old and new logs compare line by line.
 | `MELEE POINTS` | `cvp_points_change` | `MELEE POINTS <name> in=140 added=20 out=320` (out after the map's function) |
 | `MELEE points change` | the slot functions | `ours installed, earlier one there=0`, `another function took the place, ours is back on top and calls it` |
 | `PICKUP` | the picked-up weapons file | `PICKUP sat_sm_otter_mp build=1 camo=camo_none build_camo=... attachments=... source=... pap(item)=- ...`, then `PICKUP sat_sm_otter_mp -> your build: camo=...` or `PICKUP sat_pi_orion_mp left alone: no build for it` |
+| `BOX DROP` | the box drops file | `BOX DROP <weapon>_mp -> your build: attachments=...` or `BOX DROP <weapon>_mp left alone: no build for it` |
 | `BOX` | the box Wonder Weapons, standard weapons and Paradox Junction quest files | `BOX weapon list the same as standard=0`, `BOX weapon list: the standard one now, no Ballistic Knife`, `BOX map=zm_sat_mantis survival=1`, `BOX Ray Guns only=1 (survival=1, Mister Peeks Mayhem=0)`, `BOX Survival: map's Wonder Weapon kept out, Ray Guns only (time 1)`, `BOX map's Wonder Weapon hidden=1`, `BOX map's Wonder Weapon shown again (time 1)`, `BOX limits 9: ... mantis_ww=0/1 locust_ww=0/1 ruby_ww=0/2 hornet_ww=0/1` |
 | `GUMS` | the GobbleGum file | `GUMS at the start: kill_joy=1 whos_keeping_score=0 ...`, `GUMS kill_joy now drops its power-up`, `GUMS <name> used kill_joy: insta_kill dropped (or started, if no safe spot)`, `GUMS game started a GobbleGum: slaylist` |

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines which version of a weapon a player gets when picking it up from the ground in every Zombies mode, so that the player's own Zombie Build comes first.
+Defines which version of a weapon lies on the ground after it is knocked out of the Mystery Box, and which one a player gets when picking a weapon up, in every Zombies mode, so that the player's own Zombie Build comes first.
 
 ## Requirements
 
@@ -69,7 +69,7 @@ The change SHALL work in every Zombies mode and SHALL NOT change picked-up weapo
 - **THEN** the weapon is the same as without the mod
 
 ### Requirement: A weapon knocked out of the Mystery Box lies there with the build
-A weapon that a player knocks out of the Mystery Box SHALL lie on the ground with the Zombie Build of the player who opened the box, with the rarity the box gave it. Weapons without a build, ultra guns and builds with a charm of the Easter egg "roll" SHALL drop as without the mod.
+A weapon that a player knocks out of the Mystery Box SHALL lie on the ground with the Zombie Build of the player who opened the box, with the rarity the box gave it. Weapons without a build, ultra guns and builds with a charm of the Easter egg "roll" on Kowakujo SHALL drop as without the mod.
 
 #### Scenario: Weapon with a build
 - **WHEN** a player melees the box while it shows a weapon they have a build for

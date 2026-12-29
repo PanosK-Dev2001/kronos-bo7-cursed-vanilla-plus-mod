@@ -206,10 +206,10 @@ one, so a script of ours writes it into the build: `src/zombie_builds/scripts/cu
 
 ### Weapons from the ground
 
-A weapon on the ground keeps the attachments it lies there with. A weapon knocked out of the Mystery Box
-has random attachments and no camo, even when you have a Zombie Build for it. With this mod, picking it
-up gives you your Zombie Build of that weapon: its attachments, camo and everything else. A weapon you knock
-out of the box already lies there with your build, as you saw it in the box.
+A weapon on the ground keeps the attachments it lies there with, even when you have a Zombie Build for it.
+With this mod, picking it up gives you your Zombie Build of that weapon: its attachments, camo and everything
+else. A weapon you knock out of the Mystery Box already lies there with your build, as you saw it in the box.
+In Black Ops 7 it has other attachments and no camo.
 
 - In **every Zombies mode**, the standard one too. Multiplayer is untouched.
 - Rarity and ammo stay as they were on the ground.

@@ -36,17 +36,17 @@ are there (about 4 seconds in). Settings: `level.cvp_bo6_build_reticles`, `level
 Every pickup of a weapon runs `item_weapon::function_5be1bc100827adc7` on the player. Before it gives the weapon, it asks
 the shared function `"favorite_builds"` / `GAME_WHICH_WEAPON_TO_PICK_UP` ( item, weapon ) and goes on with the item and weapon it gets
 back. The game leaves that slot empty; we fill it. Pack-a-Punch level, rarity and ammo are put on the weapon after
-that, from the item. A weapon knocked out of the Mystery Box lies there with no camo and random attachments
-(seen in the log), so the player gets their full build instead. In every Zombies mode.
+that, from the item. A weapon that another player dropped, or knocked out of the Mystery Box, has that player's
+attachments, so whoever picks it up gets their own full build instead. In every Zombies mode.
 
 | Function | Line | Does |
 |---|---|---|
-| `start()` | 44 | Called once by `init()` in every Zombies mode, if `level.cvp_picked_up_weapons_use_zombie_build` is 1. Keeps a function another mod put in the slot (we call it first), puts ours in, logs it |
-| `cvp_on_weapon_pickup( item, weapon )` | 62 | The slot function (`self` = player). Logs the pickup, asks `cvp_reason_to_leave_alone()`, builds the full build with `level.cvp_build_with_zombie_build_function` (the game's own build call if that is missing), and gives it back unless it could not be made, is already the weapon, or has an Easter egg charm. Always returns `[ item, weapon ]`: the game uses both |
-| `cvp_reason_to_leave_alone( item, weapon )` | 134 | Why a weapon stays as it is: no build (Wonder Weapons have none), quest weapon, Astra Malorum relic weapon, not a dropped weapon (a quest's or a wallbuy's), from the Pack-a-Punch machine, Pack-a-Punched, carousel weapon, Easter egg charm. `undefined` = it may get the build |
-| `has_easter_egg_charm( weapon )` | 178 | The weapon has one of the four charms the Kowakujo Easter egg "roll" counts. Also asked by the box drops |
-| `cvp_log_pickup( item, weapon )` | 196 | Log only: one line with what the weapon on the ground carries |
-| `cvp_value_text( value )` | 238 | Text for the log: only text and numbers are written out, never a hashed name |
+| `start()` | 45 | Called once by `init()` in every Zombies mode, if `level.cvp_picked_up_weapons_use_zombie_build` is 1. Keeps a function another mod put in the slot (we call it first), puts ours in, logs it |
+| `cvp_on_weapon_pickup( item, weapon )` | 63 | The slot function (`self` = player). Logs the pickup, asks `cvp_reason_to_leave_alone()`, builds the full build with `level.cvp_build_with_zombie_build_function` (the game's own build call if that is missing), and gives it back unless it could not be made, is already the weapon, or has an Easter egg charm. Always returns `[ item, weapon ]`: the game uses both |
+| `cvp_reason_to_leave_alone( item, weapon )` | 135 | Why a weapon stays as it is: no build (Wonder Weapons have none), quest weapon, Astra Malorum relic weapon, not a dropped weapon (a quest's or a wallbuy's), from the Pack-a-Punch machine, Pack-a-Punched, carousel weapon, Easter egg charm. `undefined` = it may get the build |
+| `has_easter_egg_charm( weapon )` | 179 | The weapon has one of the four charms the Kowakujo Easter egg "roll" counts. Also asked by the box drops |
+| `cvp_log_pickup( item, weapon )` | 197 | Log only: one line with what the weapon on the ground carries |
+| `cvp_value_text( value )` | 239 | Text for the log: only text and numbers are written out, never a hashed name |
 
 ## Functions: `cursed_vanilla_plus_mystery_box_drop_zombie_builds.gsc`
 

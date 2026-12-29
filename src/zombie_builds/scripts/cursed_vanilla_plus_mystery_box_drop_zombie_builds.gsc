@@ -36,7 +36,8 @@ function start()
     level callback::add( #"item_spawn_begin", &cvp_on_item_announced );
 }
 
-// self = what makes the item. The box: its item, with .mdl_current_weapon, the weapon that floats in it.
+// self = what makes the new item. When a weapon is knocked out of the box, that is the item in the box.
+// Its .mdl_current_weapon is the model that floats there.
 // params: itembundle (what is made), spawnoptions (how; .spawningentity = the player who opened the box).
 function private cvp_on_item_announced( params )
 {

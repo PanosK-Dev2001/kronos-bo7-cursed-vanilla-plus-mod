@@ -49,9 +49,10 @@ mod's own debug log, unless marked as a guess.
   already carries the BO6 build.
 - Weapons with no saved build (e.g. `sat_me_maru`, a BO6 pickaxe) also fall
   back to the loadout's built weapon. Works fine.
-- Wall-buys use the build. **Weapons from the Mystery Box do not**, in Cursed and in the standard mode: a weapon
-  knocked out of the box lies there with `camo_none` and the box's attachments (log, 2026-12-15 and 16). See
-  "Weapons picked up from the ground".
+- Wall-buys use the build, and so does the weapon that floats in the Mystery Box. **The one knocked out of the box does
+  not**, in Cursed and in the standard mode: the game makes a second item for the ground with an empty
+  `spawnoptions.weapon`, so it lies there with `camo_none` and other attachments (log, 2026-12-15 and 16). Our script
+  fills it in at `#"item_spawn_begin"` (2026-12-29). See "Weapons picked up from the ground".
 
 ## Pack-a-Punch
 
