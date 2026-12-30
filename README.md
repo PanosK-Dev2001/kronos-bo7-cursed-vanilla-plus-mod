@@ -4,6 +4,8 @@
 
 A Black Ops 7 Zombies mod for the [Kronos](https://github.com/Divity/kronos-data) offline client.
 
+**[Watch the video on YouTube](https://youtu.be/BLA5s3dsQ_A)**: the main changes of version 1.0.
+
 The normal Cursed modes, with a few improvements:
 
 - **Your own starting weapons.** Cursed always starts you with the 1911 and the
